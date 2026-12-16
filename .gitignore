@@ -6,3 +6,16 @@ __pycache__/
 *.ini
 *.csv
 *.zip
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite*
+*.db
+*.ex5
+*.set
+*.local.*
+.venv*/
+.vscode/
+.idea/
+node_modules/
