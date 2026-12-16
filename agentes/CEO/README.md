@@ -10,7 +10,7 @@ En una conversación de Codex abierta en esta carpeta, escribe «Usa el agente c
 
 1. Lee el objetivo, comprueba el estado de Git y consulta solo los componentes afectados. Para MT5 verifica la sesión actual.
 2. Ordena las tareas por dependencia y riesgo. Identifica responsable, salida esperada y prueba de aceptación. Asume las funciones sin agente disponible o declara el bloqueo.
-3. Coordina análisis, riesgo, ejecución y revisión. Son funciones de trabajo. Solo el CEO tiene perfil definido en esta entrega.
+3. Coordina análisis, riesgo, ejecución y revisión. Son funciones de trabajo. El CEO tiene perfil local de Codex y existen cinco [puestos privados en ChatGPT](../PROTOCOLO.md).
 4. Comprueba el resultado con evidencia independiente. Actualiza contratos cuando cambie una interfaz y deja instrucciones de recuperación para cambios operativos.
 5. Informa qué se completó, qué sigue pendiente, cómo verificarlo y qué decisión requiere el usuario. No publiques informes con datos privados.
 
