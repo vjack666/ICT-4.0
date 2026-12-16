@@ -4,13 +4,13 @@ Proyecto independiente de ICT 3.0. Esta primera versión abre ForexClub MT5 en W
 
 ## Inicio
 
-Haz doble clic en Abrir_MT5.cmd. El resultado esperado es DEMO conectada, el servidor y los últimos cuatro dígitos de la cuenta. El script usa la última sesión del terminal. Si cambias de demo, revisa esos dígitos antes de continuar.
+Haz doble clic en Abrir_MT5.cmd. El resultado esperado es DEMO conectada, el servidor y los últimos cuatro dígitos de la cuenta. El script usa la última sesión del terminal. Solo se acepta la demo vinculada en cuenta.local. Consulta los [contratos del CEO](agentes/CEO/CONTRATOS.md) antes de preparar otro equipo.
 
 Python libera la conexión y deja MT5 abierto. Si falla la comprobación, selecciona manualmente la demo en ForexClub MT5 y vuelve a ejecutar. El script no envía órdenes ni modifica el trading automático. Los asesores instalados en MT5 funcionan de forma independiente.
 
 ## Preparar otro PC
 
-Instala Git, Python 3.13 de 64 bits y ForexClub MT5. Configura la demo en el terminal. Verifica la ruta EXE de abrir_mt5.py. Desde PowerShell ejecuta en una carpeta donde aún no exista ICT 4.0 lo siguiente.
+Instala Git, Python 3.13 de 64 bits y ForexClub MT5. Configura la demo en el terminal y crea cuenta.local en la raíz del proyecto después de clonar y verificar la cuenta. Verifica la ruta EXE de abrir_mt5.py. Desde PowerShell ejecuta en una carpeta donde aún no exista ICT 4.0 lo siguiente.
 
 ~~~powershell
 git clone https://gitlab.com/ict-group9343751/ICT-project.git "ICT 4.0"
@@ -52,3 +52,7 @@ git archive --format=zip --output=../ICT4-recuperado.zip FETCH_HEAD
 ~~~
 
 Espera a que termine la tarea antes de consultar el registro. OK indica que GitLab devolvió el mismo identificador del commit. Para recuperar una versión anterior sustituye FETCH_HEAD en git archive por el identificador deseado. Extrae el ZIP fuera del proyecto para revisar antes de reemplazar archivos.
+
+## Dirección del proyecto
+
+Consulta el [mandato del CEO](agentes/CEO/README.md) y sus [contratos](agentes/CEO/CONTRATOS.md). Ejecuta las pruebas locales con .\.venv\Scripts\python.exe -m unittest test_demo. No envían órdenes.
