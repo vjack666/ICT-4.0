@@ -47,3 +47,5 @@ La [regla de ICT 2](Fuentes_ICT2/02_MSS_CHOCH.md.ref) distingue una continuació
 Cada marco conserva por separado el último CHoCH verificable del mismo par y del mismo feed de ForexClub demo. El siguiente corte solo sustituye esa referencia si encuentra un CHoCH posterior del mismo marco. Si el evento queda fuera de las velas visibles, el visor mantiene el nivel y señala que viene de un corte anterior; no lo cuenta como evento nuevo ni inventa una vela. El JSON incluye ID de la captura de origen y hash de sus velas. Los cortes posteriores al que se está reproduciendo no se usan y la referencia no autoriza entrar.
 
 Para probar FVG, BOS, CHoCH y la paridad de las dos gráficas sobre una captura guardada, usa [auditar_historico_forexclub.py](../../10_LABORATORIO/Backtesting/auditar_historico_forexclub.py). Lee las velas una a una y verifica que añadir velas futuras no cambie las detecciones anteriores. No es un backtest de rentabilidad ni una certificación de todo el histórico.
+
+Diagnóstico de la cohorte y regla candidata: [auditoría matemática BOS/CHoCH](AUDITORIA_BOS_CHOCH_20261217.md).

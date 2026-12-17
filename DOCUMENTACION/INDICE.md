@@ -119,6 +119,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 ## 04 MOTOR TECNICO
 
 - [Activación gradual: BOS y CHoCH](04_MOTOR_TECNICO/ACTIVACION_BOS.md)
+- [Auditoría matemática: BOS y CHoCH](04_MOTOR_TECNICO/AUDITORIA_BOS_CHOCH_20261217.md)
 
 - [MOTOR TECNICO](04_MOTOR_TECNICO/README.md)
 
