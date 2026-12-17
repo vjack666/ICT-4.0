@@ -192,3 +192,5 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Skill de geometría del proyecto](04_MOTOR_TECNICO/Skills/ict-market-geometry/SKILL.md)
 
 - [Comparación de estructura por secciones](10_LABORATORIO/COMPARACION_ESTRUCTURA_POR_SECCIONES.md)
+
+- [Auditoría de FVG, BOS y CHoCH: experimento D](04_MOTOR_TECNICO/AUDITORIA_ESTRUCTURA_MITIGACION.md)

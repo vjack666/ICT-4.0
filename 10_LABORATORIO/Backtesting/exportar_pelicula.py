@@ -15,8 +15,10 @@ for f in ("03_DATOS_MERCADO/Validacion","04_MOTOR_TECNICO/FVG","04_MOTOR_TECNICO
 
 from contrato_velas import FRAMES, canonical, validate
 from lectura_fvg import fvg_events, invalidation_index
-from bos_observacion import structure_with_choch
+from bos_observacion import structure, structure_with_choch
 from progreso_local import Progress
+sys.path.insert(0,str(ROOT/"10_LABORATORIO/Experimentos"))
+from estructura_mitigacion import RangeTouches, confirmed_structure, mitigation
 
 
 def fvg_lifecycle(rows, seconds):
@@ -95,7 +97,29 @@ def demo():
     return {"schema":"ict4.movie/1","source":"SYNTHETIC","symbol":"DEMO","frames":{"M15":visualize(rows,900)}}
 
 
-def for_capture(capture, size, progress=None):
+def lab_frame(rows, seconds):
+    """Full, causal trace: hypotheses are separate from the active motor."""
+    by_open={r["open_broker_epoch"]:i for i,r in enumerate(rows)}
+    by_close={r["closed_by_broker_epoch"]:i for i,r in enumerate(rows)}
+    touches=RangeTouches(rows)
+    events=[]
+    for i,z,end in fvg_lifecycle(rows,seconds):
+        events.append({"kind":"FVG","geometry":"RECTANGLE","dir":"UP" if z["direction"]=="BULLISH" else "DOWN",
+                       "at":i,"low":z["low"],"high":z["high"],"until":end,
+                       **mitigation(touches,i,z,end),
+                       "known_closed_by_broker_epoch":rows[i]["closed_by_broker_epoch"]})
+    detected=confirmed_structure(rows,seconds,structure(rows,seconds)["pivots"])
+    for stamp,kind,pivot,stage,protected in detected:
+        origin=pivot["pivot_open_broker_epoch"]
+        events.append({"kind":kind,"geometry":"LINE","dir":pivot["direction"],"at":by_close[stamp],
+                       "level":pivot["level"],"pivot":by_open[origin],"pivot_broker_epoch":origin,
+                       "stage":stage,"protected":protected["level"] if protected else None,
+                       "known_closed_by_broker_epoch":stamp})
+    return {"bars":[{"time":r["open_broker_epoch"],**{k:r[k] for k in ("open","high","low","close")}}
+                    for r in rows],"events":sorted(events,key=lambda e:(e["at"],e["kind"]))}
+
+
+def for_capture(capture, size, progress=None, *, lab=False):
     validate(capture)
     frames={}
     for i,(frame,seconds) in enumerate(FRAMES.items()):
@@ -103,11 +127,12 @@ def for_capture(capture, size, progress=None):
         rows=full if size is None else full[-size:]
         if progress:
             progress.mark("verificando",symbol=capture["symbol"],frame=frame,done=i,candles=len(rows))
-        frames[frame]=visualize(rows,seconds,history=full)
+        frames[frame]=lab_frame(rows,seconds) if lab else visualize(rows,seconds,history=full)
         frames[frame]["source_row_sha256"]=capture["row_sha256"][frame]
     return {"schema":"ict4.movie/1","source":"FOREXCLUB_DEMO_LOCAL",
             "symbol":capture["symbol"],"capture_id":capture["capture_id"],"frames":frames,
-            **({"history":"FULL"} if size is None else {})}
+            **({"history":"FULL"} if size is None else {}),
+            **({"profile":"LAB_D"} if lab else {})}
 
 
 def main():
@@ -116,7 +141,10 @@ def main():
     p.add_argument("--demo",action="store_true")
     p.add_argument("--velas",type=int,default=180)
     p.add_argument("--historial-completo",action="store_true")
+    p.add_argument("--estructura-lab",action="store_true",help="LAB D; no cambia el motor activo")
     ns=p.parse_args()
+    if ns.estructura_lab and (not ns.historial_completo or ns.demo):
+        p.error("--estructura-lab requiere --historial-completo y una captura real.")
     if ns.demo and ns.capture is None and not ns.historial_completo:
         print(canonical(demo()).decode("ascii"))
         return
@@ -130,10 +158,10 @@ def main():
     if c["capture_id"]!=source.parent.name:
         p.error("Capture ID does not match folder.")
     progress=Progress(ROOT,canonical)
-    movie=for_capture(c,None if ns.historial_completo else ns.velas,progress)
+    movie=for_capture(c,None if ns.historial_completo else ns.velas,progress,lab=ns.estructura_lab)
     payload=canonical(movie)+b"\n"
     out=(ROOT/"10_LABORATORIO/Backtesting/Local/Peliculas"
-         / f'{c["symbol"]}-{sha256(payload).hexdigest()[:12]}-{"historico" if ns.historial_completo else "pelicula"}.json')
+         / f'{c["symbol"]}-{sha256(payload).hexdigest()[:12]}-{"lab-d" if ns.estructura_lab else "historico" if ns.historial_completo else "pelicula"}.json')
     if not out.resolve().is_relative_to(ROOT):
         p.error("Output escaped the laboratory.")
     out.parent.mkdir(parents=True,exist_ok=True)

@@ -58,13 +58,13 @@ def _graph(capture, reading, structure, references):
             events = structure[frame]["breaks"]
             bos = [event for event in events if event["kind"] == "BOS_OBSERVED"]
             turns = structure[frame]["choch"]
-            for event in bos[-1:] + turns[-1:]:
+            for event in sorted(bos+turns,key=lambda x:x["break_open_broker_epoch"])[-8:]:
                 pivot = event["pivot"]
                 level = pivot["level"]
                 origin = pivot["pivot_open_broker_epoch"]
                 crossed = event["break_open_broker_epoch"]
-                left = 22 + (index[crossed] + 0.5) * step
-                right = 22 + len(rows) * step
+                left = 22 + (index[origin] + 0.5) * step
+                right = 22 + (index[crossed] + 0.5) * step
                 label = "CHoCH" if event["kind"] == "CHOCH_OBSERVED" else "BOS"
                 color = "#b8a0ff" if label == "CHoCH" else "#ffcf73"
                 direction = "alcista" if event["direction"] == "UP" else "bajista"
@@ -73,7 +73,10 @@ def _graph(capture, reading, structure, references):
                     f'data-close="{event["close"]}" data-direction="{event["direction"]}">'
                     f'<title>{label} {direction}: nivel {level}; cierre {event["close"]}</title>'
                     f'<line x1="{left:.2f}" x2="{right:.2f}" y1="{y(level):.2f}" y2="{y(level):.2f}" '
-                    f'stroke="{color}" stroke-width="2" stroke-dasharray="{("5 3" if label=="CHoCH" else "none")}"/></g>'
+                    f'stroke="{color}" stroke-width="2" stroke-dasharray="5 3"/>'
+                    f'<circle class="pivot" cx="{left:.2f}" cy="{y(level):.2f}" r="3" fill="{color}"/>'
+                    f'<circle class="break" cx="{right:.2f}" cy="{y(event["close"]):.2f}" r="5" fill="none" '
+                    f'stroke="{color}" stroke-width="2"/></g>'
                 )
             if bos:
                 event = bos[-1]

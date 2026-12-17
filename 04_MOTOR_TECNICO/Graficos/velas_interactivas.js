@@ -12,7 +12,8 @@
       });
       const last=rows.at(-1).time;
       const lines=[...svg.querySelectorAll("[data-structure]")].map(node=>({
-        kind:node.dataset.structure,from:Number(node.dataset.break),to:last,level:Number(node.dataset.level)
+        kind:node.dataset.structure,from:Number(node.dataset.pivot),to:Number(node.dataset.break),
+         level:Number(node.dataset.level),close:Number(node.dataset.close),segment:true,originVisible:true
       }));
       const zones=[...svg.querySelectorAll("[data-zone]")].map(node=>({
         kind:"FVG",dir:node.dataset.direction,from:Number(node.dataset.zone),to:last,

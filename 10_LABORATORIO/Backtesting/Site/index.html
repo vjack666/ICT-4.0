@@ -61,10 +61,10 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <button id="film-speed" type="button" title="Cambia entre 1×, 2× y 4×">Velocidad: 1×</button>
 </div>
 <strong id="film-tick"></strong><p id="film-events"></p><p id="film-context" class="small" hidden></p><p id="film-anchor" class="small" hidden></p>
-<p class="movie-keys"><b>FVG · rectángulo</b><b>BOS · línea continua</b><b>CHoCH · línea punteada</b></p>
-<p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH conservan la última referencia de cada tipo hasta que haya otra. Los niveles se mantienen en las tarjetas cuando quedan fuera de la escala. Pulsa «Ajustar escala a los niveles» para verlos en la gráfica. No son órdenes.</p>
+<p class="movie-keys"><b>FVG · rectángulo</b><b>BOS · tramo dorado</b><b>CHoCH · tramo violeta</b></p>
+<p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH trazan un tramo desde el extremo hasta la ruptura. El aro marca el cierre. El tramo solo aparece una vez confirmada la ruptura. Los niveles se mantienen en las tarjetas cuando quedan fuera de la escala. Pulsa «Ajustar escala a los niveles» para verlos en la gráfica. No son órdenes.</p>
 <label for="film-file"><strong>Cargar película local</strong></label><input id="film-file" type="file" accept=".json,application/json">
-<p id="film-file-status" class="small" role="status">Escena sintética. Para recorrer tres años, abre un archivo …-historico.json en Backtesting/Local/Peliculas (uno por par). La comparación A/B/C es un archivo distinto, en Comparaciones. No se sube.</p>
+<p id="film-file-status" class="small" role="status">Escena sintética. Para recorrer tres años, abre un archivo …-historico.json en Backtesting/Local/Peliculas (uno por par). La comparación A/B/C es un archivo distinto, en Comparaciones. Para probar la nueva lógica sin cambiar el motor, abre un archivo …-lab-d.json. No se sube.</p>
 <button type="button" id="film-demo">Volver al ejemplo</button>
 <p class="small"><a class="muted-link" href="https://www.tradingview.com/">TradingView</a> · <a class="muted-link" href="assets/NOTICE">Atribución</a></p>
 </div></section>
@@ -87,6 +87,16 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <div class="tag">EXPERIMENTO · NO ACTIVADO</div><h2 id="pivot-test">Pivotes sin esperar un número fijo de velas</h2>
 <p>El retroceso se mide por cuánto se mueve el precio, no por cuántas velas han pasado. En el último año de la prueba, M15 pasó de <strong>18.828 a 13.291 pivotes</strong>; D1 subió de <strong>42 a 93</strong>. Que aparezcan menos o más no prueba que sean mejores.</p>
 <p class="small">Son pivotes, no entradas ni señales nuevas de BOS o CHoCH. El motor activo no cambió.</p>
+</section>
+<section class="card top-card" aria-labelledby="structure-d-title">
+<div class="tag">LABORATORIO · NO ACTIVADO</div><h2 id="structure-d-title">Experimento D: giro y estado de FVG</h2>
+<p>Conserva la forma de BOS de la gráfica de referencia: tramo del extremo a la ruptura y aro en el cierre. CHoCH avisa; un BOS posterior en estructura nueva confirma. Una zona tocada no equivale a una zona invalidada.</p>
+<table aria-label="Resultados D en los tres pares"><thead><tr><th>Marco</th><th>Velas</th><th>BOS sigue</th><th>CHoCH avisa</th><th>BOS confirma giro</th></tr></thead><tbody>
+<tr><th>D1</th><td>2.331</td><td>6</td><td>0</td><td>0</td></tr>
+<tr><th>H4</th><td>13.995</td><td>421</td><td>61</td><td>8</td></tr>
+<tr><th>H1</th><td>55.950</td><td>1.607</td><td>580</td><td>391</td></tr>
+<tr><th>M15</th><td>223.764</td><td>6.156</td><td>2.838</td><td>2.686</td></tr>
+</tbody></table><p class="small">Tres años, 36 cortes repetidos sin diferencias respecto a lo que se sabía en ese momento. No son entradas ni evidencia de rentabilidad. Carga el archivo local del par con terminación <code>-lab-d.json</code>.</p>
 </section>
 <section class="card top-card" aria-labelledby="abc-title"><div class="tag">EXPERIMENTO A / B / C · NO ACTIVADO</div>
 <h2 id="abc-title">Estructura por secciones</h2>

@@ -28,27 +28,44 @@
     for(const item of items){
       const start=screenX(item.from),end=screenX(item.to);
       if(start===null||end===null||start>right||end<0)continue;
-      const x1=Math.max(0,start-2);
+      const x1=Math.max(0,item.segment?start:start-2);
       const x2=item.replayReference && item.kind!=="FVG" ? right :
-        Math.min(right,Math.max(end+4,start+12));
+        Math.min(right,item.segment?Math.max(end,start+2):Math.max(end+4,start+12));
       if(x2<=x1)continue;
       if(item.kind==="FVG"){
         const hi=screenY(item.high),lo=screenY(item.low);
         if(hi===null||lo===null)continue;
         const top=Math.max(0,Math.min(hi,lo)),low=Math.min(bottom,Math.max(hi,lo));
         if(low<=top)continue;
-        areas.push(add("rect",{x:x1,y:top,width:x2-x1,height:low-top,
-          fill:ink[item.dir],"fill-opacity":".16",stroke:ink[item.dir],"stroke-opacity":".68","data-tool":"FVG"}));
+        const mid=screenY((item.high+item.low)/2);
+        const boundary=Math.min(low,Math.max(top,mid??(top+low)/2));
+        const y1=item.half&&item.dir==="DOWN"?boundary:top;
+        const y2=item.half&&item.dir==="UP"?boundary:low;
+        if(item.half){
+          areas.push(add("rect",{x:x1,y:top,width:x2-x1,height:low-top,fill:"none",stroke:ink[item.dir],
+            "stroke-dasharray":"3 3","stroke-opacity":".40","data-tool":"FVG_TRAMO_TOCADO"}));
+        }
+        if(y2<=y1)continue;
+        areas.push(add("rect",{x:x1,y:y1,width:x2-x1,height:y2-y1,
+          fill:ink[item.dir],"fill-opacity":item.touched?".10":".19",stroke:ink[item.dir],"stroke-opacity":".70","data-tool":"FVG","data-state":item.half?"MITAD":item.touched?"TOCADO":"NUEVO"}));
       }else if(item.kind==="BOS"||item.kind==="CHoCH"){
         const y=screenY(item.level);
         if(y===null||y<0||y>bottom)continue;
         lines.push(add("line",{x1,x2,y1:y,y2:y,stroke:ink[item.kind],"stroke-width":2,
-          "stroke-dasharray":item.kind==="CHoCH"?"5 3":"none","data-tool":item.kind}));
+          "stroke-dasharray":item.segment||item.kind==="CHoCH"?"5 3":"none","data-tool":item.kind}));
+        if(item.segment){
+          const edge=prices.priceToCoordinate(item.close);
+          if(item.originVisible&&start>=0&&start<=right)
+            lines.push(add("circle",{cx:start,cy:y,r:3,fill:ink[item.kind],"data-role":"extremo"}));
+          if(edge!==null&&edge>=0&&edge<=bottom&&end>=0&&end<=right)
+            lines.push(add("circle",{cx:end,cy:edge,r:5,fill:"none",stroke:ink[item.kind],"stroke-width":2,"data-role":"cierre"}));
+        }
         if(x2-x1>=34&&y>=14){
           const name=add("text",{x:x1+4,y:y-4,fill:ink[item.kind],"font-size":item.replayReference?13:12,
             "font-weight":item.replayReference?700:400,stroke:item.replayReference?"#0d1726":"none",
             "stroke-width":3,"paint-order":"stroke"});
-          name.textContent=item.kind;lines.push(name);
+          name.textContent=item.stage==="CONFIRMA_GIRO"?"BOS · confirma":item.stage==="AVISO_GIRO"?"CHoCH · aviso":item.kind;
+          lines.push(name);
         }
       }
     }
