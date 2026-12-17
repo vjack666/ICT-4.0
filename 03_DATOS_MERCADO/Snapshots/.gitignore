@@ -1,3 +1,6 @@
 *
 !.gitignore
 !README.md
+# Permit only the audited source reference; raw snapshots remain excluded.
+!Fuentes_ICT3/
+!Fuentes_ICT3/export_london.py.ref

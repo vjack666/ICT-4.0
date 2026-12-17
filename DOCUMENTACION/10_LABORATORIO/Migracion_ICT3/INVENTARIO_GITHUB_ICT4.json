@@ -1,0 +1,1135 @@
+{
+  "scope": "Repositorios GitHub accesibles y ramas remotas de las cinco familias ICT directamente pertinentes.",
+  "generated_at_utc": "2026-12-17T15:55:25.376809+00:00",
+  "repos": [
+    {
+      "repo": "vjack666/SMC3.0",
+      "main": "e170b53f3cdef8b172b8459d78844b4636304152",
+      "tree": "0f5e6f40fb614d2270cede768089c11c84eeafed",
+      "tracked_paths": 6950,
+      "inventory_top_level": {
+        ".github": 1,
+        ".gitignore": 1,
+        ".gitmodules": 1,
+        ".graphifyignore": 1,
+        "AGENTS.md": 1,
+        "README.md": 1,
+        "abrir-smc.cmd": 1,
+        "account.example.json": 1,
+        "app.js": 1,
+        "auditorias": 37,
+        "datasets": 6,
+        "diario.py": 1,
+        "docs": 46,
+        "ict.py": 1,
+        "ict22.py": 1,
+        "ict3_confirm.py": 1,
+        "ict3_contract.py": 1,
+        "ict3_link.py": 1,
+        "ict3_oos.py": 1,
+        "ict3_simulation.py": 1,
+        "ict3_weekend.py": 1,
+        "index.html": 1,
+        "motor_smc": 6,
+        "poi_history.py": 1,
+        "reports": 6753,
+        "requirements-dev.txt": 1,
+        "requirements.txt": 1,
+        "server_lifecycle.py": 1,
+        "sesiones.py": 1,
+        "smc.py": 1,
+        "style.css": 1,
+        "test_desktop_launcher.py": 1,
+        "test_diario_demo_guard.py": 1,
+        "test_ict.py": 1,
+        "test_ict3_causality.py": 1,
+        "test_ict3_confirm.py": 1,
+        "test_ict3_contract.py": 1,
+        "test_ict3_contract_dictionary.py": 1,
+        "test_ict3_cutoff_asof.py": 1,
+        "test_ict3_http_integration.py": 1,
+        "test_ict3_link.py": 1,
+        "test_ict3_m15_lifecycle.py": 1,
+        "test_ict3_m5_gate.py": 1,
+        "test_ict3_ondemand.py": 1,
+        "test_ict3_oos.py": 1,
+        "test_ict3_replay_causal.py": 1,
+        "test_ict3_schema.py": 1,
+        "test_ict3_ui_contract.py": 1,
+        "test_ict3_weekend_drain.py": 1,
+        "test_ict3_weekend_windows_integration.py": 1,
+        "test_market_notices.py": 1,
+        "test_motor_smc.py": 1,
+        "test_poi_history.py": 1,
+        "test_server_health.py": 1,
+        "test_server_lifecycle.py": 1,
+        "test_sesiones.py": 1,
+        "test_smc_security.py": 1,
+        "test_supervisor_entry.py": 1,
+        "tools": 49
+      },
+      "tags": [
+        "reproducible-ict3-mt5-20261204"
+      ],
+      "heads": [
+        {
+          "branch": "agents/automate-task-reading-and-notifications",
+          "sha": "d6ed98d0368a7bf20a456ffebd8b5799f87b0e11",
+          "commit_time": "2026-12-07T09:27:04-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 36,
+          "relation": "ancestor",
+          "subject": "feat(ict3): enforce M15 authority across analysis flow (#1)"
+        },
+        {
+          "branch": "agents/pasted-text-processing",
+          "sha": "3b0c92ea407a52c53efe99243746035fb2d297d4",
+          "commit_time": "2026-12-07T09:24:03-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 37,
+          "relation": "diverged",
+          "subject": "feat(ict3): enforce M15 authority across analysis flow"
+        },
+        {
+          "branch": "agents/resumen-ultimos-md",
+          "sha": "40d674617829b943cff0f93b8f6c0b825e569423",
+          "commit_time": "2026-12-04T12:53:42-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 37,
+          "relation": "ancestor",
+          "subject": "docs: add multi-agent audit run 20261204"
+        },
+        {
+          "branch": "codex/c01-jack-20261216-v1",
+          "sha": "6f243dbb7420484ebc2e0f1ccef38a73fb95aa24",
+          "commit_time": "2026-12-16T17:25:17-05:00",
+          "ahead_of_main": 3,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "docs: record isolated C01 restore proof"
+        },
+        {
+          "branch": "codex/ict3-06-07-20261211",
+          "sha": "9e588fec5c4e45b7219fc5b2edabf0cc14507470",
+          "commit_time": "2026-12-14T08:48:36-05:00",
+          "ahead_of_main": 2,
+          "behind_main": 6,
+          "relation": "diverged",
+          "subject": "docs: record ICT3 M3-M6 verification status"
+        },
+        {
+          "branch": "codex/ict3-provider-portability-20261211",
+          "sha": "280df7c63263b6dfc5b4b1922105e3ab285f5b92",
+          "commit_time": "2026-12-11T17:35:03-05:00",
+          "ahead_of_main": 2,
+          "behind_main": 29,
+          "relation": "diverged",
+          "subject": "data(ict3): preserve verified portable history archive"
+        },
+        {
+          "branch": "codex/ict3-rescue-integration-20261215",
+          "sha": "ace2c180cc118f4268cd0f6a7ab36c04a02a5c27",
+          "commit_time": "2026-12-15T16:54:24-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 2,
+          "relation": "diverged",
+          "subject": "feat(ict3): integrate rescued modules and gates"
+        },
+        {
+          "branch": "codex/ict3-rescue-postmerge-docs-20261215",
+          "sha": "ec8192ed10f1876201939f612ccc8cc47f70a99d",
+          "commit_time": "2026-12-15T16:59:53-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 1,
+          "relation": "diverged",
+          "subject": "docs(ict3): record rescued module promotion"
+        },
+        {
+          "branch": "codex/ict3-weekend-lifecycle",
+          "sha": "61a5ca15451e172e9b11590eac361b93d616206f",
+          "commit_time": "2026-12-05T09:52:18-05:00",
+          "ahead_of_main": 3,
+          "behind_main": 47,
+          "relation": "diverged",
+          "subject": "feat(ict3): administra el ciclo semanal y la apertura de escritorio"
+        },
+        {
+          "branch": "codex/m2-dukascopy-session-hours-20261211",
+          "sha": "08123bc7112a43a80065f5154dded0981468c5a8",
+          "commit_time": "2026-12-11T12:51:38-05:00",
+          "ahead_of_main": 3,
+          "behind_main": 6,
+          "relation": "diverged",
+          "subject": "docs: add exact dispatcher preflight evidence"
+        },
+        {
+          "branch": "codex/m2-session-integration-20261209",
+          "sha": "6684616e80f8dab2ced20426d38e72ca8709673e",
+          "commit_time": "2026-12-09T17:41:07-05:00",
+          "ahead_of_main": 22,
+          "behind_main": 29,
+          "relation": "diverged",
+          "subject": "docs(ict3): record operational M1 session"
+        },
+        {
+          "branch": "codex/module1-server-lifecycle-20261209",
+          "sha": "8fe19dabb1807ae9b9be2f4e26a7c080e436bf11",
+          "commit_time": "2026-12-11T17:17:28-05:00",
+          "ahead_of_main": 6,
+          "behind_main": 29,
+          "relation": "diverged",
+          "subject": "fix(ict3): preserve lifecycle recovery gate changes"
+        },
+        {
+          "branch": "codex/module2-session-pipeline-20261209",
+          "sha": "cb07ef3f278f4048113414d11422e86df9aa1bbb",
+          "commit_time": "2026-12-10T09:52:09-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 26,
+          "relation": "ancestor",
+          "subject": "feat(ict3): route Dukascopy through session pipeline"
+        },
+        {
+          "branch": "codex/module3-engine-20261209",
+          "sha": "32e917fd0ae512de0f0cbece2bf260473d8e75d6",
+          "commit_time": "2026-12-11T17:18:01-05:00",
+          "ahead_of_main": 4,
+          "behind_main": 29,
+          "relation": "diverged",
+          "subject": "test(ict3): preserve UI contract audit update"
+        },
+        {
+          "branch": "codex/module3-historical-certification-20261209",
+          "sha": "edd2627c5e49145cf206715dd6389c0a0bfea5eb",
+          "commit_time": "2026-12-11T17:17:49-05:00",
+          "ahead_of_main": 3,
+          "behind_main": 29,
+          "relation": "diverged",
+          "subject": "feat(ict3): preserve history certification tooling"
+        },
+        {
+          "branch": "codex/rollback-module1-20261209",
+          "sha": "28d16fdadca5ad363ef2070cb3b24c319982c49c",
+          "commit_time": "2026-12-09T03:25:16-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 29,
+          "relation": "ancestor",
+          "subject": "docs(ict3): actualiza latest.json al snapshot validado 2026-12-09"
+        },
+        {
+          "branch": "codex/snapshot-audit-backup-20261208",
+          "sha": "081cdf9f4af72809c0d426abc9b0ee88daf82e04",
+          "commit_time": "2026-12-08T11:00:58-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 32,
+          "relation": "diverged",
+          "subject": "Add snapshot files for London 08:15 on 2026-12-08"
+        },
+        {
+          "branch": "consolidate/ict3-integral-20261207",
+          "sha": "dd4f52aed6aa48c0437f034b06aec163056846f3",
+          "commit_time": "2026-12-11T17:21:07-05:00",
+          "ahead_of_main": 3,
+          "behind_main": 32,
+          "relation": "diverged",
+          "subject": "data(ict3): preserve verified local snapshots for audit"
+        },
+        {
+          "branch": "copilot/prompt-review-corrections-20261204",
+          "sha": "8c9279741a9a7a469f914d2d94611fbe03abe157",
+          "commit_time": "2026-12-04T16:53:17-05:00",
+          "ahead_of_main": 10,
+          "behind_main": 47,
+          "relation": "diverged",
+          "subject": "fix(repro): verify packaged engine identity"
+        },
+        {
+          "branch": "docs/ict3-contracts-20261214",
+          "sha": "d431bf98bd42e358e9395735c027c3e6bb3be100",
+          "commit_time": "2026-12-14T13:34:39-05:00",
+          "ahead_of_main": 8,
+          "behind_main": 6,
+          "relation": "diverged",
+          "subject": "docs(ict3): add README consolidation contract"
+        },
+        {
+          "branch": "docs/ict3-m2-canary-start-20261210",
+          "sha": "f39f45f9a248683991c9e104678b18f42d977e91",
+          "commit_time": "2026-12-10T11:14:53-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 16,
+          "relation": "ancestor",
+          "subject": "docs(ict3): record scheduled M2 live canaries"
+        },
+        {
+          "branch": "docs/m2-mt5-feed-preflight-20261210",
+          "sha": "c13436983f85836d56abb159df1deef77b560ac1",
+          "commit_time": "2026-12-10T11:42:57-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 7,
+          "relation": "ancestor",
+          "subject": "docs: record MT5 feed preflight"
+        },
+        {
+          "branch": "docs/m2-runtime-alignment-20261210",
+          "sha": "688a1db3aa689da7cbbfe0b10c750a037afef105",
+          "commit_time": "2026-12-10T11:34:37-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 9,
+          "relation": "ancestor",
+          "subject": "docs: record M2 runtime alignment"
+        },
+        {
+          "branch": "docs/m2-task-state-20261210",
+          "sha": "bfed58f629a9e48c58cb65d5fa94149a75e5f4db",
+          "commit_time": "2026-12-10T11:27:46-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 11,
+          "relation": "ancestor",
+          "subject": "docs: record ICT3 M2 canary readiness"
+        },
+        {
+          "branch": "feature/ict3-watchlist",
+          "sha": "2e412d0a07ffb2d8e9620ea82910ec6b04b40841",
+          "commit_time": "2026-11-26T08:05:04-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 47,
+          "relation": "ancestor",
+          "subject": "docs(ict3): publica snapshot validado Londres 08:30 2026-11-26 con 33 pruebas M15"
+        },
+        {
+          "branch": "fix/ict3-m15-causal-lifecycle-20261204",
+          "sha": "1067101b4a870a965572a2dde0c2b0555ed66af5",
+          "commit_time": "2026-12-04T19:51:34-05:00",
+          "ahead_of_main": 21,
+          "behind_main": 47,
+          "relation": "diverged",
+          "subject": "docs: clarify causal POI selection follows one M15 formation bar"
+        },
+        {
+          "branch": "fix/ict3-m15-only-integration-20261206",
+          "sha": "bd988aea8305dbf58eb31f7093f68538f94b7225",
+          "commit_time": "2026-12-07T14:30:55-05:00",
+          "ahead_of_main": 3,
+          "behind_main": 49,
+          "relation": "diverged",
+          "subject": "fix(ict3): update tables to improve clarity in documentation"
+        },
+        {
+          "branch": "fix/ict3-server-lifecycle",
+          "sha": "c70e65b3e4bff86655f9e8d14e682ad687bb4ea8",
+          "commit_time": "2026-12-07T18:16:21-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 32,
+          "relation": "diverged",
+          "subject": "fix(ict3): restore supervised server lifecycle"
+        },
+        {
+          "branch": "fix/ict3-session-certification-20261208",
+          "sha": "a2745bfe059f21d2d4404f7526c1c7cbc15fac53",
+          "commit_time": "2026-12-10T10:42:37-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 18,
+          "relation": "ancestor",
+          "subject": "docs(ict3): record M2 CI and operational gates"
+        },
+        {
+          "branch": "fix/ict3-session-runtime-roots-20261210",
+          "sha": "03cff9a278b3b3951d90d5c20eb6b444620def8e",
+          "commit_time": "2026-12-10T11:03:18-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 17,
+          "relation": "ancestor",
+          "subject": "fix(ict3): isolate session runtime and account roots"
+        },
+        {
+          "branch": "ict3-ny-read-test-20261127",
+          "sha": "cb992fa0e06b12ec8a03c4698284928fe992da08",
+          "commit_time": "2026-12-07T16:28:46-05:00",
+          "ahead_of_main": 9,
+          "behind_main": 47,
+          "relation": "diverged",
+          "subject": "docs(ict3): add weekly monitoring and reporting for MT5/Python compatibility"
+        },
+        {
+          "branch": "integration/ict3-unified",
+          "sha": "894a2b2d77d4d88f4b016f38a0491fa6b49dd227",
+          "commit_time": "2026-12-11T17:41:23-05:00",
+          "ahead_of_main": 6,
+          "behind_main": 6,
+          "relation": "diverged",
+          "subject": "docs(ict3): point inventory to final audit commit"
+        },
+        {
+          "branch": "main",
+          "sha": "e170b53f3cdef8b172b8459d78844b4636304152",
+          "commit_time": "2026-12-15T17:00:33-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 0,
+          "relation": "same",
+          "subject": "docs(ict3): record rescued module promotion"
+        },
+        {
+          "branch": "recovery/ict3-historical-20261210",
+          "sha": "079f1d51d1db7a26e7ebea172b66603a73597f0f",
+          "commit_time": "2026-12-11T17:29:53-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 16,
+          "relation": "diverged",
+          "subject": "data(ict3): preserve historical recovery archive for audit"
+        },
+        {
+          "branch": "report/bloqueos-gpt-20261209",
+          "sha": "41ff69f71364c7c4e3795e712d1a23a3a385c726",
+          "commit_time": "2026-12-11T18:39:11-05:00",
+          "ahead_of_main": 4,
+          "behind_main": 29,
+          "relation": "diverged",
+          "subject": "docs(ict3): add continuous monitoring automation plan"
+        },
+        {
+          "branch": "report/gpt-blockers-20261209",
+          "sha": "a4995180eca9a2f462736716a19a9859c30e5cc3",
+          "commit_time": "2026-12-09T12:55:10-05:00",
+          "ahead_of_main": 2,
+          "behind_main": 29,
+          "relation": "diverged",
+          "subject": "docs(ict3): actualiza reporte y cierre parcial memoria"
+        },
+        {
+          "branch": "reports/ict3-partial-20261208",
+          "sha": "25ec6a3d242f1c85faa2581b746c2b62f2edd004",
+          "commit_time": "2026-12-08T10:55:27-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 31,
+          "relation": "ancestor",
+          "subject": "docs(ict3): publish partial London and New York recoveries"
+        },
+        {
+          "branch": "reports/ict3-partial-20261216",
+          "sha": "70513dab51d1898c5107718af10c51009b23918d",
+          "commit_time": "2026-12-16T08:29:48-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "docs(ict3): publish Dec 16 noncanonical partial capture summary"
+        },
+        {
+          "branch": "heads/reproducible-ict3-mt5-20261204",
+          "sha": "50c7d138de7acef7c162a36b755af7ae08a34b57",
+          "commit_time": "2026-12-04T16:26:16-05:00",
+          "ahead_of_main": 9,
+          "behind_main": 47,
+          "relation": "diverged",
+          "subject": "docs: close reproducible package publication receipt"
+        }
+      ]
+    },
+    {
+      "repo": "vjack666/ict2.0",
+      "main": "f453bf2a9d35997cec774048a7ead25237399ac9",
+      "tree": "d18ea9c30a19b40d324530795ffa50352a5ad8e0",
+      "tracked_paths": 483,
+      "inventory_top_level": {
+        ".atl": 2,
+        ".gitattributes": 1,
+        ".github": 7,
+        ".gitignore": 1,
+        ".hermes-index.md": 1,
+        ".hermes-state": 3,
+        ".hermes-worklog": 68,
+        ".hermes.md": 1,
+        ".hermes": 8,
+        ".markdownlint.json": 1,
+        "README.md": 1,
+        "agents": 6,
+        "analysis": 6,
+        "audits": 19,
+        "data": 3,
+        "datasets": 6,
+        "detectors": 12,
+        "docs": 98,
+        "engine": 60,
+        "governance": 10,
+        "lab": 2,
+        "orchestration": 3,
+        "pytest.ini": 1,
+        "reports": 29,
+        "requirements.txt": 1,
+        "runtime": 2,
+        "scripts": 99,
+        "start_hermes.py": 1,
+        "tests": 12,
+        "tools": 19
+      },
+      "tags": [],
+      "heads": [
+        {
+          "branch": "agent/fase-a-fundaciones",
+          "sha": "61ae440f1d868dea672c85c8eb5da96b5b401849",
+          "commit_time": "2026-08-17T18:50:52-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 182,
+          "relation": "ancestor",
+          "subject": "chore: remove accidental placeholder file"
+        },
+        {
+          "branch": "agent/fase-b-domain",
+          "sha": "79d463c79233f9f1515af6a14a4c5dbeb7bd3841",
+          "commit_time": "2026-08-17T18:57:59-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 173,
+          "relation": "ancestor",
+          "subject": "chore: remove accidental placeholder"
+        },
+        {
+          "branch": "agent/fase-c-domain",
+          "sha": "94ab4102cfeafd17aad2b58916335651ed9fd2c5",
+          "commit_time": "2026-08-17T18:59:17-05:00",
+          "ahead_of_main": 9,
+          "behind_main": 175,
+          "relation": "diverged",
+          "subject": "ci: trigger Phase C after generic branch workflow"
+        },
+        {
+          "branch": "agent/fase-c-v2",
+          "sha": "ba646ddcb877547fe0278ab0c13105d1042f0f37",
+          "commit_time": "2026-08-17T19:02:32-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 161,
+          "relation": "ancestor",
+          "subject": "docs: close Phase C with CI evidence"
+        },
+        {
+          "branch": "agent/fase-d-domain",
+          "sha": "bea9e055154ef2bf3249e4715f552e9a4404a201",
+          "commit_time": "2026-08-17T19:22:09-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 154,
+          "relation": "ancestor",
+          "subject": "docs: close Phase D with verified gate"
+        },
+        {
+          "branch": "cert/wyckoff-ict-01",
+          "sha": "8c7cfe38101d30a2ce81ac503982da0fa7f79895",
+          "commit_time": "2026-08-26T09:23:43-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "cert(wyckoff-ict-01): publicar cierre CERTIFIED_FEASIBILITY_FAIL_INSUFFICIENT_N (fusión quirúrgica)"
+        },
+        {
+          "branch": "chatgpt/causal-replay-integration-verified-20260921",
+          "sha": "c8103747956db13403fe8b42ce858288ba35c442",
+          "commit_time": "2026-09-21T11:06:25-05:00",
+          "ahead_of_main": 219,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "test(audit): publish independent H4 M15 A/B verification evidence"
+        },
+        {
+          "branch": "chatgpt/full-lineage-gate-20260921",
+          "sha": "5146055a5c9c94b7933e2b3252372ebd183cdc96",
+          "commit_time": "2026-09-21T17:23:50-05:00",
+          "ahead_of_main": 265,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "fix(lineage): certify six-TF anchor gate"
+        },
+        {
+          "branch": "chatgpt/six-tf-causal-sequence-phase1-20260921",
+          "sha": "1e032542e8f5167dc717bef3d6ab32f23ad14f41",
+          "commit_time": "2026-09-21T13:36:03-05:00",
+          "ahead_of_main": 226,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "docs(6tf): add Phase1 causal sequence verification report"
+        },
+        {
+          "branch": "chatgpt/six-tf-lineage-phase2-20260921",
+          "sha": "1e032542e8f5167dc717bef3d6ab32f23ad14f41",
+          "commit_time": "2026-09-21T13:36:03-05:00",
+          "ahead_of_main": 226,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "docs(6tf): add Phase1 causal sequence verification report"
+        },
+        {
+          "branch": "ci/fvg-ob-funnel-cloud-run",
+          "sha": "f947e6024f047c7901584526f37b35f0a4fa823f",
+          "commit_time": "2026-08-18T16:32:21-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 84,
+          "relation": "diverged",
+          "subject": "ci: trigger cloud FVG OB funnel validation"
+        },
+        {
+          "branch": "clean-layout-v1",
+          "sha": "26a820dd4a2ac269a61e42e799dee65dec7c6ebe",
+          "commit_time": "2026-09-18T16:46:39-05:00",
+          "ahead_of_main": 189,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "feat(clean): add cleanup.py and verify_path_residuals.py + update certification docs"
+        },
+        {
+          "branch": "codex/audit-hermes-cert-20260826",
+          "sha": "b277f7c9ec9d222c785fcfde23d043d10628e54a",
+          "commit_time": "2026-09-20T11:22:20-05:00",
+          "ahead_of_main": 196,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "test(ict): evitar prueba condicional; antiguo CSV sin zona falla siempre"
+        },
+        {
+          "branch": "codex/autonomy-audit-20260918",
+          "sha": "e943b74c35498b8e7ff423548439776aed8a8871",
+          "commit_time": "2026-09-18T16:51:58-05:00",
+          "ahead_of_main": 196,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "ci: add fail-fast autonomy syntax and controller gate"
+        },
+        {
+          "branch": "codex/pandas3-exp-seq-ctx-20260826",
+          "sha": "080e52c6703c68386659c7736d66dc94fc69f0c8",
+          "commit_time": "2026-08-26T08:49:29-05:00",
+          "ahead_of_main": 41,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "docs(lab): record pandas3 branch publication"
+        },
+        {
+          "branch": "codex/repository-order-20260918",
+          "sha": "1e65d80e35ad8e46c407df8ddc77561f044dd7c8",
+          "commit_time": "2026-09-18T12:25:59-05:00",
+          "ahead_of_main": 198,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "docs(readme): remove stale fixed test count"
+        },
+        {
+          "branch": "codex/repository-order-pass2-20260918",
+          "sha": "f6493d61e5e623e35f8819768232ea7081760251",
+          "commit_time": "2026-09-18T13:07:51-05:00",
+          "ahead_of_main": 197,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "docs(lab): preserve Wyckoff in clean temporal research layout"
+        },
+        {
+          "branch": "codex/temporal-episodes-v1-20260918",
+          "sha": "4f7caf2c52a3fd47b07247c546c7bebe7423e999",
+          "commit_time": "2026-09-18T18:27:02-05:00",
+          "ahead_of_main": 217,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "fix(windows): pass Python flags safely through PowerShell"
+        },
+        {
+          "branch": "codex/tna-behavioral-full-span-20260822",
+          "sha": "75577c1a58d13e099c67dffa1d5be7c042496911",
+          "commit_time": "2026-08-22T16:22:44-05:00",
+          "ahead_of_main": 16,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "docs: record TNA full-prefix evidence and graph"
+        },
+        {
+          "branch": "codex/tna-full-prefix-proof-20260822",
+          "sha": "c2e9aecbff16a69fe3df61ddef60812a97b62f03",
+          "commit_time": "2026-08-23T13:12:59-05:00",
+          "ahead_of_main": 12,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "feat: add local-only TNA evidence gates"
+        },
+        {
+          "branch": "codex/visual-replay-wyckoff-v1-1-20260826",
+          "sha": "53d6a3659edc4652c8e6e892909a9695df9e2409",
+          "commit_time": "2026-08-27T18:26:15-05:00",
+          "ahead_of_main": 47,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "feat(fase4.2): validacion integrada ICT+Wyckoff + diseno WYCKOFF-7 (spec)"
+        },
+        {
+          "branch": "docs/ltf-autonomous-spec-2026-08-20",
+          "sha": "58f648858de9ed3a1419fdbdae65b7166ba0c9e3",
+          "commit_time": "2026-08-20T11:14:48-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 24,
+          "relation": "ancestor",
+          "subject": "docs: endurecer SDD LTF como contrato ejecutable y autonomo"
+        },
+        {
+          "branch": "docs/pdh-pdl-liquidez-20261119",
+          "sha": "93e58f304ee9c06d113b56b43c65664b4d74b34b",
+          "commit_time": "2026-11-19T18:18:57-05:00",
+          "ahead_of_main": 2,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "docs(ict): normalizar finales de línea en el complemento"
+        },
+        {
+          "branch": "docs/sync-plans-sdd-2026-08-20",
+          "sha": "ecf68a3fead9b8b99f3e29ce020340f9ddb15c03",
+          "commit_time": "2026-08-20T11:00:11-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 26,
+          "relation": "ancestor",
+          "subject": "docs: sincronizar índice maestro con estado real de planes y SDD"
+        },
+        {
+          "branch": "docs/wyckoff-engine-integration-2026-08-20",
+          "sha": "8e78718b97e34d528e187dfcf45228d4a2aab7e6",
+          "commit_time": "2026-08-20T12:22:15-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 17,
+          "relation": "ancestor",
+          "subject": "docs: especificar integración Wyckoff como capa del motor ICT/MTF/LTF"
+        },
+        {
+          "branch": "engine-seq-v2-causal",
+          "sha": "d473585baa8c375d83fb02daa986e8145175f7ff",
+          "commit_time": "2026-08-20T19:12:16-05:00",
+          "ahead_of_main": 5,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "docs(worklog): FASE 2 funnel v2 seq 20Y PASS (12100 chains, 8.29x v1, COMPLETE 28, GATE PASS)"
+        },
+        {
+          "branch": "entrenamiento-ia",
+          "sha": "52f3b65833f1b9249b3bfb33d233f251edd9d5a9",
+          "commit_time": "2026-09-18T13:08:14-05:00",
+          "ahead_of_main": 186,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "chore(repo): segunda pasada de orden físico"
+        },
+        {
+          "branch": "feature/a3-audit-ict",
+          "sha": "19c7744bb219b251a7915afae5aa1098d08bafff",
+          "commit_time": "2026-08-21T09:05:10-05:00",
+          "ahead_of_main": 6,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "docs(audits): A3 AUDITORIA ICT — GATE A3 PASS (con brecha documentada)"
+        },
+        {
+          "branch": "feature/a4-audit-wyckoff",
+          "sha": "12eb9ff06a783c59e1b262bec5a4d8eda25b5630",
+          "commit_time": "2026-08-20T19:25:05-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 1,
+          "relation": "diverged",
+          "subject": "docs(audits): A4 AUDITORIA WYCKOFF — clasificacion experimental/contextual con limites (GATE A4 PASS)"
+        },
+        {
+          "branch": "feature/a5-audit-datos",
+          "sha": "a20c66aaf5d56126850701b93296cd651d04b993",
+          "commit_time": "2026-08-25T16:57:29-05:00",
+          "ahead_of_main": 36,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "docs: inventory experiments and recommend wyckoff next"
+        },
+        {
+          "branch": "feature/b1-sequential",
+          "sha": "96c5cda919496b916159040c6699c96b5727f126",
+          "commit_time": "2026-08-21T09:57:53-05:00",
+          "ahead_of_main": 1,
+          "behind_main": 1,
+          "relation": "diverged",
+          "subject": "feat(learn): B1 sequential ICT script (WIP) — detectores sobre EURUSD M5"
+        },
+        {
+          "branch": "feature/b5-ablation-clean",
+          "sha": "cdaa7574627d6385602de3f8cc7f8cc26d4a30d4",
+          "commit_time": "2026-08-21T08:08:52-05:00",
+          "ahead_of_main": 6,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "feat(learn): B5 ablation lab A/B/C — GATE 5 FAIL (ensemble no aporta vs A solo)"
+        },
+        {
+          "branch": "feature/social-arbitrage-scanner",
+          "sha": "f453bf2a9d35997cec774048a7ead25237399ac9",
+          "commit_time": "2026-08-20T18:38:07-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 0,
+          "relation": "same",
+          "subject": "docs(worklog): EXP SEQ x CONTEXT — raiz leakage aislada (atomos en t iguales FULL/PREFIX), excepcion Y aprobada para motor PIT-stable"
+        },
+        {
+          "branch": "g0-pit-evidence",
+          "sha": "793d8ad15e66f33e84aecf2708391acf75064d8b",
+          "commit_time": "2026-08-21T16:43:31-05:00",
+          "ahead_of_main": 21,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "audit: publish B diagnostic artifacts and CI replay"
+        },
+        {
+          "branch": "gpt/ict-causal-replay-20260920",
+          "sha": "ddcb09b90c6a46912961f500668b9bb14733e893",
+          "commit_time": "2026-09-20T14:18:34-05:00",
+          "ahead_of_main": 213,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "test(audit): checkpoint JSON firmado por métricas reproducibles A/B"
+        },
+        {
+          "branch": "hermes/evidencia-ict-estado-real-20260920",
+          "sha": "340dbe17d694320619a7101d4973740499ef8bcb",
+          "commit_time": "2026-09-20T16:13:44-05:00",
+          "ahead_of_main": 200,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "docs(audit): diff de corrección de causalidad en engine/market_state.py"
+        },
+        {
+          "branch": "hermes/evidencia-ict-replay-pass-20260920",
+          "sha": "d4fdf68def1915ce29f0e3abe31e33f19eeb92ea",
+          "commit_time": "2026-09-21T17:28:52-05:00",
+          "ahead_of_main": 266,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "Merge pull request #16 from vjack666/chatgpt/full-lineage-gate-20260921"
+        },
+        {
+          "branch": "hermes/temporal-windows-validation-20260918",
+          "sha": "157cdb4912188c43f5177eb788ee10f18b020193",
+          "commit_time": "2026-09-20T10:21:41-05:00",
+          "ahead_of_main": 232,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "docs(worklog): añadir prueba ejecutada sobre snapshot del repositorio ORIGINAL"
+        },
+        {
+          "branch": "main",
+          "sha": "f453bf2a9d35997cec774048a7ead25237399ac9",
+          "commit_time": "2026-08-20T18:38:07-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 0,
+          "relation": "same",
+          "subject": "docs(worklog): EXP SEQ x CONTEXT — raiz leakage aislada (atomos en t iguales FULL/PREFIX), excepcion Y aprobada para motor PIT-stable"
+        },
+        {
+          "branch": "preflight/exp-wyckoff-ict-01",
+          "sha": "6a653d0769c13e359f303094b327b3ab3c590dea",
+          "commit_time": "2026-08-26T09:10:23-05:00",
+          "ahead_of_main": 40,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "cert(wyckoff-ict-01): certificacion independiente CERTIFIED_FEASIBILITY_FAIL_INSUFFICIENT_N"
+        },
+        {
+          "branch": "preservation/before-lineage-hierarchical-integration-20260921",
+          "sha": "b15d9120bf4a8b4bff2103b88913fb12d2312b88",
+          "commit_time": "2026-09-22T09:50:59-05:00",
+          "ahead_of_main": 223,
+          "behind_main": 284,
+          "relation": "diverged",
+          "subject": "docs(mission7): document entry protocols backtest closure"
+        },
+        {
+          "branch": "reconcile/tna-canonical-sci",
+          "sha": "e8f967429d38c4ddd079c57c9dd0d7455ef66097",
+          "commit_time": "2026-08-25T14:18:24-05:00",
+          "ahead_of_main": 14,
+          "behind_main": 0,
+          "relation": "ahead",
+          "subject": "audit(seq-ctx): regenera gate_causal.json con motor TNA canonico"
+        }
+      ]
+    },
+    {
+      "repo": "vjack666/SMC-SYSTEMS",
+      "main": "a546fc218dde32689910abb7584c6964a37bf15f",
+      "tree": "55c105668e29ff93dda80b6f3c0b298b0d7d6ab6",
+      "tracked_paths": 819,
+      "inventory_top_level": {
+        ".atl": 2,
+        ".github": 1,
+        ".gitignore": 1,
+        ".hermes": 1,
+        "AGENTS.md": 1,
+        "COMPLETION_REPORT.md": 1,
+        "LICENSE": 1,
+        "MQL5": 11,
+        "README.md": 1,
+        "__init__.py": 1,
+        "_data_legacy.py": 1,
+        "_progress.py": 1,
+        "adapters": 5,
+        "agents": 7,
+        "app_observador": 29,
+        "boot_check.vbs": 1,
+        "check_edge_progress.bat": 1,
+        "conftest.py": 1,
+        "data": 71,
+        "detectors": 10,
+        "docs": 178,
+        "download_missing_data.bat": 1,
+        "download_xauusd_m15.bat": 1,
+        "features": 2,
+        "fixtures": 1,
+        "governance": 5,
+        "harness": 1,
+        "ict_backtest": 69,
+        "indicators": 2,
+        "legacy": 89,
+        "mcps": 20,
+        "ml": 15,
+        "models": 2,
+        "monitoring": 6,
+        "mt5_diag.bat": 1,
+        "opencode.json": 1,
+        "orchestration": 2,
+        "paper_trading": 4,
+        "precache_missing.bat": 1,
+        "pyproject.toml": 1,
+        "regime.py": 1,
+        "reset_and_run_cortos.bat": 1,
+        "results": 6,
+        "risk": 4,
+        "run_app.py": 1,
+        "run_capa3_optuna.bat": 1,
+        "run_edge_diagnosis.bat": 1,
+        "run_edge_diagnosis.vbs": 1,
+        "run_validation.bat": 1,
+        "scripts": 120,
+        "signals": 4,
+        "start_all_session.bat": 1,
+        "start_all_session.vbs": 1,
+        "start_app.bat": 1,
+        "start_hermes_session.ps1": 1,
+        "start_local.ps1": 1,
+        "tests": 121,
+        "tools": 1,
+        "trend_context.py": 1
+      },
+      "tags": [
+        "baseline-2026-07-17",
+        "fase-b1-stable"
+      ],
+      "heads": [
+        {
+          "branch": "data/eurusd-raw-sync",
+          "sha": "110bb8f2311a8e55ceebb2f7a962e17f711cbf10",
+          "commit_time": "2026-08-13T10:15:49-05:00",
+          "ahead_of_main": 103,
+          "behind_main": 10,
+          "relation": "diverged",
+          "subject": "datos: actualizar parquet EURUSD (sync disco D1/H4/H1/M15/M5/M1)"
+        },
+        {
+          "branch": "docs/separacion-motor-backtest",
+          "sha": "a52746b0e4073219c787db22a60e080642dccf77",
+          "commit_time": "2026-08-13T10:31:23-05:00",
+          "ahead_of_main": 103,
+          "behind_main": 10,
+          "relation": "diverged",
+          "subject": "docs: separacion motor/backtest + diseno y prueba adversarial del gate (fuera de agents/governance)"
+        },
+        {
+          "branch": "feature/backtest-ict",
+          "sha": "5298101d8486d04287e0e63c2761b0df807b6396",
+          "commit_time": "2026-08-14T17:58:53-05:00",
+          "ahead_of_main": 130,
+          "behind_main": 10,
+          "relation": "diverged",
+          "subject": "NIVEL 3: un mes de datos M15 en replay causal (CIERRE DE MISION)"
+        },
+        {
+          "branch": "feature/r3.5-ict-gaps",
+          "sha": "fa2a7867370bd14649b87e0bdb13f7b70fcf9eb9",
+          "commit_time": "2026-08-01T12:21:09-05:00",
+          "ahead_of_main": 63,
+          "behind_main": 10,
+          "relation": "diverged",
+          "subject": "feat(sequence): ITF H1 as bonus metadata, not destructive zone replacement"
+        },
+        {
+          "branch": "gate/gobernanza-hooks",
+          "sha": "09c7c2403c3f917fc171ae07236b35dcbd3e83e6",
+          "commit_time": "2026-08-13T10:27:36-05:00",
+          "ahead_of_main": 103,
+          "behind_main": 10,
+          "relation": "diverged",
+          "subject": "gate: hooks de Change Gate de gobernanza + tests adversariales (no toca engine/ict)"
+        },
+        {
+          "branch": "main",
+          "sha": "a546fc218dde32689910abb7584c6964a37bf15f",
+          "commit_time": "2026-07-31T18:00:05-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 0,
+          "relation": "same",
+          "subject": "perf(bpr): use spatial price index for OB-FVG overlap"
+        },
+        {
+          "branch": "research/hyp-002-artifacts",
+          "sha": "21c9d4ee3bb48c0be903846bf23767f92570fb84",
+          "commit_time": "2026-08-13T10:31:37-05:00",
+          "ahead_of_main": 106,
+          "behind_main": 10,
+          "relation": "diverged",
+          "subject": "research: artifacts HYP-002 (resultados de prueba, research/ fuera de perimetro)"
+        },
+        {
+          "branch": "scripts/auditoria-boundary",
+          "sha": "db9f2ae20a8cd3daee51f4b695ee41563f2f9dc2",
+          "commit_time": "2026-08-13T10:31:30-05:00",
+          "ahead_of_main": 104,
+          "behind_main": 10,
+          "relation": "diverged",
+          "subject": "scripts: auditoria de frontera motor/backtest + journal + _seq_run (fuera de perimetro)"
+        },
+        {
+          "branch": "tests/replay-htf-context",
+          "sha": "1799cd694aeda9f9f82966cfd2b66829a2141584",
+          "commit_time": "2026-08-13T10:31:37-05:00",
+          "ahead_of_main": 105,
+          "behind_main": 10,
+          "relation": "diverged",
+          "subject": "tests: contexto HTF de market replay + flujos adversariales de agentes (tests/ fuera de perimetro)"
+        }
+      ]
+    },
+    {
+      "repo": "vjack666/SENTINEL_ICT_ANALYZER",
+      "main": "2e49f72cdbb3959ef0fb2c1f681c107bb68f7d61",
+      "tree": "a4f51a5aae6093b03f25edfda3ad6234df24bbc7",
+      "tracked_paths": 368,
+      "inventory_top_level": {
+        ".gitignore": 1,
+        ".pylintrc": 1,
+        ".vscode": 1,
+        "ANALISIS_APLICACION_ESTRATEGIAS.md": 1,
+        "ANALISIS_FORENSE_POI_STRATEGY.md": 1,
+        "ANALISIS_REESTRUCTURACION_INTELIGENTE.md": 1,
+        "BITACORA_ORDEN_SLUC_COMPLETADA.py": 1,
+        "CHANGELOG.md": 1,
+        "CONTRIBUTING.md": 1,
+        "DIAGNOSTICO_CAJA_NEGRA_PENDIENTES.md": 1,
+        "ESTADO_SISTEMA_100_OPERATIVO.md": 1,
+        "INVENTARIO_ESPECIALISTAS_CONECTADOS.md": 1,
+        "LICENSE": 1,
+        "LIMPIEZA_TESTS_COMPLETADA.md": 1,
+        "PLAN_MEJORA_CAJA_NEGRA.md": 1,
+        "PLAN_REPARACION_DASHBOARD_TUI.md": 1,
+        "PLAN_TRABAJO_28JUL2025.md": 1,
+        "PLAN_TRABAJO_28_JULIO_2025.py": 1,
+        "README.md": 1,
+        "README_DASHBOARD_DEFINITIVO.md": 1,
+        "RESUMEN_ESTADO_Y_PLAN.py": 1,
+        "RESUMEN_LOGS_SISTEMA.md": 1,
+        "VALIDACION_FINAL_SLUC_COMPLETADA.py": 1,
+        "VERIFICACION_GESTION_RIESGO_CONECTADA.md": 1,
+        "app.py": 1,
+        "archive": 101,
+        "bitacora": 6,
+        "clean_cache.bat": 1,
+        "clean_lint_cache.bat": 1,
+        "config": 3,
+        "core": 25,
+        "dashboard": 29,
+        "dashboard_definitivo.py": 1,
+        "dashboard_launcher.py": 1,
+        "data": 21,
+        "docs": 108,
+        "fix_all_logging_errors.py": 1,
+        "fix_all_quotes.py": 1,
+        "fix_broken_quotes_final.py": 1,
+        "fix_dashboard_controller.py": 1,
+        "fix_datetime_errors.py": 1,
+        "fix_exc_info.py": 1,
+        "fix_quotes_app.py": 1,
+        "fix_syntax_final.py": 1,
+        "health_analyzer.py": 1,
+        "launcher.py": 1,
+        "logs": 1,
+        "migrate_to_sluc.py": 1,
+        "pyproject.toml": 1,
+        "requirements.txt": 1,
+        "run_backend.bat": 1,
+        "run_dashboard.bat": 1,
+        "run_health.bat": 1,
+        "setup.bat": 1,
+        "sistema": 12,
+        "start.py": 1,
+        "start_sentinel.py": 1,
+        "tests": 7,
+        "utils": 7
+      },
+      "tags": [],
+      "heads": [
+        {
+          "branch": "main",
+          "sha": "2e49f72cdbb3959ef0fb2c1f681c107bb68f7d61",
+          "commit_time": "2025-07-27T15:59:29-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 0,
+          "relation": "same",
+          "subject": "Merge branch 'sluc-v2-migration'"
+        },
+        {
+          "branch": "sluc-v2-migration",
+          "sha": "d9e5dc02c2b1bf6676539113320309f29fb4c411",
+          "commit_time": "2025-07-27T15:54:44-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 2,
+          "relation": "ancestor",
+          "subject": " SLUC v2.0 MIGRATION COMPLETED"
+        }
+      ]
+    },
+    {
+      "repo": "vjack666/ict-engine-v6.0-enterprise-sic",
+      "main": "e3b6555bc643bc25f8fe85fc9375fb66e7853c3c",
+      "tree": "afa8a761f9cf8cb2122a88112b10da04f5b8f088",
+      "tracked_paths": 589,
+      "inventory_top_level": {
+        ".gitignore": 1,
+        "00-ROOT": 4,
+        "01-CORE": 267,
+        "04-DATA": 11,
+        "05-LOGS": 97,
+        "09-DASHBOARD": 85,
+        "DOCS": 75,
+        "FIXES": 3,
+        "README.md": 1,
+        "main.py": 1,
+        "pyproject.toml": 1,
+        "pyrightconfig.json": 1,
+        "scripts": 28,
+        "test_data": 1,
+        "tests": 8,
+        "tools": 4,
+        "utils": 1
+      },
+      "tags": [],
+      "heads": [
+        {
+          "branch": "main",
+          "sha": "e3b6555bc643bc25f8fe85fc9375fb66e7853c3c",
+          "commit_time": "2025-09-25T08:02:13-05:00",
+          "ahead_of_main": 0,
+          "behind_main": 0,
+          "relation": "same",
+          "subject": "Update trading metrics and logs; enhance dashboard functionality"
+        }
+      ]
+    }
+  ],
+  "not_imported": [
+    "datos de mercado y snapshots brutos",
+    "base privada y credenciales",
+    "órdenes, ejecución real o demo",
+    "launchers y tareas de ICT3",
+    "componentes legacy M1/M5, salvo referencias inertes marcadas",
+    "grid, binarios y otros proyectos"
+  ]
+}

@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Preserve exact upstream bytes and SHA-256 of source references.
+*.ref -text -diff

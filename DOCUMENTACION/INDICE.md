@@ -142,6 +142,9 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 ## 10 LABORATORIO
 
+- [Auditoría de bases históricas para ICT 4.0](10_LABORATORIO/Migracion_ICT3/AUDITORIA_BASE_HISTORICA_ICT4.md)
+- [Catálogo de fuentes migradas](10_LABORATORIO/Migracion_ICT3/CATALOGO_FUENTES_MIGRADAS.md)
+
 - [Migración ICT 3.0](10_LABORATORIO/Migracion_ICT3/README.md)
 - [LABORATORIO](10_LABORATORIO/README.md)
 
