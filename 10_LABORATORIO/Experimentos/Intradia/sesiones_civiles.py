@@ -1,6 +1,6 @@
 """Civil session-clock adapter for observation in the ICT4 intraday lab."""
 from dataclasses import dataclass
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, version
 from importlib.resources import files
@@ -55,3 +55,14 @@ def corte_m15(session: str, market_date: date, local_cut: time) -> CorteCivil:
         raise ValueError("This local time is ambiguous or nonexistent because of a clock change.")
     moment, market = candidates.popitem()
     return CorteCivil(session, market, moment, moment.astimezone(_zone(_DISPLAY)), market_date.weekday() < 5)
+
+
+def cierres_contexto_londres(day: date) -> tuple[datetime, ...]:
+    """Expected civil close grid only, never evidence that a broker candle exists."""
+    start = corte_m15("LONDRES", day, time(8)).utc
+    end = corte_m15("NUEVA_YORK", day, time(8)).utc
+    interval = timedelta(minutes=15)
+    count, remainder = divmod(end - start, interval)
+    if remainder or count <= 0:
+        raise ValueError("Civil session boundaries do not define an exact M15 grid.")
+    return tuple(start + interval * n for n in range(1, count+1))

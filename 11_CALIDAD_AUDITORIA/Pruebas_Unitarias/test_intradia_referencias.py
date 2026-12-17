@@ -1,5 +1,5 @@
 """Tests adapted from the archived session clock and causal lineage references."""
-from datetime import date, time, timezone
+from datetime import date, datetime, time, timezone
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 import sys
@@ -34,6 +34,14 @@ class RelojCivil(unittest.TestCase):
                     self.assertEqual((cut.guayaquil.hour, cut.guayaquil.minute), (hour - 5, 15))
                     self.assertEqual(cut.utc.tzinfo, timezone.utc)
                     self.assertTrue(cut.weekday)
+
+    def test_london_0815_original_reference_winter_and_summer(self):
+        for month, hour, tzname in ((1, 8, "GMT"), (7, 7, "BST")):
+            d = date(2026, month, 15)
+            cut = corte_m15("LONDRES", d, time(8, 15))
+            self.assertEqual(cut.utc, datetime(d.year, d.month, d.day, hour, 15, tzinfo=timezone.utc))
+            self.assertEqual((cut.guayaquil.date(), cut.guayaquil.hour), (d, hour - 5))
+            self.assertEqual(cut.market.tzname(), tzname)
 
     def test_weekend_flag_is_not_exchange_certification(self):
         cut = corte_m15("LONDRES", date(2026, 12, 19), time(8, 15))
