@@ -37,3 +37,14 @@ La estructura observada se deriva de la variante D. El impulso es una descripci�
 `investigar_escenarios.py <uno o más almacenes .sqlite3>` consume la misma secuencia sellada; no vuelve a detectar señales. Registra la receta, versión, revisión del código, sellos de entradas, reparto temporal y resultados por marco. Repite cada informe por segunda vez. Los resultados que empiezan antes de la separación y se resuelven después se excluyen del tramo inicial. La muestra posterior ya fue observada y **no es una prueba ciega**. El recibo es reproducible por conteos; no estima rentabilidad.
 
 Verificación visual: la estación mostraba el FVG de EUR/USD de las 00:15 (reloj del bróker). Al volver a las 00:00, su historial quedó vacío. Al avanzar una vela volvió a aparecer, sin adelantar información.
+
+## Evidencia de la corrida sellada
+
+| Par | Eventos | Instantáneas de restauración | Cortes contra prefijo | Restauraciones verificadas |
+| --- | ---: | ---: | ---: | ---: |
+| EURUSD | 297097 | 145 | 3 | 4 |
+| GBPUSD | 296315 | 145 | 3 | 4 |
+| USDJPY | 300921 | 147 | 3 | 4 |
+| Total | 894333 | 437 | 9 | 12 |
+
+Motor de laboratorio revisado en `db0fff9`. Los eventos incluyen velas, objetos, cambios y escenarios; no equivalen a operaciones. El replay visual abre una ventana de 320 cierres M15 por archivo de estación. Para explorar otra fecha se exporta una nueva ventana del almacén sellado; la pestaña Película conserva el recorrido de velas de tres años.
