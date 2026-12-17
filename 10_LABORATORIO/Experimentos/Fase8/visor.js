@@ -2,6 +2,8 @@
   "use strict";
   const data=JSON.parse(document.getElementById("payload").textContent);
   const E=id=>document.getElementById(id), L=window.LightweightCharts, G=window.ICTGeometry;
+  const deterministic=data.replay_kind==="M15_DETERMINISTA";
+  const visible=x=>x.observed_at??x.evidence.known_at;
   const labels={CONFIRMADO:"Confirmado",INVALIDADO:"Invalidado",SIN_EVIDENCIA:"Sin evidencia",
     EN_ESPERA:"En espera",TOCADO_H1:"Toque registrado en H1"};
   const explanations={BOS_H4_VINCULADO_A_FVG:"BOS de H4 enlazado a su FVG",
@@ -12,7 +14,7 @@
   const format=t=>new Date(1000*t).toISOString().slice(0,16).replace("T"," ");
   const frames=["D1","H4","H1","M15"], controls={};
   let chosen=null,ticks=[],i=0,timer=null,cut=null;
-  E("title").textContent=data.symbol+" · Un escenario de D1 a M15"+(data.dataset_kind?" · Datos sintéticos":"");
+  E("title").textContent=data.symbol+(deterministic?" · Replay M15 determinista":" · Un escenario de D1 a M15")+(data.dataset_kind?" · Datos sintéticos":"");
   let caseNumber=0;
   for(const k of Object.keys(data.examples)){
     const opt=document.createElement("option");opt.value=k;opt.textContent="Caso "+(++caseNumber);E("case").append(opt);
@@ -34,13 +36,19 @@
   function paint(){
     cut=ticks[i];
     const {scenario,trace,frames:series}=chosen;
-    const seen=trace.filter(x=>x.evidence.known_at<=cut),last=seen.at(-1);
-    E("time").textContent=format(cut)+" · "+(i+1)+"/"+ticks.length;
+    const seen=trace.filter(x=>visible(x)<=cut),last=seen.at(-1);
+    E("time").textContent=format(cut)+" · "+(i+1)+"/"+ticks.length+
+      (deterministic?" velas de este caso ("+data.closed_m15.toLocaleString("es-EC")+" M15 auditadas)":"");
     E("status").textContent=last ? labels[last.state]+": "+explanations[last.reason] : "Antes de que nazca la expectativa H4.";
     const zone=scenario.zone, context=scenario.daily_at_birth;
     E("context").textContent=last ? "Contexto D1 al nacer: "+context.bias+" · "+(context.status==="SUFICIENTE"?"evidencia suficiente":"contexto insuficiente")
       +(context.range?" · rango "+context.range.low.level+" a "+context.range.high.level:"") : "Todavía no hay contexto vinculado a este caso.";
     E("details").textContent=last ? "Zona "+zone.low+"–"+zone.high+" · "+last.evidence.frame+" · "+format(last.evidence.known_at)+" · ID "+scenario.id : "";
+    const gap=chosen.gap;
+    const showGap=!!(gap && cut>=gap.next);
+    E("gap").hidden=!showGap;
+    E("gap").textContent=showGap ? "Hueco entre cierres: "+format(gap.previous)+" → "+format(gap.next)+
+      " (hora del bróker). No se añadieron velas ni se supuso el resultado." : "";
     for(const f of frames){
       const c=controls[f], rows=series[f].filter(b=>b.closed<=cut), latest=rows.at(-1);
       c.prices.setData(rows.map(({closed,...rest})=>rest));
@@ -57,18 +65,20 @@
         const bos=scenario.parent,a=rows.find(r=>r.time===bos.origin),b=rows.find(r=>r.time===bos.source_open);
         if(a&&b)c.items.push({kind:"BOS",from:a.time,to:b.time,level:bos.level,close:b.close,segment:true,originVisible:true});
       }
+      c.pane.dataset.overlays=c.items.map(x=>x.kind).join(",");
       if(rows.length)c.chart.timeScale().fitContent();
       requestAnimationFrame(c.redraw);
     }
     document.body.dataset.currentCut=String(cut);
     document.body.dataset.phaseState=last?.state??"PREVIO";
+    document.body.dataset.m15Position=String(i);
     E("prev").disabled=i===0;E("next").disabled=i===ticks.length-1;
   }
   function step(n){i=Math.max(0,Math.min(ticks.length-1,i+n));paint();}
   function start(){
     stop();chosen=data.examples[E("case").value];i=0;
-    ticks=[...new Set([...chosen.frames.M15.filter(r=>r.closed>=chosen.from).map(r=>r.closed),
-      ...chosen.trace.map(e=>e.evidence.known_at)])].sort((a,b)=>a-b);
+    const closes=chosen.frames.M15.filter(r=>r.closed>=chosen.from).map(r=>r.closed);
+    ticks=deterministic ? closes : [...new Set([...closes,...chosen.trace.map(visible)])].sort((a,b)=>a-b);
     paint();
   }
   E("case").addEventListener("change",start);

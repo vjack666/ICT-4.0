@@ -22,10 +22,11 @@ def document(report_path):
     capture = validate(json.loads(cpath.read_bytes()))
     if report["schema"] != SCHEMA or report["entry_authorized"] is not False or report["row_sha256"] != capture["row_sha256"]:
         raise ValueError("Report does not match the sealed source.")
+    deterministic = report.get("replay_kind") == "M15_DETERMINISTA"
     result = {}
     for name, case in report["examples"].items():
         birth = case["scenario"]["born"]
-        end = case["trace"][-1]["evidence"]["known_at"]
+        end = case["trace"][-1].get("observed_at", case["trace"][-1]["evidence"]["known_at"])
         first = birth - 4 * 3600
         result[name] = {**case, "frames":{}, "from":first, "to":end}
         for frame in FRAMES:
@@ -37,6 +38,9 @@ def document(report_path):
                  **{k:r[k] for k in ("open","high","low","close")}} for r in prior+current
             ]
     packet = {"symbol":report["card"]["symbol"],"capture":report["capture_id"],"dataset_kind":report.get("dataset_kind"),"hashes":report["row_sha256"],"examples":result}
+    if deterministic:
+        packet.update(replay_kind=report["replay_kind"], state_sha256=report["state_sha256"],
+                      closed_m15=report["closed_m15"])
     payload = canonical(packet).decode().replace("<","\\u003c")
     lib = (ROOT / VENDOR / "lightweight-charts.standalone.production.js").read_bytes()
     if sha256(lib).hexdigest()!=LIB_HASH:
@@ -61,13 +65,13 @@ h2{font-size:16px;margin:0 0 5px} .chart{height:178px} code{overflow-wrap:anywhe
 <header><h1 id="title">ICT 4.0 · Fase 8</h1><p>Replay local · hora del bróker · solo observación · sin órdenes</p>
 <div id="bar"><label>Caso <select id="case"></select></label><button id="prev">← Atrás</button><button id="play">▶ Reproducir</button>
 <button id="next">Adelante →</button><label>Velocidad <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label><output id="time"></output></div>
-<p id="status"></p><p id="context"></p><p id="details"></p></header><div id="maps"></div>
+<p id="status"></p><p id="context"></p><p id="details"></p><p id="gap" role="status" hidden></p></header><div id="maps"></div>
 <footer><p>Gráficos: <a href="https://www.tradingview.com/">TradingView Lightweight Charts</a>.</p></footer>
 """
     html = template + '<script type="application/json" id="payload">'+payload+'</script>'
     html += "".join("<script>"+x+"\n</script>" for x in assets[:3])+"</html>"
     raw=html.encode()
-    out=dest/f"{packet['symbol']}-{sha256(raw).hexdigest()[:12]}-visor-fase8.html"
+    out=dest/f"{packet['symbol']}-{sha256(raw).hexdigest()[:12]}-visor-{'determinista' if deterministic else 'fase8'}.html"
     if not out.exists():
         with out.open("xb") as handle: handle.write(raw)
     if out.read_bytes()!=raw:

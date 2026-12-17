@@ -5,12 +5,27 @@
   const require=(v, reason)=>{if(!v)throw new Error(reason);};
   const verifyCut=()=>{
     const cut=Number(body.dataset.currentCut), choice=expected.examples[E("case").value];
+    if(expected.replay_kind==="M15_DETERMINISTA"){
+      const index=Number(body.dataset.m15Position);
+      const closes=choice.frames.M15.filter(r=>r.closed>=choice.from);
+      require(closes[index]?.closed===cut,"cursor stepped outside exact M15 closes");
+      const gapVisible=!!(choice.gap && cut>=choice.gap.next);
+      require(E("gap").hidden===!gapVisible,"gap warning did not follow the cursor");
+      const ready=choice.trace.filter(e=>(e.observed_at??e.evidence.known_at)<=cut).at(-1);
+      require(body.dataset.phaseState===(ready?.state??"PREVIO"),"different cursor state");
+    }
     const panes=[...document.querySelectorAll(".chart[data-frame]")];
     require(panes.length===4,"four frames");
     for(const pane of panes){
       require(pane.querySelector("canvas"),"TradingView canvas");
       const closed=choice.frames[pane.dataset.frame].filter(b=>b.closed<=cut);
       require(Number(pane.dataset.rows)===closed.length,"exact closed rows");
+      if(pane.dataset.frame==="H4" && expected.replay_kind==="M15_DETERMINISTA"){
+        const active=["EN_ESPERA","TOCADO_H1"].includes(body.dataset.phaseState);
+        const geometry=pane.dataset.overlays.split(",");
+        const available=closed.some(b=>b.closed>=choice.scenario.born);
+        require(geometry.includes("FVG")===(active && available),"FVG visibility at exact causal cut");
+      }
       require(pane.dataset.lastClosed===(closed.length?String(closed.at(-1).closed):""),"no future bars");
     }
     return cut;

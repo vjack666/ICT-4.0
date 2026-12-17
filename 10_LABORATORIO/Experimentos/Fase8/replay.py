@@ -63,7 +63,7 @@ class Replay:
         self._groups = groupby(self._rows, lambda row: row[0])
         self._next = next(self._groups, None)
 
-    def step(self):
+    def step(self, observe=None):
         """Return a compact delta for one closed M15, or None at end."""
         if self.position + 1 == len(self.ticks):
             return None
@@ -93,6 +93,8 @@ class Replay:
                               "invalidates_beyond": case["invalidates_beyond"],
                               "expected": ("RANGO_DE_VELA_H1_CERRADA_TOCANDO_ZONA" if e["state"] == "EN_ESPERA" else
                                            "BOS_M15_POSTERIOR" if e["state"] == "TOCADO_H1" else None)})
+                if observe is not None:
+                    observe(delta[-1], case)
             self._next = next(self._groups, None)
         if not seen_m15:
             raise ValueError("M15 candle absent in sealed stream.")

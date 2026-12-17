@@ -160,7 +160,7 @@ $py = '.\.venv\Scripts\python.exe'
 3. Un toque observado por el rango de una vela H1 cerrada se guarda dentro de la espera; una M15 posterior puede resolver el caso.
 4. Un hueco solapado deja el caso en **SIN_EVIDENCIA** en el primer cierre observable, no como confirmado ni invalidado.
 5. Cada checkpoint conserva las zonas, los casos abiertos y los cambios previos. La ficha resume la última novedad sin abrir el OHLC.
-6. No se implementan entradas, stops, PnL, OOS ni producción. No se cambia el visor existente: este cierre es el motor aislado del laboratorio y sus pruebas.
+6. No se implementan entradas, stops, PnL, OOS ni producción. El visor de laboratorio consume el cursor sin cambiar estas reglas.
 
 ## Evidencia de aceptación
 
@@ -178,4 +178,4 @@ Se reconstruyeron nueve prefijos con velas recortadas. Se compararon seis reanud
 Prueba de CLI con procesos separados: pausa EURUSD en 10000, avance a 10001 y retroceso a 10000; ambos puntos recuperaron el mismo hash.
 Los tres informes y la comprobación de reanudaciones quedan en la carpeta privada indicada arriba. No se publicaron datos.
 
-Próximo paso recomendado: conectar este cursor al visor para verificar visualmente la pausa y el salto en la misma vela, sin recalcular reglas en JavaScript.
+El visor consume este cursor. Para abrir casos auditados y compartir resultados sin distribuir las velas, ver la [guía pública del replay](REPRODUCIR_BACKTEST_PUBLICO.md).

@@ -83,6 +83,18 @@ class TestReplayDeterminista(unittest.TestCase):
         self.assertEqual(new.seek(1), mid)
         self.assertEqual(new.seek(4), end)
 
+    def test_visual_observer_uses_native_case_and_preserves_checkpoint(self):
+        seen = []
+        def observe(event, case):
+            seen.append((event["scenario_id"], case["id"], event["stage"], case["zone"]["id"]))
+        while self.replay.step(observe) is not None:
+            pass
+        self.assertEqual([row[2] for row in seen], ["EN_ESPERA", "SIN_EVIDENCIA"])
+        self.assertEqual([row[0] for row in seen], [row[1] for row in seen])
+        self.assertEqual(len({row[3] for row in seen}), 1)
+        reference = Replay(self.db, self.manifest, self.capture)
+        self.assertEqual(self.replay.pause(), reference.seek(4))
+
     def test_changed_snapshot_and_store_refused(self):
         r = self.replay
         checkpoint = json.loads(r.seek(1))
