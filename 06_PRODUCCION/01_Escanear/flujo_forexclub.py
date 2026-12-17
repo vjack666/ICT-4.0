@@ -121,7 +121,7 @@ def persist(capture, root=ROOT):
     write_once(paths["analysis"], canonical(reading) + b"\n")
     captured = validate(json.loads(source.read_bytes()))
     loaded_reading = json.loads(paths["analysis"].read_bytes())
-    html, graph_hash = graph(captured, loaded_reading)
+    html, graph_hash = graph(captured, loaded_reading, root)
     entry = paths["chart"]
     data = html.encode("utf-8") + b"\n"
     edition = sha256(data).hexdigest()

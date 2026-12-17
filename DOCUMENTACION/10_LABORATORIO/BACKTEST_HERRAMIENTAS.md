@@ -1,0 +1,25 @@
+# Laboratorio de Backtest de ICT 4.0
+
+El laboratorio reproduce las velas cerradas de una captura y llama a las funciones del motor actual. Sigue la [decisión de reutilizar un único motor](Migracion_ICT3/Fuentes_SMC_SYSTEMS/DECISION_BACKTEST_UNICO.md.ref), sin heredar M5/M1. No simula operaciones ni calcula rentabilidad.
+
+## Primera prueba reproducible
+
+Captura de ForexClub demo de EUR/USD, 17-dic-2026 11:32 Ecuador, con 100 velas por temporalidad. Se compararon 98 cortes por marco contra la misma muestra completa: 392 cortes, sin usar datos posteriores para recalificar un evento.
+
+| Marco | Velas | FVG | BOS | CHoCH | Discontinuidades conservadas |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| D1 | 100 | 10 | 1 | 0 | 20 |
+| H4 | 100 | 27 | 4 | 0 | 3 |
+| H1 | 100 | 19 | 3 | 1 | 1 |
+| M15 | 100 | 18 | 1 | 0 | 0 |
+
+El CHoCH H1 cruzó el nivel 1.07459. Un segundo corte de 12 velas por marco conserva esa referencia como histórica, aunque su vela ya no aparece. Los otros tres marcos no toman prestada la marca de H1. Esto verifica el comportamiento del programa en la muestra, no el calendario histórico completo del bróker ni una estrategia.
+
+[Auditor reproducible](../../10_LABORATORIO/Backtesting/auditar_historico_forexclub.py), [prueba de los controles del Site](../../11_CALIDAD_AUDITORIA/Pruebas_Integracion/test_site_backtest.cjs) y [fuente de la vista](../../10_LABORATORIO/Backtesting/Site/index.html). El Site solo muestra conteos de la prueba inicial. Un JSON adicional se lee de forma local en el navegador; no se suben velas ni archivos al sitio.
+
+```powershell
+.\.venv\Scripts\python.exe -B .\10_LABORATORIO\Backtesting\auditar_historico_forexclub.py "03_DATOS_MERCADO\Snapshots\Local\<captura>\velas.json" > "$env:TEMP\ict4-auditoria.json"
+node .\11_CALIDAD_AUDITORIA\Pruebas_Integracion\test_site_backtest.cjs "$env:TEMP\ict4-auditoria.json"
+```
+
+Para ampliar el laboratorio, añadir una sola herramienta del motor por vez, comprobarla vela por vela y recién entonces mostrar sus resultados en el Site. No agregar filtros duplicados ni mezclar datos de otra cuenta como si fueran los originales.

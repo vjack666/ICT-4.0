@@ -7,22 +7,25 @@ from visor_interactivo import embed_interactive
 from contrato_velas import FRAMES, MODE, canonical, same_rows, validate
 
 
-def graph(capture, reading):
-    from bos_observacion import analyze_bos
+def _structure(capture, root):
+    from bos_observacion import analyze_bos, analyze_saved
 
-    page, hashes = _graph(capture, reading, analyze_bos(capture)["frames"])
+    return analyze_saved(capture, root) if root is not None else analyze_bos(capture)
+
+
+def graph(capture, reading, root=None):
+    structure = _structure(capture, root)
+    page, hashes = _graph(capture, reading, structure["frames"], structure.get("last_choch"))
     return embed_interactive(page), hashes
 
 
-def graph_bos(capture):
-    from bos_observacion import analyze_bos
-
-    structure = analyze_bos(capture)
-    page, hashes = _graph(capture, structure, structure["frames"])
+def graph_bos(capture, root=None):
+    structure = _structure(capture, root)
+    page, hashes = _graph(capture, structure, structure["frames"], structure.get("last_choch"))
     return embed_interactive(page), hashes
 
 
-def _graph(capture, reading, structure=None):
+def _graph(capture, reading, structure, references):
     validate(capture)
     accepted = same_rows(capture)
     if (reading.get("capture_id") != capture["capture_id"] or reading.get("row_sha256") != accepted
@@ -82,21 +85,30 @@ def _graph(capture, reading, structure=None):
                         'Es una ruptura observada, no una entrada.')
             else:
                 note = "Sin BOS: no se marcó una ruptura de continuación en estas velas."
-            if turns:
-                turn = turns[-1]
-                note += (f' Último CHoCH: cierre {turn["close"]} cruzó el nivel protegido '
+            reference = (references or {}).get(frame)
+            ref_attrs = ""
+            if reference or turns:
+                turn = reference["event"] if reference else turns[-1]
+                historical = reference and reference["capture_id"] != capture["capture_id"]
+                ref_origin = reference["capture_id"] if reference else capture["capture_id"]
+                ref_level = turn["pivot"]["level"]
+                ref_attrs = (f' data-last-choch-level="{ref_level}" data-last-choch-origin="{ref_origin}"'
+                             f' data-last-choch-close-broker="{turn["break_closed_by_broker_epoch"]}"')
+                label = "CHoCH anterior conservado" if historical else "Último CHoCH"
+                if historical:
+                    time = datetime.fromtimestamp(reference["capture_cutoff_utc_epoch"], timezone.utc)
+                    note += f' Referencia registrada en el corte {time:%Y-%m-%d %H:%M UTC}.'
+                note += (f' {label}: cierre {turn["close"]} cruzó el nivel protegido '
                          f'{turn["pivot"]["level"]}. Es un aviso, no un giro confirmado.')
             else:
-                note += " Sin CHoCH en este corte."
+                note += " Sin CHoCH registrado en las capturas disponibles."
             if "events" in reading:
                 note += f' {len(reading["events"][frame])} FVG observados.'
             other = len(events) - len(bos)
             if other:
                 note += f" Otros cruces que no cuentan como BOS: {other}."
-        else:
-            note = f'{len(reading["events"][frame])} FVG observados'
         close = datetime.fromtimestamp(capture["frames"][frame]["latest_closed_by_utc_epoch"], timezone.utc)
-        sections.append(f'<section data-frame="{frame}" data-row-sha256="{accepted[frame]}"><h2>{frame}</h2>'
+        sections.append(f'<section data-frame="{frame}" data-row-sha256="{accepted[frame]}"{ref_attrs}><h2>{frame}</h2>'
                         f'<p>{len(rows)} velas cerradas · Último cierre acreditado a más tardar {close:%H:%M UTC} · '
                         f'{note}</p>'
                         f'<svg role="img" aria-label="Velas {frame}" viewBox="0 0 884 242">{"".join(marks)}</svg></section>')

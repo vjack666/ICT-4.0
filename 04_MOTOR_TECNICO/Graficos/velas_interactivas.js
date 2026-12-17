@@ -25,6 +25,10 @@
         priceLineVisible: false, lastValueVisible: false,
       });
       prices.setData(rows);
+      if (section.dataset.lastChochLevel) {
+        prices.createPriceLine({price: Number(section.dataset.lastChochLevel), color: "#b8a0ff",
+          lineWidth: 1, lineStyle: L.LineStyle.Dashed, axisLabelVisible: true, title: "Último CHoCH"});
+      }
       for (const node of events) {
         const {pivot, break: broken, level, direction, structure} = node.dataset;
         const color = structure === "CHoCH" ? "#b8a0ff" : "#ffcf73";

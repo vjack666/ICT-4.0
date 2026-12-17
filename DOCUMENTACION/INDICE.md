@@ -178,3 +178,5 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 ## 99 ARCHIVO
 
 - [ARCHIVO](99_ARCHIVO/README.md)
+
+- [Laboratorio de Backtest herramienta por herramienta](10_LABORATORIO/BACKTEST_HERRAMIENTAS.md)

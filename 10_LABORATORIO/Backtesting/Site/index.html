@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Laboratorio privado para probar las herramientas de ICT 4.0 sobre velas cerradas.">
+<title>ICT 4.0 | Laboratorio de Backtest</title>
+<style>
+:root{color-scheme:dark;--bg:#10151f;--panel:#1b2332;--line:#364258;--text:#eff5ff;--muted:#bdcadc;--mint:#83efba;--violet:#cdbbff}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:2.75rem 1.25rem 4rem}header{margin-bottom:2rem}h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.02;letter-spacing:-.055em;margin:.3em 0}h2{margin:0 0 .7rem;font-size:1.35rem}p{max-width:72ch;margin:.55rem 0}strong{color:var(--text)}.tag{font-weight:700;letter-spacing:.1em;color:var(--mint);font-size:.88rem}.sub,.small{color:var(--muted)}.small{font-size:.94rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;min-width:0}.controls{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}label{display:block}.filters label{flex:1;min-width:8.5rem}select,input{width:100%;color:var(--text);font:inherit;background:#10151f;border:1px solid #687b96;border-radius:8px;padding:.55rem;margin-top:.25rem}select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:.7rem .55rem;border-bottom:1px solid var(--line)}th:not(:first-child),td:not(:first-child){text-align:right}.verified{color:var(--mint)}.warning{color:var(--violet)}.flow{padding-left:1.25rem;color:var(--muted)}.flow li{padding:.25rem 0}.notice{border-left:3px solid var(--violet);padding-left:.75rem;margin-top:1rem}
+@media(max-width:730px){.layout{grid-template-columns:1fr}main{padding-top:1.6rem}}@media(max-width:360px){main{padding-inline:.75rem}.card{padding:.9rem}th,td{padding-inline:.3rem}}
+</style></head>
+<body><main><header><div class="tag">ICT 4.0 / LABORATORIO</div><h1>Backtest</h1>
+<p class="sub">Probamos una herramienta a la vez, vela por vela. Primero comprobamos que lee bien el pasado. La rentabilidad va después.</p></header>
+<div class="layout"><section class="card" aria-labelledby="sample"><h2 id="sample">Primera prueba histórica</h2>
+<p id="summary" aria-live="polite"></p>
+<div class="controls filters"><label>Temporalidad<select id="frame"><option value="all">Todas</option><option>D1</option><option>H4</option><option>H1</option><option>M15</option></select></label>
+<label>Herramienta<select id="tool"><option value="all">Todas</option><option>FVG</option><option>BOS</option><option value="CHOCH">CHoCH</option></select></label></div>
+<table aria-label="Eventos comprobados por temporalidad"><thead><tr id="head"></tr></thead><tbody id="results"></tbody></table>
+<p class="small" id="explain" aria-live="polite"></p></section>
+<aside class="card"><h2>Cómo comprobamos cada herramienta</h2><ol class="flow">
+<li><strong>Usar el motor de ICT 4.0.</strong> No hay un segundo detector dentro del Site.</li>
+<li><strong>Avanzar una vela a la vez.</strong> Añadir velas no debe cambiar lo detectado antes.</li>
+<li><strong>Ver el resultado.</strong> Las dos vistas usan las mismas velas que el motor.</li>
+</ol><p class="notice small">Los conteos son lecturas técnicas, no operaciones, señales ni resultados de rentabilidad.</p>
+<label for="report"><strong>Ver otro informe local</strong></label><input id="report" type="file" accept=".json,application/json"><p id="import-status" class="small" aria-live="polite">Selecciona el JSON del auditor. Se lee en tu navegador; no se sube.</p></aside></div></main>
+<script>
+"use strict";
+const frames=["D1","H4","H1","M15"];
+const tools=["FVG","BOS","CHOCH"];
+const labels={FVG:"FVG",BOS:"BOS",CHOCH:"CHoCH"};
+const desc={all:"Selecciona una herramienta para ver qué se comprobó.",
+FVG:"FVG: zona entre tres velas consecutivas. Un hueco de sesión no se cuenta como zona.",
+BOS:"BOS: cierre que cruza un nivel a favor de la estructura previa.",
+CHOCH:"CHoCH: primer cierre que rompe el nivel protegido por un BOS anterior. El último se conserva por temporalidad hasta que haya otro."};
+function stats(candles,prefixes_checked,gaps_not_filled,FVG,BOS,CHOCH){return {candles,prefixes_checked,gaps_not_filled,FVG,BOS,CHOCH};}
+let report={symbol:"EURUSD",frames:{D1:stats(100,98,20,10,1,0),H4:stats(100,98,3,27,4,0),H1:stats(100,98,1,19,3,1),M15:stats(100,98,0,18,1,0)}};
+const el=id=>document.getElementById(id);
+const cell=(tag,value)=>{const c=document.createElement(tag);c.textContent=value;return c;};
+function render(){
+const chosen=el("frame").value, tool=el("tool").value;
+const selectedFrames=chosen==="all"?frames:[chosen], selectedTools=tool==="all"?tools:[tool];
+el("head").replaceChildren(...["Marco",...selectedTools.map(key=>labels[key])].map(x=>{const c=cell("th",x);c.scope="col";return c;}));
+el("results").replaceChildren(...selectedFrames.map(frame=>{const tr=document.createElement("tr");const name=cell("th",frame);name.scope="row";tr.append(name,...selectedTools.map(t=>cell("td",report.frames[frame][t])));return tr;}));
+const values=selectedFrames.map(f=>report.frames[f]);
+const count=key=>values.reduce((n,r)=>n+r[key],0);
+el("summary").textContent=report.symbol+" · "+count("candles")+" velas cerradas · "+count("prefixes_checked")+" cortes de prueba";
+el("explain").textContent=desc[tool];
+}
+function supported(candidate){
+return candidate?.scope==="HISTORICAL_REPLAY_NOT_PROFITABILITY" && candidate.entry_authorized===false &&
+typeof candidate.symbol==="string" && /^[A-Z]{6}$/.test(candidate.symbol) &&
+frames.every(f=>["candles","prefixes_checked","gaps_not_filled",...tools].every(k=>Number.isSafeInteger(candidate.frames?.[f]?.[k])&&candidate.frames[f][k]>=0));
+}
+el("frame").addEventListener("change",render);
+el("tool").addEventListener("change",render);
+el("report").addEventListener("change",async(event)=>{
+const file=event.currentTarget.files?.[0];if(!file)return;
+try{if(file.size>1048576)throw new Error();const data=JSON.parse(await file.text());if(!supported(data))throw new Error();report=data;render();el("import-status").textContent="Informe leído localmente. No se subió el archivo.";}
+catch{el("import-status").textContent="No se pudo leer ese informe. La vista anterior se mantiene.";}
+});
+render();
+</script></body></html>

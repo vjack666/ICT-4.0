@@ -21,7 +21,7 @@ def render(source, root=ROOT):
     if source.name != "velas.json" or not source.is_relative_to(expected):
         raise ValueError("Usa una captura local guardada en Snapshots/Local.")
     captured = json.loads(source.read_bytes())
-    page, hashes = graph_bos(captured)
+    page, hashes = graph_bos(captured, root)
     if source.parent.name != captured["capture_id"]:
         raise ValueError("La carpeta no coincide con la identidad de captura.")
     data = page.encode("utf-8") + b"\n"

@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "04_MOTOR_TECNICO/Estructura/CHOCH"))
 
 from contrato_velas import FRAMES, MODE, canonical, same_rows, validate
 from choch_observacion import observe
+from referencia_choch import latest_choch, prior_captures
 
 WINDOW = 2
 INPUT = "03_DATOS_MERCADO/Snapshots/Local"
@@ -91,19 +92,26 @@ def analyze_bos(capture, revision="unrecorded"):
             "frames":{f:structure_with_choch(capture["frames"][f]["rows"], seconds) for f,seconds in FRAMES.items()}}
 
 
+def analyze_saved(capture, root, revision="unrecorded"):
+    current = analyze_bos(capture, revision)
+    current["last_choch"] = latest_choch(capture, current, prior_captures(root), analyze_bos)
+    return current
+
+
 def run(source, *, root=ROOT, revision="unrecorded"):
     root=root.resolve()
     source=Path(source).resolve(strict=True)
     if source.name!="velas.json" or not source.is_relative_to((root/INPUT).resolve()):
         raise ValueError("Indica un velas.json guardado en Snapshots/Local.")
-    output=analyze_bos(json.loads(source.read_bytes()),revision)
+    output=analyze_saved(json.loads(source.read_bytes()),root,revision)
     cid=output["capture_id"]
     if source.parent.name!=cid:
         raise ValueError("La carpeta de entrada no coincide con la identidad de captura.")
-    p=root/OUTPUT/cid/revision/"estructura.json"
+    raw=canonical(output)+b"\n"
+    from hashlib import sha256
+    p=root/OUTPUT/cid/revision/sha256(raw).hexdigest()/"estructura.json"
     if not p.resolve().is_relative_to(root):
         raise ValueError("Salida no permitida.")
-    raw=canonical(output)+b"\n"
     p.parent.mkdir(parents=True,exist_ok=True)
     try:
         with p.open("xb") as dst:
@@ -124,7 +132,8 @@ def main():
         head=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
         status=subprocess.check_output(["git","-C",str(ROOT),"status","--porcelain","--",
                                         str(Path(__file__).resolve()),
-                                        str(ROOT / "04_MOTOR_TECNICO/Estructura/CHOCH/choch_observacion.py")],text=True).strip()
+                                        str(ROOT / "04_MOTOR_TECNICO/Estructura/CHOCH/choch_observacion.py"),
+                                        str(ROOT / "04_MOTOR_TECNICO/Estructura/CHOCH/referencia_choch.py")],text=True).strip()
         if status:
             raise ValueError("El detector tiene cambios sin commit; no se declara una revisión incorrecta.")
         out,p=run(args.capture,revision=head)
@@ -134,7 +143,7 @@ def main():
         for f, part in out["frames"].items():
             count[f]["CHOCH_OBSERVED"] = len(part["choch"])
         print(json.dumps({"capture_id":out["capture_id"],"entry_authorized":False,
-                          "row_sha256":out["row_sha256"],"counts":count,"artifact":p,
+                          "row_sha256":out["row_sha256"],"counts":count,"last_choch":out["last_choch"],"artifact":p,
                           "analysis_revision":head},ensure_ascii=True))
     except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
         print(json.dumps({"state":"BLOCKED","message":str(exc),"entry_authorized":False}),file=sys.stderr)
