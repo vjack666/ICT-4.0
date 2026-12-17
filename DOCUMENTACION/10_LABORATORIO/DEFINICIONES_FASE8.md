@@ -1,0 +1,33 @@
+# Fase 8: definiciones de laboratorio V1
+
+Modo de observación. El almacén sellado D es fuente de eventos de estructura y zonas: se abre en solo lectura y el piloto no lo modifica. Se usa el reloj del bróker declarado, no se infiere UTC retrospectivamente.
+
+## Regla congelada para el piloto
+
+1. D1 aporta el último BOS/CHoCH conocido y el rango entre swings confirmados, con sus velas originales. El contexto diario se declara insuficiente si falta un extremo, la estructura está sin clasificar o falta evidencia por un hueco posterior. Esto no se convierte en filtro de entrada.
+2. Un caso nace cuando el laboratorio D enlaza, en H4, un BOS a un FVG activo del mismo impulso. H4 entrega los dos bordes originales y su identidad. El ID del caso se deriva de la zona y del BOS H4, no de su posición ni de la fecha de ejecución. Un FVG competidor crea otro caso. No se hereda el reemplazo por nuevo BOS de la lógica antigua ni se impone una caducidad por conteo fijo tras nacer.
+3. Un H1 cerrado **después** del nacimiento registra el primer solape de su rango con la zona. No puede usar un H1 que cerró al mismo instante que nació H4: parte de esa vela precede a la expectativa.
+4. Un M15 posterior al toque H1 confirma en observación si un BOS del mismo sentido cierra fuera del borde cercano a favor. Un cierre M15 más allá del borde opuesto invalida; tiene prioridad. No se confirma con mechas, igualdades ni usando la misma vela del toque. Un FVG mitigado sigue siendo evidencia histórica y no se reasigna; el caso sigue hasta su resolución por las reglas anteriores.
+5. Un hueco en H4/H1/M15 que se solape con la vida del caso impide certificar el orden: pasa a SIN_EVIDENCIA cuando se observa el hueco. No se completan velas. Los casos nacidos tras el hueco se evalúan por separado. En cierres simultáneos se procesa D1, H4, H1, M15; la primera confirmación M15 exige que el toque ya fuera conocido en un cierre anterior.
+
+## Referencias adaptadas, no instaladas
+
+- [linaje ICT2](../../04_MOTOR_TECNICO/POI/Fuentes_ICT2/lineage.py.ref) y [ancla ICT2](../../04_MOTOR_TECNICO/POI/Fuentes_ICT2/poi_anchor.py.ref): identidad de padre y tiempo de conocimiento comparable entre marcos; no adoptar dependencias pandas ni ordinales de un solo marco.
+- [invalidación ICT2](../../04_MOTOR_TECNICO/POI/Fuentes_ICT2/invalidation.py.ref): fijar la condición al nacer; no adoptar su timeout fijo, veto heredado ni componentes de ejecución.
+- [contrato ICT3](../../04_MOTOR_TECNICO/Multitemporal/Fuentes_ICT3/ict3_contract.py.ref): cuatro autoridades y contrato observacional; no migrar servidor, automatizaciones, DTO antiguos ni M5/M1.
+- BOS, CHoCH, FVG, SQLite y orden de cierre reutilizados desde la memoria existente. No se cambia la cohorte ni sus hashes.
+
+## Caso de control
+
+Una zona alcista [100, 102] nace al cierre H4 04:00. Un H1 que termina 04:00 no cuenta; a 05:00 un H1 con rango [101, 103] registra el toque. Un BOS M15 alcista a 05:00 no confirma por simultaneidad; a 05:15 un BOS con cierre 103 confirma. En un caso alterno, un cierre 99 lo invalida; en otro, un salto en la secuencia deja SIN_EVIDENCIA. Ninguno autoriza operar.
+
+
+## Reproducción local
+
+Desde la raíz, ejecuta con Python de la venv los scripts del [laboratorio](../../10_LABORATORIO/Experimentos/Fase8/):
+
+- `auditar.py <memoria-sellada.sqlite3>` reconstruye los tres cortes desde las velas, compara con la bitácora sellada, restaura tras el toque H1 y comprueba la siguiente transición y los IDs.
+- `reproducir.py <memoria-sellada.sqlite3> [--cut EPOCH] [--resume checkpoint.json]` escribe el diario de cada cierre y el estado al corte. El checkpoint pasa por huella de estado y procedencia.
+- `ficha_diaria.py <memoria-sellada.sqlite3> AAAA-MM-DD` proyecta la ficha del primer cierre M15 de ese día del bróker y los cambios posteriores. No envía nada.
+- `visor.py <informe.json>` crea un HTML sin conexiones externas; `probar_visor.py <informe.json>` prueba avance, retroceso, resolución y ausencia de velas futuras en Edge sin ventana visible.
+- Los precios, estados y recibos de ejecución permanecen en la carpeta local del laboratorio. Ningún archivo con OHLC se incorpora a Git.

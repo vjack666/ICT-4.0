@@ -52,12 +52,14 @@ class FuentesMigradas(unittest.TestCase):
             original = (DOC / ref).resolve()
             self.assertNotIn(original, seen)
             seen.add(original)
-            self.assertIn(state, {"ACTIVO_LOCAL", "PRUEBA_ADAPTADA", "POR_EVALUAR"})
+            self.assertIn(state, {"ACTIVO_LOCAL", "PRUEBA_ADAPTADA", "POR_EVALUAR", "REFERENCIA_LAB"})
             self.assertTrue(evidence.strip())
             if state != "POR_EVALUAR":
                 target = re.fullmatch(r"\[[^]]+\]\(([^)]+)\)", destination)
                 self.assertIsNotNone(target)
                 self.assertTrue((DOC / target[1]).resolve().is_file())
+            if state == "REFERENCIA_LAB":
+                self.assertIn("10_LABORATORIO/Experimentos/", destination)
             if state == "PRUEBA_ADAPTADA":
                 self.assertIn("11_CALIDAD_AUDITORIA/", destination)
         self.assertEqual(seen, expected)
