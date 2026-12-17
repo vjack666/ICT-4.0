@@ -18,12 +18,18 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 #film-chart.selecting{cursor:crosshair}
 #film-pick-line{pointer-events:none;position:absolute;top:0;bottom:24px;width:2px;background:#77b8ff;z-index:4;box-shadow:0 0 6px #77b8ff}
 #film-controls{padding:.5rem;margin:-.2rem -.3rem .4rem;border-bottom:1px solid var(--line)}
+#memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+#memory-grid .card{padding:.75rem}.memory-chart{height:180px;background:#0d1726;border-radius:8px;overflow:hidden}
+#memory-grid p{font-size:.9rem}.memory-links{display:flex;gap:.35rem;flex-wrap:wrap}.memory-links button{padding:.25rem;font-size:.78rem}.memory-line{font-variant-numeric:tabular-nums}
+#memory-events,#memory-history{padding-left:1.25rem}.memory-columns{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}
+@media(max-width:740px){#memory-grid,.memory-columns{grid-template-columns:1fr}}
 </style></head>
 <body><main><header><div class="tag">ICT 4.0 / LABORATORIO</div><h1>Backtest</h1>
 <p class="sub">Mira cómo se dibujan las herramientas al cerrar cada vela.</p></header>
 <nav class="movie-tabs" role="tablist" aria-label="Secciones del laboratorio">
 <button id="tab-film" type="button" role="tab" aria-selected="true" aria-controls="panel-film">Película</button>
 <button id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="panel-data">Datos</button>
+<button id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="panel-memory">Memoria</button>
 </nav>
 <section id="panel-film" class="movie-view" role="tabpanel" aria-labelledby="tab-film">
 <div class="card">
@@ -67,6 +73,20 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <p id="film-file-status" class="small" role="status">Escena sintética. Para recorrer tres años, abre un archivo …-historico.json en Backtesting/Local/Peliculas (uno por par). La comparación A/B/C es un archivo distinto, en Comparaciones. Para probar la nueva lógica sin cambiar el motor, abre un archivo …-lab-d.json. No se sube.</p>
 <button type="button" id="film-demo">Volver al ejemplo</button>
 <p class="small"><a class="muted-link" href="https://www.tradingview.com/">TradingView</a> · <a class="muted-link" href="assets/NOTICE">Atribución</a></p>
+</div></section>
+<section id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+<section class="card"><div class="tag">LABORATORIO · SIN ÓRDENES</div><h2>Estación de memoria estructural</h2>
+<p>Carga un archivo local <code>*-estacion.json</code> de <code>Backtesting/Local/Memoria</code>. Es una ventana del historial; no se suben velas.</p>
+<label>Archivo de memoria<input id="memory-file" type="file" accept=".json,application/json"></label>
+<p id="memory-status" role="status">Aún no hay una estación cargada.</p>
+<div class="controls" id="memory-controls" hidden>
+<button id="memory-prev">Anterior</button><button id="memory-play">▶ Reproducir</button><button id="memory-next">Una vela M15</button>
+<button id="memory-event">Siguiente evento</button><button id="memory-speed">Velocidad: 1×</button>
+</div><strong class="memory-line" id="memory-clock"></strong></section>
+<div id="memory-grid"></div>
+<div class="memory-columns" id="memory-review" hidden>
+<section class="card"><h2>Historia del cierre</h2><ol id="memory-events"></ol></section>
+<section class="card"><h2 id="memory-history-title">Historial del objeto</h2><ol id="memory-history"></ol></section>
 </div></section>
 <section id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
 <section class="card live-card" aria-labelledby="live-title">
@@ -246,4 +266,5 @@ el("connect-progress").addEventListener("click",async()=>{
 <script src="assets/capas_geometricas.js"></script>
 <script src="pelicula-demo.js"></script>
 <script src="pelicula.js"></script>
+<script src="memoria.js"></script>
 </body></html>

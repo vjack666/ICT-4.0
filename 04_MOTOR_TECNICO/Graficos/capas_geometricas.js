@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const svgNS="http://www.w3.org/2000/svg";
-  const ink={BOS:"#ffd174",CHoCH:"#c5acff",UP:"#61dab8",DOWN:"#ff9da6"};
+  const ink={BOS:"#ffd174",CHoCH:"#c5acff",UP:"#61dab8",DOWN:"#ff9da6",OB:"#92aaff",LIQUIDEZ:"#77c6ed"};
   function mount(pane, replay=false){
     pane.style.position="relative";
     const layer=document.createElementNS(svgNS,"svg");
@@ -33,6 +33,7 @@
         Math.min(right,item.segment?Math.max(end,start+2):Math.max(end+4,start+12));
       if(x2<=x1)continue;
       if(item.kind==="FVG"){
+        const color=item.type==="OB"?ink.OB:ink[item.dir];
         const hi=screenY(item.high),lo=screenY(item.low);
         if(hi===null||lo===null)continue;
         const top=Math.max(0,Math.min(hi,lo)),low=Math.min(bottom,Math.max(hi,lo));
@@ -42,17 +43,17 @@
         const y1=item.half&&item.dir==="DOWN"?boundary:top;
         const y2=item.half&&item.dir==="UP"?boundary:low;
         if(item.half){
-          areas.push(add("rect",{x:x1,y:top,width:x2-x1,height:low-top,fill:"none",stroke:ink[item.dir],
+          areas.push(add("rect",{x:x1,y:top,width:x2-x1,height:low-top,fill:"none",stroke:color,
             "stroke-dasharray":"3 3","stroke-opacity":".40","data-tool":"FVG_TRAMO_TOCADO"}));
         }
         if(y2<=y1)continue;
         areas.push(add("rect",{x:x1,y:y1,width:x2-x1,height:y2-y1,
-          fill:ink[item.dir],"fill-opacity":item.touched?".10":".19",stroke:ink[item.dir],"stroke-opacity":".70","data-tool":"FVG","data-state":item.half?"MITAD":item.touched?"TOCADO":"NUEVO"}));
-      }else if(item.kind==="BOS"||item.kind==="CHoCH"){
+          fill:color,"fill-opacity":item.touched?".10":".19",stroke:color,"stroke-opacity":".70","data-tool":item.type==="OB"?"OB":"FVG","data-state":item.half?"MITAD":item.touched?"TOCADO":"NUEVO"}));
+      }else if(item.kind==="BOS"||item.kind==="CHoCH"||item.kind==="LIQUIDEZ"){
         const y=screenY(item.level);
         if(y===null||y<0||y>bottom)continue;
         lines.push(add("line",{x1,x2,y1:y,y2:y,stroke:ink[item.kind],"stroke-width":2,
-          "stroke-dasharray":item.segment||item.kind==="CHoCH"?"5 3":"none","data-tool":item.kind}));
+          "stroke-dasharray":item.segment||item.kind!=="BOS"?"5 3":"none","data-tool":item.kind}));
         if(item.segment){
           const edge=prices.priceToCoordinate(item.close);
           if(item.originVisible&&start>=0&&start<=right)

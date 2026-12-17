@@ -1,0 +1,33 @@
+# Plan de ejecución: replay de la memoria del mercado ICT 4.0
+
+Objetivo: reconstruir qué sabía el sistema en cada cierre, qué objetos y expectativas seguían abiertos y por qué cambió la lectura. Alcance técnico: D1/H4/H1/M15, laboratorio aislado, sin órdenes, sin credenciales ni histórico de bróker subido a Sites.
+
+## Contrato de historia
+
+Cada evento conserva instrumento, marco, identidad, origen, primer cierre observable, ID del objeto padre cuando existe y apertura de la vela fuente. El manifiesto conserva revisión, hashes de las cuatro series y hash de los eventos en orden. Toda hora se etiqueta como reloj del bróker; no se reconstruye UTC histórico por suposición. El ID está versionado por proveedor, símbolo, marco, tipo y origen, sin depender del ordinal de visualización. Aun con ID estable, no se presume que dos cuentas o proveedores sean la misma serie.
+
+SQLite almacena eventos anexables durante la construcción y bloquea altas, ediciones y bajas por las rutas normales una vez sellado. Los puntos de restauración están separados, con su propio hash. En cierres simultáneos se aplica D1 → H4 → H1 → M15, sin consumir cierres superiores que aún no estaban disponibles. El navegador recibe ventanas locales; nunca calcula las señales. [Event Sourcing de Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) y la [documentación de TradingView sobre repintado](https://www.tradingview.com/pine-script-docs/concepts/repainting/) se usaron como referencias, no como dependencias.
+
+La estructura observada se deriva de la variante D. El impulso es una descripción separada: media de hasta tres cambios porcentuales entre cierres consecutivos; no es un filtro de entrada ni se calcula atravesando huecos. Los FVG mantienen identidad en toque, mitad, llenado e invalidación; las zonas siguen en la bitácora aunque ya no estén activas. OB reutiliza en laboratorio la regla ICT2 de vela previa opuesta con cuerpo ≥60% y cierre fuera del extremo en la siguiente vela. Liquidez usa el último swing confirmado por lado (BSL/SSL), separa mecha con retorno de nivel tomado y clasifica saltos como no verificados. FVG y OB activos son POI del mismo objeto, no copias. El escenario BOS→FVG→retorno→resolución conserva su zona original una vez vinculada y el contexto superior conocido al nacer. No se declara una expectativa autónoma de entrada.
+
+## Matriz de las 13 fases
+
+| Fase | Estado de este alcance | Evidencia / siguiente criterio |
+| --- | --- | --- |
+| 1. Auditar anteriores | Verificado para las piezas usadas | ICT2: objeto causal, OB y liquidez. ICT3: cortes y recibos. SMC-SYSTEMS: un consumidor de la secuencia, sin duplicar motor ni reintroducir M5/M1. |
+| 2. Certificar OHLC | Parcial | Tres capturas selladas ForexClub, hashes y velas cerradas. Los huecos y la hora histórica del bróker no están certificados como calendario oficial. |
+| 3. Geometría | Implementada en laboratorio | Punto para extremo; línea BOS/CHoCH/BSL/SSL; rectángulo FVG/OB. Misma escala de precios que la vela. |
+| 4. Reglas | Implementadas en laboratorio | Reutiliza D y el verificador de secuencias; OB/BSL/SSL son reglas explícitas bajo observación, no aprobadas para estrategia. |
+| 5. Registro | Implementado | Eventos sellados, hash de orden, identidad y procedencia. |
+| 6. Memoria | Implementada | Estado individual por símbolo y marco, zonas activas separadas de historia permanente, instantáneas para restauración. |
+| 7. Replay multitemporal | Implementado en ventanas | Reloj M15 y cuatro vistas cerradas al mismo corte; no simula velas superiores abiertas. El almacén conserva el histórico completo. |
+| 8. Expectativas | Parcial | BOS, zona causal, retest, confirmación, invalidez y hueco, y contexto superior fijado al nacer. No se afirma todavía que un escenario H4 pueda dirigir todas las decisiones M15. |
+| 9. Visualizador | Implementado en laboratorio | Pestaña Memoria, cuatro marcos, historia de cierre, objetos y Play/Pausa con 1×/2×/4×. |
+| 10. Certificar replay | Parcial | Comprobaciones de causalidad, identidad y restauración en la cohorte del piloto. Queda la certificación integral de huecos, ventanas nuevas y revisión independiente. |
+| 11. Laboratorio de estrategias | Parcial | Infraestructura y trazas comparables. Las reglas operativas de entrada, salida y costos aún no están aprobadas para este motor. |
+| 12. Certificar backtests | No certificado | No se declara P/L ni ventaja sin reglas congeladas, costos verificables y una muestra posterior no usada para diseñar. |
+| 13. Fábrica de bots | Fuera de operación | Se conserva la fábrica existente y su versionador; no se activa ningún bot con una tesis sin validar ni se conectan órdenes. |
+
+## Cómo abrirlo
+
+`construir_memoria.py <velas.json> --desde 2025-06-05 --ventana 320` construye y verifica. Selecciona el `*-estacion.json` de `Backtesting/Local/Memoria` en la pestaña **Memoria**. Para otra ventana, usa `--almacen-existente <archivo.sqlite3>` con la misma captura y otra fecha. Los archivos de velas, la base y las estaciones se quedan en Eva.

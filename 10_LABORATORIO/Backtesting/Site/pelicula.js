@@ -2,15 +2,16 @@
   "use strict";
   const el=id=>document.getElementById(id);
   function tab(name){
-    for(const mode of ["film","data"]){
+    for(const mode of ["film","data","memory"]){
       el("panel-"+mode).hidden=mode!==name;
       el("tab-"+mode).setAttribute("aria-selected",String(mode===name));
     }
-    if(name==="data")stop();
+    if(name!=="film")stop();
     else if(prices)requestAnimationFrame(drawZones);
   }
   el("tab-film").addEventListener("click",()=>tab("film"));
   el("tab-data").addEventListener("click",()=>tab("data"));
+  el("tab-memory").addEventListener("click",()=>tab("memory"));
   const L=window.LightweightCharts;
   if(!L||!window.ICTGeometry){el("film-state").textContent="No se pudo cargar el visor de TradingView.";return;}
   const FRAMES={D1:86400,H4:14400,H1:3600,M15:900};
