@@ -8,7 +8,8 @@ from flujo_forexclub import persist, verify_rendered
 from forexclub_lectura import clock_offset, snapshot
 from contrato_velas import FRAMES, validate
 from lectura_fvg import analyze, fvg_events
-from grafica_local import graph
+from grafica_local import graph, graph_bos
+from ver_bos import render
 
 
 NOW = 1797523380
@@ -110,6 +111,30 @@ class ForexClubPipeline(unittest.TestCase):
         self.assertEqual(set(verify_rendered(c,html,h)),set(FRAMES))
         with self.assertRaisesRegex(ValueError, "realmente dibujadas"):
             verify_rendered(c,html.replace("data-ohlc=\"[","data-ohlc=\"[99,",1),h)
+
+    def test_bos_chart_no_cross_is_not_a_setup(self):
+        captured = snapshot(count=8, demo=example(), clock=lambda: NOW)
+        html, hashes = graph_bos(captured)
+        self.assertEqual(verify_rendered(captured, html, hashes), {f: 8 for f in FRAMES})
+        self.assertEqual(html.count("Sin BOS:"), 4)
+        self.assertNotIn("data-bos-break=", html)
+        self.assertIn("No es un precio en vivo.", html)
+
+    def test_bos_report_is_offline_deterministic_and_keeps_fvg(self):
+        captured = snapshot(count=8, demo=example(), clock=lambda: NOW)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt, _ = persist(captured, root)
+            source = root / "03_DATOS_MERCADO/Snapshots/Local" / captured["capture_id"] / "velas.json"
+            fvg = root / receipt["outputs"]["chart"]["path"]
+            original = fvg.read_bytes()
+            result = render(source, root=root)
+            self.assertEqual(render(source, root=root), result)
+            self.assertEqual(result["row_sha256"], captured["row_sha256"])
+            self.assertEqual(fvg.read_bytes(), original)
+            self.assertNotIn("data-bos", original.decode("utf-8"))
+            self.assertTrue((root / result["artifact"]).is_file())
+            self.assertFalse(result["entry_authorized"])
 
     def test_fvg_is_prefix_causal_and_not_a_weekend_gap(self):
         c = snapshot(count=4,demo=example(),clock=lambda: NOW)
