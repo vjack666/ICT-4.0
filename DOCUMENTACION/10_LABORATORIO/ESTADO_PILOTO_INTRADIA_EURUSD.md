@@ -21,3 +21,28 @@ Los recibos privados están bajo `10_LABORATORIO/Backtesting/Local/Piloto_EURUSD
 ### Fuente que falta para desbloquear el tramo real
 
 La [API de ticks de MetaQuotes](https://www.mql5.com/en/docs/python_metatrader5/mt5copyticksrange_py) documenta datos bid/ask y su convención de UTC, pero no acredita cómo se sellaron las etiquetas históricas de esta captura ni su cobertura. [El horario de sesiones de MetaQuotes](https://www.mql5.com/en/docs/marketinformation/symbolinfosessiontrade) está indexado por día de la semana, no por fecha histórica. Y la [guía general de Libertex](https://cs.libertex.org/en/articles/17172653-what-is-a-swap-and-how-is-it-charged) sobre el reloj de MT5 no identifica cada tramo de este servidor demo. El siguiente insumo es un recibo fechado del mismo servidor que permita comparar un tramo ya inspeccionado a ambos lados de un cambio de hora, junto con una serie bid/ask y su tarifa acreditada. No se reemplaza por la regla genérica.
+
+## Cadena de laboratorio: entregas por estación
+
+Cada estación entrega un resultado comprobable y una huella SHA-256 que se enlaza al siguiente paso. Esta línea de trabajo es **offline**; no es un despliegue de producción.
+
+1. **Referencia:** reabre únicamente la captura EUR/USD previamente inspeccionada y compara la huella del replay sellado. Entrega un registro conciliado de casos y de las zonas originales con su toque H1.
+2. **Recepción de datos:** conserva la hora original de cada candidato; exige los documentos del servidor sobre UTC y calendario, cotizaciones bid/ask ordenadas con cobertura y la comisión de ida y vuelta. Si solo llega una parte, se puede revisar sin desbloquear el conjunto. Un documento de otra cuenta, un archivo cambiado o un intervalo distinto se rechazan.
+3. **Simulación:** el carril sintético puede avanzar sin abrir fechas reales. Entrega un registro de candidatos, intentos elegidos y resultados; no sustituye precios ni decide rentabilidad.
+4. **Congelado:** espera a la aceptación de las dos entregas anteriores. No hay firma ni selección retrospectiva del período.
+5. **Muestra inédita:** espera la receta congelada y la disponibilidad del bloque completo. No se abren resultados parciales.
+6. **Decisión:** espera un recibo completo y reproducible de la muestra inédita. No confunde un resultado técnico con una autorización para operar.
+
+### Ejecutar o revisar el último recibo
+
+Activa para la consola el `PYTHONPATH` de dependencias aisladas descrito en [referencias](PILOTO_INTRADIA_REFERENCIAS.md) y ejecuta desde la raíz:
+
+```powershell
+python -B 10_LABORATORIO/Experimentos/Intradia/cadena_piloto.py "10_LABORATORIO/Backtesting/Local/Memoria/EURUSD-d445bf975bbf.sqlite3"
+```
+
+El resultado completo está en `10_LABORATORIO/Backtesting/Local/Piloto_EURUSD/Cadena/`. `ULTIMO.json` apunta al recibo de la última corrida completa. El recibo no contiene operaciones reales.
+
+Cuando lleguen documentos legítimos, guardar el dossier y sus adjuntos solo en la carpeta local ignorada `10_LABORATORIO/Backtesting/Local/Piloto_EURUSD/Recepcion/`. Usar `--dossier` con un JSON de esquema `ict4.piloto.recepcion/1`: intervalo original `begin_broker_epoch` y `end_broker_epoch`, y lista `receipts`. Cada entrada contiene `kind` (`CLOCK`, `SESSION_CALENDAR`, `BID_ASK` o `ROUND_TRIP_FEE`), identidad exacta del proveedor/servidor/cuenta demo/símbolo/captura (`provider`, `server`, `account_mode`, `symbol`, `capture_id`), intervalo que cubre, `file` relativo, `sha256` y `origin` fechado identificable. No se registran números de cuenta. La revisión automatizada de archivos nunca certifica la semántica de un documento ni concede permiso de simulación histórica.
+
+La comisión anunciada para otra plataforma o cuenta no es evidencia. El artículo del [soporte de Forex Club](https://help.fxclub.org/en/articles/11070368-how-is-commission-charged-in-metatrader) remite a la especificación y describe el registro al cierre; no se duplica sin conciliación. Tampoco se usa `TimeGMT` del [probador de MetaTrader](https://www.mql5.com/en/docs/dateandtime/timegmt) como prueba independiente del reloj.
