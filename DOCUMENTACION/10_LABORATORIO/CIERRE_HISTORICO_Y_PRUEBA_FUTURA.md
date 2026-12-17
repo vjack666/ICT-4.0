@@ -15,3 +15,5 @@ De las 1948 fronteras, 1926 coinciden exactamente en los tres pares (no son 1926
 ## Herramientas
 
 `certificar_memoria.py <tres velas.json> --congelar` guarda el inventario por tramo (IDs y hashes reproducibles) y el protocolo futuro. `releer_huecos_cortos.py <tramos...json>` consulta solo los saltos M15 no comunes, comprueba ambos extremos y guarda cualquier evento de recuperación aparte sin tocar la captura original. `certificar_memoria.py <velas futuras.json> --almacen <base nueva.sqlite3> --evaluar <congelado...json>` verifica receta, hashes, continuidad del tramo base, no mezclas de cuenta y que la vela de inicio sea posterior al preregistro. La guarda conservadora de +3 h evita convertir etiquetas del bróker en UTC histórico por suposición; se requiere la comparación exacta del mismo origen.
+
+Sello de preregistro local: congelado-observacion-7ac6d3907b5c.json. Primera comprobación de datos futuros: 7 de enero de 2027 a las 10:05 Ecuador, una sola vez. No modifica el calendario operativo ni el archivo de velas.
