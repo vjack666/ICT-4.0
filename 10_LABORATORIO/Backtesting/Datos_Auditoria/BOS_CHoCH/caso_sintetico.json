@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "open_broker_epoch": 0,
+      "closed_by_broker_epoch": 900,
+      "close": 10
+    },
+    {
+      "open_broker_epoch": 900,
+      "closed_by_broker_epoch": 1800,
+      "close": 10
+    },
+    {
+      "open_broker_epoch": 1800,
+      "closed_by_broker_epoch": 2700,
+      "close": 10
+    },
+    {
+      "open_broker_epoch": 2700,
+      "closed_by_broker_epoch": 3600,
+      "close": 10
+    },
+    {
+      "open_broker_epoch": 3600,
+      "closed_by_broker_epoch": 4500,
+      "close": 13
+    },
+    {
+      "open_broker_epoch": 4500,
+      "closed_by_broker_epoch": 5400,
+      "close": 11
+    },
+    {
+      "open_broker_epoch": 5400,
+      "closed_by_broker_epoch": 6300,
+      "close": 7
+    },
+    {
+      "open_broker_epoch": 6300,
+      "closed_by_broker_epoch": 7200,
+      "close": 9
+    },
+    {
+      "open_broker_epoch": 7200,
+      "closed_by_broker_epoch": 8100,
+      "close": 5
+    }
+  ],
+  "pivots": [
+    {
+      "direction": "UP",
+      "level": 11,
+      "pivot_open_broker_epoch": 0,
+      "confirmed_closed_by_broker_epoch": 900
+    },
+    {
+      "direction": "DOWN",
+      "level": 6,
+      "pivot_open_broker_epoch": 900,
+      "confirmed_closed_by_broker_epoch": 1800
+    },
+    {
+      "direction": "UP",
+      "level": 12,
+      "pivot_open_broker_epoch": 1800,
+      "confirmed_closed_by_broker_epoch": 2700
+    },
+    {
+      "direction": "DOWN",
+      "level": 8,
+      "pivot_open_broker_epoch": 2700,
+      "confirmed_closed_by_broker_epoch": 3600
+    },
+    {
+      "direction": "DOWN",
+      "level": 6,
+      "pivot_open_broker_epoch": 5400,
+      "confirmed_closed_by_broker_epoch": 6300
+    },
+    {
+      "direction": "UP",
+      "level": 10,
+      "pivot_open_broker_epoch": 6300,
+      "confirmed_closed_by_broker_epoch": 7200
+    }
+  ],
+  "expected": [
+    [
+      4500,
+      "BOS",
+      "CONTINUACION"
+    ],
+    [
+      6300,
+      "CHoCH",
+      "AVISO_GIRO"
+    ],
+    [
+      8100,
+      "BOS",
+      "CONFIRMA_GIRO"
+    ]
+  ],
+  "origin": "SYNTHETIC_NOT_MARKET"
+}

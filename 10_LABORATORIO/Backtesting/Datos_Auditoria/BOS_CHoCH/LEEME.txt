@@ -1,0 +1,11 @@
+# ICT 4.0: auditoria BOS y CHoCH
+
+Revision local exacta: 1ba69ba0f2d603d096c55195c744c8762336a118.
+Modo: OBSERVE_ONLY_NO_ORDER. No hay entradas autorizadas.
+
+- DEMO_NUEVA: 800 velas cerradas, EUR/USD y GBP/USD, cuatro marcos. Se verificaron los hashes de velas, analisis y HTML; se cotejaron las velas, las marcas visibles y la referencia CHoCH.
+- HISTORICO_GUARDADO: 296.040 velas en tres pares, cuatro marcos. Se compararon los eventos completos del motor con la regla del laboratorio. No implica certificacion del calendario ni paridad grafica de todas esas velas. USD/JPY no estaba visible en la demo y no se uso un sustituto.
+- El CSV de eventos contiene la secuencia real de BOS y CHoCH con el indice ordinal de la vela dentro de su muestra, sin precios ni timestamps por evento. Permite comprobar recuentos y comparar frecuencias o tiempos en velas.
+- Los hashes de filas permiten comparar con los originales en el equipo autorizado. No permiten reconstruir las velas. Este paquete permite revisar cifras y reproducir la clasificacion con datos de ejemplo, no volver a ejecutar una auditoria independiente de las series brutas ni medir rentabilidad.
+- Para comprobar el paquete, descomprime y ejecuta: python verificar.py.
+- El caso sintetico no son precios del mercado. No se incluyen velas originales, cuenta, servidor, rutas privadas, graficas de precios ni credenciales.
