@@ -9,6 +9,8 @@ import auditar as audit_mod
 import construir_memoria as memory
 import reproducir as replay
 import visor as viewer
+import replay as deterministic
+from visor_determinista import report as deterministic_report
 from expectativas import MODE, digest
 from contrato_velas import PROVIDER, SERVER, FRAMES, canonical, same_rows, seal
 
@@ -72,9 +74,9 @@ def provision_demo():
     source=(store/"Insumos").resolve()
     if not source.is_relative_to(store):
         raise ValueError("Demo capture folder escaped.")
-    for module in (memory,replay,audit_mod,viewer):
+    for module in (memory,replay,audit_mod,viewer,deterministic):
         module.LOCAL=store
-    for module in (replay,audit_mod,viewer):
+    for module in (replay,audit_mod,viewer,deterministic):
         module.SOURCE=source
     return store,source
 
@@ -95,15 +97,18 @@ def demo(symbol, *, checks, browser=None):
     dest.mkdir(exist_ok=True)
     path=dest/f"{symbol}-{report['replay_sha256'][:12]}-informe-sintetico.json"
     replay.private_immutable(path,canonical(report)+bytes([10]))
-    h=viewer.document(path)
+    visual_report, cursor=deterministic_report(dbpath)
+    h=viewer.document(visual_report)
     if browser is not None:
         from probar_visor import check
-        check(path,browser)
+        check(visual_report,browser)
     audit=audit_mod.audit(dbpath, synthetic=True) if checks else None
     return {"dataset":DATASET,"symbol":symbol,"closed_m15":report["ticks"]["m15"],"outcomes":report["summary"],
             "changes":len(changes),"row_sha256":c["row_sha256"],"replay_sha256":report["replay_sha256"],
             "state_sha256":report["state_sha256"],"report":str(path.relative_to(replay.ROOT)),
-            "viewer":str(h.relative_to(replay.ROOT)),"technical_audit":audit}
+            "viewer":str(h.relative_to(replay.ROOT)),"technical_audit":audit,
+            "deterministic_viewer":{"state_sha256":cursor["state_sha256"],
+                                    "outcomes":cursor["summary"],"closed_m15":cursor["closed_m15"]}}
 
 
 def main():
