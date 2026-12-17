@@ -24,3 +24,9 @@ mensaje_ict4 recibe tarea, origen, destino y texto. Cada tarea tiene un ID únic
 2. Con el cliente activo registra el MCP privado en ChatGPT y asígnalo únicamente a estos cinco puestos. Verifica en cada puesto el SHA de contrato y una vela de prueba. No des por probada la conexión por tener el canal API habilitado.
 3. Prueba una tarea de lectura por especialista, revisa cada respuesta en el buzón CEO y contrasta su evidencia con la fuente. El buzón no despierta agentes. Para disparos automáticos hace falta habilitar tokens de agentes en Business e implementar el despachador autenticado. No se deben confundir solicitudes aceptadas con ejecuciones terminadas.
 4. Ejecuta .\.venv\Scripts\python.exe -m unittest test_demo test_puente para pruebas aisladas y .\.venv\Scripts\python.exe test_puente.py para verificación local con datos reales de la demo. Ninguna prueba envía órdenes.
+
+## Consumo y disponibilidad
+
+Los cinco puestos usan GPT-5.6-Luna y esfuerzo Bajo. El CEO asigna solo las revisiones necesarias. Las respuestas habituales se limitan a tres líneas y mantienen evidencia y bloqueos. No se programan consultas repetitivas. El buzón no inicia modelos.
+
+Comprueba fuente en gitlab_ict4. Si GitLab no responde se identifica la última lectura local por SHA. No acredita vigencia ni éxito del respaldo. En ese caso verifica el SHA mediante el conector GitLab antes de aceptar cambios. No tomes decisiones operativas con información desactualizada.

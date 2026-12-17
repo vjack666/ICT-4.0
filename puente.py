@@ -37,11 +37,16 @@ def gitlab_ict4(documento: Literal["mandato", "contrato", "proyecto", "protocolo
             raise RuntimeError("GitLab no disponible o documento ausente")
         return result.stdout.decode("utf8").strip()
 
-    git("fetch", "--no-tags", "--no-write-fetch-head",
-        "https://gitlab.com/ict-group9343751/ICT-project.git",
-        "refs/heads/main:refs/ict4/lectura")
-    sha = git("rev-parse", "refs/ict4/lectura")
-    return {"commit": sha, "archivo": files[documento],
+    try:
+        git("fetch", "--no-tags", "--no-write-fetch-head",
+            "https://gitlab.com/ict-group9343751/ICT-project.git",
+            "refs/heads/main:refs/ict4/lectura")
+        sha = git("rev-parse", "refs/ict4/lectura")
+        fuente = "GitLab main"
+    except (RuntimeError, subprocess.TimeoutExpired):
+        sha = git("rev-parse", "refs/ict4/lectura")
+        fuente = "Copia local de la última lectura. GitLab no disponible. Vigencia sin confirmar."
+    return {"commit": sha, "archivo": files[documento], "fuente": fuente,
             "texto": git("show", sha + ":" + files[documento])[:16000]}
 
 
