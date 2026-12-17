@@ -171,6 +171,8 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 ## 15 MANTENIMIENTO
 
+- [Plan y traspaso de trabajo de las IA](15_MANTENIMIENTO/PLAN_Y_TRASPASO_IA.md)
+
 - [Contrato del Versionador](15_MANTENIMIENTO/Actualizaciones/CONTRATO_VERSIONADOR.md)
 - [Cambios](15_MANTENIMIENTO/CHANGELOG.md)
 - [MANTENIMIENTO](15_MANTENIMIENTO/README.md)
