@@ -14,7 +14,7 @@ from flujo_forexclub import graph, verify_rendered, write_once
 from grafica_local import graph_bos
 from contrato_velas import FRAMES, canonical, validate
 from lectura_fvg import analyze, fvg_events
-from bos_observacion import structure_with_choch
+from estructura_activa import PROFILE, active_frame, analyze_structure
 from progreso_local import Progress
 
 
@@ -26,7 +26,7 @@ def audit(capture, root, progress=None):
         if progress:
             progress.mark("verificando",symbol=capture["symbol"],frame=frame,done=index,candles=len(rows))
         def events(part):
-            structure = structure_with_choch(part, seconds)
+            structure = active_frame(part, seconds)
             return {
                 "FVG": (fvg_events(part, seconds), "confirmed_closed_by_broker_epoch"),
                 "BOS": ([e for e in structure["breaks"] if e["kind"] == "BOS_OBSERVED"], "break_closed_by_broker_epoch"),
@@ -53,12 +53,13 @@ def audit(capture, root, progress=None):
         }
     if sum(x["candles"] for x in summary.values())<=400:
         reading = analyze(capture)
+        reading["structure"] = analyze_structure(capture, root)
         for html, hashes in (graph(capture, reading, root), graph_bos(capture, root)):
-            counts = verify_rendered(capture, html, hashes)
+            counts = verify_rendered(capture, html, hashes, reading["structure"])
             if counts != {f: summary[f]["candles"] for f in FRAMES}:
                 raise ValueError("El visor no coincide con el histórico sellado.")
     return {"scope": "HISTORICAL_REPLAY_NOT_PROFITABILITY", "capture_id": capture["capture_id"],
-            "symbol": capture["symbol"], "row_sha256": capture["row_sha256"], "frames": summary,
+            "symbol": capture["symbol"], "structure_profile": PROFILE, "row_sha256": capture["row_sha256"], "frames": summary,
             "entry_authorized": False, "certification_credit": False,
             "history_limits": capture.get("history_limits"),
             "full_chart_tested": sum(x["candles"] for x in summary.values())<=400}
