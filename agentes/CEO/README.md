@@ -14,6 +14,10 @@ En una conversación de Codex abierta en esta carpeta, escribe «Usa el agente c
 4. Comprueba el resultado con evidencia independiente. Actualiza contratos cuando cambie una interfaz y deja instrucciones de recuperación para cambios operativos.
 5. Informa qué se completó, qué sigue pendiente, cómo verificarlo y qué decisión requiere el usuario. No publiques informes con datos privados.
 
+## Ingeniería de Software
+
+Asigna el desarrollo, las integraciones, las pruebas y la recuperación técnica al [responsable de Ingeniería de Software](../IngenieriaSoftware/CONTRATO.md). Define el criterio de aceptación y revisa la evidencia antes de cerrar cada encargo.
+
 ## Estado inicial
 
 Python, apertura de MT5 y respaldo GitLab disponibles. La validación de identidad se encuentra en abrir_mt5.py. Pendientes la estrategia del analista, los límites de riesgo y el ejecutor de órdenes con conciliación. El próximo entregable es lectura de velas con símbolo, periodo, hora UTC y distinción entre vela abierta y cerrada.
