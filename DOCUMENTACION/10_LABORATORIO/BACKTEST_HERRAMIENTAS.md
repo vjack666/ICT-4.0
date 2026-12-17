@@ -61,3 +61,7 @@ La [gramática de zonas y líneas](../04_MOTOR_TECNICO/CONTRATO_VISUAL_GRAFICOS.
 La [prueba A/B/C](COMPARACION_ESTRUCTURA_POR_SECCIONES.md) usa la cohorte acordada de tres años: calibración en los dos primeros y evaluación en el último. Esta cohorte reemplaza la búsqueda abierta del máximo de MT5 para la primera fase. El máximo absoluto del proveedor no quedó certificado y no es requisito de la corrida.
 
 En **Película**, carga el JSON comparativo desde la carpeta local `Backtesting/Local/Peliculas/Comparaciones`. **Mismo momento** conserva el corte M15 al cambiar de marco; **Ejemplo propio del marco** enseña una ruptura histórica de esa temporalidad si existe.
+
+### Recorrer los tres años en la gráfica
+
+Genera un `*-historico.json` por par con `exportar_pelicula.py <velas.json> --historial-completo`. Guarda las cuatro series de la captura larga y sus eventos del motor A, incluidos los hashes. El Site lo abre en **Cargar película local** sin subirlo. El control **Ir a fecha** y la barra recorren el historial completo; el gráfico dibuja por ventanas para no saturar el navegador. Si no hay vela en la fecha escogida, salta a la primera posterior disponible en ese marco. No se rellenan huecos. La película A/B/C sigue siendo una comparación de escenas, no el archivo de tres años.

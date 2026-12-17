@@ -42,12 +42,17 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <span><strong id="film-choch">CHoCH</strong><small id="film-choch-status">Aún no confirmado en este corte</small></span>
 </div>
 <div class="movie-wrap"><div class="movie-chart" id="film-chart" aria-label="Gráfico de velas de TradingView"></div></div>
+<div id="film-history" class="movie-tools" hidden>
+<label>Fecha del bróker<input id="film-date" type="date"></label>
+<button id="film-date-go" type="button">Ir a fecha</button>
+<p id="film-history-range" class="small"></p>
+</div>
 <label class="movie-control">Posición en la película<input id="film-scrub" type="range" min="0" max="0" value="0"></label>
 <strong id="film-tick"></strong><p id="film-events"></p><p id="film-context" class="small" hidden></p><p id="film-anchor" class="small" hidden></p>
 <p class="movie-keys"><b>FVG · rectángulo</b><b>BOS · línea continua</b><b>CHoCH · línea punteada</b></p>
 <p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH conservan la última referencia de cada tipo hasta que haya otra. Los niveles se mantienen en las tarjetas cuando quedan fuera de la escala. Pulsa «Ajustar escala a los niveles» para verlos en la gráfica. No son órdenes.</p>
 <label for="film-file"><strong>Cargar película local</strong></label><input id="film-file" type="file" accept=".json,application/json">
-<p id="film-file-status" class="small" role="status">Escena sintética. Para el comparativo de los tres pares, abre el archivo estructura-…-pelicula.json en Backtesting/Local/Peliculas/Comparaciones. No se sube.</p>
+<p id="film-file-status" class="small" role="status">Escena sintética. Para recorrer tres años, abre un archivo …-historico.json en Backtesting/Local/Peliculas (uno por par). La comparación A/B/C es un archivo distinto, en Comparaciones. No se sube.</p>
 <button type="button" id="film-demo">Volver al ejemplo</button>
 <p class="small"><a class="muted-link" href="https://www.tradingview.com/">TradingView</a> · <a class="muted-link" href="assets/NOTICE">Atribución</a></p>
 </div></section>

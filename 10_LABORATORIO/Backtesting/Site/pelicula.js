@@ -60,7 +60,7 @@
     if(!series||el("panel-film").hidden)return;
     const to=series.bars[position].time;
     window.ICTGeometry.draw(overlay,chart,prices,activeZones.concat(levels).map(item=>({
-      ...item,from:series.bars[item.at].time,to,replayReference:item.kind!=="FVG",
+      ...item,from:series.bars[Math.max(floor,item.at)].time,to,replayReference:item.kind!=="FVG",
     })));
     showLevels();
   }
@@ -74,15 +74,20 @@
     const invalid=seen.filter(e=>e.kind==="FVG"&&e.until===position);
     const events=seen.filter(e=>e.at===position);
     levels=kinds.map(kind=>seen.filter(e=>e.kind===kind).at(-1)).filter(Boolean);
-    prices.setData(series.bars.slice(0,position+1));
+    floor=movie.history==="FULL"?Math.max(0,position-649):0;
+    prices.setData(series.bars.slice(floor,position+1));
     showLevels();
     el("film-prev-break").disabled=!nextBreak(true);
     el("film-next-break").disabled=!nextBreak(false);
     el("film-fit-levels").disabled=!levels.length;
-    chart.timeScale().setVisibleLogicalRange({from:Math.max(floor-3,position-75),to:Math.max(15,position+4)});
+    chart.timeScale().setVisibleLogicalRange({from:Math.max(-3,position-floor-75),to:Math.max(15,position-floor+4)});
     requestAnimationFrame(drawZones);
     el("film-scrub").value=position;
     el("film-tick").textContent="Vela "+(position+1)+" de "+series.bars.length+" · "+marketTime(series.bars[position].time);
+    if(movie.history==="FULL"){
+      const frame=el("film-frame").value;
+      el("film-tick").textContent="Vela "+(position+1).toLocaleString("es-EC")+" de "+series.bars.length.toLocaleString("es-EC")+" · Cierra "+marketTime(series.bars[position].time+FRAMES[frame])+" (hora del bróker)";
+    }
     if(comparison){
       const method=el("film-method").value;
       const context=series.variants[method].context;
@@ -116,6 +121,14 @@
     const view=movie.frames[el("film-frame").value];
     series=comparison?{...view,events:view.variants[el("film-method").value].events}:view;
     el("film-scrub").max=series.bars.length-1;
+    const full=movie.history==="FULL";
+    el("film-history").hidden=!full;
+    if(full){
+      const start=marketTime(series.bars[0].time).slice(0,10);
+      const end=marketTime(series.bars.at(-1).time).slice(0,10);
+      el("film-date").min=start;el("film-date").max=end;el("film-date").value=start;
+      el("film-history-range").textContent=start+" a "+end+" · "+series.bars.length.toLocaleString("es-EC")+" velas guardadas · Motor actual (A)";
+    }
     prices.applyOptions({priceFormat:{type:"price",precision:movie.symbol.endsWith("JPY")?3:5,
       minMove:movie.symbol.endsWith("JPY")?.001:.00001}});
     draw();
@@ -126,8 +139,8 @@
   function load(packet){
     comparison=null;controls(false);movie=packet;
     el("film-frame").replaceChildren(...["D1","H4","H1","M15"].filter(f=>movie.frames[f]).map(f=>new Option(f,f)));
-    el("film-frame").value=movie.frames.M15?"M15":el("film-frame").options[0].value;
-    el("film-title").textContent=movie.source==="SYNTHETIC"?"Escena de prueba":"Película · "+movie.symbol;
+    el("film-frame").value=movie.history==="FULL"&&movie.frames.D1?"D1":movie.frames.M15?"M15":el("film-frame").options[0].value;
+    el("film-title").textContent=movie.source==="SYNTHETIC"?"Escena de prueba":(movie.history==="FULL"?"Histórico completo · ":"Película · ")+movie.symbol;
     setFrame();
   }
   function validComparison(p){
@@ -160,8 +173,9 @@
     if(p?.schema!=="ict4.movie/1"||!["SYNTHETIC","FOREXCLUB_DEMO_LOCAL"].includes(p.source)||
       typeof p.symbol!=="string"||!/^[A-Z]{4,6}$/.test(p.symbol))return false;
     const f=Object.entries(p.frames||{});
+    const limit=p.history==="FULL"&&p.source==="FOREXCLUB_DEMO_LOCAL"?120000:600;
     return f.length>0&&f.every(([name,data])=>["D1","H4","H1","M15"].includes(name)&&Array.isArray(data?.bars)&&
-      data.bars.length>=3&&data.bars.length<=600&&data.bars.every((b,i)=>Number.isSafeInteger(b?.time)&&
+      data.bars.length>=3&&data.bars.length<=limit&&data.bars.every((b,i)=>Number.isSafeInteger(b?.time)&&
       (!i||b.time>data.bars[i-1].time)&&[b.open,b.high,b.low,b.close].every(v=>Number.isFinite(v)&&v>0)&&
       b.low<=Math.min(b.open,b.close)&&b.high>=Math.max(b.open,b.close))&&Array.isArray(data.events)&&
       data.events.length<=data.bars.length*4&&data.events.every(e=>e&&Number.isInteger(e.at)&&e.at>=0&&e.at<data.bars.length&&
@@ -178,6 +192,15 @@
   el("film-fit-levels").addEventListener("click",()=>{
     stop();fitLevels=!fitLevels;el("film-fit-levels").setAttribute("aria-pressed",String(fitLevels));
     prices.applyOptions({autoscaleInfoProvider:autoscale});draw();
+  });
+  el("film-date-go").addEventListener("click",()=>{
+    if(movie.history!=="FULL")return;
+    const field=el("film-date");
+    if(!field.value||!field.checkValidity())return;
+    const time=Date.parse(field.value+"T00:00:00Z")/1000;
+    let lo=0,hi=series.bars.length;
+    while(lo<hi){const mid=(lo+hi)>>1;if(series.bars[mid].time<time)lo=mid+1;else hi=mid;}
+    stop();position=Math.min(lo,series.bars.length-1);draw();
   });
   el("film-frame").addEventListener("change",setFrame);
   el("film-pair").addEventListener("change",setFrame);
@@ -200,7 +223,7 @@
   el("film-file").addEventListener("change",async e=>{
     const file=e.currentTarget.files?.[0];if(!file)return;
     try{
-      if(file.size>4194304)throw new Error();
+      if(file.size>33554432)throw new Error();
       const parsed=JSON.parse(await file.text());
       if(validComparison(parsed))compare(parsed);
       else if(valid(parsed))load(parsed);

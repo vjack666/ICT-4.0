@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
+from heapq import heappush, heappop
 import json
 from pathlib import Path
 import sys
@@ -18,20 +19,44 @@ from bos_observacion import structure_with_choch
 from progreso_local import Progress
 
 
+def fvg_lifecycle(rows, seconds):
+    """First invalidating close in O((bars + zones) log zones), no price lookahead."""
+    by_open={r["open_broker_epoch"]:i for i,r in enumerate(rows)}
+    found=fvg_events(rows,seconds)
+    births={by_open[z["confirmed_bar_broker_epoch"]]:z for z in found}
+    up,down=[],[]
+    ends={}
+    for i,r in enumerate(rows):
+        close=r["close"]
+        while up and -up[0][0]>close:
+            ends[heappop(up)[1]]=i
+        while down and down[0][0]<close:
+            ends[heappop(down)[1]]=i
+        z=births.get(i)
+        if z:
+            if z["direction"]=="BULLISH":
+                heappush(up,(-z["low"],i))
+            else:
+                heappush(down,(z["high"],i))
+    return [(i,z,ends.get(i)) for i,z in births.items()]
+
+
 def visualize(rows, seconds, *, history=None):
     """Keep the motor's historical context, then project only the visible interval."""
     full=rows if history is None else history
     index={r["open_broker_epoch"]:i for i,r in enumerate(rows)}
     starts=rows[0]["open_broker_epoch"]
     events=[]
-    for zone in fvg_events(full,seconds):
+    candidates=(fvg_lifecycle(rows,seconds) if full is rows else
+                ((None,z,None) for z in fvg_events(full,seconds)))
+    for idx,zone,end in candidates:
         when=zone["confirmed_bar_broker_epoch"]
         if when not in index:
             continue  # This view only paints zones born in the selected excerpt.
         i=index[when]
         up=zone["direction"]=="BULLISH"
         events.append({"kind":"FVG","geometry":"RECTANGLE","dir":"UP" if up else "DOWN","at":i,
-                       "low":zone["low"],"high":zone["high"],"until":invalidation_index(rows,i,zone),
+                       "low":zone["low"],"high":zone["high"],"until":end if idx is not None else invalidation_index(rows,i,zone),
                        "known_closed_by_broker_epoch":rows[i]["closed_by_broker_epoch"]})
     reading=structure_with_choch(full,seconds)
     prior={}
@@ -74,13 +99,15 @@ def for_capture(capture, size, progress=None):
     validate(capture)
     frames={}
     for i,(frame,seconds) in enumerate(FRAMES.items()):
-        rows=capture["frames"][frame]["rows"][-size:]
+        full=capture["frames"][frame]["rows"]
+        rows=full if size is None else full[-size:]
         if progress:
             progress.mark("verificando",symbol=capture["symbol"],frame=frame,done=i,candles=len(rows))
-        frames[frame]=visualize(rows,seconds,history=capture["frames"][frame]["rows"])
+        frames[frame]=visualize(rows,seconds,history=full)
         frames[frame]["source_row_sha256"]=capture["row_sha256"][frame]
     return {"schema":"ict4.movie/1","source":"FOREXCLUB_DEMO_LOCAL",
-            "symbol":capture["symbol"],"capture_id":capture["capture_id"],"frames":frames}
+            "symbol":capture["symbol"],"capture_id":capture["capture_id"],"frames":frames,
+            **({"history":"FULL"} if size is None else {})}
 
 
 def main():
@@ -88,8 +115,9 @@ def main():
     p.add_argument("capture",type=Path,nargs="?")
     p.add_argument("--demo",action="store_true")
     p.add_argument("--velas",type=int,default=180)
+    p.add_argument("--historial-completo",action="store_true")
     ns=p.parse_args()
-    if ns.demo and ns.capture is None:
+    if ns.demo and ns.capture is None and not ns.historial_completo:
         print(canonical(demo()).decode("ascii"))
         return
     if ns.demo or ns.capture is None or not 10<=ns.velas<=600:
@@ -102,10 +130,10 @@ def main():
     if c["capture_id"]!=source.parent.name:
         p.error("Capture ID does not match folder.")
     progress=Progress(ROOT,canonical)
-    movie=for_capture(c,ns.velas,progress)
+    movie=for_capture(c,None if ns.historial_completo else ns.velas,progress)
     payload=canonical(movie)+b"\n"
     out=(ROOT/"10_LABORATORIO/Backtesting/Local/Peliculas"
-         / f'{c["symbol"]}-{sha256(payload).hexdigest()[:12]}-pelicula.json')
+         / f'{c["symbol"]}-{sha256(payload).hexdigest()[:12]}-{"historico" if ns.historial_completo else "pelicula"}.json')
     if not out.resolve().is_relative_to(ROOT):
         p.error("Output escaped the laboratory.")
     out.parent.mkdir(parents=True,exist_ok=True)

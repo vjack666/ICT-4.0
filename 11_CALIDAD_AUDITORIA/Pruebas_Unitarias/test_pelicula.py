@@ -38,3 +38,16 @@ class Pelicula(unittest.TestCase):
         self.assertEqual({e["kind"] for e in refs},{"BOS","CHoCH"})
         self.assertTrue(all(e["geometry"]=="LINE" and e["known_closed_by_broker_epoch"]<rows[20]["closed_by_broker_epoch"] for e in refs))
         self.assertEqual(clip["events"][2]["geometry"],"RECTANGLE")
+
+    def test_full_history_lifecycle_matches_existing_equality_and_invalidation(self):
+        from exportar_pelicula import fvg_lifecycle
+        from lectura_fvg import invalidation_index
+        f=demo()["frames"]["M15"]
+        rows=[dict(open_broker_epoch=b["time"],closed_by_broker_epoch=b["time"]+900,
+                   **{k:b[k] for k in ("open","high","low","close")}) for b in f["bars"]]
+        zones=fvg_lifecycle(rows,900)
+        self.assertTrue(zones)
+        self.assertEqual([(i,end) for i,z,end in zones],
+                         [(i,invalidation_index(rows,i,z)) for i,z,_ in zones])
+        for i,z,end in zones:
+            self.assertGreater(end if end is not None else len(rows),i)
