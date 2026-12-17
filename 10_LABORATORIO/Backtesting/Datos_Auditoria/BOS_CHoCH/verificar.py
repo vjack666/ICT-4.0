@@ -6,7 +6,7 @@ from regla_bos_choch import confirmed_structure
 root = Path(__file__).resolve().parent
 m = json.loads((root / "manifiesto.json").read_bytes())
 for name, digest in m["sha256"].items():
-    assert sha256((root / name).read_bytes()).hexdigest() == digest, name
+    assert sha256((root / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest, name
 with (root / m["csv"]).open(newline="", encoding="utf8") as f:
     records = list(csv.DictReader(f))
 assert len(records) == 20

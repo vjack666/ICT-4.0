@@ -4,11 +4,12 @@
   "profile": "ICT4_STRUCTURE_D_OBSERVE_V1",
   "csv": "ICT4_BOS_CHoCH_datos_auditoria.csv",
   "sha256": {
-    "ICT4_BOS_CHoCH_datos_auditoria.csv": "754a046580a13aba78a7e12956ba65de927d32feae533e1c6a3a32424762e97e",
-    "ICT4_BOS_CHoCH_eventos_sin_precios.csv": "24c7b9a8a46bac3d6ef13ada6ec07b93fe9ca62b858a8feecd55db9013479d0f",
+    "ICT4_BOS_CHoCH_datos_auditoria.csv": "d6807c5dcf53009132656b9b26f4081c639d5a721307909a83a6be2ba2946bfb",
+    "ICT4_BOS_CHoCH_eventos_sin_precios.csv": "3044a583861916a345461393a716ec88162f46194593f5b50e3181ceff02e8ac",
     "regla_bos_choch.py": "e16840725d0e81f852e7a71109fc89d01c1c17198ad0af44ad02bf760a72a94c",
     "caso_sintetico.json": "89b96d551a14ca5ab0980ea5e1254edafef68810f1a7c86237bf17929d9fa47d",
-    "verificar.py": "2c76f8bed0d798d1c4c34a0913344e841a7110fd23d09b235d3d238024c3fc3a",
+    "verificar.py": "4dfd473cc2cadcc91c281a467538a526ec54624628692224d80076a27bed6727",
     "LEEME.txt": "9f6effec01907b257ab8c24ef2fb143b7c0190ed3cd093d6a735a884c86d32a6"
-  }
+  },
+  "canonical_text": "UTF-8 LF (CRLF normalized for verification)"
 }
