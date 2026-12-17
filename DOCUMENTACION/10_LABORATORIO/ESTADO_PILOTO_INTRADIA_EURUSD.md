@@ -5,7 +5,7 @@ Inicio de laboratorio: 17 de diciembre de 2026. Fuente de alcance: [plan origina
 | Fase | Estado | Evidencia o siguiente acción |
 |---|---|---|
 | 0 · Referencia | **Verificada** | Clon limpio del commit público `720dc6e`: 89 pruebas y demostración EUR/USD reproducida. Corrida privada: 74.593 M15, 26 confirmados, 40 invalidados y 33 sin evidencia; mismo hash de estado, tres prefijos reconstruidos, reanudación y retroceso. Todo el histórico usado es de desarrollo, no una muestra nueva. |
-| 1 · Reloj y cobertura | **Parcial** | Reloj civil con DST y cuadrícula Londres–NY de 16/20 cierres probados. Las velas preservan las marcas originales del bróker. Hay 166 bordes M15 sin constancia de calendario del servidor; no se etiquetan como cierres de mercado o velas perdidas. Los diagnósticos de seis intervalos de EUR/USD (cuatro sin ticks y dos no disponibles) no acreditan una cinta de cotizaciones ejecutables. Falta constancia fechada de desfase, sesiones del servidor, serie bid/ask ordenada y comisión. |
+| 1 · Reloj y cobertura | **Parcial** | Reloj civil con DST y cuadrícula Londres–NY de 16/20 cierres probados. Las velas preservan las marcas originales del bróker. Hay 166 bordes M15 sin constancia de calendario del servidor; no se etiquetan como cierres de mercado o velas perdidas. El registro offline separa 160 bordes compartidos, cuatro sin ticks devueltos y dos con consulta no disponible. No son cierres acreditados. Hay cotizaciones verificadas para cinco ventanas de desarrollo y un supuesto de comisión de 7 USD; siguen faltando UTC histórico y calendario del servidor. |
 | 2 · Simulación | **Parcial, solo sintética** | Se validó un simulador puro con cotizaciones inventadas: un candidato por día, entrada posterior al BOS, lados bid/ask, stop, objetivo, cierre horario, costo explícito, ambigüedad y preservación del prefijo. Las tres casillas técnicas de simulación están marcadas para el carril sintético. Todavía no hay una simulación ejecutada con cotizaciones históricas. |
 | 3–5 · Congelado, muestra inédita y decisión | **No iniciadas** | No firmar una receta ni examinar resultados fuera de muestra antes de resolver los bloqueos. No se abrieron fechas nuevas. |
 
@@ -87,3 +87,18 @@ Los nueve recibos de captura del mismo servidor tienen dos cotizaciones frescas 
 La comparación admite 90 segundos alrededor del borde publicado para **corroboración**, no para certificar las velas. No hubo confirmación específica de calendario de la demo y no se cambió ningún sello. La comprobación independiente con [el archivo público de Dukascopy](https://www.dukascopy.com/api/data/get/historical-data-export) no devolvió datos utilizables (HTTP 429); no se mezclaron fuentes ni se rellenaron precios. Los recibos con bordes y equivalencias hipotéticas están bajo `Recepcion/Diagnosticos` en el laboratorio privado.
 
 **Dictamen:** mantener F1.01 y F1.03 abiertas. No usar el aviso general para certificar todo el histórico. Para un ensayo etiquetado como hipotético, el candidato del 9 de octubre cae dentro de la ventana de Nueva York tanto con UTC+2 como con UTC+3, pero su hora cambia en una hora. El del 13 de noviembre también cae dentro bajo ambas hipótesis; con UTC+2 su tramo no alcanza el cierre horario. No se estimó rendimiento ni se abrieron fechas inéditas.
+
+
+### Fase 1 · Registro reconciliado de cobertura (17 dic 2026)
+
+**F1.02 verificada; F1.01 y F1.03 abiertas (1/3).** Se ejecutó una conciliación offline del inventario sellado con las relecturas de velas y ticks ya documentadas. Las 166 discontinuidades M15 de EUR/USD tienen un registro individual:
+
+- **160** comparten borde con los otros dos símbolos. Coincidir no demuestra que el mercado estuviera cerrado.
+- **4** persistieron al releer las velas y la consulta de ticks no devolvió cotizaciones en el hueco. No se infiere la causa.
+- **2** persistieron al releer las velas, pero la consulta de ticks no estuvo disponible. Eso no equivale a confirmar que no hubo cotizaciones.
+
+El registro conserva las marcas del servidor y UTC nulo. No corrige ni rellena velas, no sanciona los casos independientes y no valida fechas nuevas. La [guía oficial del reloj de ForexClub](https://help.fxclub.org/en/articles/11069985-what-time-is-displayed-in-metatrader-terminals), consultada el 17 de diciembre, indica UTC+2/+3 para el reloj mostrado por defecto. El aviso de noviembre no identifica EUR/USD ni el servidor demo exacto. Ninguno acredita por sí solo cómo se registró cada tramo de esta captura. El horario semanal de MetaQuotes tampoco incluye las excepciones fechadas.
+
+**Qué falta para marcar las dos casillas:** un registro contemporáneo del mismo servidor que empareje sus marcas con UTC antes y después del cambio de hora, y evidencia fechada de sus sesiones y excepciones para distinguir cierre de ausencia de datos. Si llega para un tramo ya examinado, validar solo ese segmento y conservar el resto sin certificar. Si no aparece, la alternativa para un nuevo tramo es recoger el reloj y guardar la evidencia del horario aplicable cuando se captura, sin reclasificar el histórico anterior. No se contactó al bróker.
+
+Reproducir offline desde la raíz: `python -B 10_LABORATORIO/Experimentos/Intradia/registro_cobertura_fase1.py`. El registro determinista se genera en `Backtesting/Local/Piloto_EURUSD/Fase1/`. Las pruebas verifican que un recibo de otra cuenta, duplicado, incompleto o con nueva evidencia no se acepte silenciosamente. **124 pruebas pasaron.** Sin órdenes ni cambios en producción.
