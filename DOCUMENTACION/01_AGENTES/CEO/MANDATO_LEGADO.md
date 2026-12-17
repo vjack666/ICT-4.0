@@ -4,7 +4,7 @@ El usuario fija los objetivos y conserva la decisión sobre cuentas, capital, l�
 
 ## Cómo pedirle trabajo
 
-En una conversación de Codex abierta en esta carpeta, escribe «Usa el agente ceo para revisar el estado de ICT 4.0 y priorizar el siguiente entregable». La definición está en [ceo.toml](../../.codex/agents/ceo.toml).
+En una conversación de Codex abierta en esta carpeta, escribe «Usa el agente ceo para revisar el estado de ICT 4.0 y priorizar el siguiente entregable». La definición está en [ceo.toml](../../../.codex/agents/ceo.toml).
 
 ## Ciclo de trabajo
 

@@ -1,6 +1,6 @@
 # Calidad y auditoría
 
-Pruebas en [Pruebas_Unitarias](Pruebas_Unitarias/) y [Pruebas_Integracion](Pruebas_Integracion/). Ejecuta desde la raíz:
+Pruebas en [Pruebas_Unitarias](../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/) y [Pruebas_Integracion](../../11_CALIDAD_AUDITORIA/Pruebas_Integracion/). Ejecuta desde la raíz:
 
 ```powershell
 .\.venv\Scripts\python.exe -B .\11_CALIDAD_AUDITORIA\ejecutar_pruebas.py

@@ -25,11 +25,13 @@ lock = Lock()
 readonly = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 write = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
 Role = Literal["CEO", "Analista", "Riesgo", "Ejecucion", "Auditoria"]
-files = {"mandato": "01_AGENTES/CEO/MANDATO_LEGADO.md",
-         "contrato": "01_AGENTES/CEO/CONTRATOS_LEGADOS.md",
-         "proyecto": "README.md", "protocolo": "01_AGENTES/PROTOCOLO_LEGADO.md"}
-legacy_files = {"mandato": "agentes/CEO/README.md", "contrato": "agentes/CEO/CONTRATOS.md",
-                "proyecto": "README.md", "protocolo": "agentes/PROTOCOLO.md"}
+files = {"mandato": ("DOCUMENTACION/01_AGENTES/CEO/MANDATO_LEGADO.md",
+                     "01_AGENTES/CEO/MANDATO_LEGADO.md", "agentes/CEO/README.md"),
+         "contrato": ("DOCUMENTACION/01_AGENTES/CEO/CONTRATOS_LEGADOS.md",
+                      "01_AGENTES/CEO/CONTRATOS_LEGADOS.md", "agentes/CEO/CONTRATOS.md"),
+         "proyecto": ("DOCUMENTACION/00_DIRECCION/INTRODUCCION.md", "README.md"),
+         "protocolo": ("DOCUMENTACION/01_AGENTES/PROTOCOLO_LEGADO.md",
+                       "01_AGENTES/PROTOCOLO_LEGADO.md", "agentes/PROTOCOLO.md")}
 
 
 @server.tool(annotations=readonly)
@@ -53,16 +55,13 @@ def gitlab_ict4(documento: Literal["mandato", "contrato", "proyecto", "protocolo
     except (RuntimeError, subprocess.TimeoutExpired):
         sha = git("rev-parse", "refs/ict4/lectura")
         fuente = "Copia local de la última lectura. GitLab no disponible. Vigencia sin confirmar."
-    path = files[documento]
-    try:
-        content = git("show", sha + ":" + path)
-    except RuntimeError:
-        previous = legacy_files[documento]
-        if previous == path:
-            raise
-        path = previous
-        content = git("show", sha + ":" + path)
-    return {"commit": sha, "archivo": path, "fuente": fuente, "texto": content[:16000]}
+    for path in files[documento]:
+        try:
+            content = git("show", sha + ":" + path)
+        except RuntimeError:
+            continue
+        return {"commit": sha, "archivo": path, "fuente": fuente, "texto": content[:16000]}
+    raise RuntimeError("No se encontró el documento aprobado en la revisión consultada")
 
 
 @server.tool(annotations=readonly)

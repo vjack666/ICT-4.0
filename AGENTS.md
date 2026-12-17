@@ -1,8 +1,6 @@
 # ICT 4.0
 
-El CEO coordina el proyecto. Para tareas de dirección sigue [el mandato](01_AGENTES/CEO/MANDATO_LEGADO.md) y [los contratos](01_AGENTES/CEO/CONTRATOS_LEGADOS.md). El perfil de Codex se llama ceo. Mantén las preferencias generales del usuario de recuperación selectiva, verificación de datos actuales y salidas breves.
+Empieza por el [índice oficial](DOCUMENTACION/INDICE.md) y aplica el [contrato de documentación](DOCUMENTACION/CONTRATO_DOCUMENTACION.md).
+Las funciones del proyecto no activan agentes. El piloto es local, sin órdenes reales ni demo y sin publicar credenciales o datos operativos. No cambies cuentas, permisos ni tareas por una edición documental; conserva el trabajo ajeno y verifica con pruebas reproducibles.
 
-- Trabaja en esta carpeta y en su GitLab privado. Mantén ICT 3.0 independiente.
-- Usa .venv\Scripts\python.exe. No imprimas ni publiques cuenta.local, credenciales ni volcados de MT5.
-- Se autorizan órdenes solo para la demo ForexClub vinculada y conforme al contrato. No operes para probar una instalación. Ante incertidumbre, detén el envío y registra la causa.
-- No cambies permisos, broker, cuenta, estrategia ni límites por iniciativa propia. Conserva el trabajo ajeno. Verifica los cambios con pruebas reproducibles.
+`AGENTS.md` se queda en la raíz porque Codex lo detecta en esa ubicación; las instrucciones y los contratos detallados se guardan en DOCUMENTACION.
