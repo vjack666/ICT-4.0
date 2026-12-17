@@ -13,6 +13,10 @@
   el("tab-data").addEventListener("click",()=>tab("data"));
   const L=window.LightweightCharts;
   if(!L||!window.ICTGeometry){el("film-state").textContent="No se pudo cargar el visor de TradingView.";return;}
+  const FRAMES={D1:86400,H4:14400,H1:3600,M15:900};
+  const PAIRS=["EURUSD","GBPUSD","USDJPY"];
+  const METHODS=["A","B","C"];
+  let comparison=null;
   let movie=window.ict4Demo, series, chart,prices, floor=0, timer=null, position=0;
   const pane=el("film-chart");
   const marketTime=t=>new Date(t*1000).toISOString().slice(0,16).replace("T"," ");
@@ -49,6 +53,13 @@
     requestAnimationFrame(drawZones);
     el("film-scrub").value=position;
     el("film-tick").textContent="Vela "+(position+1)+" de "+series.bars.length+" · "+marketTime(series.bars[position].time);
+    if(comparison){
+      const method=el("film-method").value;
+      const context=series.variants[method].context;
+      const detail=Object.entries(context).map(([f,x])=>f+" "+(x[position]==="UP"?"alcista":x[position]==="DOWN"?"bajista":"sin ruptura registrada"));
+      el("film-context").textContent=detail.length?"Última ruptura visible en los marcos superiores al cierre: "+detail.join(" · ")+". No es una entrada.":"D1 es la primera sección; no usa un marco superior.";
+      el("film-tick").textContent="Vela "+(position+1)+" de "+series.bars.length+" · Cierra "+marketTime(series.bars[position].time+FRAMES[el("film-frame").value])+" (hora del bróker)";
+    }
     el("film-state").textContent=activeZones.length+" FVG activos · "+(movie.source==="SYNTHETIC"?"Ejemplo sintético":"Captura de ForexClub demo, solo local");
     const current=events.map(msg).concat(invalid.map(e=>"Sale FVG "+num(e.low)+"–"+num(e.high)+": el cierre cruzó el borde contrario."));
     el("film-events").textContent=current.join(" ")||"Sin cambios de herramienta en este cierre.";
@@ -61,18 +72,56 @@
     el("film-play").textContent="Reproducir";
   }
   function setFrame(){
-    stop();series=movie.frames[el("film-frame").value];position=0;floor=0;
+    stop();position=0;floor=0;
+    if(comparison){
+      const pair=el("film-pair").value;
+      movie={symbol:pair,source:comparison.source,frames:comparison.pairs[pair][el("film-section").value]};
+      el("film-title").textContent="Comparación histórica · "+pair;
+      el("film-anchor").textContent=el("film-section").value==="linked"?"Momento común: "+marketTime(comparison.pairs[pair].anchor)+" (hora del bróker). Cada marco muestra el último cierre disponible a ese corte. Puedes seguir avanzando para ver qué pasó después.":"Ejemplo elegido por marco; puede ser de otra fecha. No es una operación.";
+      el("film-focus").textContent=el("film-section").value==="linked"?"Ir al último cierre del corte":"Ir al cierre del caso";
+    }
+    const view=movie.frames[el("film-frame").value];
+    series=comparison?{...view,events:view.variants[el("film-method").value].events}:view;
     el("film-scrub").max=series.bars.length-1;
     prices.applyOptions({priceFormat:{type:"price",precision:movie.symbol.endsWith("JPY")?3:5,
       minMove:movie.symbol.endsWith("JPY")?.001:.00001}});
     draw();
   }
+  function controls(active){
+    for(const x of ["film-pair-label","film-method-label","film-section-label","film-focus","film-context","film-anchor"])el(x).hidden=!active;
+  }
   function load(packet){
-    movie=packet;
+    comparison=null;controls(false);movie=packet;
     el("film-frame").replaceChildren(...["D1","H4","H1","M15"].filter(f=>movie.frames[f]).map(f=>new Option(f,f)));
     el("film-frame").value=movie.frames.M15?"M15":el("film-frame").options[0].value;
     el("film-title").textContent=movie.source==="SYNTHETIC"?"Escena de prueba":"Película · "+movie.symbol;
     setFrame();
+  }
+  function validComparison(p){
+    if(p?.schema!=="ict4.comparison/1"||p.source!=="FOREXCLUB_DEMO_LOCAL"||Object.keys(p.pairs||{}).length!==3)return false;
+    return PAIRS.every(symbol=>{
+      const pair=p.pairs[symbol];
+      if(!pair||!Number.isSafeInteger(pair.anchor))return false;
+      return ["frames","linked"].every(section=>Object.keys(pair[section]||{}).length===4&&Object.entries(FRAMES).every(([f,seconds],i)=>{
+        const scene=pair[section][f];
+        if(!scene||!Number.isInteger(scene.focus)||!Array.isArray(scene.bars)||scene.focus<0||scene.focus>=scene.bars.length)return false;
+        if(section==="linked" && (scene.bars[scene.focus]?.time+seconds>pair.anchor||
+          (scene.bars[scene.focus+1]&&scene.bars[scene.focus+1].time+seconds<=pair.anchor)))return false;
+        return METHODS.every(m=>{
+          const track=scene.variants?.[m];
+          if(!valid({schema:"ict4.movie/1",source:p.source,symbol,frames:{[f]:{bars:scene.bars,events:track?.events}}}))return false;
+          const keys=Object.keys(FRAMES).slice(0,i);
+          return Object.keys(track.context||{}).length===keys.length&&keys.every(k=>Array.isArray(track.context[k])&&
+            track.context[k].length===scene.bars.length&&track.context[k].every(x=>x===null||x==="UP"||x==="DOWN"));
+        });
+      }));
+    });
+  }
+  function compare(packet){
+    comparison=packet;controls(true);
+    el("film-pair").replaceChildren(...PAIRS.map(p=>new Option(p,p)));el("film-pair").value=PAIRS[0];
+    el("film-frame").replaceChildren(...Object.keys(FRAMES).map(f=>new Option(f,f)));el("film-frame").value="D1";
+    el("film-method").value="A";el("film-section").value="linked";setFrame();
   }
   function valid(p){
     if(p?.schema!=="ict4.movie/1"||!["SYNTHETIC","FOREXCLUB_DEMO_LOCAL"].includes(p.source)||
@@ -89,6 +138,12 @@
       (e.kind==="BOS"||e.kind==="CHoCH")&&Number.isFinite(e.level)&&(e.pivot===null||Number.isInteger(e.pivot)&&e.pivot>=0&&e.pivot<e.at))));
   }
   el("film-frame").addEventListener("change",setFrame);
+  el("film-pair").addEventListener("change",setFrame);
+  el("film-section").addEventListener("change",setFrame);
+  el("film-method").addEventListener("change",()=>{
+    const index=position;setFrame();position=index;draw();
+  });
+  el("film-focus").addEventListener("click",()=>{stop();position=series.focus;draw();});
   el("film-play").addEventListener("click",()=>{
     if(timer!==null){stop();return;}
     if(position>=series.bars.length-1){position=0;draw();}
@@ -103,9 +158,11 @@
   el("film-file").addEventListener("change",async e=>{
     const file=e.currentTarget.files?.[0];if(!file)return;
     try{
-      if(file.size>1048576)throw new Error();
-      const parsed=JSON.parse(await file.text());if(!valid(parsed))throw new Error();
-      load(parsed);el("film-file-status").textContent="Película abierta localmente. No se subió el archivo.";
+      if(file.size>4194304)throw new Error();
+      const parsed=JSON.parse(await file.text());
+      if(validComparison(parsed))compare(parsed);
+      else if(valid(parsed))load(parsed);
+      else throw new Error();el("film-file-status").textContent="Película abierta localmente. No se subió el archivo.";
     }catch{el("film-file-status").textContent="No pude leer esta película. Se conserva la vista anterior.";}
   });
   if(valid(movie))load(movie);

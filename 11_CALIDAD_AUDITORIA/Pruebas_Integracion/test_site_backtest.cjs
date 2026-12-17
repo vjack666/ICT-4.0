@@ -30,7 +30,7 @@ await refs.report.handlers.change({currentTarget:{files:[{size:receipt.length,te
 assert.match(refs['import-status'].textContent,/No se subió/);
 await refs.report.handlers.change({currentTarget:{files:[{size:14,text:async()=>'{"bad":true}'}]}});
 assert.match(refs['import-status'].textContent,/vista anterior/);
-assert.equal(refs.results.children[0].children[1].textContent,1);
+assert.equal(refs.results.children[0].children[1].textContent,JSON.parse(receipt).frames.H1.CHOCH);
 assert.equal(refs['cohort-results'].children.length,4);
 assert.match(refs['cohort-summary'].textContent,/296[,. ]?040/);
 refs['cohort-pair'].value='USDJPY';
@@ -43,5 +43,9 @@ progress={...progress,stage:"terminado",frame:null,done:4};
 await refresh();
 assert.match(refs['live-status'].textContent,/terminada/);
 assert.equal(refs['live-progress'].value,4);
+progress={...progress,stage:'verificando',frame:'M15',total:12,done:10};
+await refresh();
+assert.equal(refs['live-progress'].max,12);
+assert.match(refs['live-detail'].textContent,/10 de 12 secciones/);
 console.log("Backtest Site: three-pair cohort, file-link progress, replay, and report import passed.");
 })().catch(e=>{console.error(e);process.exitCode=1;});

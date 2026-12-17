@@ -21,16 +21,20 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <div class="tag">REPLAY VISUAL · VELAS CERRADAS</div><h2 id="film-title">Escena de prueba</h2>
 <div class="movie-tools">
 <button type="button" id="film-play">Reproducir</button><button type="button" id="film-prev">Anterior</button><button type="button" id="film-next">Una vela</button>
+<label id="film-pair-label" hidden>Par<select id="film-pair"></select></label>
 <label>Marco<select id="film-frame"></select></label>
+<label id="film-method-label" hidden>Método<select id="film-method"><option value="A">A · Actual</option><option value="B">B · Estructura única</option><option value="C">C · Giro por precio</option></select></label>
+<label id="film-section-label" hidden>Escena<select id="film-section"><option value="linked">Mismo momento</option><option value="frames">Ejemplo propio del marco</option></select></label>
+<button type="button" id="film-focus" hidden>Ir al cierre del caso</button>
 <label>Velocidad<select id="film-speed"><option value="900">Normal</option><option value="400">Rápida</option><option value="1600">Lenta</option></select></label>
 </div>
 <div class="movie-wrap"><div class="movie-chart" id="film-chart" aria-label="Gráfico de velas de TradingView"></div></div>
 <label class="movie-control">Posición en la película<input id="film-scrub" type="range" min="0" max="0" value="0"></label>
-<strong id="film-tick"></strong><p id="film-events"></p>
+<strong id="film-tick"></strong><p id="film-events"></p><p id="film-context" class="small" hidden></p><p id="film-anchor" class="small" hidden></p>
 <p class="movie-keys"><b>FVG · rectángulo</b><b>BOS · línea continua</b><b>CHoCH · línea punteada</b></p>
 <p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH conservan la última referencia de cada tipo hasta que haya otra. Las líneas son niveles de referencia, no órdenes.</p>
 <label for="film-file"><strong>Cargar película local</strong></label><input id="film-file" type="file" accept=".json,application/json">
-<p id="film-file-status" class="small" role="status">Escena sintética. Para velas reales abre un archivo de la carpeta Backtesting/Local/Peliculas. No se sube.</p>
+<p id="film-file-status" class="small" role="status">Escena sintética. Para el comparativo de los tres pares, abre el archivo estructura-…-pelicula.json en Backtesting/Local/Peliculas/Comparaciones. No se sube.</p>
 <button type="button" id="film-demo">Volver al ejemplo</button>
 <p class="small"><a class="muted-link" href="https://www.tradingview.com/">TradingView</a> · <a class="muted-link" href="assets/NOTICE">Atribución</a></p>
 </div></section>
@@ -53,6 +57,16 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <div class="tag">EXPERIMENTO · NO ACTIVADO</div><h2 id="pivot-test">Pivotes sin esperar un número fijo de velas</h2>
 <p>El retroceso se mide por cuánto se mueve el precio, no por cuántas velas han pasado. En el último año de la prueba, M15 pasó de <strong>18.828 a 13.291 pivotes</strong>; D1 subió de <strong>42 a 93</strong>. Que aparezcan menos o más no prueba que sean mejores.</p>
 <p class="small">Son pivotes, no entradas ni señales nuevas de BOS o CHoCH. El motor activo no cambió.</p>
+</section>
+<section class="card top-card" aria-labelledby="abc-title"><div class="tag">EXPERIMENTO A / B / C · NO ACTIVADO</div>
+<h2 id="abc-title">Estructura por secciones</h2>
+<p>Primero D1, luego H4, H1 y M15. Cada sección se probó en EURUSD, GBPUSD y USDJPY con las mismas velas para los tres métodos. Los dos primeros años calibran el giro por precio; la comparación usa el último año.</p>
+<table aria-label="Conteos por marco: BOS y CHoCH"><thead><tr><th>Marco</th><th>A · Actual</th><th>B · Estructura única</th><th>C · Giro por precio</th></tr></thead><tbody>
+<tr><th>D1</th><td>3 / 0</td><td>3 / 0</td><td>6 / 0</td></tr>
+<tr><th>H4</th><td>120 / 11</td><td>126 / 10</td><td>105 / 19</td></tr>
+<tr><th>H1</th><td>511 / 163</td><td>733 / 240</td><td>537 / 208</td></tr>
+<tr><th>M15</th><td>2.009 / 701</td><td>3.335 / 1.279</td><td>2.396 / 1.086</td></tr>
+</tbody></table><p class="small">Cada celda: BOS / CHoCH. A dio dos etiquetas en 64 cierres; B y C dan una sola. Menos duplicados no implica mejores entradas. Los saltos del historial no se rellenan; no sabemos si todos son cierres normales.</p>
 </section>
 <div class="layout"><section class="card" aria-labelledby="sample"><h2 id="sample">Replay: muestra de 400 velas</h2>
 <p id="summary" aria-live="polite"></p>
@@ -150,13 +164,14 @@ const stageCopy={abriendo:"Abriendo la captura guardada",leyendo:"Leyendo velas 
 let folder=null, liveTimer=null, readingLive=false;
 function renderProgress(x,now=Date.now()){
   if(x?.schema!=="ict4.backtest.progress/1"||!Object.hasOwn(stageCopy,x.stage)||
-    !Number.isInteger(x.done)||x.total!==4||x.done<0||x.done>4||!Number.isFinite(Date.parse(x.updated_at)))throw new Error("Estado inválido");
+    !Number.isInteger(x.done)||![4,12].includes(x.total)||x.done<0||x.done>x.total||!Number.isFinite(Date.parse(x.updated_at)))throw new Error("Estado inválido");
   const when=new Date(x.updated_at), stale=now-when.getTime()>90000 && ["abriendo","leyendo","verificando"].includes(x.stage);
   const symbol=typeof x.symbol==="string"&&/^[A-Z]{6}$/.test(x.symbol)?x.symbol:null;
   const frame=frames.includes(x.frame)?x.frame:null;
   el("live-status").textContent=(stale?"Último estado, sin actualización reciente: ":"")+stageCopy[x.stage]+(symbol?" · "+symbol:"")+(frame?" · "+frame:"");
+  el("live-progress").max=x.total;
   el("live-progress").value=x.done;
-  el("live-detail").textContent=x.done+" de 4 marcos verificados"+(Number.isSafeInteger(x.candles)&&x.candles>=0?" · "+x.candles.toLocaleString("es-EC")+" velas":"")+
+  el("live-detail").textContent=x.done+" de "+x.total+(x.total===12?" secciones verificadas":" marcos verificados")+(Number.isSafeInteger(x.candles)&&x.candles>=0?" · "+x.candles.toLocaleString("es-EC")+" velas":"")+
     " · "+when.toLocaleTimeString("es-EC",{timeZone:"America/Guayaquil"})+" Ecuador";
 }
 async function pollProgress(){

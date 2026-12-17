@@ -190,3 +190,5 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 - [Diseño, integridad y backtest](04_MOTOR_TECNICO/DISEÑO_DATOS_Y_BACKTEST.md)
 - [Skill de geometría del proyecto](04_MOTOR_TECNICO/Skills/ict-market-geometry/SKILL.md)
+
+- [Comparación de estructura por secciones](10_LABORATORIO/COMPARACION_ESTRUCTURA_POR_SECCIONES.md)
