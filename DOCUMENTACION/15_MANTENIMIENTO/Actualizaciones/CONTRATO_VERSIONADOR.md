@@ -31,6 +31,8 @@ Identificar exactamente qué cambió, qué se probó, qué está en GitLab, qué
 
 ## Flujo obligatorio
 
+Antes de ejecutar cambios, guarda la ficha de [plan y traspaso de IA](../PLAN_Y_TRASPASO_IA.md). Si se acaba el saldo o no puedes publicar, conserva la autoría, el estado local y el siguiente paso en esa ficha.
+
 0. **Buscar antes de programar.** Revisar primero el PC, GitHub y fuentes oficiales en Internet. Si existe una pieza útil y gratuita, revisar licencia y procedencia, guardar una copia identificada en su carpeta o subcarpeta, adaptar sin tocar el original y probar con el flujo real. Escribir desde cero solo lo que falte. Avanzar sin pedir permiso para esos pasos locales y reversibles; informar al final qué se reutilizó, qué mejoró y qué se comprobó. Esto no autoriza compras, publicación ni órdenes.
 
 1. **Identificar la base.** Verificar el repositorio, la rama, el SHA actual y el estado del árbol. Inventariar cambios propios, ajenos y archivos fuera de Git. Un responsable escribe por componente. Si hay cambios ajenos, preservarlos y dejar constancia; no incluirlos ni mover la rama para acomodarlos.
