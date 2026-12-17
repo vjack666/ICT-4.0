@@ -40,6 +40,14 @@ Identificar exactamente qué cambió, qué se probó, qué está en GitLab, qué
 5. **Publicar solo si está autorizado.** Comparar `main` local con GitLab, avanzar sin sobrescribir historia y comprobar el SHA remoto. Si el remoto diverge, hay permisos insuficientes o el resultado es incierto, marcar el bloqueo sin forzar el envío. No crear ni publicar etiquetas automáticamente.
 6. **Desplegar solo con autorización aplicable.** Usar el entorno y la ventana aprobados, conservar el último estado sano y verificar la revisión exacta tras arrancar. Las capturas automáticas, el cambio de cuenta y las órdenes quedan fuera de este contrato. Si falla una verificación, no promover la versión; aplicar únicamente el procedimiento de vuelta previamente probado y autorizado.
 
+## Búsqueda de impacto y cierre de punta a punta
+
+Para cualquier reparación, actualización o cambio de archivo, buscar el tema en **todo el proyecto** antes de editar, como si fuera una etiqueta. Para `#gráfica`, buscar `gráfica`, `grafica`, `gráfico`, `chart` y los nombres o rutas del visor. Para `#BOS`, buscar BOS sin distinguir mayúsculas, sus claves de código, nombres de archivos y enlaces. Hacer lo mismo con cualquier otro componente. La búsqueda cubre nombres **y** contenido, incluidos los archivos generados fuera de Git que se usan para abrir o leer el resultado. No quedarse con la primera coincidencia.
+
+1. **Seguir la secuencia completa:** localizar qué origina el dato, qué lo transforma, qué archivo genera, quién lo lee y por qué ruta llega al usuario. Revisar scripts, configuraciones, vistas, archivos de salida, accesos directos, enlaces, documentación y pruebas.
+2. **Resolver cada coincidencia:** actualizar todas las activas afectadas y regenerar sus salidas; marcar las no relacionadas con el motivo. Conservar sin editar originales de terceros, respaldos y evidencias históricas; si hay un acceso vigente que abre una versión antigua, corregir ese acceso sin borrar la evidencia.
+3. **Comprobar antes de cerrar:** repetir la búsqueda, probar cada ruta activa afectada (incluida la ruta exacta que abre el usuario) y documentar qué se actualizó, qué se conservó y cualquier pendiente. Si una ruta activa afectada no coincide o no pudo probarse, no declarar completo el cambio.
+
 ## Recibo mínimo
 
 | Campo | Qué se registra |
@@ -55,6 +63,7 @@ Para revertir código en una rama compartida se conserva la historia mediante un
 ## Criterios de aceptación
 
 - El SHA, el estado declarado y la evidencia coinciden. No hay archivos ajenos o sensibles en la entrega.
+- Todas las coincidencias del cambio están atendidas según la búsqueda de impacto; las rutas activas afectadas se probaron de punta a punta.
 - El índice y los enlaces de documentación pasan la validación. La versión solo cambia si corresponde.
 - Sin confirmación de GitLab no se marca `PUBLICADO`; sin prueba en el entorno objetivo no se marca `OPERATIVO`.
 - Si se afecta la operación, existe un procedimiento de vuelta probado. Un bloqueo conserva el último estado sano e indica quién puede resolverlo y cuál es el siguiente paso.
