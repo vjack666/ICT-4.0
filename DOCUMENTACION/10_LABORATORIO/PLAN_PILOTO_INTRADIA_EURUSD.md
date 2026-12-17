@@ -1,0 +1,119 @@
+# ICT 4.0 · Primer piloto intradía de EUR/USD
+
+**Área** Laboratorio y Auditoría · **Actualizado** 2026-12-17 · **Estado** Borrador para revisión · **Reemplaza** Ningún contrato.
+
+**Decisión pendiente.** ¿Merece la pena repetir en otra muestra una entrada simulada tras la secuencia de fase 8? El primer paso es acreditar el reloj y los precios ejecutables. Hasta entonces solo se puede auditar la estructura.
+
+**Límite permanente del piloto.** Solo investigación offline. `OBSERVE_ONLY_NO_ORDER` y `entry_authorized=false` en todos los estados. Sin órdenes reales ni demo, conexiones de ejecución, despliegue, cambios de producción, cuentas ni automatizaciones. Los nombres de archivos de evidencia son propuestas para el laboratorio privado.
+
+## 1. Punto de partida verificable
+
+| Ya documentado en la revisión 720dc6e | Trabajo pendiente |
+| --- | --- |
+| [Replay y pruebas](https://github.com/vjack666/ICT-4.0/blob/720dc6ede40becb7fd5b8a8eb83695ecbedb02d4/DOCUMENTACION/10_LABORATORIO/REPRODUCIR_BACKTEST_PUBLICO.md) y [lista de fase 8](https://github.com/vjack666/ICT-4.0/blob/720dc6ede40becb7fd5b8a8eb83695ecbedb02d4/DOCUMENTACION/10_LABORATORIO/CHECKLIST_OPERATIVO_FASE8.md). EUR/USD suma 74.593 cierres M15 y 99 casos, con 26 confirmados, 40 invalidados y 33 sin evidencia. | Contar cuántos candidatos llegan a tener precio de entrada y salida. Ninguno de esos conteos mide ganancias, pérdidas o aciertos. |
+| [Definiciones V1](https://github.com/vjack666/ICT-4.0/blob/720dc6ede40becb7fd5b8a8eb83695ecbedb02d4/DOCUMENTACION/10_LABORATORIO/DEFINICIONES_FASE8.md). Memoria D de solo lectura, identidad de zona, cierres causales, tres prefijos y reinicio tras H1 documentados. El visor representa el cursor. | Verificar en una copia aislada que la simulación conserva los eventos y que agregar datos futuros no cambia decisiones anteriores. |
+| [Cierre histórico y prueba futura](https://github.com/vjack666/ICT-4.0/blob/720dc6ede40becb7fd5b8a8eb83695ecbedb02d4/DOCUMENTACION/10_LABORATORIO/CIERRE_HISTORICO_Y_PRUEBA_FUTURA.md). Los tres años ya fueron examinados. La demostración pública es sintética. Los OHLC originales requieren acceso autorizado. | Acreditar UTC por tramo, calendario, bid/ask y costes. Reservar fechas nuevas y medir rendimiento neto fuera de muestra (OOS). |
+
+Estas cifras proceden de los documentos enlazados. Esta propuesta no reproduce la corrida privada. Los mínimos existentes para comprobar patrones (cinco fechas comunes, 32 M15 verificables por día y 30 casos resueltos) tienen otro propósito. No certifican una estrategia.
+
+## 2. Una sola hipótesis y una sola receta propuesta
+
+**Hipótesis.** En EUR/USD, la primera confirmación válida de fase 8 en la ventana de Nueva York, simulada en el sentido del BOS H4 con las reglas siguientes, tiene una media neta superior a 0 R por operación en fechas inéditas. Se evalúan compras y ventas juntas. La referencia es cero tras costes.
+
+### Del contexto al candidato
+
+1. **D1.** Guardar el último BOS o CHoCH cerrado, su dirección, extremos de swings confirmados y hora de conocimiento. Si falta contexto, marcarlo insuficiente. Ni la coincidencia de dirección ni la disponibilidad del contexto diario condicionan la entrada.
+2. **H4.** Reutilizar el vínculo explícito del motor D entre BOS y FVG activo del mismo impulso y sentido. Conservar ID de BOS, ID de zona y bordes originales inferior L y superior U. Un CHoCH aislado no abre caso. Cada zona conserva su identidad, incluso tras mitigación. Sin sustitución ni caducidad arbitraria.
+3. **H1.** Primer cierre estrictamente posterior al nacimiento H4 cuyo mínimo sea ≤ U y máximo ≥ L. Guardar los extremos completos de esa vela. Un nuevo toque no mueve el ancla.
+4. **M15.** Exigir un BOS cerrado del mismo sentido, posterior al cierre del toque. Compra si cierra por encima de U, venta si cierra por debajo de L. Una mecha, igualdad o cierre simultáneo al toque no confirma. Desde el nacimiento, cierre por debajo de L en caso alcista o por encima de U en bajista invalida con prioridad. Procesar cierres coincidentes en orden D1 → H4 → H1 → M15. Un hueco causal impide resolver el caso.
+5. **Selección.** Solo cuenta el primer cierre confirmatorio de cada caso. Elegir el primero del día en [08:00, 11:00) de Nueva York, de lunes a viernes. En empate elegir el menor ID estable en orden lexicográfico. Un intento diario como máximo, sin sustitución si falla. H4 y H1 pueden preceder a la sesión. No arrastrar confirmaciones de fuera de ventana.
+
+### Londres, antes de Nueva York
+
+Para cada fecha de Nueva York, usar las velas M15 completas desde las 08:00 de Londres hasta las 08:00 de Nueva York de esa fecha. Incluir la vela que termina al corte y excluir la que empieza allí. Congelar máximo, mínimo, amplitud y posición del cierre confirmatorio respecto del rango (debajo, dentro con bordes incluidos o encima). Si falta una vela del rango, informar contexto incompleto. No exigir barrido, ruptura, amplitud ni dirección. Cambiar u ocultar estas etiquetas debe dejar idénticas las operaciones. Un hueco que también afecte la cadena causal se trata por separado.
+
+### Del candidato a la operación simulada
+
+| Decisión | Compra | Venta |
+| --- | --- | --- |
+| Entrada E | Primer ask posterior al cierre M15 + 0,1 pip | Primer bid posterior al cierre M15 − 0,1 pip |
+| Stop estructural S | Mínimo del H1 de toque − 1 pip | Máximo del H1 de toque + 1 pip |
+| Riesgo inicial R en precio | E − S | S − E |
+| Objetivo fijo | E + 2 R | E − 2 R |
+| Activación de salida | Bid ≤ S o bid ≥ objetivo | Ask ≥ S o ask ≤ objetivo |
+| Cierre por tiempo | Primer bid desde las 16:00 NY | Primer ask desde las 16:00 NY |
+
+- Un pip equivale a 0,0001. Exigir cotizaciones históricas ordenadas de ambos lados. La entrada debe llegar en los 60 segundos posteriores al cierre y antes de las 11:00 NY. La hora debe ser estrictamente posterior. No usar el precio de cierre de la señal. Verificar precisión de 0,00001.
+- Sin operación si falta la cadena, hay invalidación, no corresponde el turno, ya se consumió el intento, R ≤ 0 o el lado de salida ya alcanzó el stop al entrar. Registrar el motivo. Si faltan datos para decidir, clasificar como sin evidencia, nunca como pérdida cero.
+- Tras entrar, recorrer cotizaciones en orden hasta el primer stop u objetivo antes de las 16:00. Desde las 16:00 prevalece el cierre horario, con máximo 60 segundos de espera. Stop y cierre horario usan el primer precio disponible con 0,1 pip adverso adicional por salida (restar al vender, sumar al comprar). Un salto de precio documentado puede perder más de 1 R. Objetivo limitado al precio pactado, sin mejora ni deslizamiento. Sin parciales, ajustes del stop ni reentradas.
+- El spread observado ya figura en bid/ask. Guardarlo sin volver a restarlo. Descontar la comisión de ambos lados según tarifa fechada y convertida a precio por unidad. Cero requiere justificante. Resultado neto en R = [dirección × (salida efectiva − E) − comisión total por unidad] / R, con dirección +1 o −1. El deslizamiento es un supuesto fijo de simulación.
+- Si una vela contiene stop y objetivo, reconstruir el orden con cotizaciones y secuencia del proveedor. Si persiste el empate, falta una cotización necesaria o se pierde continuidad durante la posición, marcar resultado indeterminado. Conservar escenarios stop primero y objetivo primero cuando sean calculables. No elegir el favorable ni eliminar silenciosamente la operación. Cualquier resultado abierto o ambiguo impide una conclusión positiva.
+- **Control sintético.** Toque H1 a las 09:00 NY, BOS M15 simultáneo descartado, BOS válido a las 09:15. Con mínimo H1 de 1,09910 y primer ask posterior de 1,09999, E = 1,10000, S = 1,09900, R = 10 pips y objetivo = 1,10200. Si solo el ask toca el objetivo, la compra sigue abierta.
+
+## 3. Plan de trabajo por fases
+
+Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo suspende la conclusión dependiente. Las tareas siguientes quedan pendientes de ejecución y autorización independiente.
+
+### Fase 0 · Recuperar la referencia
+
+- [ ] Identificar revisión, entorno, manifiesto, permisos, proveedor, instrumentos y cortes ya vistos. Registrar como desarrollo todo lo inspeccionado.
+- [ ] En una copia aislada, ejecutar las pruebas y la demostración EURUSD de la guía enlazada. Comparar huellas, tres prefijos, reinicio e IDs sin duplicados.
+- [ ] Con acceso autorizado, cotejar el recuento privado y sus hashes por separado.
+
+**Pasa** si coinciden las huellas de cada fuente y el recuento real 26/40/33. **Falla** ante divergencias o datos futuros. **Bloqueo** sin captura original solo se acredita la parte sintética. **Guardar** manifiesto, salida de pruebas, comparación y primer desacuerdo.
+
+### Fase 1 · Verificar reloj y cobertura
+
+- [ ] Conservar hora original del bróker, servidor, marco, apertura/cierre, hora de disponibilidad, offset por tramo, fuente fechada y hash. Mantener UTC nulo hasta verificar la correspondencia con registros independientes del mismo servidor a ambos lados de cada transición. No extrapolar el desfase actual ni reinterpretar como UTC una etiqueta histórica.
+- [ ] Convertir por fecha desde UTC verificado con [IANA tzdb](https://www.iana.org/time-zones), versión fijada, a Europe/London y America/New_York de forma independiente. Mostrar America/Guayaquil solo para informes. Preservar las velas D1/H4 originales. Probar invierno, verano, semanas de desfase de marzo y octubre/noviembre, horas repetidas e inexistentes. Comprobar ida y vuelta y días con 20 o 16 M15 entre aperturas cuando correspondan cinco o cuatro horas.
+- [ ] Comparar con calendario histórico del servidor. Distinguir cierre documentado, hueco desconocido y salto de precio con flujo íntegro. Detectar duplicados, desorden y falta de M15 subyacentes. No rellenar. Un hueco H4/H1/M15 durante el caso da SIN_EVIDENCIA. Los casos independientes posteriores pueden continuar.
+
+**Pasa** con conversiones inequívocas y cada intervalo clasificado. **Falla** si se inventa continuidad o se aplica una diferencia fija entre ciudades. **Bloqueo** sin UTC verificado no se asignan sesiones ni se calcula rendimiento de esos tramos. **Guardar** mapa temporal, pruebas de cambio horario, calendario y registro de huecos con límites y casos afectados.
+
+### Fase 2 · Validar la separación entre señal y ejecución
+
+- [ ] Diseñar en laboratorio un registro separado de candidatos, intentos, entradas y salidas, enlazado al caso original sin modificarlo. Probar compras y ventas, igualdad, mecha, simultaneidad, zonas competidoras, bordes horarios y confirmación sin entrada.
+- [ ] Verificar manualmente el ejemplo y su inverso, spread variable, comisión, salto del stop, doble toque, empate sin secuencia y cierre horario sin precio. Repetir con D1 y Londres ocultos como etiquetas.
+- [ ] Repetir prefijos, retroceso y reinicio con datos sintéticos y fechas de desarrollo. Verificar que cada decisión usa exclusivamente información disponible en su instante.
+
+**Pasa** con todos los resultados esperados, cero duplicados y decisiones idénticas al ocultar contexto. **Falla** si se opera al confirmar, cambia el replay original o se usa información futura. **Bloqueo** sin bid/ask secuenciado, precisión compatible o tarifa acreditada solo cabe ensayo sintético. **Guardar** matriz de casos, cálculos manuales, trazas y hashes de dos corridas.
+
+### Fase 3 · Congelar antes de abrir fechas inéditas
+
+- [ ] Firmar y fechar en UTC la receta, código futuro, configuración, calendario, versión de zonas, costes, desempates, exclusiones, métricas y decisión estadística. Guardar SHA-256 de cada entrada disponible y verificar que el prefijo histórico no cambió.
+- [ ] Registrar fechas exactas de inicio y fin. Propuesta de un único bloque de 12 meses naturales completos desde el primer mes posterior tanto a la firma como al último dato visto. Reservar la misma fuente. No consultar resultados parciales ni prolongar la ventana según el rendimiento.
+- [ ] Usar el pasado únicamente para inicializar contexto y swings. Exigir nacimiento H4 dentro del bloque y resultado antes del final. Contabilizar casos de frontera y pendientes aparte. Sellar los datos nuevos al recibirlos sin mirar resultados.
+
+**Pasa** con acta anterior al primer dato evaluable y cero solapamiento de casos. **Falla** si se recicla el replay, se ajusta la receta tras mirar o cambia el histórico sin explicación. **Bloqueo** sin registro de fechas vistas, versión firmada o acceso a una muestra nueva no existe OOS. **Guardar** acta, hashes, inventario de exclusiones y fecha de apertura. Todo cambio posterior crea otra versión y requiere otras fechas.
+
+### Fase 4 · Ejecutar una evaluación ciega y reconciliar
+
+- [ ] Al finalizar el bloque, procesarlo cronológicamente con la versión sellada. Repetir exactamente la corrida como verificación, sin elegir entre variantes.
+- [ ] Por día guardar cobertura y contexto. Por caso guardar IDs, tiempos originales y UTC, bordes, toque, BOS, decisión y motivo. Por intento guardar bid/ask, spread, costes, E, S, objetivo, salida, duración y R neto.
+- [ ] Conciliar casos nacidos = confirmados + invalidados + sin evidencia + pendientes. Desglosar confirmados en fuera de ventana, no seleccionados y seleccionados. Conciliar seleccionados = sin entrada justificada + entrada incierta + entradas conocidas. Separar salidas resueltas e indeterminadas.
+- [ ] Informar días previstos, íntegros y afectados, operaciones por mes, media y mediana netas en R, suma en R, porcentaje ganador, peor caída acumulada en R desde un máximo y motivos de descarte. Mostrar meses vacíos y costes totales.
+
+**Pasa** si los registros y hashes coinciden y los conteos cuadran, incluso con pérdidas. **Falla** ante diferencias, selección retrospectiva o costes duplicados. **Bloqueo** si falta parte del bloque, conservar el informe parcial sin certificar. **Guardar** diario, embudo, curva en R, recibos de repetición y lista de incertidumbres.
+
+### Fase 5 · Decidir si hay evidencia suficiente
+
+- [ ] Exigir el bloque completo, al menos 30 operaciones resueltas distribuidas en seis o más meses distintos y cero incertidumbres que puedan cambiar la selección o el resultado. Los huecos exclusivamente descriptivos se informan aparte.
+- [ ] Calcular un intervalo del 95 % para la media neta por operación remuestreando semanas completas de Nueva York, incluidas las vacías. Usar 10.000 réplicas con reemplazo, igual número de semanas, semilla 4001 y percentiles 2,5 y 97,5. En cada réplica dividir suma neta entre operaciones. Si alguna queda sin operaciones, declarar precisión insuficiente.
+- [ ] Publicar una sola decisión con sus límites y el número de operaciones. No buscar después el subgrupo rentable.
+
+| Resultado | Decisión |
+| --- | --- |
+| Falta cobertura relevante, hay resultados inciertos, no se alcanzan mínimos o el intervalo incluye cero | **Inconcluso.** Identificar la carencia. Cualquier repetición necesita un bloque nuevo preregistrado. |
+| Límite superior menor que cero | **Desfavorable.** Descartar esta versión para avanzar. Conservar el resultado. |
+| Límite inferior mayor que cero y todos los controles superados | **Favorable preliminar.** Solo justifica proponer una réplica independiente. |
+
+**Pasa** si la decisión se reproduce con la regla firmada. **Falla** si se confunde una muestra pequeña o un promedio positivo aislado con validación. **Bloqueo** sin precisión suficiente no se puede afirmar ventaja. **Guardar** resumen, distribución semanal, método, semilla, intervalo y acta de decisión.
+
+Los 30 resultados y seis meses son mínimos propuestos para este piloto, sin garantía de potencia estadística. Con solo 26 confirmaciones técnicas en los tres años ya vistos, incluso antes de limitar el horario, es plausible acabar el año sin muestra suficiente. Eso permite medir frecuencia y factibilidad, pero deja abierta la hipótesis económica.
+
+## 4. Cierre y control de alcance
+
+- [ ] Revisar por separado reproducibilidad técnica, cobertura del dato y evidencia económica. Registrar responsable, fecha, versión, estado y enlace privado por casilla.
+- [ ] Conservar fuera de Git las cotizaciones, capturas, bases y registros operativos. Compartir únicamente resúmenes autorizados.
+- [ ] Mantener fuera del caso base los order blocks, volumen, filtros adicionales, optimización, otros pares y temporalidades inferiores a M15. Medir primero la receta congelada.
+- [ ] Cerrar con un informe, sin promoción automática. Ningún desenlace concede permiso para operar.
