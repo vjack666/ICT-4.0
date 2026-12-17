@@ -52,7 +52,7 @@ Para cada fecha de Nueva York, usar las velas M15 completas desde las 08:00 de L
 
 ## 3. Plan de trabajo por fases
 
-**Control de fábrica local · 17 dic 2026: 7/23 casillas verificadas (3 de referencia y 4 técnicas de laboratorio).** Una marca acredita solo la entrega indicada. Los bloqueos y recibos se detallan en [Estado del piloto](ESTADO_PILOTO_INTRADIA_EURUSD.md).
+**Control de fábrica local · 17 dic 2026: 8/23 casillas verificadas (3 de referencia, 4 técnicas de laboratorio y 1 de privacidad).** Una marca acredita solo la entrega indicada. Los bloqueos y recibos se detallan en [Estado del piloto](ESTADO_PILOTO_INTRADIA_EURUSD.md).
 
 Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo suspende la conclusión dependiente. Las tareas sin marcar mantienen los permisos y requisitos de su fase.
 
@@ -76,7 +76,7 @@ Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo s
 
 - [x] **F2.01** · Diseñar en laboratorio un registro separado de candidatos, intentos, entradas y salidas, enlazado al caso original sin modificarlo. Probar compras y ventas, igualdad, mecha, simultaneidad, zonas competidoras, bordes horarios y confirmación sin entrada. **Evidencia:** Registro separado probado: conserva el caso y el toque, valida compras/ventas y bordes horarios, y no convierte confirmaciones en órdenes. Solo carril sintético para ejecuciones.
 - [x] **F2.02** · Verificar manualmente el ejemplo y su inverso, spread variable, comisión, salto del stop, doble toque, empate sin secuencia y cierre horario sin precio. Repetir con D1 y Londres ocultos como etiquetas. **Evidencia:** Ejemplo e inverso, doble toque, deslizamiento, comisión y saltos probados. Se conservaron las salidas alternativas del empate sin elegir una. Ocultar D1 y Londres no cambia la decisión.
-- [x] **F2.03** · Repetir prefijos, retroceso y reinicio con datos sintéticos y fechas de desarrollo. Verificar que cada decisión usa exclusivamente información disponible en su instante. **Evidencia:** Prefijo guardado, reanudado y rehecho en el carril sintético. Dos corridas de la cadena sobre el tramo de desarrollo dieron el mismo recibo, 464044b9d4a2. No se simularon operaciones con precios históricos.
+- [x] **F2.03** · Repetir prefijos, retroceso y reinicio con datos sintéticos y fechas de desarrollo. Verificar que cada decisión usa exclusivamente información disponible en su instante. **Evidencia:** Prefijo guardado, reanudado y rehecho en el carril sintético. Dos corridas de la cadena sobre el tramo de desarrollo dieron el mismo recibo, 464044b9d4a2. El ensayo histórico posterior conserva dos horas hipotéticas y no cuenta como certificación ni evaluación de muestra inédita.
 
 **Pasa** con todos los resultados esperados, cero duplicados y decisiones idénticas al ocultar contexto. **Falla** si se opera al confirmar, cambia el replay original o se usa información futura. **Bloqueo** sin bid/ask secuenciado, precisión compatible o tarifa acreditada solo cabe ensayo sintético. **Guardar** matriz de casos, cálculos manuales, trazas y hashes de dos corridas.
 
@@ -116,6 +116,6 @@ Los 30 resultados y seis meses son mínimos propuestos para este piloto, sin gar
 ## 4. Cierre y control de alcance
 
 - [ ] **C.01** · Revisar por separado reproducibilidad técnica, cobertura del dato y evidencia económica. Registrar responsable, fecha, versión, estado y enlace privado por casilla.
-- [ ] **C.02** · Conservar fuera de Git las cotizaciones, capturas, bases y registros operativos. Compartir únicamente resúmenes autorizados.
+- [x] **C.02** · Conservar fuera de Git las cotizaciones, capturas, bases y registros operativos. Compartir únicamente resúmenes autorizados. **Evidencia:** No hay datos o recibos del piloto rastreados en Git; el árbol y el historial del directorio privado se comprobaron. Solo se compartió contexto sin datos de mercado.
 - [ ] **C.03** · Mantener fuera del caso base los order blocks, volumen, filtros adicionales, optimización, otros pares y temporalidades inferiores a M15. Medir primero la receta congelada.
 - [ ] **C.04** · Cerrar con un informe, sin promoción automática. Ningún desenlace concede permiso para operar.

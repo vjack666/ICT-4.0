@@ -134,3 +134,30 @@ No hace falta esperar una apertura de Nueva York para probar estas reglas. Se re
 En ambas hipótesis se seleccionó el mismo y único caso del día; la diferencia es qué cotización corresponde al cierre de las 16:00. Se descontó el supuesto de 7 USD por lote completo. Estos resultados prueban el recorrido del simulador con datos archivados; no acreditan cuál era la hora real del servidor, ni la rentabilidad del sistema a partir de un solo caso.
 
 Reproducir con las dependencias del laboratorio: `python -B 10_LABORATORIO/Experimentos/Intradia/replay_exploratorio.py`. El recibo privado queda en `Backtesting/Local/Piloto_EURUSD/Fase2_Exploratoria/`. No sustituye el recibo oficial del piloto ni cambia las casillas F1.01/F1.03. Sin producción, cotizaciones publicadas, muestra reservada ni órdenes.
+
+### Dirección de fábrica · ICT4-EURUSD-01 · segundo corte del 17 dic 2026
+
+Se contrastaron el plan de Biblioteca v2, la memoria maestra de Engram Cloud y los recibos locales. Se mantuvieron la receta, EUR/USD y D1/H4/H1/M15. Ninguna estación envió órdenes ni desplegó. **8/23 casillas:** la única nueva marca es C.02, verificada por inventario de Git y exclusiones locales. Las tareas que dependen de cotizaciones y reloj acreditados conservan su estado.
+
+| Estación | Traspaso verificado o límite |
+|---|---|
+| 01 Escanear | Captura sellada y 74.593 cierres M15. Registro privado de los 166 bordes con sus marcas originales. |
+| 02 Filtrar | Receta vigente intacta; D1 y Londres son contexto, no vetos. |
+| 03 Seleccionar | 26 candidatos de desarrollo; un mismo candidato seleccionado en el ensayo del 9 de octubre bajo ambas hipótesis. |
+| 04 Vigilar | Toque H1 e identidad de FVG por el mismo caso del replay. Los huecos justifican espera o falta de evidencia, no un precio inventado. |
+| 05 Confirmar | 26 confirmados, 40 invalidados, 33 sin evidencia. Confirmar no abre una orden. |
+| 06 Validar riesgo | Ancla H1, riesgo inicial, 2R y reglas de borde probadas offline. |
+| 07 Preparar ejecución | Simulación de un caso archivado con 48.051 cotizaciones; comisión de 7 USD supuesta, no acreditada. |
+| 08 Seguimiento | Secuencia bid/ask y 27 velas conciliadas en ese tramo; el reloj permanece hipotético. |
+| 09 Finalizar | Cierre por horario en ambas hipótesis. No cuenta como operación de muestra inédita. |
+| 10 Archivar | Recibos privados, alcance, errores y bloqueos separados; no se firma acta ni se abre el bloque reservado. |
+
+**F1 / F3.01, insumos pendientes:** los recibos ya conservados del mismo servidor demo no traen una equivalencia UTC contemporánea a ambos lados del cambio ni una tarifa EUR/USD fechada. El [horario general](https://www.fxclub.org/faq/kak-rabotaet-forex-club) indica viernes 21:00 GMT, mientras que el [aviso del 1 de noviembre](https://www.fxclub.org/news/izmenenie-torgovogo-vremeni-po-ryadu-instrumentov-30) dice 22:00 GMT. Si el servidor estaba en UTC+2, el último tick del 6 de noviembre cae cerca del primer horario, pero no del segundo. Es evidencia de por qué no se puede usar un aviso general como calendario de la demo. Los tres recibos de cotizaciones revisados no incluyen una operación del mismo símbolo que acredite la comisión. No se contactó al proveedor ni se abrió otra fecha.
+
+**F3–F5, preparación técnica independiente:** quedó listo el ensayo reproducible de fronteras, conciliación, días afectados, meses vacíos, curva en R y dictamen. La prueba remuestrea semanas de Nueva York, usa 10.000 réplicas y semilla 4001, conserva semanas vacías y no borra resultados indeterminados. Los tres escenarios inventados de 52 cierres produjeron respectivamente favorable preliminar, desfavorable e inconcluso cuando correspondía. Eso demuestra las reglas de cálculo, no los resultados económicos. Se mantienen sin marcar F3–F5 y sin abrir el bloque. Antes de firmar, dejar explícito el tratamiento de semanas parciales en los bordes del bloque de 12 meses.
+
+```powershell
+python -B 10_LABORATORIO/Experimentos/Intradia/auditoria_piloto_sintetica.py
+```
+
+Dos ejecuciones producen `ensayo-auditoria-3c5e55582433.json` local. **133 pruebas pasaron.** No se añadieron órdenes, métricas reales ni fuentes externas a la ejecución. Para avanzar en la firma se requieren comprobantes verificables de UTC, calendario y comisión de la misma fuente; luego se fija una única ventana futura sin mirar resultados. La evidencia de mercado y los recibos se mantienen exclusivamente en el laboratorio local.
