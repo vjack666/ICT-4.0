@@ -15,13 +15,16 @@ from grafica_local import graph_bos
 from contrato_velas import FRAMES, canonical, validate
 from lectura_fvg import analyze, fvg_events
 from bos_observacion import structure_with_choch
+from progreso_local import Progress
 
 
-def audit(capture, root):
+def audit(capture, root, progress=None):
     validate(capture)
     summary = {}
-    for frame, seconds in FRAMES.items():
+    for index, (frame, seconds) in enumerate(FRAMES.items()):
         rows = capture["frames"][frame]["rows"]
+        if progress:
+            progress.mark("verificando",symbol=capture["symbol"],frame=frame,done=index,candles=len(rows))
         def events(part):
             structure = structure_with_choch(part, seconds)
             return {
@@ -70,9 +73,22 @@ def main():
     cli.add_argument("--desde", nargs=2, metavar=("PAR","AAAA-MM-DD"),
                      help="Lee el intervalo solicitado del feed demo sin certificar huecos.")
     args = cli.parse_args()
+    progress = Progress(ROOT,canonical)
+    def process():
+        return execute(args,cli,progress)
+    try:
+        process()
+    except (RuntimeError,OSError,ValueError,TypeError,KeyError):
+        progress.mark("bloqueado")
+        raise
+
+
+def execute(args, cli, progress):
     base = ROOT / "03_DATOS_MERCADO/Snapshots/Local"
     if sum(bool(x) for x in (args.capture,args.maximo,args.muestra,args.desde))!=1:
         cli.error("Indica un velas.json o usa --maximo EURUSD, no ambos.")
+    pending_symbol = args.maximo or (args.muestra or args.desde or [None])[0]
+    progress.mark("leyendo" if pending_symbol else "abriendo",symbol=pending_symbol)
     if args.maximo or args.muestra or args.desde:
         from forexclub_lectura import snapshot
         revision = subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
@@ -97,13 +113,14 @@ def main():
     capture = json.loads(raw)
     if capture.get("capture_id") != path.parent.name:
         cli.error("La carpeta no coincide con la captura.")
-    result = audit(capture, ROOT)
+    result = audit(capture, ROOT, progress)
     result["input_sha256"] = sha256(raw).hexdigest()
     data = canonical(result)+b"\n"
     destination = ROOT / "10_LABORATORIO/Backtesting/Local" / capture["capture_id"] / sha256(data).hexdigest() / "informe.json"
     if not destination.resolve().is_relative_to(ROOT):
         cli.error("Informe fuera del proyecto.")
     write_once(destination,data)
+    progress.mark("terminado",symbol=capture["symbol"],done=4,candles=sum(x["candles"] for x in result["frames"].values()))
     print(json.dumps({**result, "report_path":destination.relative_to(ROOT).as_posix()}, ensure_ascii=True))
 
 

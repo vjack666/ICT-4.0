@@ -43,3 +43,7 @@ Se solicita el mismo intervalo de calendario del bróker para EURUSD, GBPUSD y U
 Repite con GBPUSD y USDJPY. El [diagnóstico de detectores](../../10_LABORATORIO/Backtesting/diagnosticar_cohorte.py) recibe los tres `velas.json` sellados. Divide los resultados al 17-dic-2025 y cuenta FVG estrechos, BOS cuyo cierre pasa poco el nivel y coincidencias BOS/CHoCH en la misma vela. Un pip es solo una referencia para describir esta muestra, no un filtro nuevo. Primero se mide y luego se decide qué regla cambiar.
 
 [Resultado de la primera cohorte de tres años](RESULTADO_TRES_PARES_20261217.md). La descarga de intervalos grandes se hace por bloques, sin cambiar la lista de símbolos visibles de MT5.
+
+## Ver una corrida mientras se ejecuta
+
+El auditor escribe el estado en `10_LABORATORIO/Backtesting/Local/Progreso/progreso.json` desde que abre o consulta una captura hasta que termina. En el Site, abre **Vincular progreso en vivo** desde Edge o Chrome en Eva y elige únicamente la carpeta `Progreso`. No se sube el archivo ni se obtiene acceso remoto al PC. Si la vista no se actualiza, muestra el último estado como antiguo, no como corrida en curso. El panel publicado también conserva por separado los resultados de los tres pares; no es una simulación del progreso.

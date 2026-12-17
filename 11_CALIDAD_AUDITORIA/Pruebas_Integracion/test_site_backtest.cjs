@@ -5,7 +5,14 @@ function item(){return {children:[],value:"all",handlers:{},textContent:"",
  addEventListener(key,fn){this.handlers[key]=fn;}};}
 const file=fs.readFileSync('10_LABORATORIO/Backtesting/Site/index.html','utf8');
 const js=file.match(/<script>([\s\S]*?)<\/script>/)[1];
-vm.runInNewContext(js,{document:{getElementById:id=>refs[id]??=item(),createElement:item}});
+let progress={"schema":"ict4.backtest.progress/1","updated_at":new Date().toISOString(),"stage":"verificando","symbol":"USDJPY","frame":"H1","done":2,"total":4,"candles":18650};
+let refresh;
+const window={showDirectoryPicker:async()=>({getFileHandle:async name=>({
+ getFile:async()=>({size:200,text:async()=>JSON.stringify(progress)})
+})})};
+vm.runInNewContext(js,{document:{getElementById:id=>refs[id]??=item(),createElement:item},window,
+  setInterval:fn=>{refresh=fn;return 1;},clearInterval:()=>{}});
+
 (async()=>{
 assert.match(refs.summary.textContent,/400 velas cerradas.*392 cortes/);
 assert.equal(refs.results.children.length,4);
@@ -24,5 +31,17 @@ assert.match(refs['import-status'].textContent,/No se subió/);
 await refs.report.handlers.change({currentTarget:{files:[{size:14,text:async()=>'{"bad":true}'}]}});
 assert.match(refs['import-status'].textContent,/vista anterior/);
 assert.equal(refs.results.children[0].children[1].textContent,1);
-console.log("Backtest Site: default, filters, real JSON import and invalid-file fallback passed.");
+assert.equal(refs['cohort-results'].children.length,4);
+assert.match(refs['cohort-summary'].textContent,/296[,. ]?040/);
+refs['cohort-pair'].value='USDJPY';
+refs['cohort-pair'].handlers.change();
+assert.match(refs['cohort-summary'].textContent,/USDJPY/);
+await refs['connect-progress'].handlers.click();
+assert.match(refs['live-status'].textContent,/USDJPY.*H1/);
+assert.equal(refs['live-progress'].value,2);
+progress={...progress,stage:"terminado",frame:null,done:4};
+await refresh();
+assert.match(refs['live-status'].textContent,/terminada/);
+assert.equal(refs['live-progress'].value,4);
+console.log("Backtest Site: three-pair cohort, file-link progress, replay, and report import passed.");
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -5,13 +5,27 @@
 <style>
 :root{color-scheme:dark;--bg:#10151f;--panel:#1b2332;--line:#364258;--text:#eff5ff;--muted:#bdcadc;--mint:#83efba;--violet:#cdbbff}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:2.75rem 1.25rem 4rem}header{margin-bottom:2rem}h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.02;letter-spacing:-.055em;margin:.3em 0}h2{margin:0 0 .7rem;font-size:1.35rem}p{max-width:72ch;margin:.55rem 0}strong{color:var(--text)}.tag{font-weight:700;letter-spacing:.1em;color:var(--mint);font-size:.88rem}.sub,.small{color:var(--muted)}.small{font-size:.94rem}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;min-width:0}.controls{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}label{display:block}.filters label{flex:1;min-width:8.5rem}select,input,button{width:100%;color:var(--text);font:inherit;background:#10151f;border:1px solid #687b96;border-radius:8px;padding:.55rem;margin-top:.25rem}button{width:auto;cursor:pointer}button:disabled{cursor:default;color:var(--muted)}select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.top-card{margin:0 0 1rem}.live-card{margin:0 0 1rem}.metric{font-variant-numeric:tabular-nums}progress{width:100%;max-width:35rem;accent-color:var(--mint);height:1rem}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;min-width:0}.controls{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}label{display:block}.filters label{flex:1;min-width:8.5rem}select,input,button{width:100%;color:var(--text);font:inherit;background:#10151f;border:1px solid #687b96;border-radius:8px;padding:.55rem;margin-top:.25rem}button{width:auto;cursor:pointer}button:disabled{cursor:default;color:var(--muted)}select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:.7rem .55rem;border-bottom:1px solid var(--line)}th:not(:first-child),td:not(:first-child){text-align:right}.verified{color:var(--mint)}.warning{color:var(--violet)}.flow{padding-left:1.25rem;color:var(--muted)}.flow li{padding:.25rem 0}.notice{border-left:3px solid var(--violet);padding-left:.75rem;margin-top:1rem}
 @media(max-width:730px){.layout{grid-template-columns:1fr}main{padding-top:1.6rem}}@media(max-width:360px){main{padding-inline:.75rem}.card{padding:.9rem}th,td{padding-inline:.3rem}}
 </style></head>
 <body><main><header><div class="tag">ICT 4.0 / LABORATORIO</div><h1>Backtest</h1>
 <p class="sub">Probamos una herramienta a la vez, vela por vela. Primero comprobamos que lee bien el pasado. La rentabilidad va después.</p></header>
-<div class="layout"><section class="card" aria-labelledby="sample"><h2 id="sample">Primera prueba histórica</h2>
+<section class="card live-card" aria-labelledby="live-title">
+<div class="tag">PROGRESO LOCAL</div><h2 id="live-title">Qué está haciendo el laboratorio</h2>
+<p id="live-status" role="status">No hay carpeta vinculada. Los resultados publicados se pueden ver abajo.</p>
+<progress id="live-progress" aria-label="Marcos verificados" max="4" value="0"></progress>
+<p id="live-detail" class="small"></p>
+<button id="connect-progress" type="button">Vincular progreso en vivo</button>
+<p class="small">En Eva, abre este Site en Edge o Chrome y elige <code>10_LABORATORIO/Backtesting/Local/Progreso</code>. Solo se lee el estado; no se suben archivos ni velas. Mientras la pestaña esté abierta, se actualiza cada 2 segundos.</p></section>
+<section class="card top-card" aria-labelledby="cohort-title"><div class="tag">ÚLTIMA CORRIDA VERIFICADA</div>
+<h2 id="cohort-title">Tres pares · casi tres años</h2>
+<p class="sub">ForexClub demo · 18 dic 2023 a 17 dic 2026 · 396 cortes de control. Sin entradas ni cambios de ecuaciones.</p>
+<div class="controls"><label>Par de la corrida<select id="cohort-pair"><option value="all">Todos</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option></select></label></div>
+<p class="metric" id="cohort-summary" aria-live="polite"></p>
+<table aria-label="Resultados de los tres años"><thead><tr><th scope="col">Marco</th><th scope="col">Velas</th><th scope="col">FVG</th><th scope="col">BOS</th><th scope="col">CHoCH</th></tr></thead><tbody id="cohort-results"></tbody></table>
+<p class="small notice">En M15, 14.756 FVG midieron un pip o menos. 212 velas tuvieron BOS y CHoCH en la misma dirección; no son dos oportunidades. En D1 no se observó CHoCH. No se han ajustado las reglas.</p></section>
+<div class="layout"><section class="card" aria-labelledby="sample"><h2 id="sample">Replay: muestra de 400 velas</h2>
 <p id="summary" aria-live="polite"></p>
 <div class="controls filters"><label>Temporalidad<select id="frame"><option value="all">Todas</option><option>D1</option><option>H4</option><option>H1</option><option>M15</option></select></label>
 <label>Herramienta<select id="tool"><option value="all">Todas</option><option>FVG</option><option>BOS</option><option value="CHOCH">CHoCH</option></select></label></div>
@@ -89,4 +103,58 @@ try{if(file.size>1048576)throw new Error();const data=JSON.parse(await file.text
 catch{el("import-status").textContent="No se pudo leer ese informe. La vista anterior se mantiene.";}
 });
 render();
+const cohort = {"EURUSD":{"D1":[777,103,5,0],"H4":[4665,915,138,14],"H1":[18650,3685,485,151],"M15":[74593,16144,2037,729]},"GBPUSD":{"D1":[777,100,5,0],"H4":[4665,905,133,17],"H1":[18650,3673,443,157],"M15":[74593,15696,2051,724]},"USDJPY":{"D1":[777,109,5,0],"H4":[4665,921,125,16],"H1":[18650,3743,576,157],"M15":[74578,16156,2154,722]}};
+function cohortView(){
+  const value=el("cohort-pair").value;
+  const names=value==="all"?Object.keys(cohort):[value];
+  const result=frames.map(frame=>names.reduce((out,name)=>out.map((x,i)=>x+cohort[name][frame][i]),[0,0,0,0]));
+  el("cohort-summary").textContent=names.join(" · ")+" | "+result.reduce((n,x)=>n+x[0],0).toLocaleString("es-EC")+" velas cerradas";
+  el("cohort-results").replaceChildren(...result.map((values,i)=>{
+    const row=document.createElement("tr"), label=cell("th",frames[i]);label.scope="row";
+    row.append(label,...values.map(x=>cell("td",x.toLocaleString("es-EC"))));return row;
+  }));
+}
+el("cohort-pair").addEventListener("change",cohortView);
+cohortView();
+
+const stageCopy={abriendo:"Abriendo la captura guardada",leyendo:"Leyendo velas de MT5",verificando:"Verificando herramientas",terminado:"Corrida terminada",bloqueado:"Corrida bloqueada"};
+let folder=null, liveTimer=null, readingLive=false;
+function renderProgress(x,now=Date.now()){
+  if(x?.schema!=="ict4.backtest.progress/1"||!Object.hasOwn(stageCopy,x.stage)||
+    !Number.isInteger(x.done)||x.total!==4||x.done<0||x.done>4||!Number.isFinite(Date.parse(x.updated_at)))throw new Error("Estado inválido");
+  const when=new Date(x.updated_at), stale=now-when.getTime()>90000 && ["abriendo","leyendo","verificando"].includes(x.stage);
+  const symbol=typeof x.symbol==="string"&&/^[A-Z]{6}$/.test(x.symbol)?x.symbol:null;
+  const frame=frames.includes(x.frame)?x.frame:null;
+  el("live-status").textContent=(stale?"Último estado, sin actualización reciente: ":"")+stageCopy[x.stage]+(symbol?" · "+symbol:"")+(frame?" · "+frame:"");
+  el("live-progress").value=x.done;
+  el("live-detail").textContent=x.done+" de 4 marcos verificados"+(Number.isSafeInteger(x.candles)&&x.candles>=0?" · "+x.candles.toLocaleString("es-EC")+" velas":"")+
+    " · "+when.toLocaleTimeString("es-EC",{timeZone:"America/Guayaquil"})+" Ecuador";
+}
+async function pollProgress(){
+  if(!folder||readingLive)return;
+  readingLive=true;
+  try{
+    const handle=await folder.getFileHandle("progreso.json");
+    const f=await handle.getFile();
+    if(f.size>32768)throw new Error("Archivo demasiado grande");
+    renderProgress(JSON.parse(await f.text()));
+  }catch{
+    el("live-status").textContent="No pude leer progreso.json. Verifica que elegiste la carpeta Progreso.";
+    el("live-detail").textContent="La tabla histórica sigue disponible.";
+  }finally{readingLive=false;}
+}
+el("connect-progress").addEventListener("click",async()=>{
+  if(typeof window.showDirectoryPicker!=="function"){
+    el("live-status").textContent="Abre este Site en Edge o Chrome en Eva para vincular la carpeta local.";
+    return;
+  }
+  try{
+    const picked=await window.showDirectoryPicker({mode:"read",id:"ict4-backtest-progress"});
+    if(liveTimer!==null)clearInterval(liveTimer);
+    folder=picked;await pollProgress();
+    liveTimer=setInterval(pollProgress,2000);
+  }catch(e){
+    if(e?.name!=="AbortError")el("live-status").textContent="El navegador no permitió vincular la carpeta.";
+  }
+});
 </script></body></html>
