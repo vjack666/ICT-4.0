@@ -59,3 +59,12 @@ La comisión anunciada para otra plataforma o cuenta no es evidencia. El artícu
 | F3, F4, F5, C | Sin marcar | No se congela ni se evalúa fuera de muestra hasta acreditar hora, ticks y costo; tampoco se promueve a producción. |
 
 Pasaron 116 pruebas. El log detallado queda en `checklist-qa-20261217.txt` dentro de la carpeta privada de la cadena. Dos corridas produjeron `recibo-464044b9d4a2.json`. La lista suma **7 de 23 casillas**, no un porcentaje de rentabilidad ni certificación del piloto.
+
+### Cotejo directo de la demo · 17 dic 2026
+
+- **Bid/ask verificado para estos tramos de desarrollo:** 135.385 cotizaciones en cinco ventanas; cada ventana se repitió con los mismos registros en el mismo orden. Las 58 velas M15 se reconstruyeron con los precios bid y coinciden con las velas selladas y con la relectura de M15. No hubo cotizaciones distintas compartiendo el mismo milisegundo en la muestra. En la pasada inicial faltaron diez cotizaciones del último segundo de varias ventanas; al consultar el límite siguiente y excluirlo localmente quedó 58/58. Esto no certifica el resto del archivo.
+- **Candidatos:** el 13 de noviembre tiene 22 velas completas antes del borde irregular; no acredita el cierre horario. El 9 de octubre tiene 27 velas completas y cotizaciones más allá del cierre supuesto con cualquiera de los dos desfases en estudio, por lo que es mejor para la comprobación integral, una vez acreditados reloj y tarifa. No se ejecutó ninguna simulación con estas cotizaciones.
+- **Hora y calendario:** el [aviso oficial del cambio de noviembre](https://www.fxclub.org/news/izmenenie-torgovogo-vremeni-po-ryadu-instrumentov-30) y la [guía de reloj de MT4/MT5](https://help.fxclub.org/en/articles/11066951-what-is-a-swap-and-how-is-it-charged) orientan hacia UTC+3 antes y UTC+2 después. Los bordes del histórico son compatibles con ese cambio como hipótesis, pero los avisos no identifican explícitamente esta demo ni prueban todas sus excepciones. Los tiempos originales permanecen intactos: F1.01 y F1.03 siguen sin marcar.
+- **Comisión:** no aparecieron operaciones de EUR/USD de esa cuenta demo en el período consultado. La [guía de comisiones de ForexClub](https://help.fxclub.org/en/articles/11070368-how-is-commission-charged-in-metatrader) explica el asiento al cerrar, no el importe de esta cuenta. No se asumió costo cero ni se abrió una operación de prueba.
+
+El recibo consolidado y las cotizaciones quedan en la carpeta privada del laboratorio, sin subir datos. No se abrieron fechas reservadas.
