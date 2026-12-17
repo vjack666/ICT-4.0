@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Laboratorio privado para probar las herramientas de ICT 4.0 sobre velas cerradas.">
+<title>ICT 4.0 | Laboratorio de Backtest</title>
+<style>
+:root{color-scheme:dark;--bg:#10151f;--panel:#1b2332;--line:#364258;--text:#eff5ff;--muted:#bdcadc;--mint:#83efba;--violet:#cdbbff}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:2.75rem 1.25rem 4rem}header{margin-bottom:2rem}h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.02;letter-spacing:-.055em;margin:.3em 0}h2{margin:0 0 .7rem;font-size:1.35rem}p{max-width:72ch;margin:.55rem 0}strong{color:var(--text)}.tag{font-weight:700;letter-spacing:.1em;color:var(--mint);font-size:.88rem}.sub,.small{color:var(--muted)}.small{font-size:.94rem}
+.top-card{margin:0 0 1rem}.live-card{margin:0 0 1rem}.metric{font-variant-numeric:tabular-nums}progress{width:100%;max-width:35rem;accent-color:var(--mint);height:1rem}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;min-width:0}.controls{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}label{display:block}.filters label{flex:1;min-width:8.5rem}select,input,button{width:100%;color:var(--text);font:inherit;background:#10151f;border:1px solid #687b96;border-radius:8px;padding:.55rem;margin-top:.25rem}button{width:auto;cursor:pointer}button:disabled{cursor:default;color:var(--muted)}select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:.7rem .55rem;border-bottom:1px solid var(--line)}th:not(:first-child),td:not(:first-child){text-align:right}.verified{color:var(--mint)}.warning{color:var(--violet)}.flow{padding-left:1.25rem;color:var(--muted)}.flow li{padding:.25rem 0}.notice{border-left:3px solid var(--violet);padding-left:.75rem;margin-top:1rem}
+@media(max-width:730px){.layout{grid-template-columns:1fr}main{padding-top:1.6rem}}@media(max-width:360px){main{padding-inline:.75rem}.card{padding:.9rem}th,td{padding-inline:.3rem}}
+[hidden]{display:none!important}.movie-view{margin-top:1rem}.movie-tabs{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}.movie-tabs button[aria-selected="true"]{background:#243753;border-color:#80bcf2;color:#fff}.movie-wrap{position:relative;margin-top:.8rem;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d1726}.movie-chart{height:clamp(350px,53vh,610px)}.movie-keys{display:flex;flex-wrap:wrap;gap:.75rem;color:var(--muted);font-size:.92rem}.movie-keys b:nth-child(1){color:#67dfb6}.movie-keys b:nth-child(2){color:#ffd174}.movie-keys b:nth-child(3){color:#c5acff}#film-events{min-height:2.7em}.movie-tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}.movie-tools label{min-width:7rem}.movie-tools select{margin-top:0}#film-play{background:#92efd0;color:#09291f;font-weight:700}#film-play:disabled{background:#253346;color:#bdcadc}.muted-link{color:var(--muted)}.movie-control{margin:.8rem 0}
+#film-structure{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:.75rem 0}
+#film-structure span{background:#131d2c;padding:.6rem .8rem;border-radius:8px;border-left:3px solid #ffd174}
+#film-structure span+span{border-color:#c5acff;border-left-style:dashed}
+#film-structure small{display:block;color:var(--muted)}
+#film-mode{display:inline-block;margin:.15rem 0 .6rem;padding:.25rem .6rem;border-radius:5px;background:#243753;color:#e4efff}
+#film-mode[data-mode="preview"]{background:#3a3261;color:#eee8ff}
+#film-chart.selecting{cursor:crosshair}
+#film-pick-line{pointer-events:none;position:absolute;top:0;bottom:24px;width:2px;background:#77b8ff;z-index:4;box-shadow:0 0 6px #77b8ff}
+#film-controls{padding:.5rem;margin:-.2rem -.3rem .4rem;border-bottom:1px solid var(--line)}
+#memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+#memory-grid .card{padding:.75rem}.memory-chart{height:180px;background:#0d1726;border-radius:8px;overflow:hidden}
+#memory-grid p{font-size:.9rem}.memory-links{display:flex;gap:.35rem;flex-wrap:wrap}.memory-links button{padding:.25rem;font-size:.78rem}.memory-line{font-variant-numeric:tabular-nums}
+#memory-events,#memory-history{padding-left:1.25rem}.memory-columns{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}
+@media(max-width:740px){#memory-grid,.memory-columns{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><div class="tag">ICT 4.0 / LABORATORIO</div><h1>Backtest</h1>
+<p class="sub">Mira cómo se dibujan las herramientas al cerrar cada vela.</p></header>
+<nav class="movie-tabs" role="tablist" aria-label="Secciones del laboratorio">
+<button id="tab-film" type="button" role="tab" aria-selected="true" aria-controls="panel-film">Película</button>
+<button id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="panel-data">Datos</button>
+<button id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="panel-memory">Memoria</button>
+</nav>
+<section id="panel-film" class="movie-view" role="tabpanel" aria-labelledby="tab-film">
+<div class="card">
+<div class="tag">REPLAY VISUAL · VELAS CERRADAS</div><h2 id="film-title">Escena de prueba</h2>
+<p id="film-mode" role="status">Replay pausado</p>
+<div class="movie-tools" id="film-controls">
+<button type="button" id="film-pick" aria-pressed="false">Elegir vela inicial</button>
+<button type="button" id="film-restart">Volver al inicio elegido</button>
+<button type="button" id="film-prev">Anterior</button><button type="button" id="film-next">Una vela</button>
+<label id="film-pair-label" hidden>Par<select id="film-pair"></select></label>
+<label>Marco<select id="film-frame"></select></label>
+<label id="film-method-label" hidden>Método<select id="film-method"><option value="A">A · Actual</option><option value="B">B · Estructura única</option><option value="C">C · Giro por precio</option></select></label>
+<label id="film-section-label" hidden>Escena<select id="film-section"><option value="linked">Mismo momento</option><option value="frames">Ejemplo propio del marco</option></select></label>
+<button type="button" id="film-focus" hidden>Ir al cierre del caso</button>
+
+</div>
+<div class="movie-tools">
+<button type="button" id="film-prev-break">Ruptura anterior</button>
+<button type="button" id="film-next-break">Siguiente BOS o CHoCH</button>
+<button type="button" id="film-fit-levels" aria-pressed="false">Ajustar escala a los niveles</button>
+</div>
+<div id="film-structure" aria-label="Últimos niveles confirmados">
+<span><strong id="film-bos">BOS</strong><small id="film-bos-status">Aún no confirmado en este corte</small></span>
+<span><strong id="film-choch">CHoCH</strong><small id="film-choch-status">Aún no confirmado en este corte</small></span>
+</div>
+<div class="movie-wrap"><div class="movie-chart" id="film-chart" tabindex="0" aria-label="Gráfico de velas de TradingView: espacio para reproducir, teclas de flecha para avanzar o retroceder"></div><div id="film-pick-line" hidden></div></div>
+<p class="small">Con el foco en la gráfica: espacio reproduce o pausa, ← y → mueven una vela, Esc cancela la selección.</p>
+<div id="film-history" class="movie-tools" hidden>
+<label>Fecha del bróker<input id="film-date" type="date"></label>
+<button id="film-date-go" type="button">Ir a fecha</button>
+<p id="film-history-range" class="small"></p>
+</div>
+<div class="movie-tools movie-control" aria-label="Reproducción vela a vela">
+<button id="film-play" type="button">▶ Reproducir</button>
+<button id="film-speed" type="button" title="Cambia entre 1×, 2× y 4×">Velocidad: 1×</button>
+</div>
+<strong id="film-tick"></strong><p id="film-events"></p><p id="film-context" class="small" hidden></p><p id="film-anchor" class="small" hidden></p>
+<p class="movie-keys"><b>FVG · rectángulo</b><b>BOS · tramo dorado</b><b>CHoCH · tramo violeta</b></p>
+<p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH trazan un tramo desde el extremo hasta la ruptura. El aro marca el cierre. El tramo solo aparece una vez confirmada la ruptura. Los niveles se mantienen en las tarjetas cuando quedan fuera de la escala. Pulsa «Ajustar escala a los niveles» para verlos en la gráfica. No son órdenes.</p>
+<label for="film-file"><strong>Cargar película local</strong></label><input id="film-file" type="file" accept=".json,application/json">
+<p id="film-file-status" class="small" role="status">Escena sintética. Para recorrer tres años, abre un archivo …-historico.json en Backtesting/Local/Peliculas (uno por par). La comparación A/B/C es un archivo distinto, en Comparaciones. Para probar la nueva lógica sin cambiar el motor, abre un archivo …-lab-d.json. No se sube.</p>
+<button type="button" id="film-demo">Volver al ejemplo</button>
+<p class="small"><a class="muted-link" href="https://www.tradingview.com/">TradingView</a> · <a class="muted-link" href="assets/NOTICE">Atribución</a></p>
+</div></section>
+<section id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+<section class="card"><div class="tag">LABORATORIO · SIN ÓRDENES</div><h2>Estación de memoria estructural</h2>
+<p>Carga un archivo local <code>*-estacion.json</code> de <code>Backtesting/Local/Memoria</code>. Es una ventana del historial; no se suben velas.</p>
+<label>Archivo de memoria<input id="memory-file" type="file" accept=".json,application/json"></label>
+<p id="memory-status" role="status">Aún no hay una estación cargada.</p>
+<div class="controls" id="memory-controls" hidden>
+<button id="memory-prev">Anterior</button><button id="memory-play">▶ Reproducir</button><button id="memory-next">Una vela M15</button>
+<button id="memory-event">Siguiente evento</button><button id="memory-speed">Velocidad: 1×</button>
+</div><strong class="memory-line" id="memory-clock"></strong></section>
+<div id="memory-grid"></div>
+<div class="memory-columns" id="memory-review" hidden>
+<section class="card"><h2>Historia del cierre</h2><ol id="memory-events"></ol></section>
+<section class="card"><h2 id="memory-history-title">Historial del objeto</h2><ol id="memory-history"></ol></section>
+</div></section>
+<section id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+<section class="card live-card" aria-labelledby="live-title">
+<div class="tag">PROGRESO LOCAL</div><h2 id="live-title">Qué está haciendo el laboratorio</h2>
+<p id="live-status" role="status">No hay carpeta vinculada. Los resultados publicados se pueden ver abajo.</p>
+<progress id="live-progress" aria-label="Marcos verificados" max="4" value="0"></progress>
+<p id="live-detail" class="small"></p>
+<button id="connect-progress" type="button">Vincular progreso en vivo</button>
+<p class="small">En Eva, abre este Site en Edge o Chrome y elige <code>10_LABORATORIO/Backtesting/Local/Progreso</code>. Solo se lee el estado; no se suben archivos ni velas. Mientras la pestaña esté abierta, se actualiza cada 2 segundos.</p></section>
+<section class="card top-card" aria-labelledby="cohort-title"><div class="tag">ÚLTIMA CORRIDA VERIFICADA</div>
+<h2 id="cohort-title">Tres pares · casi tres años</h2>
+<p class="sub">ForexClub demo · 18 dic 2023 a 17 dic 2026 · 396 cortes de control. Sin entradas ni cambios de ecuaciones.</p>
+<div class="controls"><label>Par de la corrida<select id="cohort-pair"><option value="all">Todos</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option></select></label></div>
+<p class="metric" id="cohort-summary" aria-live="polite"></p>
+<table aria-label="Resultados de los tres años"><thead><tr><th scope="col">Marco</th><th scope="col">Velas</th><th scope="col">FVG</th><th scope="col">BOS</th><th scope="col">CHoCH</th></tr></thead><tbody id="cohort-results"></tbody></table>
+<p class="small notice">En M15, 14.756 FVG midieron un pip o menos. 212 velas tuvieron BOS y CHoCH en la misma dirección; no son dos oportunidades. En D1 no se observó CHoCH. No se han ajustado las reglas.</p></section>
+<section class="card top-card" aria-labelledby="pivot-test">
+<div class="tag">EXPERIMENTO · NO ACTIVADO</div><h2 id="pivot-test">Pivotes sin esperar un número fijo de velas</h2>
+<p>El retroceso se mide por cuánto se mueve el precio, no por cuántas velas han pasado. En el último año de la prueba, M15 pasó de <strong>18.828 a 13.291 pivotes</strong>; D1 subió de <strong>42 a 93</strong>. Que aparezcan menos o más no prueba que sean mejores.</p>
+<p class="small">Son pivotes, no entradas ni señales nuevas de BOS o CHoCH. El motor activo no cambió.</p>
+</section>
+<section class="card top-card" aria-labelledby="structure-d-title">
+<div class="tag">LABORATORIO · NO ACTIVADO</div><h2 id="structure-d-title">Experimento D: giro y estado de FVG</h2>
+<p>Conserva la forma de BOS de la gráfica de referencia: tramo del extremo a la ruptura y aro en el cierre. CHoCH avisa; un BOS posterior en estructura nueva confirma. Una zona tocada no equivale a una zona invalidada.</p>
+<table aria-label="Resultados D en los tres pares"><thead><tr><th>Marco</th><th>Velas</th><th>BOS sigue</th><th>CHoCH avisa</th><th>BOS confirma giro</th></tr></thead><tbody>
+<tr><th>D1</th><td>2.331</td><td>6</td><td>0</td><td>0</td></tr>
+<tr><th>H4</th><td>13.995</td><td>421</td><td>61</td><td>8</td></tr>
+<tr><th>H1</th><td>55.950</td><td>1.607</td><td>580</td><td>391</td></tr>
+<tr><th>M15</th><td>223.764</td><td>6.156</td><td>2.838</td><td>2.686</td></tr>
+</tbody></table><p class="small">Tres años, 36 cortes repetidos sin diferencias respecto a lo que se sabía en ese momento. No son entradas ni evidencia de rentabilidad. Carga el archivo local del par con terminación <code>-lab-d.json</code>.</p>
+</section>
+<section class="card top-card" aria-labelledby="abc-title"><div class="tag">EXPERIMENTO A / B / C · NO ACTIVADO</div>
+<h2 id="abc-title">Estructura por secciones</h2>
+<p>Primero D1, luego H4, H1 y M15. Cada sección se probó en EURUSD, GBPUSD y USDJPY con las mismas velas para los tres métodos. Los dos primeros años calibran el giro por precio; la comparación usa el último año.</p>
+<table aria-label="Conteos por marco: BOS y CHoCH"><thead><tr><th>Marco</th><th>A · Actual</th><th>B · Estructura única</th><th>C · Giro por precio</th></tr></thead><tbody>
+<tr><th>D1</th><td>3 / 0</td><td>3 / 0</td><td>6 / 0</td></tr>
+<tr><th>H4</th><td>120 / 11</td><td>126 / 10</td><td>105 / 19</td></tr>
+<tr><th>H1</th><td>511 / 163</td><td>733 / 240</td><td>537 / 208</td></tr>
+<tr><th>M15</th><td>2.009 / 701</td><td>3.335 / 1.279</td><td>2.396 / 1.086</td></tr>
+</tbody></table><p class="small">Cada celda: BOS / CHoCH. A dio dos etiquetas en 64 cierres; B y C dan una sola. Menos duplicados no implica mejores entradas. Los saltos del historial no se rellenan; no sabemos si todos son cierres normales.</p>
+</section>
+<div class="layout"><section class="card" aria-labelledby="sample"><h2 id="sample">Replay: muestra de 400 velas</h2>
+<p id="summary" aria-live="polite"></p>
+<div class="controls filters"><label>Temporalidad<select id="frame"><option value="all">Todas</option><option>D1</option><option>H4</option><option>H1</option><option>M15</option></select></label>
+<label>Herramienta<select id="tool"><option value="all">Todas</option><option>FVG</option><option>BOS</option><option value="CHOCH">CHoCH</option></select></label></div>
+<div class="controls"><button id="play" type="button">Reproducir</button><button id="step" type="button">Una vela</button><button id="restart" type="button">Volver al inicio</button></div>
+<p id="position" class="small" aria-live="off">Resultado completo. Usa Reproducir para verlo vela por vela.</p>
+<table aria-label="Eventos comprobados por temporalidad"><thead><tr id="head"></tr></thead><tbody id="results"></tbody></table>
+<p class="small" id="explain" aria-live="polite"></p></section>
+<aside class="card"><h2>Cómo comprobamos cada herramienta</h2><ol class="flow">
+<li><strong>Usar el motor de ICT 4.0.</strong> No hay un segundo detector dentro del Site.</li>
+<li><strong>Avanzar una vela a la vez.</strong> Añadir velas no debe cambiar lo detectado antes.</li>
+<li><strong>Ver el resultado.</strong> Las dos vistas usan las mismas velas que el motor.</li>
+</ol><p class="notice small">Los conteos son lecturas técnicas, no operaciones, señales ni resultados de rentabilidad.</p>
+<label for="report"><strong>Ver otro informe local</strong></label><input id="report" type="file" accept=".json,application/json"><p id="import-status" class="small" aria-live="polite">Selecciona el JSON del auditor. Se lee en tu navegador; no se sube.</p></aside></div></section></main>
+<script>
+"use strict";
+const frames=["D1","H4","H1","M15"];
+const tools=["FVG","BOS","CHOCH"];
+const labels={FVG:"FVG",BOS:"BOS",CHOCH:"CHoCH"};
+const desc={all:"Selecciona una herramienta para ver qué se comprobó.",
+FVG:"FVG: zona entre tres velas consecutivas. Un hueco de sesión no se cuenta como zona.",
+BOS:"BOS: cierre que cruza un nivel a favor de la estructura previa.",
+CHOCH:"CHoCH: primer cierre que rompe el nivel protegido por un BOS anterior. El último se conserva por temporalidad hasta que haya otro."};
+function stats(candles,prefixes_checked,gaps_not_filled,FVG,BOS,CHOCH){return {candles,prefixes_checked,gaps_not_filled,FVG,BOS,CHOCH};}
+const initialTrace = {"D1":{"FVG":[16,32,36,40,41,47,65,76,77,91],"BOS":[75],"CHOCH":[]},"H4":{"FVG":[3,6,8,17,18,23,30,38,47,52,58,60,65,71,72,73,76,78,82,84,90,92,93,94,96,98,100],"BOS":[29,83,88,93],"CHOCH":[]},"H1":{"FVG":[3,4,7,19,21,22,49,52,54,55,59,63,64,70,77,78,79,86,94],"BOS":[39,43,76],"CHOCH":[51]},"M15":{"FVG":[5,9,11,20,33,39,40,44,47,63,69,70,73,86,87,91,92,96],"BOS":[67],"CHOCH":[]}}; // ARCHIVE_TRACE
+let report={symbol:"EURUSD",frames:{D1:stats(100,98,20,10,1,0),H4:stats(100,98,3,27,4,0),H1:stats(100,98,1,19,3,1),M15:stats(100,98,0,18,1,0)}};
+for (const f of frames) report.frames[f].events_at_candle=initialTrace[f];
+let position=null, timer=null;
+const el=id=>document.getElementById(id);
+const cell=(tag,value)=>{const c=document.createElement(tag);c.textContent=value;return c;};
+function render(){
+const chosen=el("frame").value, tool=el("tool").value;
+const selectedFrames=chosen==="all"?frames:[chosen], selectedTools=tool==="all"?tools:[tool];
+el("head").replaceChildren(...["Marco",...selectedTools.map(key=>labels[key])].map(x=>{const c=cell("th",x);c.scope="col";return c;}));
+el("results").replaceChildren(...selectedFrames.map(frame=>{const tr=document.createElement("tr");const name=cell("th",frame);name.scope="row";const summary=report.frames[frame];
+const tally=t=>position===null ? summary[t] : summary.events_at_candle[t].filter(i=>i<=position).length;
+tr.append(name,...selectedTools.map(t=>cell("td",tally(t))));return tr;}));
+const values=selectedFrames.map(f=>report.frames[f]);
+const count=key=>values.reduce((n,r)=>n+r[key],0);
+el("summary").textContent=report.symbol+" · "+count("candles")+" velas cerradas · "+count("prefixes_checked")+" cortes de prueba";
+el("explain").textContent=desc[tool];
+const canPlay=selectedFrames.every(f=>report.frames[f].events_at_candle);
+const limit=Math.max(...selectedFrames.map(f=>report.frames[f].candles));
+el("play").disabled=el("step").disabled=el("restart").disabled=!canPlay;
+if (position!==null && position>=limit) stop();
+el("play").textContent=timer===null?"Reproducir":"Pausar";
+el("position").textContent=!canPlay?"Este informe solo trae totales, no una secuencia de velas.":
+position===null?"Resultado completo. Usa Reproducir para verlo vela por vela.":
+"Vela "+Math.min(position,limit)+" de "+limit+(chosen==="all"?" por marco (sin sincronizar fechas).":".");
+
+}
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
+function length(){const v=el("frame").value;return v==="all"?Math.max(...frames.map(f=>report.frames[f].candles)):report.frames[v].candles;}
+function step(){if(position===null||position>=length())position=0;position++;render();}
+function reset(){stop();position=null;render();}
+el("play").addEventListener("click",()=>{
+if(timer!==null){stop();render();return;}
+if(position===null||position>=length())position=0;
+timer=setInterval(()=>{position++;render();},145);render();
+});
+el("step").addEventListener("click",()=>{stop();step();});
+el("restart").addEventListener("click",()=>{stop();position=0;render();});
+function supported(candidate){
+return candidate?.scope==="HISTORICAL_REPLAY_NOT_PROFITABILITY" && candidate.entry_authorized===false &&
+typeof candidate.symbol==="string" && /^[A-Z]{6}$/.test(candidate.symbol) &&
+frames.every(f=>["candles","prefixes_checked","gaps_not_filled",...tools].every(k=>Number.isSafeInteger(candidate.frames?.[f]?.[k])&&candidate.frames[f][k]>=0) &&
+(!candidate.frames[f].events_at_candle||tools.every(t=>Array.isArray(candidate.frames[f].events_at_candle[t]) &&
+candidate.frames[f].events_at_candle[t].length===candidate.frames[f][t] &&
+candidate.frames[f].events_at_candle[t].every(i=>Number.isSafeInteger(i)&&i>0&&i<=candidate.frames[f].candles))));
+}
+el("frame").addEventListener("change",reset);
+el("tool").addEventListener("change",render);
+el("report").addEventListener("change",async(event)=>{
+const file=event.currentTarget.files?.[0];if(!file)return;
+try{if(file.size>1048576)throw new Error();const data=JSON.parse(await file.text());if(!supported(data))throw new Error();report=data;reset();el("import-status").textContent="Informe leído localmente. No se subió el archivo.";}
+catch{el("import-status").textContent="No se pudo leer ese informe. La vista anterior se mantiene.";}
+});
+render();
+const cohort = {"EURUSD":{"D1":[777,103,5,0],"H4":[4665,915,138,14],"H1":[18650,3685,485,151],"M15":[74593,16144,2037,729]},"GBPUSD":{"D1":[777,100,5,0],"H4":[4665,905,133,17],"H1":[18650,3673,443,157],"M15":[74593,15696,2051,724]},"USDJPY":{"D1":[777,109,5,0],"H4":[4665,921,125,16],"H1":[18650,3743,576,157],"M15":[74578,16156,2154,722]}};
+function cohortView(){
+  const value=el("cohort-pair").value;
+  const names=value==="all"?Object.keys(cohort):[value];
+  const result=frames.map(frame=>names.reduce((out,name)=>out.map((x,i)=>x+cohort[name][frame][i]),[0,0,0,0]));
+  el("cohort-summary").textContent=names.join(" · ")+" | "+result.reduce((n,x)=>n+x[0],0).toLocaleString("es-EC")+" velas cerradas";
+  el("cohort-results").replaceChildren(...result.map((values,i)=>{
+    const row=document.createElement("tr"), label=cell("th",frames[i]);label.scope="row";
+    row.append(label,...values.map(x=>cell("td",x.toLocaleString("es-EC"))));return row;
+  }));
+}
+el("cohort-pair").addEventListener("change",cohortView);
+cohortView();
+
+const stageCopy={abriendo:"Abriendo la captura guardada",leyendo:"Leyendo velas de MT5",verificando:"Verificando herramientas",terminado:"Corrida terminada",bloqueado:"Corrida bloqueada"};
+let folder=null, liveTimer=null, readingLive=false;
+function renderProgress(x,now=Date.now()){
+  if(x?.schema!=="ict4.backtest.progress/1"||!Object.hasOwn(stageCopy,x.stage)||
+    !Number.isInteger(x.done)||![4,12].includes(x.total)||x.done<0||x.done>x.total||!Number.isFinite(Date.parse(x.updated_at)))throw new Error("Estado inválido");
+  const when=new Date(x.updated_at), stale=now-when.getTime()>90000 && ["abriendo","leyendo","verificando"].includes(x.stage);
+  const symbol=typeof x.symbol==="string"&&/^[A-Z]{6}$/.test(x.symbol)?x.symbol:null;
+  const frame=frames.includes(x.frame)?x.frame:null;
+  el("live-status").textContent=(stale?"Último estado, sin actualización reciente: ":"")+stageCopy[x.stage]+(symbol?" · "+symbol:"")+(frame?" · "+frame:"");
+  el("live-progress").max=x.total;
+  el("live-progress").value=x.done;
+  el("live-detail").textContent=x.done+" de "+x.total+(x.total===12?" secciones verificadas":" marcos verificados")+(Number.isSafeInteger(x.candles)&&x.candles>=0?" · "+x.candles.toLocaleString("es-EC")+" velas":"")+
+    " · "+when.toLocaleTimeString("es-EC",{timeZone:"America/Guayaquil"})+" Ecuador";
+}
+async function pollProgress(){
+  if(!folder||readingLive)return;
+  readingLive=true;
+  try{
+    const handle=await folder.getFileHandle("progreso.json");
+    const f=await handle.getFile();
+    if(f.size>32768)throw new Error("Archivo demasiado grande");
+    renderProgress(JSON.parse(await f.text()));
+  }catch{
+    el("live-status").textContent="No pude leer progreso.json. Verifica que elegiste la carpeta Progreso.";
+    el("live-detail").textContent="La tabla histórica sigue disponible.";
+  }finally{readingLive=false;}
+}
+el("connect-progress").addEventListener("click",async()=>{
+  if(typeof window.showDirectoryPicker!=="function"){
+    el("live-status").textContent="Abre este Site en Edge o Chrome en Eva para vincular la carpeta local.";
+    return;
+  }
+  try{
+    const picked=await window.showDirectoryPicker({mode:"read",id:"ict4-backtest-progress"});
+    if(liveTimer!==null)clearInterval(liveTimer);
+    folder=picked;await pollProgress();
+    liveTimer=setInterval(pollProgress,2000);
+  }catch(e){
+    if(e?.name!=="AbortError")el("live-status").textContent="El navegador no permitió vincular la carpeta.";
+  }
+});
+</script>
+<script src="assets/lightweight-charts.standalone.production.js"></script>
+<script src="assets/capas_geometricas.js"></script>
+<script src="pelicula-demo.js"></script>
+<script src="pelicula.js"></script>
+<script src="memoria.js"></script>
+</body></html>

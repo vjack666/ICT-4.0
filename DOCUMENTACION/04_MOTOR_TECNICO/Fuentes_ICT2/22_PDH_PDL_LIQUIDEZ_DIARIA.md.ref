@@ -1,0 +1,64 @@
+# ICT 22 — PDH y PDL como referencias de liquidez diaria
+
+- **Fecha** · 2026-11-19
+- **Estado** · Complemento de la biblioteca para revisión y validación
+- **Ámbito inicial** · EUR/USD, velas D1 de MT5 para el rango y cierres M15 para observar el evento
+- **Autoridad** · [Tesis firmada](SPEC_TESIS_FORMAL.md), [enmienda v1.1](SPEC_TESIS_FORMAL_V1.1_AMENDMENT_OTE_REMOVAL.md), [liquidez](05_LIQUIDEZ.md) y [perfil diario](../tesis/SDD_LTF_ENTRY_LAYER.md)
+
+## 0. Tesis y contrato operativo
+
+El máximo y el mínimo del último día de negociación completado son dos referencias externas **respecto a ese rango**. El **PDH** (*Previous Day High*) ubica una zona potencial de liquidez compradora por encima. El **PDL** (*Previous Day Low*) ubica una zona potencial de liquidez vendedora por debajo. Se marcan antes del análisis intradía y se observan como posibles puntos de reacción o destinos del precio. En datos OHLC, la liquidez se infiere. La vela por sí sola no revela el volumen ni la ubicación real de órdenes.
+
+| Elemento | Regla |
+| --- | --- |
+| Nivel | PDH = máximo y PDL = mínimo de la última vela D1 completada del mismo símbolo y feed. |
+| Disponibilidad | Los niveles se conocen desde el cierre efectivo de esa vela D1. Solo se usan en decisiones posteriores o al mismo instante si el cierre ya está disponible. |
+| Barrido | Una M15 cerrada rebasa un extremo y cierra estrictamente dentro del rango anterior. El caso de ambos extremos exige tratamiento separado. |
+| Confirmación | Tras un barrido, la idea requiere desplazamiento direccional, ruptura validada de estructura y retorno a un FVG/OB compatible dentro del contexto diario. |
+| Objetivo posible | La liquidez opuesta, interna o externa según el recorrido. El extremo opuesto del día anterior es un candidato si sigue disponible y hay espacio hasta él. |
+
+El complemento organiza la lectura de liquidez. La dirección se decide con el contexto D1/H4/H1. El POI corresponde a una zona ICT contextualizada, como un FVG u OB, mientras PDH y PDL son líneas de referencia. La tesis firmada conserva la autoridad sobre el sesgo, la secuencia y la invalidación.
+
+## 1. Cómo marcar los niveles
+
+1. Abre D1 en el mismo símbolo y feed que vas a revisar en M15. Selecciona la última vela de una jornada de negociación **ya completada**. Traza dos líneas horizontales en sus mechas extremas y rotúlalas `PDH` y `PDL` con la fecha de la vela y el reloj del feed.
+2. En MT5 usa el límite de la jornada D1 del servidor para el piloto. La posición cero es la vela actual. En histórico, compara la hora de cierre efectiva de cada D1 con el instante de decisión. Conserva hora fuente y criterio de corte. [Referencia de MetaQuotes para la barra actual](https://www.mql5.com/en/docs/python_metatrader5/mt5copyratesfrompos_py)
+3. El día anterior es la última **sesión válida** del feed. Antes de la primera vela de una nueva jornada, la última sesión completa puede ser la del viernes. Si el feed emite una vela dominical corta o hay cierre feriado, registra la política de inclusión antes de comparar resultados. Si el calendario no permite distinguir una sesión parcial válida de datos incompletos, deja la referencia pendiente.
+4. Fija los niveles durante la jornada de análisis. Si comparas con TradingView o con un corte de Nueva York, registra ese día y ese feed por separado. El calendario local de Ecuador sirve para mostrar la hora. El origen del día es el feed elegido para la prueba.
+
+## 2. Qué cuenta como evento en M15
+
+En una vela cerrada, `H` es el máximo, `L` el mínimo y `C` el cierre. Los precios se comparan a la precisión del símbolo.
+
+| Observación | Condición inicial | Lectura |
+| --- | --- | --- |
+| Toque | Llega exactamente a PDH o PDL y no lo excede. | Contacto. El nivel aún puede ser referencia. |
+| Barrido del PDH | `H > PDH`, `L >= PDL` y `PDL < C < PDH`. | Rechazo de la ruptura superior. Revisar la posible secuencia bajista. |
+| Barrido del PDL | `L < PDL`, `H <= PDH` y `PDL < C < PDH`. | Rechazo de la ruptura inferior. Revisar la posible secuencia alcista. |
+| Cierre fuera | `C > PDH` o `C < PDL`. | Ruptura observada. La continuación requiere seguimiento, como cierres sostenidos o un retest defendido según el contexto. |
+| Cierre justo en el nivel | Se excedió un extremo y el cierre quedó exactamente en ese límite. | Evento pendiente de resolución. |
+| Ambos extremos en una vela | `H > PDH` y `L < PDL`. | Secuencia indeterminada con OHLC M15. Si también hay cierre fuera, registra ambos hechos. Revisa datos de un marco menor para resolver el orden. |
+
+Si la apertura ya queda fuera del rango por un salto de precio, registra el hueco y el retorno por separado. Si una vela cierra fuera y otra devuelve el precio al rango, clasifica ese patrón como **retorno tardío**, conservando el primer cierre exterior. Una mecha de una vela en formación queda como observación provisional. La etiqueta de barrido exige un cierre.
+
+## 3. Cómo combinarlo con la estrategia
+
+1. **D1/H4/H1**. Escribe el sesgo, la ubicación respecto al equilibrio y el extremo que podría actuar como destino de liquidez. Marca el PDH/PDL junto con los máximos y mínimos internos relevantes.
+2. **M15**. Si el contexto favorece ventas, observa si el precio barre el PDH, vuelve dentro del rango, desplaza a la baja y cierra por debajo de un mínimo estructural confirmado. Si favorece compras, usa la secuencia simétrica tras un barrido del PDL. Marca el swing a romper antes de evaluar la confirmación.
+3. **Zona y retorno**. Identifica el FVG/OB que dejó la secuencia. Espera retorno a una zona compatible y registra qué cierre confirmó cada paso. Si el sesgo sigue enfrentado entre marcos o la ruptura se sostiene fuera del rango, conserva la lectura en espera o reevalúa el escenario de continuación. La lógica de reversión contra tendencia pertenece al [modelo Turtle Soup](06_TURTLE_SOUP.md).
+4. **Invalidación y objetivo**. Documenta el stop estructural en el marco de ejecución y el objetivo de liquidez alcanzable según los obstáculos intermedios. Para el perfil intradía citado en el [libro 18](18_EJECUCION_OPTIMA_TF_SL_ENTRY.md), evalúa si queda espacio hasta el objetivo para 3R con costos. Usa un presupuesto total común si la misma idea se divide en varios tickets.
+
+**Ejemplo didáctico.** Con PDH en 1,10100 y PDL en 1,09550, una M15 que llega a 1,10120 y cierra en 1,10080 registra un barrido del PDH si el PDL quedó intacto. Para una idea bajista todavía faltan el desplazamiento, el cierre bajo el swing confirmado y el retorno a la zona. Si el swing interno más cercano limita el recorrido, el PDL puede quedar como objetivo de contexto, fuera del plan inicial.
+
+## 4. Hipótesis verificable y evidencia
+
+**Hipótesis.** Añadir la etiqueta PDH/PDL a una secuencia ICT ya definida permite distinguir casos con una distribución de resultados distinta de la de barridos de swings internos comparables. Un nivel cruzado con cierre exterior puede favorecer la continuación. La dirección y magnitud de cada efecto se deben medir en EUR/USD.
+
+- Captura fecha de sesión, feed, hora del cierre D1, PDH, PDL, primer toque, barrido o ruptura, lado, contexto D1/H4/H1, sesión intradía, confirmación M15, zona y retest. Guarda también los casos en espera y los niveles que nunca se tocaron.
+- Compara la secuencia base con la misma secuencia etiquetada por PDH/PDL. Mantén fijos stops, objetivos, costos y reglas de observación. Distingue barrido, ruptura y retorno tardío. Controla por sesión y distancia al nivel. Agrupa por jornada para no contar varios tickets o cruces del mismo día como evidencia independiente.
+- Define ventanas y criterios antes de evaluar. Reporta cantidad de casos, tasa de confirmación, excursión favorable y adversa, resultado neto en R e incertidumbre en una muestra cronológica fuera del desarrollo. Si stop y objetivo aparecen dentro de una misma vela, usa datos más finos o identifica el resultado como ambiguo. Comprueba que añadir velas posteriores conserva las etiquetas y decisiones de un corte anterior.
+- El motor ya contiene una referencia relacionada en [`engine/turtle_soup.py`](../../engine/turtle_soup.py). En la revisión consultada, su ventana histórica toma todos los registros del marco cuya fecha es anterior al evento bajo normalización UTC. Para reproducir **solo la última D1 cerrada del feed**, habría que revisar esa diferencia antes de reutilizarlo, junto con el momento en que la confirmación posterior pasa a ser observable. Este libro deja esa revisión para una implementación aparte.
+
+Los trabajos de Carol Osler con datos de divisas respaldan la posibilidad de que las órdenes stop se agrupen y aceleren movimientos. Su evidencia se concentra en niveles como números redondos. La extrapolación a PDH/PDL de EUR/USD sigue siendo una hipótesis específica de este complemento. [Órdenes y dinámica de tipos de cambio](https://www.newyorkfed.org/research/staff_reports/sr125.html) · [Stops y cascadas de precios](https://www.newyorkfed.org/research/staff_reports/sr150.html)
+
+Como marco conceptual, las lecciones originales de ICT sobre recorridos de liquidez y cambios de estructura ayudan a situar el barrido y la confirmación en la secuencia. [Liquidity Runs](https://www.youtube.com/watch?v=22XkhpJR5eA) · [Internal Range Liquidity & Market Structure Shifts](https://www.youtube.com/watch?v=nQfHZ2DEJ8c)
