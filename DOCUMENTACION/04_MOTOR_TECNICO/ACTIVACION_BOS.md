@@ -23,13 +23,13 @@ El resultado se guarda localmente por captura y revisión del detector, fuera de
 .\.venv\Scripts\python.exe -B .\04_MOTOR_TECNICO\Graficos\ver_bos.py "03_DATOS_MERCADO\Snapshots\Local\<captura>\velas.json"
 ```
 
-Abre el `estructura.html` de la ruta impresa. La línea dorada muestra el nivel previo; el punto lleno marca dónde nació y el círculo señala la vela que cerró del otro lado. La frase bajo cada temporalidad explica el último BOS o dice que no hubo ninguno. Los demás cruces se cuentan aparte y no se dibujan como BOS. El archivo usa las mismas velas selladas y no vuelve a descargarlas.
+Abre el `estructura_interactiva.html` de la ruta impresa. La línea dorada muestra el nivel previo; el punto lleno marca dónde nació y el círculo señala la vela que cerró del otro lado. La frase bajo cada temporalidad explica el último BOS o dice que no hubo ninguno. Los demás cruces se cuentan aparte y no se dibujan como BOS. El archivo usa las mismas velas selladas y no vuelve a descargarlas.
 
 Lectura simple: mira el nivel y el cierre. El detector no añade condiciones de entrada ni autoriza operar; un BOS no equivale a una entrada.
 
-### Vista interactiva opcional
+### Visor interactivo estándar
 
-Añade `--interactivo` al mismo comando: genera `estructura_interactiva.html`.
+El comando genera `estructura_interactiva.html` de forma predeterminada. FVG y BOS usan el mismo visor; el `estructura.html` anterior queda como evidencia histórica y no se genera de nuevo.
 Usa [Lightweight Charts 5.0.9](https://github.com/tradingview/lightweight-charts/tree/v5.0.9)
 (Apache 2.0). Se conservan el archivo oficial, la licencia y el aviso en
 [Dependencias](../../04_MOTOR_TECNICO/Graficos/Dependencias/lightweight-charts/5.0.9/).

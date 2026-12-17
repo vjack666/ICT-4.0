@@ -2,18 +2,22 @@
 from datetime import datetime, timezone
 from html import escape
 
+from visor_interactivo import embed_interactive
+
 from contrato_velas import FRAMES, MODE, canonical, same_rows, validate
 
 
 def graph(capture, reading):
-    return _graph(capture, reading)
+    page, hashes = _graph(capture, reading)
+    return embed_interactive(page), hashes
 
 
 def graph_bos(capture):
     from bos_observacion import analyze_bos
 
     structure = analyze_bos(capture)
-    return _graph(capture, structure, structure["frames"])
+    page, hashes = _graph(capture, structure, structure["frames"])
+    return embed_interactive(page), hashes
 
 
 def _graph(capture, reading, structure=None):
@@ -86,11 +90,10 @@ def _graph(capture, reading, structure=None):
                         f'<svg role="img" aria-label="Velas {frame}" viewBox="0 0 884 242">{"".join(marks)}</svg></section>')
     sym = escape(capture["symbol"])
     cid = escape(capture["capture_id"])
-    legend = ""
+    cutoff = datetime.fromtimestamp(capture["cutoff_utc_epoch"], timezone.utc)
+    legend = f'<p>Lectura de un corte guardado: {cutoff:%Y-%m-%d %H:%M UTC}. No es un precio en vivo.</p>'
     if structure is not None:
-        cutoff = datetime.fromtimestamp(capture["cutoff_utc_epoch"], timezone.utc)
-        legend = (f'<p>Lectura de un corte guardado: {cutoff:%Y-%m-%d %H:%M UTC}. No es un precio en vivo.</p>'
-                  '<p>Marca dorada: punto lleno = nivel previo; círculo = vela que cerró al otro lado.</p>')
+        legend += '<p>Marca dorada: nivel previo y vela que cerró al otro lado.</p>'
     html = (f'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
             f'<title>ICT 4.0 · {sym}</title><style>body{{background:#111925;color:#e7eef7;font:16px system-ui;max-width:940px;margin:30px auto;padding:16px}}'
             'section{background:#202b3b;padding:16px;margin:18px 0;border-radius:12px}svg{width:100%;background:#121925}code{overflow-wrap:anywhere}</style>'

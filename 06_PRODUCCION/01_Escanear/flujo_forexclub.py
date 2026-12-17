@@ -93,12 +93,19 @@ def persist(capture, root=ROOT):
     captured = validate(json.loads(source.read_bytes()))
     loaded_reading = json.loads(paths["analysis"].read_bytes())
     html, graph_hash = graph(captured, loaded_reading)
-    write_once(paths["chart"], html.encode("utf-8") + b"\n")
+    data = html.encode("utf-8") + b"\n"
+    edition = sha256(data).hexdigest()
+    for kind in ("chart", "receipt"):
+        p = paths[kind]
+        paths[kind] = p.parent / "FVG" / edition / p.name
+        if not paths[kind].resolve().is_relative_to(root):
+            raise ValueError("Salida fuera del repositorio.")
+    write_once(paths["chart"], data)
     rendered_count = verify_rendered(captured, paths["chart"].read_text(encoding="utf-8"), graph_hash)
     if captured["row_sha256"] != loaded_reading["row_sha256"] or captured["row_sha256"] != graph_hash:
         raise ValueError("No coinciden las filas de fuente, motor y gráfica.")
     receipt = {
-        "schema": "ict4.pipeline.receipt/1", "capture_id": cid, "symbol": captured["symbol"],
+        "schema": "ict4.pipeline.receipt/2", "viewer": "Lightweight Charts 5.0.9", "capture_id": cid, "symbol": captured["symbol"],
         "mode": MODE, "entry_authorized": False, "source_server": captured["server"],
         "cutoff_utc_epoch": captured["cutoff_utc_epoch"], "clock": captured["clock"],
         "source_revision": captured["source_revision"],

@@ -132,7 +132,7 @@ class ForexClubPipeline(unittest.TestCase):
             self.assertEqual(render(source, root=root), result)
             self.assertEqual(result["row_sha256"], captured["row_sha256"])
             self.assertEqual(fvg.read_bytes(), original)
-            self.assertNotIn("data-bos", original.decode("utf-8"))
+            self.assertNotIn("data-bos-break=", original.decode("utf-8"))
             self.assertTrue((root / result["artifact"]).is_file())
             self.assertFalse(result["entry_authorized"])
 
@@ -142,14 +142,14 @@ class ForexClubPipeline(unittest.TestCase):
             root = Path(tmp)
             persist(c, root)
             source = root / "03_DATOS_MERCADO/Snapshots/Local" / c["capture_id"] / "velas.json"
-            r = render(source, root, interactive=True)
+            r = render(source, root)
             html = (root / r["artifact"]).read_text(encoding="utf-8")
             self.assertEqual(verify_rendered(c, html, r["row_sha256"]), {f: 8 for f in FRAMES})
             self.assertIn("connect-src 'none'", html)
             self.assertIn("TradingView", html)
             self.assertNotIn("<script src=", html)
             self.assertFalse(r["entry_authorized"])
-            self.assertEqual(render(source, root, interactive=True), r)
+            self.assertEqual(render(source, root), r)
 
     def test_fvg_is_prefix_causal_and_not_a_weekend_gap(self):
         c = snapshot(count=4,demo=example(),clock=lambda: NOW)
@@ -169,6 +169,30 @@ class ForexClubPipeline(unittest.TestCase):
             self.assertFalse(r["certification_credit"])
             self.assertFalse(r["entry_authorized"])
             self.assertTrue((root/p).is_file())
+            self.assertEqual(r["schema"], "ict4.pipeline.receipt/2")
+            self.assertIn("FVG/", p)
+            chart = (root / r["outputs"]["chart"]["path"]).read_text(encoding="utf-8")
+            self.assertIn("connect-src 'none'", chart)
+            self.assertIn("TradingView", chart)
+            self.assertNotIn("<script src=", chart)
+
+    def test_migration_preserves_old_chart_and_receipt(self):
+        c = snapshot(count=8, demo=example(), clock=lambda: NOW)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            legacy = [(root / part / c["capture_id"] / name) for part, name in (
+                ("04_MOTOR_TECNICO/Graficos/Local", "grafica.html"),
+                ("06_PRODUCCION/10_Archivar/Local", "recibo.json"),
+            )]
+            for path in legacy:
+                path.parent.mkdir(parents=True)
+                path.write_bytes(b"legacy evidence")
+            r, index = persist(c, root)
+            for path in legacy:
+                self.assertEqual(path.read_bytes(), b"legacy evidence")
+            self.assertTrue((root / index).is_file())
+            self.assertIn("FVG/", r["outputs"]["chart"]["path"])
+
 
 
 if __name__ == "__main__":
