@@ -12,7 +12,7 @@ from construir_memoria import empty as sealed_empty, integrate, streams
 from expectativas import advance, initial
 
 
-def independent_prefix(capture, end):
+def independent_prefix(capture, end, close_policy=None):
     """Rebuild the sealed engine from physically truncated OHLC, not its event DB."""
     parent = sealed_empty()
     state = initial(capture["symbol"])
@@ -22,6 +22,8 @@ def independent_prefix(capture, end):
     for t,batch in groupby(streams(capture,end),lambda e:e["available_at"]):
         events = [integrate(parent,e) for e in batch]
         bars = {e["frame"]:by_close[e["frame"]][t] for e in events if e["kind"]=="CANDLE"}
+        if close_policy is not None:
+            events = close_policy(events, state["frames"]["M15"])
         step = advance(state,events,bars)
         h.update(canonical(step)+bytes([10]))
     return digest(state),h.hexdigest()
