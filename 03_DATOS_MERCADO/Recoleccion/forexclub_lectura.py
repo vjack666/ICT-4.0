@@ -77,12 +77,30 @@ def maximum_rows(mt, symbol, tf, terminal_limit, page_size=5000):
     return frame_rows([row for page in reversed(pages) for row in page], found), found+1
 
 
-def snapshot(symbol="EURUSD", count=32, *, demo=None, clock=time.time, revision="unrecorded", maximum=False, lab_counts=None):
+def date_range_rows(mt, symbol, tf, first, head, block_seconds=180*86400):
+    records = []
+    for lo in range(first, head+1, block_seconds):
+        hi = min(head,lo+block_seconds-1)
+        block = mt.copy_rates_range(symbol,tf,lo,hi)
+        if block is None or not len(block):
+            raise RuntimeError(f"Historical block {lo}..{hi} unavailable: {mt.last_error()}.")
+        if any(not lo<=int(row["time"])<=hi for row in block):
+            raise ValueError("MT5 returned bars outside the requested block.")
+        records.extend(block)
+    if len(records)<4 or int(records[-1]["time"])!=head:
+        raise ValueError("Historical request did not end at the verified head.")
+    return frame_rows(records,len(records)-1)
+
+
+def snapshot(symbol="EURUSD", count=32, *, demo=None, clock=time.time, revision="unrecorded", maximum=False, lab_counts=None, history_since=None):
     if not SYMBOL.fullmatch(symbol) or symbol[:3] not in ("AUD","CAD","CHF","EUR","GBP","JPY","NZD","USD") or symbol[3:] not in ("AUD","CAD","CHF","EUR","GBP","JPY","NZD","USD") or symbol[:3] == symbol[3:] or not 3 <= count <= 100:
         raise ValueError("Usa un par FX de seis letras (sin metales ni índices) y 3 a 100 velas.")
     if lab_counts is not None and (maximum or lab_counts.keys()!=FRAMES.keys()
             or any(type(n) is not int or n<3 for n in lab_counts.values())):
         raise ValueError("Invalid lab bar counts.")
+    if history_since is not None and (type(history_since) is not int or history_since<=0
+            or maximum or lab_counts is not None):
+        raise ValueError("Invalid historical date span.")
     if demo is None:
         import abrir_mt5 as demo
     mt = demo.mt5
@@ -94,7 +112,7 @@ def snapshot(symbol="EURUSD", count=32, *, demo=None, clock=time.time, revision=
         if maximum and (type(terminal.maxbars) is not int or terminal.maxbars < 4):
             raise ValueError("MT5 did not publish a valid history limit.")
         info = mt.symbol_info(symbol)
-        if not info or not info.visible or getattr(info, "name", None) != symbol:
+        if not info or getattr(info, "name", None) != symbol or (history_since is None and not info.visible):
             raise ValueError("El símbolo exacto no está visible en la demo; no se activa ni se sustituye.")
         def read_clock():
             ticks = [mt.symbol_info_tick(s) for s in CLOCK_SYMBOLS]
@@ -107,7 +125,16 @@ def snapshot(symbol="EURUSD", count=32, *, demo=None, clock=time.time, revision=
         limits = {}
         for frame in FRAMES:
             tf = getattr(mt, "TIMEFRAME_" + frame)
-            if maximum:
+            if history_since is not None:
+                current = mt.copy_rates_from_pos(symbol, tf, 0, 1)
+                if current is None or len(current)!=1:
+                    raise RuntimeError(f"{frame}: MT5 did not expose the open head.")
+                current_head = int(current[0]["time"])
+                head, rows = date_range_rows(mt,symbol,tf,history_since,current_head)
+                limits[frame] = {"closed_available":len(rows), "first_broker_epoch":rows[0]["open_broker_epoch"],
+                                 "requested_start_epoch":history_since,
+                                 "starts_within_5_days":rows[0]["open_broker_epoch"]-history_since<=5*86400}
+            elif maximum:
                 (head, rows), first_unavailable = maximum_rows(mt, symbol, tf, terminal.maxbars)
                 limits[frame] = {"closed_available": len(rows), "first_unavailable_position": first_unavailable}
             else:
@@ -121,7 +148,7 @@ def snapshot(symbol="EURUSD", count=32, *, demo=None, clock=time.time, revision=
             if ending is None or len(ending) != 1 or int(ending[0]["time"]) != part["excluded_head_broker_epoch"]:
                 raise ValueError("Cambió una cabeza mientras se leía el corte; se descarta el lote.")
         checked, final_ticks, final_offset = read_clock()
-        extended = maximum or lab_counts is not None
+        extended = maximum or lab_counts is not None or history_since is not None
         if final_offset != offset or not 0 <= checked - cutoff or (not extended and checked-cutoff>15):
             raise ValueError("Cambió el reloj o se excedió la ventana de lectura del lote.")
         demo.validar_demo(mt.terminal_info(), mt.account_info())
@@ -138,6 +165,9 @@ def snapshot(symbol="EURUSD", count=32, *, demo=None, clock=time.time, revision=
                    "frames": frames}
         if maximum:
             payload["history_limits"] = {"terminal_maxbars": terminal.maxbars, "frames": limits}
+        if history_since is not None:
+            payload["history_limits"] = {"state":"DATE_RANGE_AS_RETURNED","requested_start_epoch":history_since,
+                                         "frames":limits}
         if lab_counts is not None:
             payload["history_limits"] = {"state":"LOWER_BOUND_ONLY","closed_captured":lab_counts}
         payload["row_sha256"] = same_rows(payload)

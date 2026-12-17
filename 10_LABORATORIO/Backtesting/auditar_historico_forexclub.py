@@ -1,6 +1,7 @@
 """Exercise FVG, BOS and CHoCH candle by candle on one sealed ForexClub capture."""
 import argparse
 from hashlib import sha256
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -66,15 +67,21 @@ def main():
     cli.add_argument("--maximo", metavar="PAR", help="Sólo lectura: extrae y sella el máximo histórico de ForexClub.")
     cli.add_argument("--muestra", nargs=5, metavar=("PAR","D1","H4","H1","M15"),
                      help="Guarda una muestra ampliada sin afirmar que sea el máximo.")
+    cli.add_argument("--desde", nargs=2, metavar=("PAR","AAAA-MM-DD"),
+                     help="Lee el intervalo solicitado del feed demo sin certificar huecos.")
     args = cli.parse_args()
     base = ROOT / "03_DATOS_MERCADO/Snapshots/Local"
-    if sum(bool(x) for x in (args.capture,args.maximo,args.muestra))!=1:
+    if sum(bool(x) for x in (args.capture,args.maximo,args.muestra,args.desde))!=1:
         cli.error("Indica un velas.json o usa --maximo EURUSD, no ambos.")
-    if args.maximo or args.muestra:
+    if args.maximo or args.muestra or args.desde:
         from forexclub_lectura import snapshot
         revision = subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
         if args.maximo:
             fetched = snapshot(args.maximo, maximum=True, revision=revision)
+        elif args.desde:
+            name,start = args.desde
+            target = int(datetime.combine(date.fromisoformat(start), datetime.min.time(), timezone.utc).timestamp())
+            fetched = snapshot(name, history_since=target, revision=revision)
         else:
             name,*sizes = args.muestra
             fetched = snapshot(name, lab_counts=dict(zip(FRAMES,map(int,sizes))), revision=revision)

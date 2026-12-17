@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 
 from flujo_forexclub import persist, verify_rendered
-from forexclub_lectura import clock_offset, maximum_rows, snapshot
+from forexclub_lectura import clock_offset, date_range_rows, maximum_rows, snapshot
 from contrato_velas import FRAMES, same_rows, seal, validate
 from lectura_fvg import analyze, fvg_events
 from grafica_local import graph, graph_bos
@@ -94,6 +94,16 @@ class ForexClubPipeline(unittest.TestCase):
         terminal.failure=-10005
         with self.assertRaisesRegex(RuntimeError,"-10005"):
             maximum_rows(terminal,"EURUSD",900,100)
+
+    def test_date_history_joins_blocks_without_duplicates_or_open_bar(self):
+        class DateTerminal:
+            def copy_rates_range(self,name,tf,begin,end):
+                return [{"time":t,"open":1,"high":2,"low":1,"close":2}
+                        for t in (100,110,130,140,150) if begin<=t<=end]
+        head, bars = date_range_rows(DateTerminal(),"EURUSD",10,100,150,block_seconds=20)
+        self.assertEqual(head,150)
+        self.assertEqual([r["open_broker_epoch"] for r in bars],[100,110,130,140])
+        self.assertEqual([r["closed_by_broker_epoch"] for r in bars],[110,130,140,150])
 
     def test_account_rejected_before_prices(self):
         demo = example(reject=True)

@@ -180,3 +180,5 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [ARCHIVO](99_ARCHIVO/README.md)
 
 - [Laboratorio de Backtest herramienta por herramienta](10_LABORATORIO/BACKTEST_HERRAMIENTAS.md)
+
+- [Resultados de tres pares y tres años](10_LABORATORIO/RESULTADO_TRES_PARES_20261217.md)

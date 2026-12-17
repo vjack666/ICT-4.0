@@ -31,3 +31,15 @@ Para ampliar el laboratorio, añadir una sola herramienta del motor por vez, com
 ```
 
 Consulta el límite actual del terminal y busca el último índice que la cuenta demo permite leer en cada marco. Lee por bloques, comprueba el borde, excluye la vela en curso y guarda captura e informe localmente. El límite configurado puede superar mucho lo que devuelve el servidor. Para muestras grandes, el motor analiza todas las velas y la prueba contra información futura toma cortes repartidos; no abre una gráfica gigante ni afirma haber probado cada prefijo. Las fechas de las barras antiguas conservan el reloj del proveedor. Un corte con error de conexión no se presenta como máximo verificado.
+
+## Cohorte inicial: tres pares, tres años
+
+Se solicita el mismo intervalo de calendario del bróker para EURUSD, GBPUSD y USDJPY. Se verifican D1, H4, H1 y M15. Un inicio retrasado no se presenta como cobertura completa. Los cortes del reloj de proveedor no se convierten retrospectivamente con el desfase de hoy.
+
+```powershell
+.\.venv\Scripts\python.exe -B .\10_LABORATORIO\Backtesting\auditar_historico_forexclub.py --desde EURUSD 2023-12-17
+```
+
+Repite con GBPUSD y USDJPY. El [diagnóstico de detectores](../../10_LABORATORIO/Backtesting/diagnosticar_cohorte.py) recibe los tres `velas.json` sellados. Divide los resultados al 17-dic-2025 y cuenta FVG estrechos, BOS cuyo cierre pasa poco el nivel y coincidencias BOS/CHoCH en la misma vela. Un pip es solo una referencia para describir esta muestra, no un filtro nuevo. Primero se mide y luego se decide qué regla cambiar.
+
+[Resultado de la primera cohorte de tres años](RESULTADO_TRES_PARES_20261217.md). La descarga de intervalos grandes se hace por bloques, sin cambiar la lista de símbolos visibles de MT5.
