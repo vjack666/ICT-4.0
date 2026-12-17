@@ -12,3 +12,4 @@ Las funciones del proyecto no activan agentes. El piloto es local, sin órdenes 
 `AGENTS.md` se queda en la raíz porque Codex lo detecta en esa ubicación; las instrucciones y los contratos detallados se guardan en DOCUMENTACION.
 
 Para cambiar gráficos, eventos o replay, usa la [skill de geometría de ICT 4.0](DOCUMENTACION/04_MOTOR_TECNICO/Skills/ict-market-geometry/SKILL.md).
+Para recuperar decisiones de ICT 4.0 o seguir dependencias entre archivos, consulta la [memoria de ICT 4.0](DOCUMENTACION/12_MEMORIA/README.md). Usa solo su Engram aislado y el grafo local de Graphify; no mezcles memorias, no sincronices datos sin autorización y contrasta cada resultado con su fuente.
