@@ -5,7 +5,7 @@
 <style>
 :root{color-scheme:dark;--bg:#10151f;--panel:#1b2332;--line:#364258;--text:#eff5ff;--muted:#bdcadc;--mint:#83efba;--violet:#cdbbff}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:2.75rem 1.25rem 4rem}header{margin-bottom:2rem}h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.02;letter-spacing:-.055em;margin:.3em 0}h2{margin:0 0 .7rem;font-size:1.35rem}p{max-width:72ch;margin:.55rem 0}strong{color:var(--text)}.tag{font-weight:700;letter-spacing:.1em;color:var(--mint);font-size:.88rem}.sub,.small{color:var(--muted)}.small{font-size:.94rem}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;min-width:0}.controls{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}label{display:block}.filters label{flex:1;min-width:8.5rem}select,input{width:100%;color:var(--text);font:inherit;background:#10151f;border:1px solid #687b96;border-radius:8px;padding:.55rem;margin-top:.25rem}select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;min-width:0}.controls{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}label{display:block}.filters label{flex:1;min-width:8.5rem}select,input,button{width:100%;color:var(--text);font:inherit;background:#10151f;border:1px solid #687b96;border-radius:8px;padding:.55rem;margin-top:.25rem}button{width:auto;cursor:pointer}button:disabled{cursor:default;color:var(--muted)}select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:.7rem .55rem;border-bottom:1px solid var(--line)}th:not(:first-child),td:not(:first-child){text-align:right}.verified{color:var(--mint)}.warning{color:var(--violet)}.flow{padding-left:1.25rem;color:var(--muted)}.flow li{padding:.25rem 0}.notice{border-left:3px solid var(--violet);padding-left:.75rem;margin-top:1rem}
 @media(max-width:730px){.layout{grid-template-columns:1fr}main{padding-top:1.6rem}}@media(max-width:360px){main{padding-inline:.75rem}.card{padding:.9rem}th,td{padding-inline:.3rem}}
 </style></head>
@@ -15,6 +15,8 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <p id="summary" aria-live="polite"></p>
 <div class="controls filters"><label>Temporalidad<select id="frame"><option value="all">Todas</option><option>D1</option><option>H4</option><option>H1</option><option>M15</option></select></label>
 <label>Herramienta<select id="tool"><option value="all">Todas</option><option>FVG</option><option>BOS</option><option value="CHOCH">CHoCH</option></select></label></div>
+<div class="controls"><button id="play" type="button">Reproducir</button><button id="step" type="button">Una vela</button><button id="restart" type="button">Volver al inicio</button></div>
+<p id="position" class="small" aria-live="off">Resultado completo. Usa Reproducir para verlo vela por vela.</p>
 <table aria-label="Eventos comprobados por temporalidad"><thead><tr id="head"></tr></thead><tbody id="results"></tbody></table>
 <p class="small" id="explain" aria-live="polite"></p></section>
 <aside class="card"><h2>Cómo comprobamos cada herramienta</h2><ol class="flow">
@@ -33,29 +35,57 @@ FVG:"FVG: zona entre tres velas consecutivas. Un hueco de sesión no se cuenta c
 BOS:"BOS: cierre que cruza un nivel a favor de la estructura previa.",
 CHOCH:"CHoCH: primer cierre que rompe el nivel protegido por un BOS anterior. El último se conserva por temporalidad hasta que haya otro."};
 function stats(candles,prefixes_checked,gaps_not_filled,FVG,BOS,CHOCH){return {candles,prefixes_checked,gaps_not_filled,FVG,BOS,CHOCH};}
+const initialTrace = {"D1":{"FVG":[16,32,36,40,41,47,65,76,77,91],"BOS":[75],"CHOCH":[]},"H4":{"FVG":[3,6,8,17,18,23,30,38,47,52,58,60,65,71,72,73,76,78,82,84,90,92,93,94,96,98,100],"BOS":[29,83,88,93],"CHOCH":[]},"H1":{"FVG":[3,4,7,19,21,22,49,52,54,55,59,63,64,70,77,78,79,86,94],"BOS":[39,43,76],"CHOCH":[51]},"M15":{"FVG":[5,9,11,20,33,39,40,44,47,63,69,70,73,86,87,91,92,96],"BOS":[67],"CHOCH":[]}}; // ARCHIVE_TRACE
 let report={symbol:"EURUSD",frames:{D1:stats(100,98,20,10,1,0),H4:stats(100,98,3,27,4,0),H1:stats(100,98,1,19,3,1),M15:stats(100,98,0,18,1,0)}};
+for (const f of frames) report.frames[f].events_at_candle=initialTrace[f];
+let position=null, timer=null;
 const el=id=>document.getElementById(id);
 const cell=(tag,value)=>{const c=document.createElement(tag);c.textContent=value;return c;};
 function render(){
 const chosen=el("frame").value, tool=el("tool").value;
 const selectedFrames=chosen==="all"?frames:[chosen], selectedTools=tool==="all"?tools:[tool];
 el("head").replaceChildren(...["Marco",...selectedTools.map(key=>labels[key])].map(x=>{const c=cell("th",x);c.scope="col";return c;}));
-el("results").replaceChildren(...selectedFrames.map(frame=>{const tr=document.createElement("tr");const name=cell("th",frame);name.scope="row";tr.append(name,...selectedTools.map(t=>cell("td",report.frames[frame][t])));return tr;}));
+el("results").replaceChildren(...selectedFrames.map(frame=>{const tr=document.createElement("tr");const name=cell("th",frame);name.scope="row";const summary=report.frames[frame];
+const tally=t=>position===null ? summary[t] : summary.events_at_candle[t].filter(i=>i<=position).length;
+tr.append(name,...selectedTools.map(t=>cell("td",tally(t))));return tr;}));
 const values=selectedFrames.map(f=>report.frames[f]);
 const count=key=>values.reduce((n,r)=>n+r[key],0);
 el("summary").textContent=report.symbol+" · "+count("candles")+" velas cerradas · "+count("prefixes_checked")+" cortes de prueba";
 el("explain").textContent=desc[tool];
+const canPlay=selectedFrames.every(f=>report.frames[f].events_at_candle);
+const limit=Math.max(...selectedFrames.map(f=>report.frames[f].candles));
+el("play").disabled=el("step").disabled=el("restart").disabled=!canPlay;
+if (position!==null && position>=limit) stop();
+el("play").textContent=timer===null?"Reproducir":"Pausar";
+el("position").textContent=!canPlay?"Este informe solo trae totales, no una secuencia de velas.":
+position===null?"Resultado completo. Usa Reproducir para verlo vela por vela.":
+"Vela "+Math.min(position,limit)+" de "+limit+(chosen==="all"?" por marco (sin sincronizar fechas).":".");
+
 }
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
+function length(){const v=el("frame").value;return v==="all"?Math.max(...frames.map(f=>report.frames[f].candles)):report.frames[v].candles;}
+function step(){if(position===null||position>=length())position=0;position++;render();}
+function reset(){stop();position=null;render();}
+el("play").addEventListener("click",()=>{
+if(timer!==null){stop();render();return;}
+if(position===null||position>=length())position=0;
+timer=setInterval(()=>{position++;render();},145);render();
+});
+el("step").addEventListener("click",()=>{stop();step();});
+el("restart").addEventListener("click",()=>{stop();position=0;render();});
 function supported(candidate){
 return candidate?.scope==="HISTORICAL_REPLAY_NOT_PROFITABILITY" && candidate.entry_authorized===false &&
 typeof candidate.symbol==="string" && /^[A-Z]{6}$/.test(candidate.symbol) &&
-frames.every(f=>["candles","prefixes_checked","gaps_not_filled",...tools].every(k=>Number.isSafeInteger(candidate.frames?.[f]?.[k])&&candidate.frames[f][k]>=0));
+frames.every(f=>["candles","prefixes_checked","gaps_not_filled",...tools].every(k=>Number.isSafeInteger(candidate.frames?.[f]?.[k])&&candidate.frames[f][k]>=0) &&
+(!candidate.frames[f].events_at_candle||tools.every(t=>Array.isArray(candidate.frames[f].events_at_candle[t]) &&
+candidate.frames[f].events_at_candle[t].length===candidate.frames[f][t] &&
+candidate.frames[f].events_at_candle[t].every(i=>Number.isSafeInteger(i)&&i>0&&i<=candidate.frames[f].candles))));
 }
-el("frame").addEventListener("change",render);
+el("frame").addEventListener("change",reset);
 el("tool").addEventListener("change",render);
 el("report").addEventListener("change",async(event)=>{
 const file=event.currentTarget.files?.[0];if(!file)return;
-try{if(file.size>1048576)throw new Error();const data=JSON.parse(await file.text());if(!supported(data))throw new Error();report=data;render();el("import-status").textContent="Informe leído localmente. No se subió el archivo.";}
+try{if(file.size>1048576)throw new Error();const data=JSON.parse(await file.text());if(!supported(data))throw new Error();report=data;reset();el("import-status").textContent="Informe leído localmente. No se subió el archivo.";}
 catch{el("import-status").textContent="No se pudo leer ese informe. La vista anterior se mantiene.";}
 });
 render();

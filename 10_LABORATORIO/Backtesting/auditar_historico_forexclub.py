@@ -35,9 +35,12 @@ def audit(capture, root):
                 expected = [event for event in complete[name][0] if event[field] <= end]
                 if seen != expected:
                     raise ValueError(f"{frame}/{name}: resultados cambiaron al agregar velas, corte {count}.")
+        ordinal = {row["closed_by_broker_epoch"]: index for index, row in enumerate(rows, start=1)}
         summary[frame] = {
             "candles": len(rows), "prefixes_checked": len(rows)-2, "gaps_not_filled": gaps,
             **{name:len(entries) for name,(entries,_) in complete.items()},
+            "events_at_candle": {name: [ordinal[event[field]] for event in entries]
+                                 for name, (entries, field) in complete.items()},
         }
     reading = analyze(capture)
     for html, hashes in (graph(capture, reading, root), graph_bos(capture, root)):

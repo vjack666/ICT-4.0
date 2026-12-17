@@ -15,7 +15,7 @@ Captura de ForexClub demo de EUR/USD, 17-dic-2026 11:32 Ecuador, con 100 velas p
 
 El CHoCH H1 cruzó el nivel 1.07459. Un segundo corte de 12 velas por marco conserva esa referencia como histórica, aunque su vela ya no aparece. Los otros tres marcos no toman prestada la marca de H1. Esto verifica el comportamiento del programa en la muestra, no el calendario histórico completo del bróker ni una estrategia.
 
-[Auditor reproducible](../../10_LABORATORIO/Backtesting/auditar_historico_forexclub.py), [prueba de los controles del Site](../../11_CALIDAD_AUDITORIA/Pruebas_Integracion/test_site_backtest.cjs) y [fuente de la vista](../../10_LABORATORIO/Backtesting/Site/index.html). El Site solo muestra conteos de la prueba inicial. Un JSON adicional se lee de forma local en el navegador; no se suben velas ni archivos al sitio.
+[Auditor reproducible](../../10_LABORATORIO/Backtesting/auditar_historico_forexclub.py), [prueba de los controles del Site](../../11_CALIDAD_AUDITORIA/Pruebas_Integracion/test_site_backtest.cjs) y [fuente de la vista](../../10_LABORATORIO/Backtesting/Site/index.html). El Site reproduce la secuencia comprobada de eventos con Reproducir, Pausar y Una vela. Publica conteos y números de vela, no precios ni OHLC. Si se muestran todos los marcos juntos, se avanza por número de vela en cada uno, no por una hora común. Un JSON adicional se lee de forma local en el navegador; no se suben velas ni archivos al sitio.
 
 ```powershell
 .\.venv\Scripts\python.exe -B .\10_LABORATORIO\Backtesting\auditar_historico_forexclub.py "03_DATOS_MERCADO\Snapshots\Local\<captura>\velas.json" > "$env:TEMP\ict4-auditoria.json"
