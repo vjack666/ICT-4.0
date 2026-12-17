@@ -47,3 +47,9 @@ Repite con GBPUSD y USDJPY. El [diagnóstico de detectores](../../10_LABORATORIO
 ## Ver una corrida mientras se ejecuta
 
 El auditor escribe el estado en `10_LABORATORIO/Backtesting/Local/Progreso/progreso.json` desde que abre o consulta una captura hasta que termina. En el Site, abre **Vincular progreso en vivo** desde Edge o Chrome en Eva y elige únicamente la carpeta `Progreso`. No se sube el archivo ni se obtiene acceso remoto al PC. Si la vista no se actualiza, muestra el último estado como antiguo, no como corrida en curso. El panel publicado también conserva por separado los resultados de los tres pares; no es una simulación del progreso.
+
+## Película visual del Site
+
+**Película** abre primero. **Datos** conserva la matriz y el seguimiento de las corridas. La escena preinstalada es sintética, construida y reproducida por los detectores de ICT 4.0. Toca Reproducir o avanza una vela. La banda FVG nace tras confirmarse la tercera vela y sale cuando un cierre cruza su borde contrario (regla visual del laboratorio, no regla de entrada). Una mecha sola no la retira. BOS/CHoCH aparecen en la vela en que se conocieron y su última línea queda como referencia hasta el siguiente evento del mismo tipo; no se convierten en zonas ni señales. El extremo del que nació el nivel queda en el JSON para auditoría, nunca se adelanta la marca al pasado.
+
+[Exportador de película](../../10_LABORATORIO/Backtesting/exportar_pelicula.py): recibe una captura sellada y escribe una ventana visual en `10_LABORATORIO/Backtesting/Local/Peliculas`. La vista abre el JSON mediante **Cargar película local**, en el navegador, sin enviarlo al Site. Se generaron ejemplos privados de EUR/USD, GBP/USD y USD/JPY. Solo se muestran velas/eventos de la ventana incluida; la película no reemplaza la auditoría de los tres años.
