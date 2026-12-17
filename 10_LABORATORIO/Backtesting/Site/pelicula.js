@@ -15,6 +15,8 @@
   if(!L||!window.ICTGeometry){el("film-state").textContent="No se pudo cargar el visor de TradingView.";return;}
   const FRAMES={D1:86400,H4:14400,H1:3600,M15:900};
   const PAIRS=["EURUSD","GBPUSD","USDJPY"];
+  const speeds=[{label:"1×",ms:900},{label:"2×",ms:450},{label:"4×",ms:225}];
+  let speed=0;
   const METHODS=["A","B","C"];
   let comparison=null, preview=false, chosen=null, cursor=null, selection=0, zoom=79;
   const seconds=()=>FRAMES[el("film-frame").value];
@@ -108,7 +110,6 @@
     prices.setData(series.bars.slice(start,end));
     const endAt=Math.min(end-start+3,selection-start+Math.min(24,zoom/3));
     chart.timeScale().setVisibleLogicalRange({from:Math.max(-3,endAt-zoom),to:Math.max(10,endAt)});
-    el("film-scrub").value=selection;
     el("film-tick").textContent="Vista previa · "+marketTime(series.bars[selection].time);
     el("film-state").textContent="Solo selección de fecha. Los niveles están ocultos.";
     el("film-events").textContent="Haz clic en una vela para empezar desde su cierre.";
@@ -118,7 +119,7 @@
     if(preview){renderPreview();return;}
     if(position<0){
       levels=[];activeZones=[];prices.setData([]);overlay.replaceChildren();showLevels();buttons();mode();
-      el("film-scrub").value=0;el("film-tick").textContent="No hay una vela cerrada en este marco al corte elegido.";
+      el("film-tick").textContent="No hay una vela cerrada en este marco al corte elegido.";
       el("film-events").textContent="Avanza una vela o vuelve al marco anterior.";
       el("film-state").textContent="No se muestran velas futuras.";return;
     }
@@ -134,7 +135,6 @@
     const end=Math.max(15,position-floor+4);
     chart.timeScale().setVisibleLogicalRange({from:Math.max(-3,end-zoom),to:end});
     requestAnimationFrame(drawZones);
-    el("film-scrub").value=position;
     el("film-tick").textContent="Vela "+(position+1)+" de "+series.bars.length+" · "+marketTime(series.bars[position].time);
     if(movie.history==="FULL"){
       const frame=el("film-frame").value;
@@ -158,7 +158,7 @@
   }
   function stop(){
     if(timer!==null){clearInterval(timer);timer=null;}
-    el("film-play").textContent="Reproducir";
+    el("film-play").textContent="▶ Reproducir";
     mode();
   }
   function setFrame(keepCut=false){
@@ -174,7 +174,6 @@
     series=comparison?{...view,events:view.variants[el("film-method").value].events}:view;
     if(keepCut&&cursor!==null){position=asOf(cursor);}
     else {cursor=series.bars[0].time+seconds();chosen=cursor;zoom=79;}
-    el("film-scrub").max=series.bars.length-1;
     const full=movie.history==="FULL";
     el("film-history").hidden=!full;
     if(full){
@@ -270,25 +269,24 @@
   function play(){
     if(preview||timer!==null){stop();return;}
     if(position>=series.bars.length-1)return;
-    el("film-play").textContent="Pausar";
+    el("film-play").textContent="⏸ Pausar";
     timer=setInterval(()=>{if(position+1<series.bars.length)move(position+1);else stop();},
-        Number(el("film-speed").value));
+        speeds[speed].ms);
     mode();
   }
   function step(n){if(preview)return;stop();move(position+n);}
   el("film-pick").addEventListener("click",togglePick);
   el("film-play").addEventListener("click",play);
-  el("film-speed").addEventListener("change",()=>{if(timer!==null){stop();play();}});
+  el("film-speed").addEventListener("click",()=>{
+    speed=(speed+1)%speeds.length;
+    el("film-speed").textContent="Velocidad: "+speeds[speed].label;
+    if(timer!==null){stop();play();}
+  });
   el("film-prev").addEventListener("click",()=>step(-1));
   el("film-next").addEventListener("click",()=>step(1));
   el("film-restart").addEventListener("click",()=>{
     if(chosen===null||preview)return;
     stop();cursor=chosen;position=asOf(cursor);draw();
-  });
-  el("film-scrub").addEventListener("input",e=>{
-    stop();const i=Number(e.target.value);
-    if(preview){selection=i;renderPreview();}
-    else move(i);
   });
   chart.subscribeCrosshairMove(e=>{
     const line=el("film-pick-line");

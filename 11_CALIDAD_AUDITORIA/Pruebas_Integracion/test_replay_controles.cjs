@@ -27,7 +27,11 @@ press("film-pick"); assert.equal(get("film-mode").dataset.mode,"preview");assert
 hover({point:{x:120},time:demo[14].time}); assert.equal(get("film-pick-line").hidden,false);
 click({time:demo[14].time});assert.equal(drawn.length,15);assert.equal(get("film-pick-line").hidden,true);
 press("film-play");playTimer.f();assert.equal(drawn.length,16);
-get("film-speed").value="225";get("film-speed").handlers.change();assert.equal(playTimer.ms,225);
+press("film-speed");assert.equal(playTimer.ms,450);
+press("film-speed");assert.equal(playTimer.ms,225);
+press("film-speed");assert.equal(playTimer.ms,900);
+assert.equal(get("film-speed").textContent,"Velocidad: 1×");
+assert(!Object.hasOwn(nodes,"film-scrub"));
 press("film-restart");assert.equal(drawn.length,15);assert.equal(playTimer,null);
 press("film-pick");get("film-chart").handlers.keydown({target:get("film-chart"),key:"Escape",preventDefault(){}});
 assert.equal(drawn.length,15);
@@ -44,7 +48,7 @@ const long={schema:"ict4.movie/1",source:"FOREXCLUB_DEMO_LOCAL",history:"FULL",s
  assert.equal(drawn.length,1);
  get("film-frame").value="M15";get("film-frame").handlers.change();
  assert.equal(drawn.at(-1).time+900,cutoff);
- get("film-scrub").handlers.input({target:{value:"3"}});
+ press("film-pick");click({time:long.frames.M15.bars[3].time});
  get("film-frame").value="D1";get("film-frame").handlers.change();
  assert.equal(drawn.length,0);assert.match(get("film-tick").textContent,/No hay una vela cerrada/);
  console.log("Replay: click, hiding future, restart, live speed, anchor and closed-frame cutoff verified.");
