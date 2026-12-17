@@ -8,3 +8,5 @@ Para cualquier cambio, sigue la [búsqueda de impacto y cierre de punta a punta]
 Las funciones del proyecto no activan agentes. El piloto es local, sin órdenes reales ni demo y sin publicar credenciales o datos operativos. No cambies cuentas, permisos ni tareas por una edición documental; conserva el trabajo ajeno y verifica con pruebas reproducibles.
 
 `AGENTS.md` se queda en la raíz porque Codex lo detecta en esa ubicación; las instrucciones y los contratos detallados se guardan en DOCUMENTACION.
+
+Para cambiar gráficos, eventos o replay, usa la [skill de geometría de ICT 4.0](DOCUMENTACION/04_MOTOR_TECNICO/Skills/ict-market-geometry/SKILL.md).

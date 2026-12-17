@@ -13,32 +13,45 @@ for f in ("03_DATOS_MERCADO/Validacion","04_MOTOR_TECNICO/FVG","04_MOTOR_TECNICO
     sys.path.insert(0,str(ROOT/f))
 
 from contrato_velas import FRAMES, canonical, validate
-from lectura_fvg import fvg_events
+from lectura_fvg import fvg_events, invalidation_index
 from bos_observacion import structure_with_choch
 from progreso_local import Progress
 
 
-def visualize(rows, seconds):
+def visualize(rows, seconds, *, history=None):
+    """Keep the motor's historical context, then project only the visible interval."""
+    full=rows if history is None else history
     index={r["open_broker_epoch"]:i for i,r in enumerate(rows)}
+    starts=rows[0]["open_broker_epoch"]
     events=[]
-    for z in fvg_events(rows,seconds):
-        i=index[z["confirmed_bar_broker_epoch"]]
-        up=z["direction"]=="BULLISH"
-        low,high=z["low"],z["high"]
-        first=next((n for n in range(i+1,len(rows))
-                    if (rows[n]["close"]<low if up else rows[n]["close"]>high)),None)
-        events.append({"kind":"FVG","dir":"UP" if up else "DOWN","at":i,
-                       "low":low,"high":high,"until":first})
-    reading=structure_with_choch(rows,seconds)
+    for zone in fvg_events(full,seconds):
+        when=zone["confirmed_bar_broker_epoch"]
+        if when not in index:
+            continue  # This view only paints zones born in the selected excerpt.
+        i=index[when]
+        up=zone["direction"]=="BULLISH"
+        events.append({"kind":"FVG","geometry":"RECTANGLE","dir":"UP" if up else "DOWN","at":i,
+                       "low":zone["low"],"high":zone["high"],"until":invalidation_index(rows,i,zone),
+                       "known_closed_by_broker_epoch":rows[i]["closed_by_broker_epoch"]})
+    reading=structure_with_choch(full,seconds)
+    prior={}
     for event in reading["breaks"]+reading["choch"]:
         if event["kind"] not in ("BOS_OBSERVED","CHOCH_OBSERVED"):
             continue
-        i=index[event["break_open_broker_epoch"]]
-        events.append({"kind":"BOS" if event["kind"]=="BOS_OBSERVED" else "CHoCH",
-                       "dir":event["direction"],"at":i,"level":event["pivot"]["level"],
-                       "pivot":index[event["pivot"]["pivot_open_broker_epoch"]]})
+        stamp=event["break_open_broker_epoch"]
+        kind="BOS" if event["kind"]=="BOS_OBSERVED" else "CHoCH"
+        origin=event["pivot"]["pivot_open_broker_epoch"]
+        label={"kind":kind,"geometry":"LINE","dir":event["direction"],"at":index.get(stamp,0),
+               "level":event["pivot"]["level"],"pivot":index.get(origin),
+               "pivot_broker_epoch":origin,"known_closed_by_broker_epoch":event["break_closed_by_broker_epoch"],
+               "carried":stamp<starts}
+        if stamp<starts:
+            prior[kind]=label
+        elif stamp in index:
+            events.append(label)
+    events.extend(prior.values())
     return {"bars":[{"time":r["open_broker_epoch"],**{k:r[k] for k in ("open","high","low","close")}}
-                    for r in rows],"events":sorted(events,key=lambda e:(e["at"],e["kind"]))}
+                    for r in rows],"events":sorted(events,key=lambda e:(e["at"],not e.get("carried",False),e["kind"]))}
 
 
 def demo():
@@ -64,7 +77,8 @@ def for_capture(capture, size, progress=None):
         rows=capture["frames"][frame]["rows"][-size:]
         if progress:
             progress.mark("verificando",symbol=capture["symbol"],frame=frame,done=i,candles=len(rows))
-        frames[frame]=visualize(rows,seconds)
+        frames[frame]=visualize(rows,seconds,history=capture["frames"][frame]["rows"])
+        frames[frame]["source_row_sha256"]=capture["row_sha256"][frame]
     return {"schema":"ict4.movie/1","source":"FOREXCLUB_DEMO_LOCAL",
             "symbol":capture["symbol"],"capture_id":capture["capture_id"],"frames":frames}
 

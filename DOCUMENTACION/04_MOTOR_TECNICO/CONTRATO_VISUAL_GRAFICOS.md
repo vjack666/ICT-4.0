@@ -1,0 +1,17 @@
+# Contrato visual: herramientas del replay ICT 4.0
+
+| Dato | Forma | Desde cuándo se muestra | Cuándo deja de mostrarse |
+| --- | --- | --- | --- |
+| FVG | Rectángulo entre precio inferior y superior | Tercer cierre que acredita la zona; nunca una marca puntual | El cierre cruza el borde contrario en el replay. Una mecha no basta. |
+| BOS | Línea horizontal dorada continua a un único precio | Cierre que rompe ese nivel. En el replay no se dibuja hacia atrás. | Se sustituye por la última referencia del mismo marco; no equivale a entrada. |
+| CHoCH | Línea horizontal violeta punteada a un único precio | Cierre que acredita el aviso. El extremo previo sirve como evidencia. | Se sustituye por el siguiente CHoCH, no por cada vela. |
+
+Comparte el [renderizador de geometría](../../04_MOTOR_TECNICO/Graficos/capas_geometricas.js) en la película del Site y los gráficos locales. Las capas reciben índices, precios y eventos comprobados; el navegador no vuelve a calcular señales. Mantén separados los datos del bróker, la decisión del motor y la presentación. Al cambiar la forma, verifica la escena antes de confirmarse, el momento en que nace y la escena posterior a la invalidación.
+
+## Herramientas que conviene usar
+
+- **Diseño del Site:** la skill existente Sites para estructura, navegación y publicación privada; [Frontend Design de Anthropic](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) como referencia opcional de diseño, no como fuente de semántica financiera.
+- **Datos coherentes:** la skill existente Validate Data para revisar par, marco, corte y concordancia; las velas selladas de MT5 y el registro del motor siguen siendo la fuente. Context7, [MCP de documentación](https://github.com/upstash/context7), ya responde sobre `/tradingview/lightweight-charts` en la versión fijada; úsalo solo con preguntas sobre la biblioteca, no con velas, cuentas o credenciales.
+- **Prueba visual:** [Playwright, comparaciones visuales](https://playwright.dev/docs/test-snapshots), más los casos geométricos del proyecto. Mantener una sola fuente de datos y evitar añadir dependencias de dibujo mientras estas formas se puedan mostrar con la biblioteca actual.
+
+Este contrato no cambia ecuaciones, órdenes, invalidaciones del motor ni el acceso al Site.

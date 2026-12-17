@@ -58,13 +58,13 @@ def _graph(capture, reading, structure, references):
             events = structure[frame]["breaks"]
             bos = [event for event in events if event["kind"] == "BOS_OBSERVED"]
             turns = structure[frame]["choch"]
-            for event in sorted(bos + turns, key=lambda item: item["break_open_broker_epoch"]):
+            for event in bos[-1:] + turns[-1:]:
                 pivot = event["pivot"]
                 level = pivot["level"]
                 origin = pivot["pivot_open_broker_epoch"]
                 crossed = event["break_open_broker_epoch"]
-                left = 22 + (index[origin] + 0.5) * step
-                right = 22 + (index[crossed] + 0.5) * step
+                left = 22 + (index[crossed] + 0.5) * step
+                right = 22 + len(rows) * step
                 label = "CHoCH" if event["kind"] == "CHOCH_OBSERVED" else "BOS"
                 color = "#b8a0ff" if label == "CHoCH" else "#ffcf73"
                 direction = "alcista" if event["direction"] == "UP" else "bajista"
@@ -73,10 +73,7 @@ def _graph(capture, reading, structure, references):
                     f'data-close="{event["close"]}" data-direction="{event["direction"]}">'
                     f'<title>{label} {direction}: nivel {level}; cierre {event["close"]}</title>'
                     f'<line x1="{left:.2f}" x2="{right:.2f}" y1="{y(level):.2f}" y2="{y(level):.2f}" '
-                    f'stroke="{color}" stroke-width="2" stroke-dasharray="5 3"/>'
-                    f'<circle class="pivot" cx="{left:.2f}" cy="{y(level):.2f}" r="4" fill="{color}"/>'
-                    f'<circle class="break" cx="{right:.2f}" cy="{y(event["close"]):.2f}" r="5" '
-                    f'fill="none" stroke="{color}" stroke-width="2"/></g>'
+                    f'stroke="{color}" stroke-width="2" stroke-dasharray="{("5 3" if label=="CHoCH" else "none")}"/></g>'
                 )
             if bos:
                 event = bos[-1]
@@ -103,7 +100,24 @@ def _graph(capture, reading, structure, references):
             else:
                 note += " Sin CHoCH registrado en las capturas disponibles."
             if "events" in reading:
-                note += f' {len(reading["events"][frame])} FVG observados.'
+                from lectura_fvg import invalidation_index
+
+                active = 0
+                for zone in reading["events"][frame]:
+                    birth=zone["confirmed_bar_broker_epoch"]
+                    if invalidation_index(rows,index[birth],zone) is not None:
+                        continue
+                    active+=1
+                    zlow,zhigh=zone["low"],zone["high"]
+                    side="UP" if zone["direction"]=="BULLISH" else "DOWN"
+                    color="#61dab8" if side=="UP" else "#ff9da6"
+                    left=22+(index[birth]+.5)*step
+                    width=22+len(rows)*step-left
+                    marks.insert(0, f'<rect data-zone="{birth}" data-direction="{side}" data-low="{zlow}" '
+                                   f'data-high="{zhigh}" x="{left:.2f}" y="{y(zhigh):.2f}" '
+                                   f'width="{width:.2f}" height="{y(zlow)-y(zhigh):.2f}" fill="{color}" '
+                                   f'fill-opacity=".16" stroke="{color}"/>')
+                note += f' {len(reading["events"][frame])} FVG observados, {active} activos.'
             other = len(events) - len(bos)
             if other:
                 note += f" Otros cruces que no cuentan como BOS: {other}."
@@ -117,7 +131,7 @@ def _graph(capture, reading, structure, references):
     cutoff = datetime.fromtimestamp(capture["cutoff_utc_epoch"], timezone.utc)
     legend = f'<p>Lectura de un corte guardado: {cutoff:%Y-%m-%d %H:%M UTC}. No es un precio en vivo.</p>'
     if structure is not None:
-        legend += '<p>Dorado: BOS (continuación). Violeta: CHoCH (aviso de posible giro).</p>'
+        legend += '<p>BOS: línea dorada. CHoCH: línea violeta punteada. FVG: rectángulo entre dos precios.</p>'
     html = (f'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
             f'<title>ICT 4.0 · {sym}</title><style>body{{background:#111925;color:#e7eef7;font:16px system-ui;max-width:940px;margin:30px auto;padding:16px}}'
             'section{background:#202b3b;padding:16px;margin:18px 0;border-radius:12px}svg{width:100%;background:#121925}code{overflow-wrap:anywhere}</style>'

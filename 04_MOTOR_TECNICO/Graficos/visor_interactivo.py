@@ -17,7 +17,8 @@ def embed_interactive(page):
     if sha256(library).hexdigest() != LIB_HASH or sha256(notice).hexdigest() != NOTICE_HASH:
         raise ValueError("La biblioteca local o su aviso no coincide con la versión aprobada.")
     adapter = Path(__file__).with_name("velas_interactivas.js").read_text(encoding="utf-8")
-    scripts = [library.decode("utf-8"), adapter]
+    geometry = Path(__file__).with_name("capas_geometricas.js").read_text(encoding="utf-8")
+    scripts = [library.decode("utf-8"), geometry, adapter]
     if any("</script" in script.lower() for script in scripts):
         raise ValueError("El código no puede incrustarse de forma segura en el HTML.")
     policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'"

@@ -185,3 +185,8 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Resultados de tres pares y tres años](10_LABORATORIO/RESULTADO_TRES_PARES_20261217.md)
 
 - [Pivotes por movimiento, sin conteo fijo](04_MOTOR_TECNICO/PRUEBA_PIVOTE_POR_MOVIMIENTO.md)
+
+- [Contrato visual de zonas y líneas](04_MOTOR_TECNICO/CONTRATO_VISUAL_GRAFICOS.md)
+
+- [Diseño, integridad y backtest](04_MOTOR_TECNICO/DISEÑO_DATOS_Y_BACKTEST.md)
+- [Skill de geometría del proyecto](04_MOTOR_TECNICO/Skills/ict-market-geometry/SKILL.md)

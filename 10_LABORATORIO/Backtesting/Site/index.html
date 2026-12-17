@@ -8,7 +8,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sa
 .top-card{margin:0 0 1rem}.live-card{margin:0 0 1rem}.metric{font-variant-numeric:tabular-nums}progress{width:100%;max-width:35rem;accent-color:var(--mint);height:1rem}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;min-width:0}.controls{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}label{display:block}.filters label{flex:1;min-width:8.5rem}select,input,button{width:100%;color:var(--text);font:inherit;background:#10151f;border:1px solid #687b96;border-radius:8px;padding:.55rem;margin-top:.25rem}button{width:auto;cursor:pointer}button:disabled{cursor:default;color:var(--muted)}select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:.7rem .55rem;border-bottom:1px solid var(--line)}th:not(:first-child),td:not(:first-child){text-align:right}.verified{color:var(--mint)}.warning{color:var(--violet)}.flow{padding-left:1.25rem;color:var(--muted)}.flow li{padding:.25rem 0}.notice{border-left:3px solid var(--violet);padding-left:.75rem;margin-top:1rem}
 @media(max-width:730px){.layout{grid-template-columns:1fr}main{padding-top:1.6rem}}@media(max-width:360px){main{padding-inline:.75rem}.card{padding:.9rem}th,td{padding-inline:.3rem}}
-[hidden]{display:none!important}.movie-view{margin-top:1rem}.movie-tabs{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}.movie-tabs button[aria-selected="true"]{background:#243753;border-color:#80bcf2;color:#fff}.movie-wrap{position:relative;margin-top:.8rem;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d1726}.movie-chart{height:clamp(350px,53vh,610px)}.movie-zones{position:absolute;inset:0;pointer-events:none;overflow:hidden}.movie-zone{position:absolute;border:1px solid #61dab895;background:#61dab823}.movie-zone.fall{border-color:#ff9da694;background:#ff9da623}.movie-keys{display:flex;flex-wrap:wrap;gap:.75rem;color:var(--muted);font-size:.92rem}.movie-keys b:nth-child(1){color:#67dfb6}.movie-keys b:nth-child(2){color:#ffd174}.movie-keys b:nth-child(3){color:#c5acff}#film-events{min-height:2.7em}.movie-tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}.movie-tools label{min-width:7rem}.movie-tools select{margin-top:0}#film-scrub{padding:0;accent-color:#a2caff}.muted-link{color:var(--muted)}.movie-control{margin:.8rem 0}
+[hidden]{display:none!important}.movie-view{margin-top:1rem}.movie-tabs{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}.movie-tabs button[aria-selected="true"]{background:#243753;border-color:#80bcf2;color:#fff}.movie-wrap{position:relative;margin-top:.8rem;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d1726}.movie-chart{height:clamp(350px,53vh,610px)}.movie-keys{display:flex;flex-wrap:wrap;gap:.75rem;color:var(--muted);font-size:.92rem}.movie-keys b:nth-child(1){color:#67dfb6}.movie-keys b:nth-child(2){color:#ffd174}.movie-keys b:nth-child(3){color:#c5acff}#film-events{min-height:2.7em}.movie-tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}.movie-tools label{min-width:7rem}.movie-tools select{margin-top:0}#film-scrub{padding:0;accent-color:#a2caff}.muted-link{color:var(--muted)}.movie-control{margin:.8rem 0}
 </style></head>
 <body><main><header><div class="tag">ICT 4.0 / LABORATORIO</div><h1>Backtest</h1>
 <p class="sub">Mira cómo se dibujan las herramientas al cerrar cada vela.</p></header>
@@ -24,11 +24,11 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <label>Marco<select id="film-frame"></select></label>
 <label>Velocidad<select id="film-speed"><option value="900">Normal</option><option value="400">Rápida</option><option value="1600">Lenta</option></select></label>
 </div>
-<div class="movie-wrap"><div class="movie-chart" id="film-chart" aria-label="Gráfico de velas de TradingView"></div><div class="movie-zones" id="film-zones" aria-hidden="true"></div></div>
+<div class="movie-wrap"><div class="movie-chart" id="film-chart" aria-label="Gráfico de velas de TradingView"></div></div>
 <label class="movie-control">Posición en la película<input id="film-scrub" type="range" min="0" max="0" value="0"></label>
 <strong id="film-tick"></strong><p id="film-events"></p>
-<p class="movie-keys"><b>FVG · zonas</b><b>BOS · continuación</b><b>CHoCH · aviso de giro</b></p>
-<p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH conservan la última referencia de cada tipo hasta que haya otra. Las marcas históricas no autorizan entradas.</p>
+<p class="movie-keys"><b>FVG · rectángulo</b><b>BOS · línea continua</b><b>CHoCH · línea punteada</b></p>
+<p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH conservan la última referencia de cada tipo hasta que haya otra. Las líneas son niveles de referencia, no órdenes.</p>
 <label for="film-file"><strong>Cargar película local</strong></label><input id="film-file" type="file" accept=".json,application/json">
 <p id="film-file-status" class="small" role="status">Escena sintética. Para velas reales abre un archivo de la carpeta Backtesting/Local/Peliculas. No se sube.</p>
 <button type="button" id="film-demo">Volver al ejemplo</button>
@@ -188,6 +188,7 @@ el("connect-progress").addEventListener("click",async()=>{
 });
 </script>
 <script src="assets/lightweight-charts.standalone.production.js"></script>
+<script src="assets/capas_geometricas.js"></script>
 <script src="pelicula-demo.js"></script>
 <script src="pelicula.js"></script>
 </body></html>

@@ -49,3 +49,5 @@ Cada marco conserva por separado el último CHoCH verificable del mismo par y de
 Para probar FVG, BOS, CHoCH y la paridad de las dos gráficas sobre una captura guardada, usa [auditar_historico_forexclub.py](../../10_LABORATORIO/Backtesting/auditar_historico_forexclub.py). Lee las velas una a una y verifica que añadir velas futuras no cambie las detecciones anteriores. No es un backtest de rentabilidad ni una certificación de todo el histórico.
 
 Diagnóstico de la cohorte y regla candidata: [auditoría matemática BOS/CHoCH](AUDITORIA_BOS_CHOCH_20261217.md).
+
+El [contrato visual de los gráficos](CONTRATO_VISUAL_GRAFICOS.md) define líneas BOS y CHoCH por precio y rectángulos FVG entre dos bordes, sin flechas.

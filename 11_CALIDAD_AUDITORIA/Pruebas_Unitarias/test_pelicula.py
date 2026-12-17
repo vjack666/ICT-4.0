@@ -26,3 +26,15 @@ class Pelicula(unittest.TestCase):
         for k in range(first["at"]+1,first["until"]):
             self.assertGreaterEqual(f["bars"][k]["close"],first["low"])
         self.assertLess(f["bars"][first["until"]]["close"],first["low"])
+
+
+    def test_clipped_movie_preserves_prior_reference_and_actual_close(self):
+        from exportar_pelicula import visualize, demo
+        f=demo()["frames"]["M15"]
+        rows=[dict(open_broker_epoch=b["time"],closed_by_broker_epoch=b["time"]+900,
+                   **{k:b[k] for k in ("open","high","low","close")}) for b in f["bars"]]
+        clip=visualize(rows[20:],900,history=rows)
+        refs=[x for x in clip["events"] if x.get("carried")]
+        self.assertEqual({e["kind"] for e in refs},{"BOS","CHoCH"})
+        self.assertTrue(all(e["geometry"]=="LINE" and e["known_closed_by_broker_epoch"]<rows[20]["closed_by_broker_epoch"] for e in refs))
+        self.assertEqual(clip["events"][2]["geometry"],"RECTANGLE")

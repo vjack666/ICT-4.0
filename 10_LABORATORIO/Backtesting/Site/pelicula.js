@@ -1,8 +1,6 @@
 (() => {
   "use strict";
   const el=id=>document.getElementById(id);
-  const labels={FVG:"Zona FVG",BOS:"BOS",CHoCH:"CHoCH"};
-  const colors={FVG:"#61dab8",BOS:"#ffd174",CHoCH:"#c5acff"};
   function tab(name){
     for(const mode of ["film","data"]){
       el("panel-"+mode).hidden=mode!==name;
@@ -14,9 +12,9 @@
   el("tab-film").addEventListener("click",()=>tab("film"));
   el("tab-data").addEventListener("click",()=>tab("data"));
   const L=window.LightweightCharts;
-  if(!L){el("film-state").textContent="No se pudo cargar el visor de TradingView.";return;}
-  let movie=window.ict4Demo, series, chart,prices, markers, floor=0, timer=null, position=0, lines=[];
-  const pane=el("film-chart"), overlay=el("film-zones");
+  if(!L||!window.ICTGeometry){el("film-state").textContent="No se pudo cargar el visor de TradingView.";return;}
+  let movie=window.ict4Demo, series, chart,prices, floor=0, timer=null, position=0;
+  const pane=el("film-chart");
   const marketTime=t=>new Date(t*1000).toISOString().slice(0,16).replace("T"," ");
   chart=L.createChart(pane,{autoSize:true,
     layout:{background:{color:"#0d1726"},textColor:"#cfdaee",attributionLogo:true},
@@ -25,53 +23,28 @@
     timeScale:{timeVisible:true,secondsVisible:false,rightOffset:3}});
   prices=chart.addSeries(L.CandlestickSeries,{upColor:"#67dfb6",downColor:"#ff8793",
     wickUpColor:"#67dfb6",wickDownColor:"#ff8793",borderVisible:false,priceLineVisible:false});
-  markers=L.createSeriesMarkers(prices,[]);
-  let activeZones=[];
+  const overlay=window.ICTGeometry.mount(pane);
+  let activeZones=[], levels=[];
   chart.timeScale().subscribeVisibleLogicalRangeChange(()=>requestAnimationFrame(drawZones));
   new ResizeObserver(()=>drawZones()).observe(pane);
   function drawZones(){
     if(!series||el("panel-film").hidden)return;
-    const right=Math.max(0,pane.clientWidth-chart.priceScale("right").width());
-    const last=chart.timeScale().timeToCoordinate(series.bars[position].time);
-    if(last===null)return;
-    const cells=[];
-    for(const zone of activeZones){
-      const x=chart.timeScale().timeToCoordinate(series.bars[zone.at].time);
-      const y1=prices.priceToCoordinate(zone.high),y2=prices.priceToCoordinate(zone.low);
-      if(x===null||y1===null||y2===null||x>right||last<0)continue;
-      const box=document.createElement("i");
-      box.className="movie-zone "+(zone.dir==="UP"?"rise":"fall");
-      const left=Math.max(0,x-3),end=Math.min(right,last+5);
-      if(end<left)continue;
-      box.style.cssText="left:"+left+"px;top:"+Math.min(y1,y2)+"px;width:"+Math.max(3,end-left)+"px;height:"+Math.max(2,Math.abs(y2-y1))+"px";
-      cells.push(box);
-    }
-    overlay.replaceChildren(...cells);
-    overlay.dataset.active=String(activeZones.length);
+    const to=series.bars[position].time;
+    window.ICTGeometry.draw(overlay,chart,prices,activeZones.concat(levels).map(item=>({
+      ...item,from:series.bars[item.at].time,to,
+    })));
   }
   function num(x){return String(Number(x.toPrecision(7)));}
   function msg(x){return x.kind==="FVG"
     ? "Aparece FVG "+(x.dir==="UP"?"alcista":"bajista")+" entre "+num(x.low)+" y "+num(x.high)+"."
-    : x.kind+" "+(x.dir==="UP"?"alcista":"bajista")+" confirmado en el nivel "+num(x.level)+".";}
+    : (x.carried?"Referencia anterior: ":"")+x.kind+" "+(x.dir==="UP"?"alcista":"bajista")+" en el nivel "+num(x.level)+".";}
   function draw(){
     const seen=series.events.filter(e=>e.at<=position);
     activeZones=seen.filter(e=>e.kind==="FVG"&&(e.until===null||position<e.until));
     const invalid=seen.filter(e=>e.kind==="FVG"&&e.until===position);
     const events=seen.filter(e=>e.at===position);
     prices.setData(series.bars.slice(0,position+1));
-    markers.setMarkers(seen.map(e=>({time:series.bars[e.at].time,color:colors[e.kind],
-      position:e.dir==="UP"?"belowBar":"aboveBar",
-      shape:e.kind==="FVG"?"square":e.dir==="UP"?"arrowUp":"arrowDown",text:e.kind}))
-      .concat(seen.filter(e=>e.kind==="FVG"&&e.until!==null&&e.until<=position)
-          .map(e=>({time:series.bars[e.until].time,color:"#ff99a4",position:"inBar",shape:"circle",text:"× FVG"})))
-      .sort((a,b)=>a.time-b.time));
-    for(const line of lines)prices.removePriceLine(line);
-    lines=[];
-    for(const kind of ["BOS","CHoCH"]){
-      const last=seen.filter(e=>e.kind===kind).at(-1);
-      if(last)lines.push(prices.createPriceLine({price:last.level,color:colors[kind],lineWidth:1,
-        lineStyle:L.LineStyle.Dashed,axisLabelVisible:true,title:"Último "+kind}));
-    }
+    levels=["BOS","CHoCH"].map(kind=>seen.filter(e=>e.kind===kind).at(-1)).filter(Boolean);
     chart.timeScale().setVisibleLogicalRange({from:Math.max(floor-3,position-75),to:Math.max(15,position+4)});
     requestAnimationFrame(drawZones);
     el("film-scrub").value=position;
@@ -113,7 +86,7 @@
       (e.dir==="UP"||e.dir==="DOWN")&&(e.kind==="FVG" ?
       Number.isFinite(e.low)&&Number.isFinite(e.high)&&e.high>e.low&&(e.until===null||
       Number.isInteger(e.until)&&e.until>e.at&&e.until<data.bars.length) :
-      (e.kind==="BOS"||e.kind==="CHoCH")&&Number.isFinite(e.level)&&Number.isInteger(e.pivot)&&e.pivot>=0&&e.pivot<e.at)));
+      (e.kind==="BOS"||e.kind==="CHoCH")&&Number.isFinite(e.level)&&(e.pivot===null||Number.isInteger(e.pivot)&&e.pivot>=0&&e.pivot<e.at))));
   }
   el("film-frame").addEventListener("change",setFrame);
   el("film-play").addEventListener("click",()=>{

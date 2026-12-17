@@ -23,6 +23,13 @@ def fvg_events(rows, seconds):
     return result
 
 
+def invalidation_index(rows, birth_index, event):
+    """Visual-replay lifecycle: a later closed candle passes the far edge."""
+    if event["direction"] == "BULLISH":
+        return next((i for i in range(birth_index+1,len(rows)) if rows[i]["close"]<event["low"]),None)
+    return next((i for i in range(birth_index+1,len(rows)) if rows[i]["close"]>event["high"]),None)
+
+
 def analyze(capture):
     validate(capture)
     return {"schema": "ict4.fvg/1", "capture_id": capture["capture_id"],
