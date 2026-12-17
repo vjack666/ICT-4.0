@@ -2,6 +2,8 @@
 
 Objetivo: reconstruir qué sabía el sistema en cada cierre, qué objetos y expectativas seguían abiertos y por qué cambió la lectura. Alcance técnico: D1/H4/H1/M15, laboratorio aislado, sin órdenes, sin credenciales ni histórico de bróker subido a Sites.
 
+Seguimiento de la fase 8: [checklist operativo](CHECKLIST_OPERATIVO_FASE8.md) y [definiciones](DEFINICIONES_FASE8.md).
+
 ## Contrato de historia
 
 Cada evento conserva instrumento, marco, identidad, origen, primer cierre observable, ID del objeto padre cuando existe y apertura de la vela fuente. El manifiesto conserva revisión, hashes de las cuatro series y hash de los eventos en orden. Toda hora se etiqueta como reloj del bróker; no se reconstruye UTC histórico por suposición. El ID está versionado por proveedor, símbolo, marco, tipo y origen, sin depender del ordinal de visualización. Aun con ID estable, no se presume que dos cuentas o proveedores sean la misma serie.
@@ -21,7 +23,7 @@ La estructura observada se deriva de la variante D. El impulso es una descripci�
 | 5. Registro | Implementado | Eventos sellados, hash de orden, identidad y procedencia. |
 | 6. Memoria | Implementada | Estado individual por símbolo y marco, zonas activas separadas de historia permanente, instantáneas para restauración. |
 | 7. Replay multitemporal | Implementado en ventanas | Reloj M15 y cuatro vistas cerradas al mismo corte; no simula velas superiores abiertas. El almacén conserva el histórico completo. |
-| 8. Expectativas | Parcial | BOS, zona causal, retest, confirmación, invalidez y hueco, y contexto superior fijado al nacer. No se afirma todavía que un escenario H4 pueda dirigir todas las decisiones M15. |
+| 8. Expectativas | Verificado en laboratorio (3 pares) | Zona H4 con identidad estable, toque H1 y resolución M15. Nueve prefijos, tres reinicios y ficha diaria local; sin promover a producción. |
 | 9. Visualizador | Implementado en laboratorio | Pestaña Memoria, cuatro marcos, historia de cierre, objetos y Play/Pausa con 1×/2×/4×. |
 | 10. Certificar replay | Parcial | Comprobaciones de causalidad, identidad y restauración en la cohorte del piloto. Queda la certificación integral de huecos, ventanas nuevas y revisión independiente. |
 | 11. Laboratorio de estrategias | Diagnóstico versionado | Receta 1.0.0 que consume eventos sellados; compara resultados por marco y tramo histórico sin duplicar reglas ni simular operaciones. |

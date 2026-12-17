@@ -1,0 +1,79 @@
+"""Build an offline phase-8 viewer from private sealed evidence; never publish it."""
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+import sys
+
+from reproducir import LOCAL, ROOT, SOURCE, FRAMES, SCHEMA, canonical, validate
+sys.path.insert(0, str(ROOT / "04_MOTOR_TECNICO/Graficos"))
+from visor_interactivo import LIB_HASH, VENDOR
+
+
+def document(report_path):
+    report_path = Path(report_path).resolve(strict=True)
+    dest = (LOCAL/"Fase8").resolve()
+    if not report_path.is_relative_to(dest):
+        raise ValueError("Expected a private phase 8 report.")
+    report = json.loads(report_path.read_bytes())
+    cpath = (SOURCE/report["capture_id"]/"velas.json").resolve(strict=True)
+    if not cpath.is_relative_to(SOURCE):
+        raise ValueError("Source escaped local store.")
+    capture = validate(json.loads(cpath.read_bytes()))
+    if report["schema"] != SCHEMA or report["entry_authorized"] is not False or report["row_sha256"] != capture["row_sha256"]:
+        raise ValueError("Report does not match the sealed source.")
+    result = {}
+    for name, case in report["examples"].items():
+        birth = case["scenario"]["born"]
+        end = case["trace"][-1]["evidence"]["known_at"]
+        first = birth - 4 * 3600
+        result[name] = {**case, "frames":{}, "from":first, "to":end}
+        for frame in FRAMES:
+            rows = capture["frames"][frame]["rows"]
+            prior = [row for row in rows if row["closed_by_broker_epoch"] < first][-34:]
+            current = [row for row in rows if first <= row["closed_by_broker_epoch"] <= end]
+            result[name]["frames"][frame] = [
+                {"time":r["open_broker_epoch"],"closed":r["closed_by_broker_epoch"],
+                 **{k:r[k] for k in ("open","high","low","close")}} for r in prior+current
+            ]
+    packet = {"symbol":report["card"]["symbol"],"capture":report["capture_id"],"dataset_kind":report.get("dataset_kind"),"hashes":report["row_sha256"],"examples":result}
+    payload = canonical(packet).decode().replace("<","\\u003c")
+    lib = (ROOT / VENDOR / "lightweight-charts.standalone.production.js").read_bytes()
+    if sha256(lib).hexdigest()!=LIB_HASH:
+        raise ValueError("Unexpected chart library.")
+    geom = (ROOT/"04_MOTOR_TECNICO/Graficos/capas_geometricas.js").read_text(encoding="utf8")
+    script = Path(__file__).with_name("visor.js").read_text(encoding="utf8")
+    assets = [lib.decode(),geom,script,payload]
+    if any("</script" in a.lower() for a in assets):
+        raise ValueError("Unsafe inline asset.")
+    template = """<!doctype html><html lang="es"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ICT 4.0 · Fase 8</title>
+<style>
+body{margin:0;padding:24px;background:#101923;color:#e8f2fc;font:15px system-ui} header{max-width:86rem;margin:auto}
+h1{font-size:27px;margin:0} p{margin:8px 0;color:#b9cadc} label,button,select{font:inherit}
+button,select{border:1px solid #536d86;background:#20354b;color:#edf5ff;padding:8px 12px;border-radius:7px}
+button:not(:disabled):hover{background:#2f506e} #bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+#maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:86rem;margin:auto} section{background:#142334;border-radius:9px;padding:11px}
+h2{font-size:16px;margin:0 0 5px} .chart{height:178px} code{overflow-wrap:anywhere}
+@media(max-width:700px){#maps{grid-template-columns:1fr}}
+</style>
+<header><h1 id="title">ICT 4.0 · Fase 8</h1><p>Replay local · hora del bróker · solo observación · sin órdenes</p>
+<div id="bar"><label>Caso <select id="case"></select></label><button id="prev">← Atrás</button><button id="play">▶ Reproducir</button>
+<button id="next">Adelante →</button><label>Velocidad <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label><output id="time"></output></div>
+<p id="status"></p><p id="context"></p><p id="details"></p></header><div id="maps"></div>
+<footer><p>Gráficos: <a href="https://www.tradingview.com/">TradingView Lightweight Charts</a>.</p></footer>
+"""
+    html = template + '<script type="application/json" id="payload">'+payload+'</script>'
+    html += "".join("<script>"+x+"\n</script>" for x in assets[:3])+"</html>"
+    raw=html.encode()
+    out=dest/f"{packet['symbol']}-{sha256(raw).hexdigest()[:12]}-visor-fase8.html"
+    if not out.exists():
+        with out.open("xb") as handle: handle.write(raw)
+    if out.read_bytes()!=raw:
+        raise ValueError("Viewer differs on replay.")
+    return out
+
+
+if __name__=="__main__":
+    print(document(sys.argv[1]))

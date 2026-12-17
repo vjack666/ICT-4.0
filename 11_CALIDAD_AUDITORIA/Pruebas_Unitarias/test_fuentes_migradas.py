@@ -35,6 +35,35 @@ class FuentesMigradas(unittest.TestCase):
                 self.assertEqual(ref["commit"], branches[ref["repo"], ref["ref"]])
                 self.assertEqual(ref["state"], "REFERENCE_NOT_ACTIVE")
 
+    def test_python_promotion_register_covers_every_original(self):
+        catalog = (DOC / "CATALOGO_FUENTES_MIGRADAS.md").read_text(encoding="utf-8")
+        register = catalog.split("| Original | Estado | Destino adaptado | Evidencia o siguiente paso |", 1)[1]
+        manifest = json.loads((DOC / "MANIFIESTO_BASE_ICT4.json").read_bytes())
+        expected = {
+            (ROOT / r["destination"]).resolve()
+            for r in manifest["items"] if r["destination"].endswith(".py.ref")
+        }
+        seen = set()
+        for line in register.splitlines():
+            match = re.match(r"^\| \[[^]]+\.py\.ref\]\(([^)]+)\) \| .([A-Z_]+). \| (.*?) \| (.+) \|$", line)
+            if not match:
+                continue
+            ref, state, destination, evidence = match.groups()
+            original = (DOC / ref).resolve()
+            self.assertNotIn(original, seen)
+            seen.add(original)
+            self.assertIn(state, {"ACTIVO_LOCAL", "PRUEBA_ADAPTADA", "POR_EVALUAR", "REFERENCIA_LAB"})
+            self.assertTrue(evidence.strip())
+            if state != "POR_EVALUAR":
+                target = re.fullmatch(r"\[[^]]+\]\(([^)]+)\)", destination)
+                self.assertIsNotNone(target)
+                self.assertTrue((DOC / target[1]).resolve().is_file())
+            if state == "REFERENCIA_LAB":
+                self.assertIn("10_LABORATORIO/Experimentos/", destination)
+            if state == "PRUEBA_ADAPTADA":
+                self.assertIn("11_CALIDAD_AUDITORIA/", destination)
+        self.assertEqual(seen, expected)
+
     def test_fuentes_python_no_ejecutables_ni_envio_de_ordenes(self):
         refs = json.loads((DOC / "MANIFIESTO_BASE_ICT4.json").read_bytes())
         order_calls = {"order_send", "ordersend", "send_order", "place_order", "execute_trade"}
