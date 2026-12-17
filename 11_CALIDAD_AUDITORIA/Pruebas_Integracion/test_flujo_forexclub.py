@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 
 from flujo_forexclub import persist, verify_rendered
-from forexclub_lectura import clock_offset, snapshot
+from forexclub_lectura import clock_offset, maximum_rows, snapshot
 from contrato_velas import FRAMES, same_rows, seal, validate
 from lectura_fvg import analyze, fvg_events
 from grafica_local import graph, graph_bos
@@ -75,6 +75,25 @@ class ForexClubPipeline(unittest.TestCase):
         for stamps in ([NOW+7200, NOW+7100], [NOW+7200, NOW], [NOW+7200]):
             with self.subTest(stamps=stamps), self.assertRaises(ValueError):
                 clock_offset(stamps,NOW)
+
+    def test_maximum_history_verifies_last_position_and_orders_pages(self):
+        class Bound:
+            failure = -4
+            def copy_rates_from_pos(self, name, tf, position, count):
+                if position+count>27:
+                    return None
+                return [{"time": (90 - n) * 900, "open": 1, "high": 2, "low": 1, "close": 2}
+                        for n in reversed(range(position,position+count))]
+            def last_error(self):
+                return self.failure, "No history"
+        terminal=Bound()
+        (head, rows), missing=maximum_rows(terminal,"EURUSD",900,100,page_size=7)
+        self.assertEqual((head,len(rows),missing),(90*900,26,27))
+        self.assertEqual(rows[0]["open_broker_epoch"],64*900)
+        self.assertEqual(rows[-1]["closed_by_broker_epoch"],head)
+        terminal.failure=-10005
+        with self.assertRaisesRegex(RuntimeError,"-10005"):
+            maximum_rows(terminal,"EURUSD",900,100)
 
     def test_account_rejected_before_prices(self):
         demo = example(reject=True)

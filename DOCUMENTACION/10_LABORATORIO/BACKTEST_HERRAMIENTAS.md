@@ -23,3 +23,11 @@ node .\11_CALIDAD_AUDITORIA\Pruebas_Integracion\test_site_backtest.cjs "$env:TEM
 ```
 
 Para ampliar el laboratorio, añadir una sola herramienta del motor por vez, comprobarla vela por vela y recién entonces mostrar sus resultados en el Site. No agregar filtros duplicados ni mezclar datos de otra cuenta como si fueran los originales.
+
+## Usar todo el histórico accesible en MT5
+
+```powershell
+.\.venv\Scripts\python.exe -B .\10_LABORATORIO\Backtesting\auditar_historico_forexclub.py --maximo EURUSD
+```
+
+Consulta el límite actual del terminal y busca el último índice que la cuenta demo permite leer en cada marco. Lee por bloques, comprueba el borde, excluye la vela en curso y guarda captura e informe localmente. El límite configurado puede superar mucho lo que devuelve el servidor. Para muestras grandes, el motor analiza todas las velas y la prueba contra información futura toma cortes repartidos; no abre una gráfica gigante ni afirma haber probado cada prefijo. Las fechas de las barras antiguas conservan el reloj del proveedor. Un corte con error de conexión no se presenta como máximo verificado.
