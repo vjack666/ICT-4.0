@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"10_LABORATORIO/Backtesting"))
 import construir_memoria as m
+from investigar_escenarios import audit_recipe,RECIPE
 from exportar_pelicula import demo
 from estado_mercado import empty,frame_timeline,slim
 from verificar_secuencia_lab import trace
@@ -67,3 +68,14 @@ class Mercado(unittest.TestCase):
             with closing(m.sqlite3.connect(path)) as db:
                 for cmd in ("DELETE FROM events","UPDATE events SET body='{}'","DELETE FROM checkpoints"):
                     with self.assertRaises(m.sqlite3.IntegrityError):db.execute(cmd)
+
+    def test_research_recipe_is_reproducible_and_never_executable(self):
+        with TemporaryDirectory() as td,patch.object(m,"LOCAL",Path(td)):
+            p=Path(td)/"mem.sqlite3"
+            m.build(p,sample(),"a"*40)
+            with m.open_ro(p) as db:
+                a=audit_recipe(db)
+                self.assertEqual(a,audit_recipe(db))
+                self.assertIn("MUESTRA_EVALUADA_NO_ES_CIEGA",a["certification_blockers"])
+                self.assertFalse(RECIPE["execution_available"])
+                self.assertFalse(RECIPE["entry_authorized"])

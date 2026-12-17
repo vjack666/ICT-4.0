@@ -24,10 +24,16 @@ La estructura observada se deriva de la variante D. El impulso es una descripci�
 | 8. Expectativas | Parcial | BOS, zona causal, retest, confirmación, invalidez y hueco, y contexto superior fijado al nacer. No se afirma todavía que un escenario H4 pueda dirigir todas las decisiones M15. |
 | 9. Visualizador | Implementado en laboratorio | Pestaña Memoria, cuatro marcos, historia de cierre, objetos y Play/Pausa con 1×/2×/4×. |
 | 10. Certificar replay | Parcial | Comprobaciones de causalidad, identidad y restauración en la cohorte del piloto. Queda la certificación integral de huecos, ventanas nuevas y revisión independiente. |
-| 11. Laboratorio de estrategias | Parcial | Infraestructura y trazas comparables. Las reglas operativas de entrada, salida y costos aún no están aprobadas para este motor. |
+| 11. Laboratorio de estrategias | Diagnóstico versionado | Receta 1.0.0 que consume eventos sellados; compara resultados por marco y tramo histórico sin duplicar reglas ni simular operaciones. |
 | 12. Certificar backtests | No certificado | No se declara P/L ni ventaja sin reglas congeladas, costos verificables y una muestra posterior no usada para diseñar. |
-| 13. Fábrica de bots | Fuera de operación | Se conserva la fábrica existente y su versionador; no se activa ningún bot con una tesis sin validar ni se conectan órdenes. |
+| 13. Fábrica de bots | Receta pasiva, no bot operativo | Empaque versionado de la hipótesis y recibo con revisión y sellos. El contrato declara capacidad de ejecución deshabilitada; no conecta órdenes. |
 
 ## Cómo abrirlo
 
 `construir_memoria.py <velas.json> --desde 2025-06-05 --ventana 320` construye y verifica. Selecciona el `*-estacion.json` de `Backtesting/Local/Memoria` en la pestaña **Memoria**. Para otra ventana, usa `--almacen-existente <archivo.sqlite3>` con la misma captura y otra fecha. Los archivos de velas, la base y las estaciones se quedan en Eva.
+
+## Receta de investigación
+
+`investigar_escenarios.py <uno o más almacenes .sqlite3>` consume la misma secuencia sellada; no vuelve a detectar señales. Registra la receta, versión, revisión del código, sellos de entradas, reparto temporal y resultados por marco. Repite cada informe por segunda vez. Los resultados que empiezan antes de la separación y se resuelven después se excluyen del tramo inicial. La muestra posterior ya fue observada y **no es una prueba ciega**. El recibo es reproducible por conteos; no estima rentabilidad.
+
+Verificación visual: la estación mostraba el FVG de EUR/USD de las 00:15 (reloj del bróker). Al volver a las 00:00, su historial quedó vacío. Al avanzar una vela volvió a aparecer, sin adelantar información.
