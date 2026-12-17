@@ -194,3 +194,5 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Comparación de estructura por secciones](10_LABORATORIO/COMPARACION_ESTRUCTURA_POR_SECCIONES.md)
 
 - [Auditoría de FVG, BOS y CHoCH: experimento D](04_MOTOR_TECNICO/AUDITORIA_ESTRUCTURA_MITIGACION.md)
+
+- [Verificación de la construcción del setup](10_LABORATORIO/VERIFICACION_SECUENCIA_SETUP.md)
