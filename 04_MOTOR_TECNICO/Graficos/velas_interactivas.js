@@ -11,7 +11,7 @@
         return {time: Number(node.dataset.openBroker), open, high, low, close};
       });
       let marks = [];
-      const events = [...svg.querySelectorAll("[data-bos-break]")];
+      const events = [...svg.querySelectorAll("[data-structure]")];
       svg.before(panel);
       const chart = L.createChart(panel, {
         autoSize: true,
@@ -26,15 +26,16 @@
       });
       prices.setData(rows);
       for (const node of events) {
-        const {bosPivot, bosBreak, level, direction} = node.dataset;
+        const {pivot, break: broken, level, direction, structure} = node.dataset;
+        const color = structure === "CHoCH" ? "#b8a0ff" : "#ffcf73";
         const segment = chart.addSeries(L.LineSeries, {
-          color: "#ffcf73", lineStyle: L.LineStyle.Dashed, lineWidth: 2,
+          color, lineStyle: L.LineStyle.Dashed, lineWidth: 2,
           priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
         });
-        segment.setData([{time: Number(bosPivot), value: Number(level)}, {time: Number(bosBreak), value: Number(level)}]);
+        segment.setData([{time: Number(pivot), value: Number(level)}, {time: Number(broken), value: Number(level)}]);
         marks.push(
-          {time: Number(bosPivot), position: direction === "UP" ? "aboveBar" : "belowBar", shape: "circle", color: "#ffcf73"},
-          {time: Number(bosBreak), position: "inBar", shape: "circle", color: "#ffcf73", text: "BOS"},
+          {time: Number(pivot), position: direction === "UP" ? "aboveBar" : "belowBar", shape: "circle", color},
+          {time: Number(broken), position: "inBar", shape: "circle", color, text: structure},
         );
       }
       if (marks.length) L.createSeriesMarkers(prices, marks.sort((a, b) => a.time - b.time));
@@ -42,7 +43,8 @@
       if (!panel.querySelector("canvas")) throw new Error("No canvas");
       svg.style.display = "none";
       panel.dataset.ictRows = String(prices.data().length);
-      panel.dataset.ictBos = String(events.length);
+      panel.dataset.ictBos = String(events.filter(node => node.dataset.structure === "BOS").length);
+      panel.dataset.ictChoch = String(events.filter(node => node.dataset.structure === "CHoCH").length);
     } catch (_) {
       panel.remove();
       svg.style.display = "";

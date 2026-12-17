@@ -8,7 +8,9 @@ from contrato_velas import FRAMES, MODE, canonical, same_rows, validate
 
 
 def graph(capture, reading):
-    page, hashes = _graph(capture, reading)
+    from bos_observacion import analyze_bos
+
+    page, hashes = _graph(capture, reading, analyze_bos(capture)["frames"])
     return embed_interactive(page), hashes
 
 
@@ -52,19 +54,21 @@ def _graph(capture, reading, structure=None):
             index = {r["open_broker_epoch"]: i for i, r in enumerate(rows)}
             events = structure[frame]["breaks"]
             bos = [event for event in events if event["kind"] == "BOS_OBSERVED"]
-            for event in bos:
+            turns = structure[frame]["choch"]
+            for event in sorted(bos + turns, key=lambda item: item["break_open_broker_epoch"]):
                 pivot = event["pivot"]
                 level = pivot["level"]
                 origin = pivot["pivot_open_broker_epoch"]
                 crossed = event["break_open_broker_epoch"]
                 left = 22 + (index[origin] + 0.5) * step
                 right = 22 + (index[crossed] + 0.5) * step
-                color = "#ffcf73"
+                label = "CHoCH" if event["kind"] == "CHOCH_OBSERVED" else "BOS"
+                color = "#b8a0ff" if label == "CHoCH" else "#ffcf73"
                 direction = "alcista" if event["direction"] == "UP" else "bajista"
                 marks.append(
-                    f'<g data-bos-pivot="{origin}" data-bos-break="{crossed}" data-level="{level}" '
+                    f'<g data-structure="{label}" data-pivot="{origin}" data-break="{crossed}" data-level="{level}" '
                     f'data-close="{event["close"]}" data-direction="{event["direction"]}">'
-                    f'<title>BOS {direction}: nivel {level}; cierre {event["close"]}</title>'
+                    f'<title>{label} {direction}: nivel {level}; cierre {event["close"]}</title>'
                     f'<line x1="{left:.2f}" x2="{right:.2f}" y1="{y(level):.2f}" y2="{y(level):.2f}" '
                     f'stroke="{color}" stroke-width="2" stroke-dasharray="5 3"/>'
                     f'<circle class="pivot" cx="{left:.2f}" cy="{y(level):.2f}" r="4" fill="{color}"/>'
@@ -78,6 +82,14 @@ def _graph(capture, reading, structure=None):
                         'Es una ruptura observada, no una entrada.')
             else:
                 note = "Sin BOS: no se marcó una ruptura de continuación en estas velas."
+            if turns:
+                turn = turns[-1]
+                note += (f' Último CHoCH: cierre {turn["close"]} cruzó el nivel protegido '
+                         f'{turn["pivot"]["level"]}. Es un aviso, no un giro confirmado.')
+            else:
+                note += " Sin CHoCH en este corte."
+            if "events" in reading:
+                note += f' {len(reading["events"][frame])} FVG observados.'
             other = len(events) - len(bos)
             if other:
                 note += f" Otros cruces que no cuentan como BOS: {other}."
@@ -93,7 +105,7 @@ def _graph(capture, reading, structure=None):
     cutoff = datetime.fromtimestamp(capture["cutoff_utc_epoch"], timezone.utc)
     legend = f'<p>Lectura de un corte guardado: {cutoff:%Y-%m-%d %H:%M UTC}. No es un precio en vivo.</p>'
     if structure is not None:
-        legend += '<p>Marca dorada: nivel previo y vela que cerró al otro lado.</p>'
+        legend += '<p>Dorado: BOS (continuación). Violeta: CHoCH (aviso de posible giro).</p>'
     html = (f'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
             f'<title>ICT 4.0 · {sym}</title><style>body{{background:#111925;color:#e7eef7;font:16px system-ui;max-width:940px;margin:30px auto;padding:16px}}'
             'section{background:#202b3b;padding:16px;margin:18px 0;border-radius:12px}svg{width:100%;background:#121925}code{overflow-wrap:anywhere}</style>'

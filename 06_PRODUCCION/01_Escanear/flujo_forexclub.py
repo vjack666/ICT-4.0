@@ -12,7 +12,8 @@ from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[2]
 for stage in ("02_INFRAESTRUCTURA/MT5", "03_DATOS_MERCADO/Validacion",
-              "03_DATOS_MERCADO/Recoleccion", "04_MOTOR_TECNICO/FVG", "04_MOTOR_TECNICO/Graficos"):
+              "03_DATOS_MERCADO/Recoleccion", "04_MOTOR_TECNICO/FVG", "04_MOTOR_TECNICO/Graficos",
+              "04_MOTOR_TECNICO/Estructura/BOS"):
     sys.path.insert(0, str(ROOT / stage))
 
 from contrato_velas import FRAMES, MODE, canonical, validate

@@ -1,4 +1,4 @@
-"""One opt-in ICT4 structure read from saved, verified closed candles."""
+"""One opt-in ICT4 structure read (BOS and CHoCH) from saved, verified closed candles."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "03_DATOS_MERCADO/Validacion"))
 
+sys.path.insert(0, str(ROOT / "04_MOTOR_TECNICO/Estructura/CHOCH"))
+
 from contrato_velas import FRAMES, MODE, canonical, same_rows, validate
+from choch_observacion import observe
 
 WINDOW = 2
 INPUT = "03_DATOS_MERCADO/Snapshots/Local"
@@ -72,14 +75,20 @@ def structure(rows, seconds, window=WINDOW):
     return {"pivots": swings, "breaks": breaks}
 
 
+def structure_with_choch(rows, seconds):
+    result = structure(rows, seconds)
+    result["choch"] = observe(rows, seconds, result)
+    return result
+
+
 def analyze_bos(capture, revision="unrecorded"):
     capture=validate(capture)
-    return {"schema":"ict4.bos/1", "capture_id":capture["capture_id"], "symbol":capture["symbol"],
+    return {"schema":"ict4.bos/2", "capture_id":capture["capture_id"], "symbol":capture["symbol"],
             "cutoff_utc_epoch":capture["cutoff_utc_epoch"], "capture_revision":capture["source_revision"],
             "analysis_revision":revision, "mode":MODE, "entry_authorized":False,
             "parameters":{"pivot_left":WINDOW, "pivot_right":WINDOW, "filter_atr":False},
             "row_sha256":same_rows(capture),
-            "frames":{f:structure(capture["frames"][f]["rows"], seconds) for f,seconds in FRAMES.items()}}
+            "frames":{f:structure_with_choch(capture["frames"][f]["rows"], seconds) for f,seconds in FRAMES.items()}}
 
 
 def run(source, *, root=ROOT, revision="unrecorded"):
@@ -114,13 +123,16 @@ def main():
     try:
         head=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
         status=subprocess.check_output(["git","-C",str(ROOT),"status","--porcelain","--",
-                                        str(Path(__file__).resolve())],text=True).strip()
+                                        str(Path(__file__).resolve()),
+                                        str(ROOT / "04_MOTOR_TECNICO/Estructura/CHOCH/choch_observacion.py")],text=True).strip()
         if status:
             raise ValueError("El detector tiene cambios sin commit; no se declara una revisión incorrecta.")
         out,p=run(args.capture,revision=head)
         count={f:{kind:sum(x["kind"]==kind for x in part["breaks"])
                   for kind in ("BOS_OBSERVED","STRUCTURE_BREAK_UNCLASSIFIED","GAP_CROSS_NOT_BOS")}
                for f,part in out["frames"].items()}
+        for f, part in out["frames"].items():
+            count[f]["CHOCH_OBSERVED"] = len(part["choch"])
         print(json.dumps({"capture_id":out["capture_id"],"entry_authorized":False,
                           "row_sha256":out["row_sha256"],"counts":count,"artifact":p,
                           "analysis_revision":head},ensure_ascii=True))

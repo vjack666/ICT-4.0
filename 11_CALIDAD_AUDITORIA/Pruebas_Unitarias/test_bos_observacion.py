@@ -2,6 +2,7 @@ from copy import deepcopy
 import unittest
 
 from bos_observacion import structure
+from choch_observacion import observe
 
 
 SERIES = [(9,7,8),(12,8,10),(10,6,9),(13,8,11),(11,7,10),(12,8,11),
@@ -62,6 +63,35 @@ class BOSObservacion(unittest.TestCase):
         hits=structure(rows(vals),900,window=1)["breaks"]
         self.assertTrue(hits)
         self.assertEqual(hits[-1]["kind"],"STRUCTURE_BREAK_UNCLASSIFIED")
+
+    def test_choch_stays_anchored_and_requires_close(self):
+        # BOS above 13; the confirmed low it protects is 7.
+        data = rows(SERIES[:8] + [(14,6.5,7), (11,6,6.9), (9,6,7.5), (9,5,6)])
+        result = observe(data,900,structure(data,900,window=1))
+        self.assertEqual(len(result),1)
+        turn = result[0]
+        self.assertEqual((turn["direction"],turn["pivot"]["level"],turn["close"]),("DOWN",7,6.9))
+        self.assertEqual(turn["break_open_broker_epoch"],data[9]["open_broker_epoch"])
+        self.assertEqual(turn["prior_bos_open_broker_epoch"],data[6]["open_broker_epoch"])
+        self.assertFalse(turn["entry_authorized"])
+        for n in range(3,len(data)+1):
+            part = data[:n]
+            actual = observe(part,900,structure(part,900,window=1))
+            self.assertEqual(actual,[v for v in result if v["break_open_broker_epoch"]<=part[-1]["open_broker_epoch"]])
+
+    def test_choch_gap_is_not_a_turn(self):
+        data = rows(SERIES[:8] + [(14,6.5,7), (11,6,6.9)])
+        for bar in data[9:]:
+            bar["open_broker_epoch"] += 1800
+            bar["closed_by_broker_epoch"] += 1800
+        self.assertEqual(observe(data,900,structure(data,900,window=1)),[])
+
+    def test_choch_up_is_symmetric(self):
+        values = SERIES[:8] + [(14,6.5,7), (11,6,6.9)]
+        folded = [(30-l,30-h,30-c) for h,l,c in values]
+        data = rows(folded)
+        first, = observe(data,900,structure(data,900,window=1))
+        self.assertEqual((first["direction"],first["pivot"]["level"]),("UP",23))
 
     def test_bearish_is_symmetric(self):
         folded=[(30-l,30-h,30-c) for h,l,c in SERIES]

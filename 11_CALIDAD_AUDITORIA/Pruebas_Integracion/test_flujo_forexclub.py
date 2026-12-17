@@ -7,7 +7,7 @@ import unittest
 
 from flujo_forexclub import persist, verify_rendered
 from forexclub_lectura import clock_offset, snapshot
-from contrato_velas import FRAMES, validate
+from contrato_velas import FRAMES, same_rows, seal, validate
 from lectura_fvg import analyze, fvg_events
 from grafica_local import graph, graph_bos
 from ver_bos import render
@@ -118,7 +118,7 @@ class ForexClubPipeline(unittest.TestCase):
         html, hashes = graph_bos(captured)
         self.assertEqual(verify_rendered(captured, html, hashes), {f: 8 for f in FRAMES})
         self.assertEqual(html.count("Sin BOS:"), 4)
-        self.assertNotIn("data-bos-break=", html)
+        self.assertNotIn("data-structure=", html)
         self.assertIn("No es un precio en vivo.", html)
 
     def test_bos_report_is_offline_deterministic_and_keeps_fvg(self):
@@ -133,7 +133,7 @@ class ForexClubPipeline(unittest.TestCase):
             self.assertEqual(render(source, root=root), result)
             self.assertEqual(result["row_sha256"], captured["row_sha256"])
             self.assertEqual(fvg.read_bytes(), original)
-            self.assertNotIn("data-bos-break=", original.decode("utf-8"))
+            self.assertNotIn("data-structure=", original.decode("utf-8"))
             self.assertTrue((root / result["artifact"]).is_file())
             self.assertFalse(result["entry_authorized"])
 
@@ -151,6 +151,25 @@ class ForexClubPipeline(unittest.TestCase):
             self.assertNotIn("<script src=", html)
             self.assertFalse(r["entry_authorized"])
             self.assertEqual(render(source, root), r)
+
+    def test_both_charts_show_the_same_protected_level_and_closed_break(self):
+        points = [(9,7,8),(12,8,10),(10,6,9),(13,8,11),(11,7,10),(12,8,11),
+                  (14,9,13.5),(14,10,13.7),(14,6.5,7),(11,6,6.9)]
+        bars = [points[0]]
+        for prior, point in zip(points, points[1:]):
+            bars.extend([tuple((a+b)/2 for a,b in zip(prior,point)),point])
+        bars[-2] = (*bars[-2][:2], 7)  # An equal close does not trip the protected level.
+        c = snapshot(count=len(bars), demo=example(), clock=lambda: NOW)
+        c.pop("capture_id")
+        for row, (high, low, close) in zip(c["frames"]["M15"]["rows"], bars):
+            row.update(high=high, low=low, close=close, open=close)
+        c["row_sha256"] = same_rows(c)
+        c = seal(c)
+        for rendered, hashes in (graph(c, analyze(c)), graph_bos(c)):
+            self.assertEqual(rendered.count('data-structure="CHoCH"'),1)
+            self.assertIn('data-close="6.9" data-direction="DOWN"',rendered)
+            self.assertIn('data-level="7"',rendered)
+            self.assertEqual(verify_rendered(c,rendered,hashes)["M15"], len(bars))
 
     def test_fvg_is_prefix_causal_and_not_a_weekend_gap(self):
         c = snapshot(count=4,demo=example(),clock=lambda: NOW)
