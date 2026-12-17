@@ -200,6 +200,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Verificación de la construcción del setup](10_LABORATORIO/VERIFICACION_SECUENCIA_SETUP.md)
 
 - [Plan y avances de la memoria estructural](10_LABORATORIO/PLAN_MEMORIA_ESTRUCTURAL.md)
+- [Plan de trabajo del piloto intradía de EUR/USD](10_LABORATORIO/PLAN_PILOTO_INTRADIA_EURUSD.md)
 - [Piloto intradía de EUR/USD: referencias y solicitud de plan](10_LABORATORIO/PILOTO_INTRADIA_REFERENCIAS.md)
 - [Plan y evidencias del replay determinista](10_LABORATORIO/PLAN_REPLAY_DETERMINISTA.md)
 - [Checklist operativo de la fase 8](10_LABORATORIO/CHECKLIST_OPERATIVO_FASE8.md)
