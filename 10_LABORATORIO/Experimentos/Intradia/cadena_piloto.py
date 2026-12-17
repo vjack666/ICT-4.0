@@ -122,17 +122,33 @@ def synthetic_daybook(signals, tapes, labels=None):
     return {"cases":len(book), "synthetic_attempts":len(selected), "outcomes":dict(outcomes), "ledger":book}
 
 
+
+def development_commission():
+    config = json.loads(Path(__file__).with_name("costos_desarrollo.json").read_bytes())
+    if (config["schema"] != "ict4.costos.desarrollo/1" or config["symbol"] != "EURUSD"
+            or config["currency"] != "USD" or config["application"] != "ROUND_TRIP_ONCE"
+            or config["provider_tariff_verified"] is not False):
+        raise ValueError("Unexpected commission assumption.")
+    amount = Fraction(config["commission_per_standard_lot"])
+    units = config["units_per_standard_lot"]
+    if type(units) is not int or units != 100000 or amount < 0:
+        raise ValueError("Invalid lot or commission assumption.")
+    # Convert USD per standard lot to 0.00001 USD/EUR quote units per EUR.
+    return config, amount / units / Fraction("0.00001")
+
+
 def demo_fixture():
     def at(day, hour, minute=0, second=0):
         return datetime(2026, 3, day, hour, minute, second, tzinfo=timezone.utc)
     def sig(cid, day):
         return Signal(cid, 1, at(day, 13), at(day, 13, 15), 109910, 110050)
+    _, commission = development_commission()
     a, b, c = sig("synthetic-a",10), sig("synthetic-b",10), sig("synthetic-c",11)
     return [b,a,c], {
         at(10,13).date(): ([Quote(at(10,13,15,1),1,109998,109999),
-                           Quote(at(10,13,20),2,110203,110204)], at(10,20,1), Fraction(2)),
+                           Quote(at(10,13,20),2,110203,110204)], at(10,20,1), commission),
         at(11,13).date(): ([Quote(at(11,13,15,1),1,109998,109999), Gap(at(11,13,20))],
-                          at(11,20,1), Fraction(2)),
+                          at(11,20,1), commission),
     }
 
 
@@ -169,7 +185,10 @@ def assemble(development, dossier=None):
                   "historical_attempts":0, "dossier":dossier,
                   "missing":["UTC_Y_CALENDARIO_DEL_MISMO_SERVIDOR",
                              "BID_ASK_SECUENCIADO_Y_COBERTURA", "TARIFA_TOTAL_ACREDITADA"]}, s0)
-    s2 = station("2_SIMULACION", "PARCIAL_CARRIL_SINTETICO", synthetic_daybook(*demo_fixture()), s1)
+    config, units = development_commission()
+    lab = synthetic_daybook(*demo_fixture())
+    s2 = station("2_SIMULACION", "PARCIAL_CARRIL_SINTETICO",
+                 {**lab, "commission_assumption":config, "commission_in_quote_units":str(units)}, s1)
     s3 = station("3_CONGELADO", "BLOQUEADA", {"missing_certified_handoff":s1["receipt_sha256"]}, s1, s2)
     s4 = station("4_FECHAS_INEDITAS", "NO_INICIADA", {"opened":False}, s3)
     s5 = station("5_DECISION", "NO_EMITIDA", {"historical_attempts":0}, s4)

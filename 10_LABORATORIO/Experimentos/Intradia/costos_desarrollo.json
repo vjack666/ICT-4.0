@@ -1,0 +1,10 @@
+{
+  "schema": "ict4.costos.desarrollo/1",
+  "symbol": "EURUSD",
+  "currency": "USD",
+  "commission_per_standard_lot": "7",
+  "units_per_standard_lot": 100000,
+  "application": "ROUND_TRIP_ONCE",
+  "provider_tariff_verified": false,
+  "origin": "SUPUESTO_DE_LABORATORIO_DEFINIDO_POR_EL_USUARIO"
+}

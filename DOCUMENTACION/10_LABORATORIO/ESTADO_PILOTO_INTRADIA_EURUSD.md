@@ -68,3 +68,7 @@ Pasaron 116 pruebas. El log detallado queda en `checklist-qa-20261217.txt` dentr
 - **Comisión:** no aparecieron operaciones de EUR/USD de esa cuenta demo en el período consultado. La [guía de comisiones de ForexClub](https://help.fxclub.org/en/articles/11070368-how-is-commission-charged-in-metatrader) explica el asiento al cerrar, no el importe de esta cuenta. No se asumió costo cero ni se abrió una operación de prueba.
 
 El recibo consolidado y las cotizaciones quedan en la carpeta privada del laboratorio, sin subir datos. No se abrieron fechas reservadas.
+
+### Costo elegido para el ensayo
+
+Rubén fijó **7 USD por lote estándar completo** como supuesto de desarrollo, aplicado una sola vez a apertura y cierre juntos. Para EUR/USD y un lote de 100.000 EUR, equivale a **0,7 pip**. El spread se toma de bid/ask y no se deduce otra vez. La cadena registra el supuesto como no verificado por el proveedor. En el caso sintético ganador de 2R brutos, con 10 pips de riesgo inicial, quedan 1,93R después de esa comisión. No es una operación real ni un resultado histórico. El reloj histórico y el calendario del servidor siguen por acreditar, y no se contactó al proveedor.

@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos/Intradia"))
-from cadena_piloto import assemble, candidate, demo_fixture, intake, station, synthetic_daybook
+from cadena_piloto import assemble, candidate, demo_fixture, development_commission, intake, station, synthetic_daybook
 from expectativas import digest
 from recibos_desarrollo import Identity, Receipt, REQUIRED, triage
 
@@ -94,4 +94,12 @@ class SinteticaEndToEnd(unittest.TestCase):
         self.assertEqual(station3["status"],"BLOQUEADA")
         self.assertFalse(station4["outputs"]["opened"])
         self.assertEqual(station5["status"],"NO_EMITIDA")
-        self.assertEqual(station2["outputs"],synthetic_daybook(*demo_fixture()))
+        cfg, units = development_commission()
+        self.assertFalse(cfg["provider_tariff_verified"])
+        self.assertEqual(units, 7)
+        self.assertEqual(station2["outputs"]["commission_in_quote_units"], "7")
+        example = next(x for x in station2["outputs"]["ledger"] if x.get("status")=="RESUELTO")
+        self.assertEqual(example["net_r"],"193/100")
+        metrics = {k:v for k,v in station2["outputs"].items() if k not in
+                   {"commission_assumption","commission_in_quote_units"}}
+        self.assertEqual(metrics,synthetic_daybook(*demo_fixture()))
