@@ -9,6 +9,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sa
 table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:.7rem .55rem;border-bottom:1px solid var(--line)}th:not(:first-child),td:not(:first-child){text-align:right}.verified{color:var(--mint)}.warning{color:var(--violet)}.flow{padding-left:1.25rem;color:var(--muted)}.flow li{padding:.25rem 0}.notice{border-left:3px solid var(--violet);padding-left:.75rem;margin-top:1rem}
 @media(max-width:730px){.layout{grid-template-columns:1fr}main{padding-top:1.6rem}}@media(max-width:360px){main{padding-inline:.75rem}.card{padding:.9rem}th,td{padding-inline:.3rem}}
 [hidden]{display:none!important}.movie-view{margin-top:1rem}.movie-tabs{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}.movie-tabs button[aria-selected="true"]{background:#243753;border-color:#80bcf2;color:#fff}.movie-wrap{position:relative;margin-top:.8rem;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d1726}.movie-chart{height:clamp(350px,53vh,610px)}.movie-keys{display:flex;flex-wrap:wrap;gap:.75rem;color:var(--muted);font-size:.92rem}.movie-keys b:nth-child(1){color:#67dfb6}.movie-keys b:nth-child(2){color:#ffd174}.movie-keys b:nth-child(3){color:#c5acff}#film-events{min-height:2.7em}.movie-tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}.movie-tools label{min-width:7rem}.movie-tools select{margin-top:0}#film-scrub{padding:0;accent-color:#a2caff}.muted-link{color:var(--muted)}.movie-control{margin:.8rem 0}
+#film-structure{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:.75rem 0}
+#film-structure span{background:#131d2c;padding:.6rem .8rem;border-radius:8px;border-left:3px solid #ffd174}
+#film-structure span+span{border-color:#c5acff;border-left-style:dashed}
+#film-structure small{display:block;color:var(--muted)}
 </style></head>
 <body><main><header><div class="tag">ICT 4.0 / LABORATORIO</div><h1>Backtest</h1>
 <p class="sub">Mira cómo se dibujan las herramientas al cerrar cada vela.</p></header>
@@ -28,11 +32,20 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <button type="button" id="film-focus" hidden>Ir al cierre del caso</button>
 <label>Velocidad<select id="film-speed"><option value="900">Normal</option><option value="400">Rápida</option><option value="1600">Lenta</option></select></label>
 </div>
+<div class="movie-tools">
+<button type="button" id="film-prev-break">Ruptura anterior</button>
+<button type="button" id="film-next-break">Siguiente BOS o CHoCH</button>
+<button type="button" id="film-fit-levels" aria-pressed="false">Ajustar escala a los niveles</button>
+</div>
+<div id="film-structure" aria-label="Últimos niveles confirmados">
+<span><strong id="film-bos">BOS</strong><small id="film-bos-status">Aún no confirmado en este corte</small></span>
+<span><strong id="film-choch">CHoCH</strong><small id="film-choch-status">Aún no confirmado en este corte</small></span>
+</div>
 <div class="movie-wrap"><div class="movie-chart" id="film-chart" aria-label="Gráfico de velas de TradingView"></div></div>
 <label class="movie-control">Posición en la película<input id="film-scrub" type="range" min="0" max="0" value="0"></label>
 <strong id="film-tick"></strong><p id="film-events"></p><p id="film-context" class="small" hidden></p><p id="film-anchor" class="small" hidden></p>
 <p class="movie-keys"><b>FVG · rectángulo</b><b>BOS · línea continua</b><b>CHoCH · línea punteada</b></p>
-<p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH conservan la última referencia de cada tipo hasta que haya otra. Las líneas son niveles de referencia, no órdenes.</p>
+<p id="film-state" class="small"></p><p class="small">La zona FVG desaparece si el cierre cruza su borde contrario, según la regla de este replay. BOS y CHoCH conservan la última referencia de cada tipo hasta que haya otra. Los niveles se mantienen en las tarjetas cuando quedan fuera de la escala. Pulsa «Ajustar escala a los niveles» para verlos en la gráfica. No son órdenes.</p>
 <label for="film-file"><strong>Cargar película local</strong></label><input id="film-file" type="file" accept=".json,application/json">
 <p id="film-file-status" class="small" role="status">Escena sintética. Para el comparativo de los tres pares, abre el archivo estructura-…-pelicula.json en Backtesting/Local/Peliculas/Comparaciones. No se sube.</p>
 <button type="button" id="film-demo">Volver al ejemplo</button>

@@ -8,6 +8,8 @@
 
 Comparte el [renderizador de geometría](../../04_MOTOR_TECNICO/Graficos/capas_geometricas.js) en la película del Site y los gráficos locales. Las capas reciben índices, precios y eventos comprobados; el navegador no vuelve a calcular señales. Mantén separados los datos del bróker, la decisión del motor y la presentación. Al cambiar la forma, verifica la escena antes de confirmarse, el momento en que nace y la escena posterior a la invalidación.
 
+En la película, cada nivel confirmado tiene una tarjeta persistente con su precio. La línea se extiende a la derecha a partir de la vela de confirmación, no hacia velas anteriores. Si queda fuera de escala, la tarjeta lo indica y se puede ajustar la escala de precios; nunca se dibuja la línea a un precio ficticio. El botón de siguiente ruptura salta a un cierre registrado, sin mostrar etiquetas anticipadas durante la reproducción normal.
+
 ## Herramientas que conviene usar
 
 - **Diseño del Site:** la skill existente Sites para estructura, navegación y publicación privada; [Frontend Design de Anthropic](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) como referencia opcional de diseño, no como fuente de semántica financiera.

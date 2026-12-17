@@ -27,16 +27,42 @@
     timeScale:{timeVisible:true,secondsVisible:false,rightOffset:3}});
   prices=chart.addSeries(L.CandlestickSeries,{upColor:"#67dfb6",downColor:"#ff8793",
     wickUpColor:"#67dfb6",wickDownColor:"#ff8793",borderVisible:false,priceLineVisible:false});
-  const overlay=window.ICTGeometry.mount(pane);
-  let activeZones=[], levels=[];
+  const overlay=window.ICTGeometry.mount(pane,true);
+  let activeZones=[], levels=[], fitLevels=false;
+  const kinds=["BOS","CHoCH"];
+  function autoscale(original){
+    const base=original();
+    if(!base||!fitLevels||!levels.length)return base;
+    const {minValue,maxValue}=base.priceRange;
+    return {...base,priceRange:{minValue:Math.min(minValue,...levels.map(e=>e.level)),
+      maxValue:Math.max(maxValue,...levels.map(e=>e.level))}};
+  }
+  prices.applyOptions({autoscaleInfoProvider:autoscale});
+  function nextBreak(backward){
+    const marks=series.events.filter(e=>kinds.includes(e.kind)&&!e.carried&&(backward?e.at<position:e.at>position));
+    return backward?marks.at(-1):marks[0];
+  }
+  function showLevels(){
+    for(const kind of kinds){
+      const level=levels.find(e=>e.kind===kind), key=kind.toLowerCase();
+      el("film-"+key).textContent=level?kind+" · "+num(level.level):kind;
+      if(!level){el("film-"+key+"-status").textContent="Aún no confirmado en este corte";continue;}
+      const y=prices.priceToCoordinate(level.level);
+      const h=pane.clientHeight-chart.timeScale().height();
+      const outside=y!==null&&(y<0||y>h);
+      el("film-"+key+"-status").textContent=(level.carried?"Referencia anterior":"Confirmado en la película")+
+        (outside?" · fuera de escala":"");
+    }
+  }
   chart.timeScale().subscribeVisibleLogicalRangeChange(()=>requestAnimationFrame(drawZones));
   new ResizeObserver(()=>drawZones()).observe(pane);
   function drawZones(){
     if(!series||el("panel-film").hidden)return;
     const to=series.bars[position].time;
     window.ICTGeometry.draw(overlay,chart,prices,activeZones.concat(levels).map(item=>({
-      ...item,from:series.bars[item.at].time,to,
+      ...item,from:series.bars[item.at].time,to,replayReference:item.kind!=="FVG",
     })));
+    showLevels();
   }
   function num(x){return String(Number(x.toPrecision(7)));}
   function msg(x){return x.kind==="FVG"
@@ -47,8 +73,12 @@
     activeZones=seen.filter(e=>e.kind==="FVG"&&(e.until===null||position<e.until));
     const invalid=seen.filter(e=>e.kind==="FVG"&&e.until===position);
     const events=seen.filter(e=>e.at===position);
+    levels=kinds.map(kind=>seen.filter(e=>e.kind===kind).at(-1)).filter(Boolean);
     prices.setData(series.bars.slice(0,position+1));
-    levels=["BOS","CHoCH"].map(kind=>seen.filter(e=>e.kind===kind).at(-1)).filter(Boolean);
+    showLevels();
+    el("film-prev-break").disabled=!nextBreak(true);
+    el("film-next-break").disabled=!nextBreak(false);
+    el("film-fit-levels").disabled=!levels.length;
     chart.timeScale().setVisibleLogicalRange({from:Math.max(floor-3,position-75),to:Math.max(15,position+4)});
     requestAnimationFrame(drawZones);
     el("film-scrub").value=position;
@@ -56,7 +86,10 @@
     if(comparison){
       const method=el("film-method").value;
       const context=series.variants[method].context;
-      const detail=Object.entries(context).map(([f,x])=>f+" "+(x[position]==="UP"?"alcista":x[position]==="DOWN"?"bajista":"sin ruptura registrada"));
+      const detail=Object.keys(FRAMES).filter(f=>context[f]).map(f=>{
+        const x=context[f][position];
+        return f+" "+(x==="UP"?"alcista":x==="DOWN"?"bajista":"sin ruptura registrada");
+      });
       el("film-context").textContent=detail.length?"Última ruptura visible en los marcos superiores al cierre: "+detail.join(" · ")+". No es una entrada.":"D1 es la primera sección; no usa un marco superior.";
       el("film-tick").textContent="Vela "+(position+1)+" de "+series.bars.length+" · Cierra "+marketTime(series.bars[position].time+FRAMES[el("film-frame").value])+" (hora del bróker)";
     }
@@ -137,6 +170,15 @@
       Number.isInteger(e.until)&&e.until>e.at&&e.until<data.bars.length) :
       (e.kind==="BOS"||e.kind==="CHoCH")&&Number.isFinite(e.level)&&(e.pivot===null||Number.isInteger(e.pivot)&&e.pivot>=0&&e.pivot<e.at))));
   }
+  for(const [id,backward] of [["film-prev-break",true],["film-next-break",false]]){
+    el(id).addEventListener("click",()=>{
+      stop();const e=nextBreak(backward);if(e){position=e.at;draw();}
+    });
+  }
+  el("film-fit-levels").addEventListener("click",()=>{
+    stop();fitLevels=!fitLevels;el("film-fit-levels").setAttribute("aria-pressed",String(fitLevels));
+    prices.applyOptions({autoscaleInfoProvider:autoscale});draw();
+  });
   el("film-frame").addEventListener("change",setFrame);
   el("film-pair").addEventListener("change",setFrame);
   el("film-section").addEventListener("change",setFrame);
