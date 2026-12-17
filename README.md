@@ -1,5 +1,11 @@
 # ICT 4.0
 
+## Mapa de la fábrica
+
+Empieza en [Dirección](00_DIRECCION/README.md), [plan maestro](00_DIRECCION/PLAN_MAESTRO.md) y [cadena de producción](00_DIRECCION/CADENA_PRODUCCION.md). Los [roles](01_AGENTES/README.md) son funciones documentadas, no agentes activos. Consulta [las rutas de compatibilidad](00_DIRECCION/COMPATIBILIDAD.md) antes de mover archivos del puente, MT5 o mantenimiento.
+
+El piloto local sigue en modo observación, sin órdenes y sin llamar a modelos. Las instrucciones anteriores de arranque de MT5 y respaldo se conservan como referencia operativa, no como parte del piloto nuevo.
+
 Proyecto independiente de ICT 3.0. Esta primera versión abre ForexClub MT5 en Windows y verifica que la sesión activa esté conectada en modo demo. El analista de gráficas queda pendiente.
 
 ## Inicio
