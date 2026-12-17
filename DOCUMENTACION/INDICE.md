@@ -201,6 +201,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 - [Plan y avances de la memoria estructural](10_LABORATORIO/PLAN_MEMORIA_ESTRUCTURAL.md)
 - [Estado de ejecución del piloto EUR/USD](10_LABORATORIO/ESTADO_PILOTO_INTRADIA_EURUSD.md)
+- [Checklist de cierre del Módulo 0 de EUR/USD](10_LABORATORIO/CHECKLIST_MODULO_0_EURUSD.md)
 - [Plan de trabajo del piloto intradía de EUR/USD](10_LABORATORIO/PLAN_PILOTO_INTRADIA_EURUSD.md)
 - [Piloto intradía de EUR/USD: referencias y solicitud de plan](10_LABORATORIO/PILOTO_INTRADIA_REFERENCIAS.md)
 - [Plan y evidencias del replay determinista](10_LABORATORIO/PLAN_REPLAY_DETERMINISTA.md)
