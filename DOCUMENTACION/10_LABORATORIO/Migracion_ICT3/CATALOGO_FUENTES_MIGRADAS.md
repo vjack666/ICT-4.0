@@ -1,6 +1,6 @@
 # Catálogo de fuentes migradas a ICT 4.0
 
-Referencias descargadas; no son módulos activos. El [manifiesto](MANIFIESTO_BASE_ICT4.json) declara el hash, blob, revisión y dependencias de cada archivo.
+Los originales .ref no son módulos activos. Su implementación adaptada puede pasar al flujo de observación solo con evidencia; consulta el registro al final. El [manifiesto](MANIFIESTO_BASE_ICT4.json) declara el hash, blob, revisión y dependencias de cada archivo.
 
 
 ## 03 DATOS MERCADO
@@ -73,3 +73,50 @@ Referencias descargadas; no son módulos activos. El [manifiesto](MANIFIESTO_BAS
 ## Fuente enlazada, no descargada
 
 - [Informe del candidato ICT 3.0](https://github.com/vjack666/SMC3.0/blob/9e588fec5c4e45b7219fc5b2edabf0cc14507470/docs/ict3/REPORTE_CIERRE_CANDIDATO_M3_M6_ICT06_07_20261211.md). El blob contiene caracteres de control; no se incorpora al árbol local.
+
+## Registro de promoción de referencias Python
+
+Toda referencia `*.py.ref` se inventaría y se evalúa. Pasa por **original intacto → adaptación aislada → laboratorio → alta verificada**. No renombres, importes ni instales el original. Prueba primero con velas cerradas y cortes causales; después comprueba el flujo exacto que se va a usar. No adelantes señales ni habilites órdenes o tareas antiguas.
+
+Si la pieza es una prueba o un ejemplo, su destino es la suite, nunca el proceso operativo. Si hay duplicados, dependencias incompatibles, lógica fuera del alcance o no hay evidencia, anota el motivo y el siguiente paso; no se activa por obligación de cobertura. Para un alta registra el archivo de origen, implementación, punto de entrada, revisión exacta probada, evidencia de laboratorio, resultado operativo y forma de volver a la versión previa.
+
+**ACTIVO_LOCAL** significa incorporado al flujo de observación de ICT 4.0, no publicado ni certificado en un servidor. **PRUEBA_ADAPTADA** es control de calidad, no despliegue. **POR_EVALUAR** no afirma que la referencia esté activada.
+
+Altas acreditadas en la revisión `1ba69ba0f2d603d096c55195c744c8762336a118`: [flujo_forexclub.py](../../../06_PRODUCCION/01_Escanear/flujo_forexclub.py) integra el motor y la gráfica, con 78 pruebas aprobadas y paridad en D1/H4/H1/M15 con capturas nuevas de EUR/USD y GBP/USD. USD/JPY se cotejó solo con datos guardados. Las evidencias previas se conservan; la vuelta es a la revisión anterior con el procedimiento del [Versionador](../../15_MANTENIMIENTO/Actualizaciones/CONTRATO_VERSIONADOR.md).
+
+| Original | Estado | Destino adaptado | Evidencia o siguiente paso |
+| --- | --- | --- | --- |
+| [session_schedule.py.ref](../../../03_DATOS_MERCADO/Calendarios/Fuentes_ICT3/session_schedule.py.ref) | `POR_EVALUAR` | — | Aislar el contrato del componente y probar reloj, procedencia y recuperación sin reactivar tareas antiguas. |
+| [instrumentos.py.ref](../../../03_DATOS_MERCADO/Instrumentos/Fuentes_ICT3/instrumentos.py.ref) | `POR_EVALUAR` | — | Aislar el contrato del componente y probar reloj, procedencia y recuperación sin reactivar tareas antiguas. |
+| [freshness.py.ref](../../../03_DATOS_MERCADO/Normalizacion/Fuentes_ICT3/freshness.py.ref) | `POR_EVALUAR` | — | Aislar el contrato del componente y probar reloj, procedencia y recuperación sin reactivar tareas antiguas. |
+| [dukascopy_session.py.ref](../../../03_DATOS_MERCADO/Proveedores/Fuentes_ICT3/dukascopy_session.py.ref) | `POR_EVALUAR` | — | Aislar el contrato del componente y probar reloj, procedencia y recuperación sin reactivar tareas antiguas. |
+| [provider_routing.py.ref](../../../03_DATOS_MERCADO/Proveedores/Fuentes_ICT3/provider_routing.py.ref) | `POR_EVALUAR` | — | Aislar el contrato del componente y probar reloj, procedencia y recuperación sin reactivar tareas antiguas. |
+| [mt5_feed.py.ref](../../../03_DATOS_MERCADO/Recoleccion/Fuentes_ICT3/mt5_feed.py.ref) | `POR_EVALUAR` | — | Aislar el contrato del componente y probar reloj, procedencia y recuperación sin reactivar tareas antiguas. |
+| [export_london.py.ref](../../../03_DATOS_MERCADO/Snapshots/Fuentes_ICT3/export_london.py.ref) | `POR_EVALUAR` | — | Aislar el contrato del componente y probar reloj, procedencia y recuperación sin reactivar tareas antiguas. |
+| [session_certification.py.ref](../../../03_DATOS_MERCADO/Validacion/Fuentes_ICT3/session_certification.py.ref) | `POR_EVALUAR` | — | Aislar el contrato del componente y probar reloj, procedencia y recuperación sin reactivar tareas antiguas. |
+| [test_bar_semantics.py.ref](../../../03_DATOS_MERCADO/Validacion/Fuentes_ICT3/test_bar_semantics.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [bos.py.ref](../../../04_MOTOR_TECNICO/Estructura/BOS/Fuentes_ICT2/bos.py.ref) | `ACTIVO_LOCAL` | [estructura_activa.py](../../../04_MOTOR_TECNICO/Estructura/BOS/estructura_activa.py) | BOS causal y sin doble marca; laboratorio D y paridad del flujo ForexClub demo. |
+| [choch.py.ref](../../../04_MOTOR_TECNICO/Estructura/CHOCH/Fuentes_ICT2/choch.py.ref) | `ACTIVO_LOCAL` | [estructura_activa.py](../../../04_MOTOR_TECNICO/Estructura/BOS/estructura_activa.py) | Idea adaptada, no el detector antiguo con medias; aviso, protección y referencia por marco. |
+| [fvg.py.ref](../../../04_MOTOR_TECNICO/FVG/Fuentes_ICT2/fvg.py.ref) | `ACTIVO_LOCAL` | [lectura_fvg.py](../../../04_MOTOR_TECNICO/FVG/lectura_fvg.py) | Patrón causal de tres velas; pruebas de prefijo y flujo real. No incluye relaciones con OB. |
+| [relations.py.ref](../../../04_MOTOR_TECNICO/FVG/Fuentes_ICT2/relations.py.ref) | `POR_EVALUAR` | — | Evaluar el comportamiento causal y su compatibilidad con el escenario D1/H4/H1/M15. |
+| [chart_renderer.py.ref](../../../04_MOTOR_TECNICO/Graficos/Fuentes_ICT3/chart_renderer.py.ref) | `POR_EVALUAR` | — | Evaluar el comportamiento causal y su compatibilidad con el escenario D1/H4/H1/M15. |
+| [liquidity.py.ref](../../../04_MOTOR_TECNICO/Liquidez/Fuentes_ICT2/liquidity.py.ref) | `POR_EVALUAR` | — | Evaluar el comportamiento causal y su compatibilidad con el escenario D1/H4/H1/M15. |
+| [liquidity_levels.py.ref](../../../04_MOTOR_TECNICO/Liquidez/Fuentes_ICT2/liquidity_levels.py.ref) | `POR_EVALUAR` | — | Evaluar el comportamiento causal y su compatibilidad con el escenario D1/H4/H1/M15. |
+| [ict3_contract.py.ref](../../../04_MOTOR_TECNICO/Multitemporal/Fuentes_ICT3/ict3_contract.py.ref) | `POR_EVALUAR` | — | Fase 8: evaluar el contexto multitemporal y la identidad de cada escenario, sin importar el servicio anterior. |
+| [servicio.py.ref](../../../04_MOTOR_TECNICO/Multitemporal/Fuentes_ICT3/servicio.py.ref) | `POR_EVALUAR` | — | Fase 8: evaluar el contexto multitemporal y la identidad de cada escenario, sin importar el servicio anterior. |
+| [ob.py.ref](../../../04_MOTOR_TECNICO/Order_Blocks/Fuentes_ICT2/ob.py.ref) | `POR_EVALUAR` | — | Evaluar el comportamiento causal y su compatibilidad con el escenario D1/H4/H1/M15. |
+| [invalidation.py.ref](../../../04_MOTOR_TECNICO/POI/Fuentes_ICT2/invalidation.py.ref) | `POR_EVALUAR` | — | Fase 8: evaluar el contexto multitemporal y la identidad de cada escenario, sin importar el servicio anterior. |
+| [lineage.py.ref](../../../04_MOTOR_TECNICO/POI/Fuentes_ICT2/lineage.py.ref) | `POR_EVALUAR` | — | Fase 8: evaluar el contexto multitemporal y la identidad de cada escenario, sin importar el servicio anterior. |
+| [market_object.py.ref](../../../04_MOTOR_TECNICO/POI/Fuentes_ICT2/market_object.py.ref) | `POR_EVALUAR` | — | Fase 8: evaluar el contexto multitemporal y la identidad de cada escenario, sin importar el servicio anterior. |
+| [poi_anchor.py.ref](../../../04_MOTOR_TECNICO/POI/Fuentes_ICT2/poi_anchor.py.ref) | `POR_EVALUAR` | — | Fase 8: evaluar el contexto multitemporal y la identidad de cada escenario, sin importar el servicio anterior. |
+| [dealing_range_eq.py.ref](../../../04_MOTOR_TECNICO/Premium_Discount/Fuentes_ICT2/dealing_range_eq.py.ref) | `POR_EVALUAR` | — | Evaluar el comportamiento causal y su compatibilidad con el escenario D1/H4/H1/M15. |
+| [test_m6_source_change.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Integracion/Fuentes_ICT3/test_m6_source_change.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [test_ohlc_capture_render.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Integracion/Fuentes_ICT3/test_ohlc_capture_render.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [test_fvg_ob_relations.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/Fuentes_ICT2/test_fvg_ob_relations.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [test_phase_c_detectors.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/Fuentes_ICT2/test_phase_c_detectors.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [test_phase_d_lineage.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/Fuentes_ICT2/test_phase_d_lineage.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [test_dst_conversion.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/Fuentes_ICT3/test_dst_conversion.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [test_manifest_sha256.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/Fuentes_ICT3/test_manifest_sha256.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [test_no_lookahead.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/Fuentes_ICT3/test_no_lookahead.py.ref) | `PRUEBA_ADAPTADA` | [test_referencias_causales.py](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/test_referencias_causales.py) | Control adaptado de igualdad al corte e invariancia de prefijo para eventos BOS/CHoCH. Sin despliegue operativo. |
+| [synthetic_ohlcv.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/Fuentes_SMC_SYSTEMS/synthetic_ohlcv.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |
+| [test_r10c_event_engine.py.ref](../../../11_CALIDAD_AUDITORIA/Pruebas_Unitarias/Fuentes_SMC_SYSTEMS/test_r10c_event_engine.py.ref) | `POR_EVALUAR` | — | Adaptar a la suite de ICT 4.0; una prueba nunca se instala en el proceso operativo. |

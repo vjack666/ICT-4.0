@@ -3,6 +3,7 @@
 Empieza por el [índice oficial](DOCUMENTACION/INDICE.md) y aplica el [contrato de documentación](DOCUMENTACION/CONTRATO_DOCUMENTACION.md).
 Toda IA guarda su [plan y ficha de traspaso](DOCUMENTACION/15_MANTENIMIENTO/PLAN_Y_TRASPASO_IA.md) antes de aplicar cambios y deja un punto de recuperación durante el trabajo.
 Antes de escribir código, aplica el [protocolo de reutilización y pruebas](DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/CONTRATO_VERSIONADOR.md#flujo-obligatorio).
+Toda referencia `*.py.ref` se evalúa y prueba antes de activar su adaptación. No ejecutes el original; registra cada alta y su evidencia en el [catálogo de fuentes](DOCUMENTACION/10_LABORATORIO/Migracion_ICT3/CATALOGO_FUENTES_MIGRADAS.md#registro-de-promoción-de-referencias-python).
 
 Para cualquier cambio, sigue la [búsqueda de impacto y cierre de punta a punta](DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/CONTRATO_VERSIONADOR.md#búsqueda-de-impacto-y-cierre-de-punta-a-punta): rastrea todas las referencias y verifica los accesos que usa Rubén antes de darlo por terminado.
 
