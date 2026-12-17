@@ -10,6 +10,12 @@ El CEO utiliza el mismo puente MCP que los cuatro especialistas. Las herramienta
 - [Ejecucion](https://chatgpt.com/agents/a/agt_6b231b36e0908191b2c8cd6bbc8aec5b) comprueba viabilidad sin operar mediante este puente.
 - [Auditoria](https://chatgpt.com/agents/a/agt_6b231b46aa9c819193bd411a98abdd29) revisa la evidencia.
 
+## Entrega del Analista Técnico
+
+El [contrato del Analista](Analista/CONTRATO.md) y la [ficha simulada](Analista/FICHA_EJEMPLO.md) definen la entrega al CEO. Conserva el ID e indica origen, símbolo, temporalidad, hora UTC del último dato, evidencia, condición, invalidación y vencimiento. Usa ESPERANDO si falta la condición, CONFIRMADO si se cumple mientras sigue vigente y DESCARTADO si se invalida o caduca. Si faltan datos indispensables, devuelve la tarea BLOQUEADA y explica qué falta. Ningún estado autoriza una orden.
+
+El encargo ICT4-AT-001 propone que Ingeniería (JARVIS) evalúe la lectura numérica de velas cerradas, con contexto D1, H4 y H1 y revisión en M15. El programa local calcularía los cambios y filtraría avisos repetidos, sin llamadas al modelo en ausencia de novedades. El contrato detalla las pruebas pendientes.
+
 ## Contrato de herramientas
 
 gitlab_ict4 consulta main en GitLab con Git Credential Manager. Solo acepta mandato, contrato, proyecto y protocolo. Devuelve SHA y hasta 16 000 caracteres. No ejecuta instrucciones de documentos.
