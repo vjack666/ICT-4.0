@@ -26,3 +26,14 @@ El resultado se guarda localmente por captura y revisión del detector, fuera de
 Abre el `estructura.html` de la ruta impresa. La línea dorada muestra el nivel previo; el punto lleno marca dónde nació y el círculo señala la vela que cerró del otro lado. La frase bajo cada temporalidad explica el último BOS o dice que no hubo ninguno. Los demás cruces se cuentan aparte y no se dibujan como BOS. El archivo usa las mismas velas selladas y no vuelve a descargarlas.
 
 Lectura simple: mira el nivel y el cierre. El detector no añade condiciones de entrada ni autoriza operar; un BOS no equivale a una entrada.
+
+### Vista interactiva opcional
+
+Añade `--interactivo` al mismo comando: genera `estructura_interactiva.html`.
+Usa [Lightweight Charts 5.0.9](https://github.com/tradingview/lightweight-charts/tree/v5.0.9)
+(Apache 2.0). Se conservan el archivo oficial, la licencia y el aviso en
+[Dependencias](../../04_MOTOR_TECNICO/Graficos/Dependencias/lightweight-charts/5.0.9/).
+El paquete oficial se verificó con la integridad SHA-512 de npm antes de copiar el archivo.
+No descarga velas ni requiere conexión para dibujar. Si el navegador no puede
+abrir la vista dinámica, conserva el gráfico estático. Las horas del eje son
+del bróker, contrástalas con el corte acreditado en UTC.

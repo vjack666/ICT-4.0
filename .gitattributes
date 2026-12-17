@@ -2,3 +2,5 @@
 
 # Preserve exact upstream bytes and SHA-256 of source references.
 *.ref -text -diff
+
+/04_MOTOR_TECNICO/Graficos/Dependencias/** -text

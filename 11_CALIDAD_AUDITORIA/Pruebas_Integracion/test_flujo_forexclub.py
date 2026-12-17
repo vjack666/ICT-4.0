@@ -136,6 +136,21 @@ class ForexClubPipeline(unittest.TestCase):
             self.assertTrue((root / result["artifact"]).is_file())
             self.assertFalse(result["entry_authorized"])
 
+    def test_interactive_bos_preserves_exact_candles_offline(self):
+        c = snapshot(count=8, demo=example(), clock=lambda: NOW)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            persist(c, root)
+            source = root / "03_DATOS_MERCADO/Snapshots/Local" / c["capture_id"] / "velas.json"
+            r = render(source, root, interactive=True)
+            html = (root / r["artifact"]).read_text(encoding="utf-8")
+            self.assertEqual(verify_rendered(c, html, r["row_sha256"]), {f: 8 for f in FRAMES})
+            self.assertIn("connect-src 'none'", html)
+            self.assertIn("TradingView", html)
+            self.assertNotIn("<script src=", html)
+            self.assertFalse(r["entry_authorized"])
+            self.assertEqual(render(source, root, interactive=True), r)
+
     def test_fvg_is_prefix_causal_and_not_a_weekend_gap(self):
         c = snapshot(count=4,demo=example(),clock=lambda: NOW)
         rows = c["frames"]["M15"]["rows"]

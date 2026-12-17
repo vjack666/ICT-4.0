@@ -31,6 +31,8 @@ Identificar exactamente qué cambió, qué se probó, qué está en GitLab, qué
 
 ## Flujo obligatorio
 
+0. **Buscar antes de programar.** Revisar primero el PC, GitHub y fuentes oficiales en Internet. Si existe una pieza útil y gratuita, revisar licencia y procedencia, guardar una copia identificada en su carpeta o subcarpeta, adaptar sin tocar el original y probar con el flujo real. Escribir desde cero solo lo que falte. Avanzar sin pedir permiso para esos pasos locales y reversibles; informar al final qué se reutilizó, qué mejoró y qué se comprobó. Esto no autoriza compras, publicación ni órdenes.
+
 1. **Identificar la base.** Verificar el repositorio, la rama, el SHA actual y el estado del árbol. Inventariar cambios propios, ajenos y archivos fuera de Git. Un responsable escribe por componente. Si hay cambios ajenos, preservarlos y dejar constancia; no incluirlos ni mover la rama para acomodarlos.
 2. **Preparar y revisar.** Seleccionar explícitamente los archivos de la entrega, revisar la diferencia y comprobar que no se incluyan claves, cuentas, bases, registros privados ni históricos de mercado restringidos. Si cambia un contrato o ruta, actualizar documentación, índice y casos de prueba en el mismo bloque.
 3. **Probar.** Ejecutar la [suite de ICT 4.0](../../11_CALIDAD_AUDITORIA/README.md) sobre la revisión exacta candidata. Adjuntar pruebas, fallos y omisiones con su motivo. Si afecta código operativo, incluir prueba del flujo modificado y procedimiento de vuelta. Si se cambia la forma de almacenar datos, probar respaldo, restauración y compatibilidad antes de operar. No dar por operativa una versión con pruebas solo de laboratorio.
