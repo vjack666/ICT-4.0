@@ -9,6 +9,7 @@ def main() -> int:
     root = here.parent
     sys.dont_write_bytecode = True
     for folder in (
+        root / "06_PRODUCCION" / "01_Escanear",
         root / "03_DATOS_MERCADO" / "Validacion",
         root / "02_INFRAESTRUCTURA" / "MT5",
         root / "02_INFRAESTRUCTURA" / "Puente_MCP",

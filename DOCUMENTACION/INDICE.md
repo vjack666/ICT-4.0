@@ -126,6 +126,8 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 ## 06 PRODUCCION
 
+- [Flujo local ForexClub demo](06_PRODUCCION/FLUJO_FOREXCLUB_DEMO.md)
+
 - [PRODUCCION](06_PRODUCCION/README.md)
 
 ## 07 ESTRATEGIAS

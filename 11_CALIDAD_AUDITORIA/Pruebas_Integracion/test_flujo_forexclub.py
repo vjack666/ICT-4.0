@@ -1,0 +1,135 @@
+import copy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+
+from flujo_forexclub import persist, verify_rendered
+from forexclub_lectura import clock_offset, snapshot
+from contrato_velas import FRAMES, validate
+from lectura_fvg import analyze, fvg_events
+from grafica_local import graph
+
+
+NOW = 1797523380
+
+
+class FakeMT:
+    TIMEFRAME_D1 = 86400
+    TIMEFRAME_H4 = 14400
+    TIMEFRAME_H1 = 3600
+    TIMEFRAME_M15 = 900
+
+    def __init__(self):
+        self.rates_calls = []
+        self.ended = False
+        self.rotate = False
+
+    def initialize(self, *_, **__):
+        return True
+
+    def terminal_info(self):
+        return object()
+
+    def account_info(self):
+        return object()
+
+    def shutdown(self):
+        self.ended = True
+
+    def symbol_info(self, name):
+        return SimpleNamespace(visible=True, name=name)
+
+    def symbol_info_tick(self, name):
+        return SimpleNamespace(time=NOW+7200)
+
+    def copy_rates_from_pos(self, name, tf, position, count):
+        self.rates_calls.append((name, tf, position, count))
+        head = (NOW+7200)//tf*tf
+        if self.rotate and count == 1 and tf == 900:
+            head += tf
+        return [{"time": head - (count - 1 - i)*tf, "open": 10+i*.2,
+                 "high": 10.15+i*.2, "low": 9.95+i*.2, "close": 10.1+i*.2}
+                for i in range(count)]
+
+
+def example(rotate=False, reject=False):
+    class Demo:
+        EXE = Path(__file__)
+        mt5 = FakeMT()
+
+        @staticmethod
+        def validar_demo(*_):
+            if reject:
+                raise RuntimeError("Cuenta no autorizada.")
+
+    Demo.mt5.rotate = rotate
+    return Demo
+
+
+class ForexClubPipeline(unittest.TestCase):
+    def test_two_fresh_clocks_and_no_stale_fallback(self):
+        self.assertEqual(clock_offset([NOW+7200,NOW+7198],NOW),7200)
+        for stamps in ([NOW+7200, NOW+7100], [NOW+7200, NOW], [NOW+7200]):
+            with self.subTest(stamps=stamps), self.assertRaises(ValueError):
+                clock_offset(stamps,NOW)
+
+    def test_account_rejected_before_prices(self):
+        demo = example(reject=True)
+        with self.assertRaisesRegex(RuntimeError, "no autorizada"):
+            snapshot(demo=demo, clock=lambda: NOW)
+        self.assertEqual(demo.mt5.rates_calls,[])
+        self.assertTrue(demo.mt5.ended)
+
+    def test_changed_current_head_is_rejected(self):
+        demo = example(rotate=True)
+        with self.assertRaisesRegex(ValueError, "Cambió una cabeza"):
+            snapshot(demo=demo, clock=lambda: NOW)
+        self.assertTrue(demo.mt5.ended)
+
+    def test_excludes_index_zero_and_seals_frames(self):
+        demo = example()
+        captured = snapshot(count=4,demo=demo,clock=lambda:NOW)
+        self.assertEqual(set(captured["frames"]), set(FRAMES))
+        self.assertTrue(demo.mt5.ended)
+        self.assertFalse(captured["entry_authorized"])
+        for f in FRAMES:
+            p = captured["frames"][f]
+            self.assertEqual(len(p["rows"]),4)
+            self.assertNotIn(p["excluded_head_broker_epoch"], [i["open_broker_epoch"] for i in p["rows"]])
+            self.assertEqual(p["rows"][-1]["closed_by_broker_epoch"],p["excluded_head_broker_epoch"])
+
+    def test_tamper_and_chart_mismatch_rejected(self):
+        c = snapshot(count=4,demo=example(),clock=lambda: NOW)
+        changed = copy.deepcopy(c)
+        changed["frames"]["M15"]["rows"][0]["open"] += 0.001
+        with self.assertRaises(ValueError):
+            validate(changed)
+        reading = analyze(c)
+        html, h = graph(c,reading)
+        self.assertEqual(set(verify_rendered(c,html,h)),set(FRAMES))
+        with self.assertRaisesRegex(ValueError, "realmente dibujadas"):
+            verify_rendered(c,html.replace("data-ohlc=\"[","data-ohlc=\"[99,",1),h)
+
+    def test_fvg_is_prefix_causal_and_not_a_weekend_gap(self):
+        c = snapshot(count=4,demo=example(),clock=lambda: NOW)
+        rows = c["frames"]["M15"]["rows"]
+        self.assertEqual(fvg_events(rows[:3],900),fvg_events(rows,900)[:1])
+        changed = copy.deepcopy(rows[:3]); changed[0]["open_broker_epoch"] -= 3*900
+        self.assertEqual(fvg_events(changed,900),[])
+
+    def test_persist_writes_receipt_last_and_replays_identically(self):
+        c = snapshot(count=4,demo=example(),clock=lambda: NOW)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            r, p = persist(c,root)
+            self.assertEqual(persist(c,root),(r,p))
+            self.assertEqual(r["checks"]["rendered_row_count"],{f:4 for f in FRAMES})
+            self.assertEqual(r["state"],"SAME_CAPTURE_VERIFIED")
+            self.assertFalse(r["certification_credit"])
+            self.assertFalse(r["entry_authorized"])
+            self.assertTrue((root/p).is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -19,3 +19,9 @@ __pycache__/
 .vscode/
 .idea/
 node_modules/
+
+# Private output from the one-shot local ForexClub pilot.
+/03_DATOS_MERCADO/Snapshots/Local/
+/04_MOTOR_TECNICO/Graficos/Local/
+/06_PRODUCCION/02_Filtrar/Local/
+/06_PRODUCCION/10_Archivar/Local/
