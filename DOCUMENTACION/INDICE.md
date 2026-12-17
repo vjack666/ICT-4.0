@@ -183,3 +183,5 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Laboratorio de Backtest herramienta por herramienta](10_LABORATORIO/BACKTEST_HERRAMIENTAS.md)
 
 - [Resultados de tres pares y tres años](10_LABORATORIO/RESULTADO_TRES_PARES_20261217.md)
+
+- [Pivotes por movimiento, sin conteo fijo](04_MOTOR_TECNICO/PRUEBA_PIVOTE_POR_MOVIMIENTO.md)

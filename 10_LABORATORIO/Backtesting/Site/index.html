@@ -25,6 +25,11 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 <p class="metric" id="cohort-summary" aria-live="polite"></p>
 <table aria-label="Resultados de los tres años"><thead><tr><th scope="col">Marco</th><th scope="col">Velas</th><th scope="col">FVG</th><th scope="col">BOS</th><th scope="col">CHoCH</th></tr></thead><tbody id="cohort-results"></tbody></table>
 <p class="small notice">En M15, 14.756 FVG midieron un pip o menos. 212 velas tuvieron BOS y CHoCH en la misma dirección; no son dos oportunidades. En D1 no se observó CHoCH. No se han ajustado las reglas.</p></section>
+<section class="card top-card" aria-labelledby="pivot-test">
+<div class="tag">EXPERIMENTO · NO ACTIVADO</div><h2 id="pivot-test">Pivotes sin esperar un número fijo de velas</h2>
+<p>El retroceso se mide por cuánto se mueve el precio, no por cuántas velas han pasado. En el último año de la prueba, M15 pasó de <strong>18.828 a 13.291 pivotes</strong>; D1 subió de <strong>42 a 93</strong>. Que aparezcan menos o más no prueba que sean mejores.</p>
+<p class="small">Son pivotes, no entradas ni señales nuevas de BOS o CHoCH. El motor activo no cambió.</p>
+</section>
 <div class="layout"><section class="card" aria-labelledby="sample"><h2 id="sample">Replay: muestra de 400 velas</h2>
 <p id="summary" aria-live="polite"></p>
 <div class="controls filters"><label>Temporalidad<select id="frame"><option value="all">Todas</option><option>D1</option><option>H4</option><option>H1</option><option>M15</option></select></label>

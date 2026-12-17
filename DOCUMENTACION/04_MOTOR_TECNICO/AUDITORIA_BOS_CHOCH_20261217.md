@@ -22,3 +22,5 @@ La diferencia de precios no justifica contar dos oportunidades. Sí justifica co
 4. No arreglar el conteo borrando evidencia pasada. Probar casos alcistas y bajistas, mecha sin cierre, igualdad, dos niveles en una vela, hueco y confirmación tardía; luego comparar con la cohorte sin cambiar el tramo de evaluación. Los reinicios por discontinuidad de D1 se investigan aparte: aún no está probado qué huecos son cierres normales.
 
 No se añade un filtro de entrada, no se cambian ecuaciones activas ni se envían órdenes.
+
+[Comparación experimental de pivotes sin conteo fijo](PRUEBA_PIVOTE_POR_MOVIMIENTO.md). No modifica la máquina de estados propuesta.
