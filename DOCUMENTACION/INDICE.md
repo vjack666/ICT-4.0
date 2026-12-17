@@ -199,4 +199,5 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 - [Plan y avances de la memoria estructural](10_LABORATORIO/PLAN_MEMORIA_ESTRUCTURAL.md)
 
+- [Primer piloto intradía de EUR/USD · plan y checklist](10_LABORATORIO/PLAN_PILOTO_INTRADIA_EURUSD.md)
 - [Criterios de cierre del histórico y prueba futura](10_LABORATORIO/CIERRE_HISTORICO_Y_PRUEBA_FUTURA.md)
