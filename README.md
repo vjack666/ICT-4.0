@@ -10,13 +10,13 @@ Proyecto independiente de ICT 3.0. Esta primera versión abre ForexClub MT5 en W
 
 ## Inicio
 
-Haz doble clic en Abrir_MT5.cmd. El resultado esperado es DEMO conectada, el servidor y los últimos cuatro dígitos de la cuenta. El script usa la última sesión del terminal. Solo se acepta la demo vinculada en cuenta.local. Consulta los [contratos del CEO](agentes/CEO/CONTRATOS.md) antes de preparar otro equipo.
+Haz doble clic en [Abrir_MT5.cmd](02_INFRAESTRUCTURA/MT5/Abrir_MT5.cmd). El resultado esperado es DEMO conectada, el servidor y los últimos cuatro dígitos de la cuenta. El script usa la última sesión del terminal. Solo se acepta la demo vinculada en cuenta.local. Consulta los [contratos del CEO](01_AGENTES/CEO/CONTRATOS_LEGADOS.md) antes de preparar otro equipo.
 
 Python libera la conexión y deja MT5 abierto. Si falla la comprobación, selecciona manualmente la demo en ForexClub MT5 y vuelve a ejecutar. El script no envía órdenes ni modifica el trading automático. Los asesores instalados en MT5 funcionan de forma independiente.
 
 ## Preparar otro PC
 
-Instala Git, Python 3.13 de 64 bits y ForexClub MT5. Configura la demo en el terminal y crea cuenta.local en la raíz del proyecto después de clonar y verificar la cuenta. Verifica la ruta EXE de abrir_mt5.py. Desde PowerShell ejecuta en una carpeta donde aún no exista ICT 4.0 lo siguiente.
+Instala Git, Python 3.13 de 64 bits y ForexClub MT5. Configura la demo en el terminal y crea el vínculo demo local dentro de `02_INFRAESTRUCTURA/MT5/` después de clonar y verificar la cuenta. Verifica la ruta EXE de abrir_mt5.py. Desde PowerShell ejecuta en una carpeta donde aún no exista ICT 4.0 lo siguiente.
 
 ~~~powershell
 git clone https://gitlab.com/ict-group9343751/ICT-project.git "ICT 4.0"
@@ -24,7 +24,7 @@ Set-Location "ICT 4.0"
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\Abrir_MT5.cmd
+.\02_INFRAESTRUCTURA\MT5\Abrir_MT5.cmd
 ~~~
 
 ## Trabajo con GitLab
@@ -61,4 +61,4 @@ Espera a que termine la tarea antes de consultar el registro. OK indica que GitL
 
 ## Dirección del proyecto
 
-Consulta el [mandato del CEO](agentes/CEO/README.md) y sus [contratos](agentes/CEO/CONTRATOS.md). Ejecuta las pruebas locales con .\.venv\Scripts\python.exe -m unittest test_demo. No envían órdenes.
+Consulta el [mandato del CEO](01_AGENTES/CEO/MANDATO_LEGADO.md) y sus [contratos](01_AGENTES/CEO/CONTRATOS_LEGADOS.md). Ejecuta las pruebas locales con .\.venv\Scripts\python.exe -B .\11_CALIDAD_AUDITORIA\ejecutar_pruebas.py. No envían órdenes.

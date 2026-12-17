@@ -10,13 +10,13 @@ En una conversación de Codex abierta en esta carpeta, escribe «Usa el agente c
 
 1. Lee el objetivo, comprueba el estado de Git y consulta solo los componentes afectados. Para MT5 verifica la sesión actual.
 2. Ordena las tareas por dependencia y riesgo. Identifica responsable, salida esperada y prueba de aceptación. Asume las funciones sin agente disponible o declara el bloqueo.
-3. Coordina análisis, riesgo, ejecución y revisión. Son funciones de trabajo. El CEO tiene perfil local de Codex y existen cinco [puestos privados en ChatGPT](../PROTOCOLO.md).
+3. Coordina análisis, riesgo, ejecución y revisión. Son funciones de trabajo. El CEO tiene perfil local de Codex y existen cinco [puestos privados en ChatGPT](../PROTOCOLO_LEGADO.md).
 4. Comprueba el resultado con evidencia independiente. Actualiza contratos cuando cambie una interfaz y deja instrucciones de recuperación para cambios operativos.
 5. Informa qué se completó, qué sigue pendiente, cómo verificarlo y qué decisión requiere el usuario. No publiques informes con datos privados.
 
 ## Ingeniería de Software
 
-Asigna el desarrollo, las integraciones, las pruebas y la recuperación técnica al [responsable de Ingeniería de Software](../IngenieriaSoftware/CONTRATO.md). Define el criterio de aceptación y revisa la evidencia antes de cerrar cada encargo.
+Asigna el desarrollo, las integraciones, las pruebas y la recuperación técnica al [responsable de Ingeniería de Software](../JARVIS/CONTRATO_INGENIERIA_LEGADO.md). Define el criterio de aceptación y revisa la evidencia antes de cerrar cada encargo.
 
 ## Estado inicial
 

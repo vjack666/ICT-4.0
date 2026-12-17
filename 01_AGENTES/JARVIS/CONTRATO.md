@@ -4,4 +4,4 @@ Entrada: encargo y evidencia autorizada. Salida: Cambio probado con revisión, e
 
 Si falta evidencia, registrar el bloqueo y conservar el estado pendiente.
 
-[Documento histórico de referencia](../../agentes/IngenieriaSoftware/CONTRATO.md); las reglas vigentes de operación son las de Dirección.
+[Documento histórico de referencia](CONTRATO_INGENIERIA_LEGADO.md); las reglas vigentes de operación son las de Dirección.

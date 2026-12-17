@@ -11,8 +11,8 @@ Decisión de migración: 17 de diciembre de 2026. ICT 4.0 es el destino de la ac
 El comando solo lee los archivos del corte, no abre MT5, no consulta el buzón y no cambia tareas de captura. El catálogo esperado es de 33 instrumentos: 31 MT5 y Brent/WTI de Dukascopy. No se sustituyen velas ni proveedores. FULL significa que pasó la puerta de admisión del piloto; nunca otorga certificación de ICT 3.0 ni acredita que los gráficos utilicen el mismo OHLC.
 
 ```powershell
-.\.venv\Scripts\python.exe -m fabrica "ruta-al-directorio-del-snapshot"
-.\.venv\Scripts\python.exe -m unittest test_fabrica
+.\.venv\Scripts\python.exe -B .\03_DATOS_MERCADO\Validacion\fabrica.py "ruta-al-directorio-del-snapshot"
+.\.venv\Scripts\python.exe -B .\11_CALIDAD_AUDITORIA\ejecutar_pruebas.py
 ```
 
 La ficha inicial incluye la lectura técnica ya emitida por ICT 3.0 para el mismo corte, solo si está en el manifiesto y coincide el último cierre M15. No vuelve a ejecutar el motor ni afirma paridad con las velas dibujadas.

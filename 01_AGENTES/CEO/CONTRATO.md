@@ -4,4 +4,4 @@ Entrada: encargo y evidencia autorizada. Salida: Matriz de prioridades con evide
 
 Si falta evidencia, registrar el bloqueo y conservar el estado pendiente.
 
-[Documento histórico de referencia](../../agentes/CEO/CONTRATOS.md); las reglas vigentes de operación son las de Dirección.
+[Documento histórico de referencia](CONTRATOS_LEGADOS.md); las reglas vigentes de operación son las de Dirección.

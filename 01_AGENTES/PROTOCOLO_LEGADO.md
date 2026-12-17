@@ -23,7 +23,7 @@ mensaje_ict4 recibe tarea, origen, destino y texto. Cada tarea tiene un ID únic
 1. La clave Tunnels Read + Use se guarda cifrada para el usuario Windows mediante tunel.ps1 -Configurar. La tarea ICT4-Tunel inicia el cliente al entrar en Windows. Para detenerlo usa Stop-ScheduledTask ICT4-Tunel. No reutilices la clave como token de agentes.
 2. Con el cliente activo registra el MCP privado en ChatGPT y asígnalo únicamente a estos cinco puestos. Verifica en cada puesto el SHA de contrato y una vela de prueba. No des por probada la conexión por tener el canal API habilitado.
 3. Prueba una tarea de lectura por especialista, revisa cada respuesta en el buzón CEO y contrasta su evidencia con la fuente. Los mensajes ordinarios no despiertan agentes. Los envíos AUTO- requieren el despachador con token de agentes. No se deben confundir solicitudes aceptadas con ejecuciones terminadas.
-4. Ejecuta .\.venv\Scripts\python.exe -m unittest test_demo test_puente para pruebas aisladas y .\.venv\Scripts\python.exe test_puente.py para verificación local con datos reales de la demo. Ninguna prueba envía órdenes.
+4. Ejecuta `.\.venv\Scripts\python.exe -B .\11_CALIDAD_AUDITORIA\ejecutar_pruebas.py` para las pruebas aisladas. Ninguna prueba envía órdenes.
 
 ## Consumo y disponibilidad
 

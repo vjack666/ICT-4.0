@@ -33,7 +33,7 @@ class Buzon(unittest.TestCase):
 
 async def diagnostico():
     env = {k:v for k,v in p.os.environ.items() if k in {"WINDIR", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "SYSTEMROOT", "PROGRAMFILES", "PROGRAMDATA", "TEMP", "TMP", "COMSPEC", "PATH", "PATHEXT", "USERNAME", "USERDOMAIN", "PROGRAMFILES(X86)", "PROGRAMW6432"}}
-    params = StdioServerParameters(env=env, command=sys.executable, args=[str(p.root/"puente.py")])
+    params = StdioServerParameters(env=env, command=sys.executable, args=[str(Path(p.__file__).resolve())])
     async with stdio_client(params) as (read, write), ClientSession(read, write) as client:
         await client.initialize()
         print([tool.name for tool in (await client.list_tools()).tools])

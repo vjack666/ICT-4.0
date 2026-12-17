@@ -1,5 +1,9 @@
-# CALIDAD AUDITORIA
+# Calidad y auditoría
 
-Pruebas, incidencias y evidencia reproducible.
+Pruebas en [Pruebas_Unitarias](Pruebas_Unitarias/) y [Pruebas_Integracion](Pruebas_Integracion/). Ejecuta desde la raíz:
 
-Las carpetas reservadas no implican que la función esté implementada o certificada.
+```powershell
+.\.venv\Scripts\python.exe -B .\11_CALIDAD_AUDITORIA\ejecutar_pruebas.py
+```
+
+Las pruebas usan simulaciones o archivos temporales y no envían órdenes. No se activan servicios ni agentes.

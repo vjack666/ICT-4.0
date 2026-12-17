@@ -3,6 +3,7 @@ import os
 import re
 import sqlite3
 import subprocess
+import sys
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,19 +12,24 @@ from threading import Lock
 
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
+root = Path(__file__).resolve().parents[2]
+for component in ("MT5", "Automatizaciones"):
+    sys.path.insert(0, str(root / "02_INFRAESTRUCTURA" / component))
 import abrir_mt5 as app
 import despacho
 
 server = FastMCP("ICT 4.0")
-root = Path(__file__).resolve().parent
 state = Path(os.environ["LOCALAPPDATA"]) / "ICT4Bridge"
 db = state / "tareas.db"
 lock = Lock()
 readonly = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 write = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
 Role = Literal["CEO", "Analista", "Riesgo", "Ejecucion", "Auditoria"]
-files = {"mandato": "agentes/CEO/README.md", "contrato": "agentes/CEO/CONTRATOS.md",
-         "proyecto": "README.md", "protocolo": "agentes/PROTOCOLO.md"}
+files = {"mandato": "01_AGENTES/CEO/MANDATO_LEGADO.md",
+         "contrato": "01_AGENTES/CEO/CONTRATOS_LEGADOS.md",
+         "proyecto": "README.md", "protocolo": "01_AGENTES/PROTOCOLO_LEGADO.md"}
+legacy_files = {"mandato": "agentes/CEO/README.md", "contrato": "agentes/CEO/CONTRATOS.md",
+                "proyecto": "README.md", "protocolo": "agentes/PROTOCOLO.md"}
 
 
 @server.tool(annotations=readonly)
@@ -47,8 +53,16 @@ def gitlab_ict4(documento: Literal["mandato", "contrato", "proyecto", "protocolo
     except (RuntimeError, subprocess.TimeoutExpired):
         sha = git("rev-parse", "refs/ict4/lectura")
         fuente = "Copia local de la última lectura. GitLab no disponible. Vigencia sin confirmar."
-    return {"commit": sha, "archivo": files[documento], "fuente": fuente,
-            "texto": git("show", sha + ":" + files[documento])[:16000]}
+    path = files[documento]
+    try:
+        content = git("show", sha + ":" + path)
+    except RuntimeError:
+        previous = legacy_files[documento]
+        if previous == path:
+            raise
+        path = previous
+        content = git("show", sha + ":" + path)
+    return {"commit": sha, "archivo": path, "fuente": fuente, "texto": content[:16000]}
 
 
 @server.tool(annotations=readonly)

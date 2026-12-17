@@ -1,6 +1,6 @@
 # ICT 4.0
 
-El CEO coordina el proyecto. Para tareas de dirección sigue [el mandato](agentes/CEO/README.md) y [los contratos](agentes/CEO/CONTRATOS.md). El perfil de Codex se llama ceo. Mantén las preferencias generales del usuario de recuperación selectiva, verificación de datos actuales y salidas breves.
+El CEO coordina el proyecto. Para tareas de dirección sigue [el mandato](01_AGENTES/CEO/MANDATO_LEGADO.md) y [los contratos](01_AGENTES/CEO/CONTRATOS_LEGADOS.md). El perfil de Codex se llama ceo. Mantén las preferencias generales del usuario de recuperación selectiva, verificación de datos actuales y salidas breves.
 
 - Trabaja en esta carpeta y en su GitLab privado. Mantén ICT 3.0 independiente.
 - Usa .venv\Scripts\python.exe. No imprimas ni publiques cuenta.local, credenciales ni volcados de MT5.

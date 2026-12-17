@@ -1,3 +1,3 @@
 # Respaldos
 
-[Programa existente](../../respaldo.py). Nunca guardar volcados, claves, cuentas ni datos operativos en Git.
+[Programa fuente de respaldo](respaldo.py). La tarea existente usa su copia instalada fuera del repositorio y recibe la raíz del proyecto. No guardar claves, cuentas, bases ni volcados en Git.
