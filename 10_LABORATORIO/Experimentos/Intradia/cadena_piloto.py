@@ -16,6 +16,7 @@ import sys
 
 from ejecucion_sintetica import Gap, Quote, Signal, daily_selection, simulate
 from recibos_desarrollo import Identity, Receipt, triage
+from registro_cobertura_fase1 import build_report, encode_report
 
 F8 = Path(__file__).resolve().parents[1] / "Fase8"
 sys.path.insert(0, str(F8))
@@ -178,10 +179,26 @@ def intake(path, development):
     return {**result, "broker_interval":[start,stop], "dossier_sha256":digest(d)}
 
 
-def assemble(development, dossier=None):
+def coverage_handoff(development):
+    report, capture_id = build_report()
+    if capture_id != development["development_identity"]["capture_id"]:
+        raise ValueError("El registro de cobertura no corresponde a la captura del replay.")
+    if report["historical_utc_accredited"] is not False or report["server_calendar_accredited"] is not False:
+        raise ValueError("El registro de observaciones no certifica ni reloj ni calendario.")
+    first, last = development["broker_interval"]
+    if not all(first <= x["left_broker_epoch"] < x["end_broker_epoch"] <= last
+               for x in report["intervals"]):
+        raise ValueError("Los bordes del registro exceden el replay sellado.")
+    return {"inventory_sha256":sha256(encode_report(report)).hexdigest(),
+            "inventory_count":report["inventory_count"], "by_observation":report["by_observation"],
+            "historical_clock_verified":False, "server_calendar_verified":False}
+
+
+def assemble(development, dossier=None, coverage=None):
     s0 = station("0_REFERENCIA", "VERIFICADA", development)
+    observations = {} if coverage is None else {"coverage_observations":coverage}
     s1 = station("1_DATOS", "PARCIAL_BLOQUEADA_PARA_SIMULACION_REAL",
-                 {"candidates_waiting_for_verified_utc":len(development["candidates"]),
+                 {**observations, "candidates_waiting_for_verified_utc":len(development["candidates"]),
                   "historical_attempts":0, "dossier":dossier,
                   "missing":["UTC_Y_CALENDARIO_DEL_MISMO_SERVIDOR",
                              "BID_ASK_SECUENCIADO_Y_COBERTURA", "TARIFA_TOTAL_ACREDITADA"]}, s0)
@@ -200,13 +217,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("store", type=Path)
     parser.add_argument("--dossier", type=Path, help="Optional documentary review; never authorizes a simulation.")
+    parser.add_argument("--cotejar-cobertura", action="store_true", help="Join the same sealed capture to its private F1 gap inventory.")
     args = parser.parse_args()
     root = sealed.LOCAL.parent.resolve()
     folder = (LAB / "Cadena").resolve()
     if not folder.is_relative_to(root):
         raise ValueError("Unsafe local report folder.")
     development = observed_development(args.store)
-    packet = assemble(development, intake(args.dossier, development) if args.dossier else None)
+    packet = assemble(development, intake(args.dossier, development) if args.dossier else None,
+                      coverage_handoff(development) if args.cotejar_cobertura else None)
     folder.mkdir(parents=True, exist_ok=True)
     raw = canonical(packet)+b"\n"
     code = sha256(raw).hexdigest()

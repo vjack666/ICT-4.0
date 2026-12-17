@@ -84,11 +84,20 @@ def reconcile(inventory, reread, ticks):
             "release_state": "BLOQUEADO_PARA_SIMULACION_CERTIFICADA", "intervals": current}
 
 
-def main():
+def build_report():
     received = [receive(name) for name in FILES]
     result = reconcile(*(d for d, _ in received))
     result["source_receipt_sha256"] = {name: val[1] for name, val in zip(FILES, received)}
-    raw = json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return result, received[0][0]["capture_ids"][SYMBOL]
+
+
+def encode_report(result):
+    return json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def main():
+    result, _ = build_report()
+    raw = encode_report(result)
     digest = sha256(raw).hexdigest()
     DEST.mkdir(parents=True, exist_ok=True)
     path = DEST / ("registro-bordes-" + digest[:12] + ".json")

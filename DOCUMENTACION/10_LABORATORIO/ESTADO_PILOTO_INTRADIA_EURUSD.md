@@ -102,3 +102,22 @@ El registro conserva las marcas del servidor y UTC nulo. No corrige ni rellena v
 **Qué falta para marcar las dos casillas:** un registro contemporáneo del mismo servidor que empareje sus marcas con UTC antes y después del cambio de hora, y evidencia fechada de sus sesiones y excepciones para distinguir cierre de ausencia de datos. Si llega para un tramo ya examinado, validar solo ese segmento y conservar el resto sin certificar. Si no aparece, la alternativa para un nuevo tramo es recoger el reloj y guardar la evidencia del horario aplicable cuando se captura, sin reclasificar el histórico anterior. No se contactó al bróker.
 
 Reproducir offline desde la raíz: `python -B 10_LABORATORIO/Experimentos/Intradia/registro_cobertura_fase1.py`. El registro determinista se genera en `Backtesting/Local/Piloto_EURUSD/Fase1/`. Las pruebas verifican que un recibo de otra cuenta, duplicado, incompleto o con nueva evidencia no se acepte silenciosamente. **124 pruebas pasaron.** Sin órdenes ni cambios en producción.
+
+### Ensayo integrado del replay y decisión de despliegue · 17 dic 2026
+
+El ensayo conecta la misma muestra de desarrollo sellada con el registro privado de Fase 1 y la simulación sintética de Fase 2. La identidad de captura y los límites deben coincidir; un archivo de otra captura o que exceda el tramo se rechaza. La salida de la estación 1 conserva la huella del registro y los conteos, no sus filas. El visor no se modifica.
+
+| Estación | Resultado en laboratorio |
+|---|---|
+| F0 · Replay | 74.593 cierres M15 reproducidos; mismos 26 casos confirmados, 40 invalidados y 33 sin evidencia. D1/H4/H1/M15 conservados. |
+| F1 · Cobertura | Se enlazan los 166 bordes del mismo archivo. Los 26 candidatos quedan sin UTC verificado; no se rellenan huecos. |
+| F2 · Simulación | Con cotizaciones sintéticas, un intento resuelto, un candidato no seleccionado y una salida indeterminada. Cero intentos históricos. |
+| F3–F5 · Bloqueos | La cadena impide congelar reglas, abrir la muestra reservada o emitir un dictamen mientras falte la evidencia real. Probar que la puerta cierra no certifica esas fases. |
+
+Reproducir con las dependencias de laboratorio y el mismo archivo de desarrollo:
+
+```powershell
+python -B 10_LABORATORIO/Experimentos/Intradia/cadena_piloto.py "10_LABORATORIO/Backtesting/Local/Memoria/EURUSD-d445bf975bbf.sqlite3" --cotejar-cobertura
+```
+
+La opción es explícita para preservar la reproducción de los recibos anteriores. Las dos ejecuciones integradas entregaron el mismo recibo `recibo-191f48d4e7d2.json`. Pasaron 125 pruebas, los controles del visor web en Node y el ensayo del visor EUR/USD enlazado en el menú local, en Chromium sin ventana. Edge en modo sin ventana no devolvió veredicto; no se acredita esa variante. **Sin promoción a producción:** el resultado demuestra el replay y los bloqueos, no la simulación con cotizaciones verificadas. La autorización de Rubén es condicional a demostrar las nuevas fases, verificar la revisión candidata y su prueba operativa con vuelta segura. Sin calendario y reloj históricos demostrados, no se cambia el servicio, no se abre la muestra reservada ni se envían órdenes.

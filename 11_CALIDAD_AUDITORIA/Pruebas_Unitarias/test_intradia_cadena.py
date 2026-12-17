@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos/Intradia"))
-from cadena_piloto import assemble, candidate, demo_fixture, development_commission, intake, station, synthetic_daybook
+from cadena_piloto import assemble, candidate, coverage_handoff, demo_fixture, development_commission, intake, station, synthetic_daybook
 from expectativas import digest
 from recibos_desarrollo import Identity, Receipt, REQUIRED, triage
 
@@ -59,6 +59,23 @@ class CadenaTests(unittest.TestCase):
                 self.assertFalse(result["can_simulate_historical"])
                 self.assertEqual(set(result["missing_slots"]),REQUIRED)
 
+    def test_f1_cannot_be_joined_to_another_capture_or_to_other_dates(self):
+        evidence={"historical_utc_accredited":False, "server_calendar_accredited":False,
+                  "intervals":[{"left_broker_epoch":110,"end_broker_epoch":120}],
+                  "inventory_count":1,"by_observation":{"SIN_TICKS_EN_HUECO":1}}
+        context={"development_identity":{"capture_id":"same"},"broker_interval":[100,200]}
+        with patch("cadena_piloto.build_report", return_value=(evidence, "wrong")):
+            with self.assertRaisesRegex(ValueError, "captura"):
+                coverage_handoff(context)
+        with patch("cadena_piloto.build_report", return_value=(evidence, "same")):
+            result=coverage_handoff(context)
+            self.assertEqual(result["inventory_count"],1)
+            self.assertFalse(result["historical_clock_verified"])
+            self.assertFalse(result["server_calendar_verified"])
+            self.assertNotIn("intervals",result)
+            with self.assertRaisesRegex(ValueError, "exceden"):
+                coverage_handoff({**context,"broker_interval":[100,115]})
+
     def test_receipt_does_not_certify_or_auto_open_other_sample(self):
         identity=Identity("MT5","demo","DEMO","EURUSD","capture")
         with TemporaryDirectory() as d:
@@ -86,7 +103,15 @@ class SinteticaEndToEnd(unittest.TestCase):
             installed=None
         if installed!=TZDATA_VERSION:
             self.skipTest("Use isolated requirements-lab.txt")
-        packet=assemble({"candidates":[{"id":"observado"}]})
+        observations={"inventory_count":166,"historical_clock_verified":False,"server_calendar_verified":False}
+        packet=assemble({"candidates":[{"id":"observado"}]},coverage=observations)
+        self.assertEqual(packet["stations"][1]["outputs"]["coverage_observations"],observations)
+        self.assertIn("UTC_Y_CALENDARIO_DEL_MISMO_SERVIDOR",packet["stations"][1]["outputs"]["missing"])
+        sealed={s["receipt_sha256"] for s in packet["stations"]}
+        for s in packet["stations"]:
+            self.assertTrue(set(s["parents"]) <= sealed)
+            self.assertEqual(s["receipt_sha256"],digest({k:v for k,v in s.items() if k!="receipt_sha256"}))
+            self.assertFalse(s["entry_authorized"])
         station0,station1,station2,station3,station4,station5=packet["stations"]
         self.assertEqual(station2["outputs"]["outcomes"],
                          {"RESUELTO":1,"NO_SELECCIONADO":1,"SALIDA_INDETERMINADA":1})
