@@ -1,5 +1,9 @@
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
 const files="10_LABORATORIO/Backtesting/Site/";
+const html=fs.readFileSync(files+"index.html","utf8");
+assert.equal((html.match(/id="film-play"/g)||[]).length,1);
+assert.equal((html.match(/id="film-speed"/g)||[]).length,1);
+assert(!html.includes('id="film-scrub"'));
 const nodes={};
 function element(id){
  const n={id, handlers:{}, dataset:{},style:{},children:[], value:id==="film-speed"?"900":"",clientHeight:400,
