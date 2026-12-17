@@ -192,3 +192,14 @@ El cotejo de costos se repite, solo si la demo autorizada ya está abierta, con 
 3. Conservar ticks bid/ask en secuencia para el mismo tramo y su comprobante de tarifa vigente, con hash y vigencia. Si no hay tarifa, guardar la explicación; no generar órdenes para obtener un recibo.
 4. `protocolo_prospectivo.py` verifica estructura, hashes, identidad y coherencia de anclas contra el expediente. Devuelve revisión requerida: no declara auténtico el comprobante y no abre ningún bloque reservado.
 5. **Siguiente acción automática al recibir un adjunto válido:** ejecutar validación offline del expediente y confrontarlo por una vía independiente. Si el expediente cubre UTC, calendario y costo de un tramo de desarrollo, auditoría puede reconsiderar únicamente ese tramo. Solo después, con todos los insumos y la regla firmada, se podrá reservar el bloque futuro. No se activaron capturas, tareas ni horarios.
+### Reloj propio de ICT 4.0 · captura de prueba
+
+`reloj_propio.py` registra nuestro UTC y las marcas originales de dos ticks nuevos del mismo EUR/USD. Antes y después compara el reloj de Eva con referencias públicas de hora mediante `w32tm /stripchart` (solo lectura). Si los ticks no son nuevos, cambia el desfase, hay un salto del reloj o las referencias no concuerdan, no entrega un comprobante de hora. Admite identificar marcas que ya estén en UTC sin restarles horas por defecto.
+
+Primera prueba de desarrollo del 17 dic: dos referencias y dos ticks nuevos de la demo concordaron con **UTC+2** en esa observación. Recibo privado `reloj-propio-747112b338a2.json`. No guarda precios, no cambia el reloj de Windows o del bróker, no certifica el UTC anterior, ni implica un calendario de mercado o una comisión confirmada. No se modificaron tareas programadas. No contar los datos de esta prueba como muestra reservada.
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 10_LABORATORIO/Experimentos/Intradia/reloj_propio.py --solo-demo-ya-abierta
+```
+
+Para acreditar un tramo nuevo, ejecutar la comprobación en cada corte relevante y a ambos lados de los cambios de hora. Incorporar el horario fechado y la comisión en el mismo expediente. Una sola comprobación de UTC+2 no se extrapola a otros cortes o fechas.
