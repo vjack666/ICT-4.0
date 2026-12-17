@@ -18,7 +18,7 @@
 
 `--replay` acepta la ruta local `03_DATOS_MERCADO/Snapshots/Local/<captura>/velas.json`. Reproduce la comprobación sin conectar con MT5. Si el reloj no concilia, cambia la cabeza durante la captura o el símbolo no está visible, el lote se bloquea sin tomar velas de otro proveedor.
 
-El JSON de salida apunta al `grafica.html` vigente en `FVG/<huella>/` y a su nuevo recibo. Las gráficas y recibos anteriores no cambian: son evidencia del piloto. El visor estándar tiene una vista estática de respaldo dentro del mismo archivo si el navegador no carga el visor interactivo.
+El JSON de salida apunta al `grafica.html` vigente en `FVG/<huella>/` y a su nuevo recibo. Para abrir el gráfico usa `chart_entry`: la ruta corta `Local/<captura>/grafica.html` se actualiza como copia exacta del gráfico vigente. Si ya existía otra versión en esa ruta, primero se guardan y verifican sus bytes en `Historico/<sha256>/grafica.html`; los recibos viejos no se reescriben. Si verificas un recibo antiguo que apunta a la ruta corta, busca la copia histórica por el hash que declara. Los recibos nuevos apuntan directamente a sus gráficos inmutables. El visor estándar tiene una vista estática de respaldo dentro del mismo archivo si el navegador no carga el visor interactivo.
 
 ## Fuentes
 

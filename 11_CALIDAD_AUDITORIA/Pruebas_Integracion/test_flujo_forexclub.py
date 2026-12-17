@@ -1,4 +1,5 @@
 import copy
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -188,8 +189,13 @@ class ForexClubPipeline(unittest.TestCase):
                 path.parent.mkdir(parents=True)
                 path.write_bytes(b"legacy evidence")
             r, index = persist(c, root)
-            for path in legacy:
-                self.assertEqual(path.read_bytes(), b"legacy evidence")
+            entry, legacy_receipt = legacy
+            archive = entry.parent / "Historico" / sha256(b"legacy evidence").hexdigest() / entry.name
+            self.assertEqual(archive.read_bytes(), b"legacy evidence")
+            self.assertEqual(legacy_receipt.read_bytes(), b"legacy evidence")
+            self.assertEqual(entry.read_bytes(), (root / r["outputs"]["chart"]["path"]).read_bytes())
+            self.assertEqual(persist(c, root), (r, index))
+            self.assertEqual(list(archive.parent.parent.glob("*/grafica.html")), [archive])
             self.assertTrue((root / index).is_file())
             self.assertIn("FVG/", r["outputs"]["chart"]["path"])
 

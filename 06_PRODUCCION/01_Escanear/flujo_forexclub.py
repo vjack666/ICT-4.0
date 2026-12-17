@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[2]
 for stage in ("02_INFRAESTRUCTURA/MT5", "03_DATOS_MERCADO/Validacion",
@@ -80,6 +81,33 @@ def write_once(path, data):
         raise ValueError(f"{path.name}: la verificación de escritura falló.")
 
 
+def publish_chart_entry(root, entry, artifact):
+    """Keep the familiar path current; immutable receipts still reference versioned files."""
+    if not entry.resolve().is_relative_to(root):
+        raise ValueError("Acceso al gráfico fuera del repositorio.")
+    data = artifact.read_bytes()
+    old = entry.read_bytes() if entry.exists() else None
+    if old == data:
+        return
+    if old is not None:
+        archived = entry.parent / "Historico" / sha256(old).hexdigest() / entry.name
+        if not archived.resolve().is_relative_to(root):
+            raise ValueError("Ruta de archivo histórico no permitida.")
+        write_once(archived, old)
+    with NamedTemporaryFile(dir=entry.parent, delete=False) as handle:
+        stage = Path(handle.name)
+        handle.write(data)
+    try:
+        observed = entry.read_bytes() if entry.exists() else None
+        if observed != old:
+            raise ValueError("El acceso cambió durante la actualización; conserva ambas versiones.")
+        stage.replace(entry)
+    finally:
+        stage.unlink(missing_ok=True)
+    if entry.read_bytes() != data:
+        raise ValueError("El acceso no coincide con el gráfico verificado.")
+
+
 def persist(capture, root=ROOT):
     root = root.resolve()
     cid = validate(capture)["capture_id"]
@@ -93,6 +121,7 @@ def persist(capture, root=ROOT):
     captured = validate(json.loads(source.read_bytes()))
     loaded_reading = json.loads(paths["analysis"].read_bytes())
     html, graph_hash = graph(captured, loaded_reading)
+    entry = paths["chart"]
     data = html.encode("utf-8") + b"\n"
     edition = sha256(data).hexdigest()
     for kind in ("chart", "receipt"):
@@ -118,6 +147,7 @@ def persist(capture, root=ROOT):
                     for k, p in paths.items() if k != "receipt"},
     }
     write_once(paths["receipt"], canonical(receipt) + b"\n")
+    publish_chart_entry(root, entry, paths["chart"])
     return receipt, paths["receipt"].relative_to(root).as_posix()
 
 
@@ -140,7 +170,7 @@ def main(argv=None):
         else:
             received = snapshot(ns.symbol, ns.bars, revision=head)
         receipt, path = persist(received)
-        print(json.dumps({**receipt, "receipt_path": path}, ensure_ascii=True))
+        print(json.dumps({**receipt, "receipt_path": path, "chart_entry": f"{LOCATIONS['chart'][0]}/{receipt['capture_id']}/grafica.html"}, ensure_ascii=True))
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as e:
         print(json.dumps({"state": "BLOCKED", "message": str(e), "entry_authorized": False},
                          ensure_ascii=True), file=sys.stderr)
