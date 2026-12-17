@@ -198,3 +198,5 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Verificación de la construcción del setup](10_LABORATORIO/VERIFICACION_SECUENCIA_SETUP.md)
 
 - [Plan y avances de la memoria estructural](10_LABORATORIO/PLAN_MEMORIA_ESTRUCTURAL.md)
+
+- [Criterios de cierre del histórico y prueba futura](10_LABORATORIO/CIERRE_HISTORICO_Y_PRUEBA_FUTURA.md)
