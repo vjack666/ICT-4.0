@@ -8,9 +8,15 @@ De las 1948 fronteras, 1926 coinciden exactamente en los tres pares (no son 1926
 
 | Puerta | Por qué no quedó cerrada | Próximo paso y criterio |
 | --- | --- | --- |
-| Calendario del histórico | [SymbolInfoSessionTrade](https://www.mql5.com/en/docs/marketinformation/symbolinfosessiontrade) recibe día de la semana, no fecha histórica. Un horario actual o un aviso de otra cuenta no prueba los bordes del archivo. | Conseguir registro fechado de sesiones y excepciones del mismo servidor ForexClub-MT5 Demo y de los símbolos, con evidencia enlazada por hash. Solo entonces atribuir cada salto a cierre documentado o datos faltantes. Si no existe, mantener esos intervalos excluidos y usar los tramos aprobados internamente. |
+| Calendario del histórico | [SymbolInfoSessionTrade](https://www.mql5.com/en/docs/marketinformation/symbolinfosessiontrade) recibe día de la semana, no fecha histórica. Un horario actual o un aviso de otra cuenta no prueba los bordes del archivo. | Conseguir registro fechado de sesiones y excepciones del mismo servidor ForexClub-MT5 Demo y de los símbolos, con evidencia enlazada por hash. Solo entonces atribuir cada salto a cierre documentado o datos faltantes. Si no existe, mantener esos intervalos fuera de certificación y continuar el replay con avisos. |
 | Prueba futura del patrón observado | Los tres años se consultaron y se usaron al diseñar reglas; no son un conjunto ciego. | Congelar receta, archivos del motor, hashes de la historia y fecha de preregistro. Releer después del corte la misma fuente y validar que la historia previa siga idéntica. Al menos cinco fechas comunes con 32 velas M15 verificables por día y 30 casos resueltos en total, excluidos los que quedan sin evidencia. No ajustar reglas al mirar el resultado. |
 | Certificación de estrategia y bots | La receta mide secuencias, no una operación; faltan criterios aprobados de ejecución simulada, costos y riesgo. | Definirlos y sellarlos antes de observar una nueva muestra; medir aunque el resultado sea desfavorable. Se mantiene OBSERVE_ONLY_NO_ORDER. |
+
+## Excepción: usar los pares aunque haya huecos
+
+El calendario condiciona la **certificación**, no el **replay de observación**. Se conservan y reproducen todas las velas que el proveedor sí entregó, incluidas las de borde, respetando cuándo se pudieron conocer. Un salto queda como aviso/error de cobertura con par, marco y límites del intervalo en reloj del bróker. Si no hay prueba de su causa, el aviso no acusa al bróker ni llama al salto un cierre de mercado. No se rellenan velas. Los casos que necesitan mirar a través del hueco no se confirman; los casos nuevos con velas suficientes se evalúan sin esperar la reparación.
+
+`observar_con_avisos.py --par <velas.json> <almacén.sqlite3>` (repite `--par` para comparar los pares) verifica el replay contra todas las filas y el hash de su registro. Genera un recibo separado `replay-con-avisos-*.json` en `Local/Memoria/Certificacion`: velas observables, bordes sin acreditar, avisos, y resultados de los casos nuevos por marco. No cambia las fuentes, la lógica congelada ni la fecha del ensayo futuro.
 
 ## Herramientas
 

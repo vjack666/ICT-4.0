@@ -15,7 +15,7 @@ La estructura observada se deriva de la variante D. El impulso es una descripci�
 | Fase | Estado de este alcance | Evidencia / siguiente criterio |
 | --- | --- | --- |
 | 1. Auditar anteriores | Verificado para las piezas usadas | ICT2: objeto causal, OB y liquidez. ICT3: cortes y recibos. SMC-SYSTEMS: un consumidor de la secuencia, sin duplicar motor ni reintroducir M5/M1. |
-| 2. Certificar OHLC | Parcial | Tres capturas selladas ForexClub, hashes y velas cerradas. Los huecos y la hora histórica del bróker no están certificados como calendario oficial. |
+| 2. Certificar OHLC | Parcial | Tres capturas selladas ForexClub, hashes y velas cerradas. Los huecos no bloquean los pares en observación; quedan como avisos y no se certifican como calendario oficial. |
 | 3. Geometría | Implementada en laboratorio | Punto para extremo; línea BOS/CHoCH/BSL/SSL; rectángulo FVG/OB. Misma escala de precios que la vela. |
 | 4. Reglas | Implementadas en laboratorio | Reutiliza D y el verificador de secuencias; OB/BSL/SSL son reglas explícitas bajo observación, no aprobadas para estrategia. |
 | 5. Registro | Implementado | Eventos sellados, hash de orden, identidad y procedencia. |
