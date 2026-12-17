@@ -72,3 +72,18 @@ El recibo consolidado y las cotizaciones quedan en la carpeta privada del labora
 ### Costo elegido para el ensayo
 
 Rubén fijó **7 USD por lote estándar completo** como supuesto de desarrollo, aplicado una sola vez a apertura y cierre juntos. Para EUR/USD y un lote de 100.000 EUR, equivale a **0,7 pip**. El spread se toma de bid/ask y no se deduce otra vez. La cadena registra el supuesto como no verificado por el proveedor. En el caso sintético ganador de 2R brutos, con 10 pips de riesgo inicial, quedan 1,93R después de esa comisión. No es una operación real ni un resultado histórico. El reloj histórico y el calendario del servidor siguen por acreditar, y no se contactó al proveedor.
+
+### Reloj histórico sin contactar al bróker · 17 dic 2026
+
+Los nueve recibos de captura del mismo servidor tienen dos cotizaciones frescas que concuerdan en **UTC+2 el 17 de diciembre**. Eso vale para sus instantes de captura, no para octubre o noviembre. Los diarios locales del terminal corresponden al 15–17 de diciembre; no contenían referencias útiles de desfase para las fechas históricas seleccionadas. Se revisaron únicamente registros de la demo y fechas de desarrollo.
+
+| Borde | Comparación con el aviso público, usando el desfase hipotético | Resultado |
+|---|---|---|
+| 30 de octubre, cierre | Último tick 23:58:58 de servidor; con UTC+3 queda cerca de 20:59 UTC, frente a 21:00 del [horario general](https://www.fxclub.org/faq/kak-rabotaet-forex-club). | Compatible, no certificado. |
+| 1 de noviembre, reapertura | Primer tick 00:00:03 de servidor (2 nov.); con UTC+2 queda cerca de 22:00 UTC, como el [aviso del proveedor](https://www.fxclub.org/news/izmenenie-torgovogo-vremeni-po-ryadu-instrumentov-30). | Compatible, no certificado. |
+| 6 de noviembre, cierre | Último tick 22:58:59 de servidor; con UTC+2 queda cerca de 20:59 UTC. El aviso general indicaba 22:00 UTC. | No coincide: falta de cobertura o excepción aún no explicada. |
+| 8 de noviembre, reapertura | Primer tick 00:00:02 de servidor (9 nov.); con UTC+2 queda cerca de 22:00 UTC. | Compatible, no certificado. |
+
+La comparación admite 90 segundos alrededor del borde publicado para **corroboración**, no para certificar las velas. No hubo confirmación específica de calendario de la demo y no se cambió ningún sello. La comprobación independiente con [el archivo público de Dukascopy](https://www.dukascopy.com/api/data/get/historical-data-export) no devolvió datos utilizables (HTTP 429); no se mezclaron fuentes ni se rellenaron precios. Los recibos con bordes y equivalencias hipotéticas están bajo `Recepcion/Diagnosticos` en el laboratorio privado.
+
+**Dictamen:** mantener F1.01 y F1.03 abiertas. No usar el aviso general para certificar todo el histórico. Para un ensayo etiquetado como hipotético, el candidato del 9 de octubre cae dentro de la ventana de Nueva York tanto con UTC+2 como con UTC+3, pero su hora cambia en una hora. El del 13 de noviembre también cae dentro bajo ambas hipótesis; con UTC+2 su tramo no alcanza el cierre horario. No se estimó rendimiento ni se abrieron fechas inéditas.
