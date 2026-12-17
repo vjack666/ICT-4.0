@@ -90,6 +90,11 @@ def simulate(signal, tape, *, covered_through, commission, lane):
     """A quote-by-quote synthetic fixture; lack of sequence or coverage is not a loss."""
     if lane != "SYNTHETIC_LAB_ONLY":
         raise ValueError("Market execution is not enabled.")
+    return _solve_quote_path(signal, tape, covered_through=covered_through, commission=commission)
+
+
+def _solve_quote_path(signal, tape, *, covered_through, commission):
+    """Pure shared arithmetic, not an authority for the tape or its clock."""
     if not isinstance(commission, Fraction) or commission < 0:
         raise ValueError("Require explicit full-turn commission, in price units.")
     t, end = utc(signal.confirmed_at), utc(covered_through)

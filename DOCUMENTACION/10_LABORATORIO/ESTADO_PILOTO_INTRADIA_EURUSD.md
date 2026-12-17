@@ -121,3 +121,16 @@ python -B 10_LABORATORIO/Experimentos/Intradia/cadena_piloto.py "10_LABORATORIO/
 ```
 
 La opción es explícita para preservar la reproducción de los recibos anteriores. Las dos ejecuciones integradas entregaron el mismo recibo `recibo-191f48d4e7d2.json`. Pasaron 125 pruebas, los controles del visor web en Node y el ensayo del visor EUR/USD enlazado en el menú local, en Chromium sin ventana. Edge en modo sin ventana no devolvió veredicto; no se acredita esa variante. **Sin promoción a producción:** el resultado demuestra el replay y los bloqueos, no la simulación con cotizaciones verificadas. La autorización de Rubén es condicional a demostrar las nuevas fases, verificar la revisión candidata y su prueba operativa con vuelta segura. Sin calendario y reloj históricos demostrados, no se cambia el servicio, no se abre la muestra reservada ni se envían órdenes.
+
+### Replay offline con cotizaciones demo ya guardadas · 17 dic 2026
+
+No hace falta esperar una apertura de Nueva York para probar estas reglas. Se reprodujo **solo el tramo de desarrollo conocido del 9 de octubre**, usando 48.051 cotizaciones bid/ask de la misma demo y 27 velas M15 conciliadas. Se usó la misma cadena D1/H4/H1/M15 y el mismo cálculo de ejecución del ensayo sintético, pero **sin marcar la cinta como sintética ni el reloj como verificado**. El adaptador rechaza cualquier otra captura o cinta, datos fuera del tramo, saltos de M15 o marcas simultáneas ambiguas. No abre fechas inéditas ni ejecuta órdenes.
+
+| Hipótesis del reloj de MT5 | Confirmación en Nueva York | Salida simulada | R neto |
+|---|---|---|---|
+| UTC+2 | 10:45 | Cierre por horario a las 16:00 NY | −0,218 R |
+| UTC+3 | 09:45 | Cierre por horario a las 16:00 NY | −0,182 R |
+
+En ambas hipótesis se seleccionó el mismo y único caso del día; la diferencia es qué cotización corresponde al cierre de las 16:00. Se descontó el supuesto de 7 USD por lote completo. Estos resultados prueban el recorrido del simulador con datos archivados; no acreditan cuál era la hora real del servidor, ni la rentabilidad del sistema a partir de un solo caso.
+
+Reproducir con las dependencias del laboratorio: `python -B 10_LABORATORIO/Experimentos/Intradia/replay_exploratorio.py`. El recibo privado queda en `Backtesting/Local/Piloto_EURUSD/Fase2_Exploratoria/`. No sustituye el recibo oficial del piloto ni cambia las casillas F1.01/F1.03. Sin producción, cotizaciones publicadas, muestra reservada ni órdenes.
