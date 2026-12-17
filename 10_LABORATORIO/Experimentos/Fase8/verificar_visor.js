@@ -17,7 +17,7 @@
   };
   try {
     const keys=Object.keys(expected.examples);
-    require(keys.length===3,"three evidence branches");
+    require(expected.dataset_kind ? keys.length>=1 : keys.length===3,"expected evidence branches");
     for(const key of keys){
       E("case").value=key;E("case").dispatchEvent(new Event("change"));
       const initial=verifyCut();

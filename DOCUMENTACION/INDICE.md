@@ -201,6 +201,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 - [Plan y avances de la memoria estructural](10_LABORATORIO/PLAN_MEMORIA_ESTRUCTURAL.md)
 - [Checklist operativo de la fase 8](10_LABORATORIO/CHECKLIST_OPERATIVO_FASE8.md)
+- [Reproducir el backtest público](10_LABORATORIO/REPRODUCIR_BACKTEST_PUBLICO.md)
 - [Definiciones de la fase 8](10_LABORATORIO/DEFINICIONES_FASE8.md)
 
 - [Criterios de cierre del histórico y prueba futura](10_LABORATORIO/CIERRE_HISTORICO_Y_PRUEBA_FUTURA.md)

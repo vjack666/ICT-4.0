@@ -36,7 +36,7 @@ def document(report_path):
                 {"time":r["open_broker_epoch"],"closed":r["closed_by_broker_epoch"],
                  **{k:r[k] for k in ("open","high","low","close")}} for r in prior+current
             ]
-    packet = {"symbol":report["card"]["symbol"],"capture":report["capture_id"],"hashes":report["row_sha256"],"examples":result}
+    packet = {"symbol":report["card"]["symbol"],"capture":report["capture_id"],"dataset_kind":report.get("dataset_kind"),"hashes":report["row_sha256"],"examples":result}
     payload = canonical(packet).decode().replace("<","\\u003c")
     lib = (ROOT / VENDOR / "lightweight-charts.standalone.production.js").read_bytes()
     if sha256(lib).hexdigest()!=LIB_HASH:

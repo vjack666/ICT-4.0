@@ -27,7 +27,7 @@ def independent_prefix(capture, end):
     return digest(state),h.hexdigest()
 
 
-def audit(store):
+def audit(store, *, synthetic=False):
     if not store.is_relative_to(LOCAL):
         raise ValueError("Expected laboratory memory only.")
     with open_ro(store) as db:
@@ -40,21 +40,42 @@ def audit(store):
         sig=lambda e:(e["case_id"],e["zone_id"],e["state"],e["evidence"]["known_at"])
         if len(set(map(sig,full_events)))!=len(full_events):
             raise AssertionError("A published short change was duplicated.")
-        assert set(full["examples"])=={"CONFIRMADO","INVALIDADO","SIN_EVIDENCIA"}
-        example=full["examples"]["CONFIRMADO"]
-        first_touch=next(e for e in example["trace"] if e["state"]=="TOCADO_H1")
+        if synthetic != (capture.get("dataset_kind")=="SYNTHETIC_ICT4_F8_V1"):
+            raise ValueError("Wrong benchmark lane for this capture.")
+        examples=full["examples"]
+        if not synthetic:
+            assert set(examples)=={"CONFIRMADO","INVALIDADO","SIN_EVIDENCIA"}
+        if not examples:
+            raise AssertionError("No examples to audit.")
+        # The real cohort requires the three outcomes. Synthetic OHLC can legitimately omit one;
+        # its control test covers confirmation explicitly without labelling fabricated quotes as market.
+        hits=[(i,e) for i,e in enumerate(full_events) if e["state"]=="TOCADO_H1" and
+              any(j["case_id"]==e["case_id"] for j in full_events[i+1:])]
+        if not hits:
+            raise AssertionError("No H1 handoff to verify.")
+        first_touch=(next(e for e in examples["CONFIRMADO"]["trace"] if e["state"]=="TOCADO_H1")
+                     if "CONFIRMADO" in examples else hits[0][1])
         cut=first_touch["evidence"]["known_at"]
         saved, before, prefix = verify_and_walk(db,manifest,capture,cut=cut)
         assert (prefix["state_sha256"],prefix["replay_sha256"])==independent_prefix(capture,cut)
-        for choice in ("INVALIDADO","SIN_EVIDENCIA"):
-            anchor=full["examples"][choice]["trace"][-1]["evidence"]["known_at"]
+        anchors={cut,*(case["trace"][-1]["evidence"]["known_at"] for case in examples.values())}
+        anchors.discard(cut)
+        rows=capture["frames"]["M15"]["rows"]
+        anchors.update(rows[len(rows)*i//5]["closed_by_broker_epoch"] for i in (1,2,3))
+        chosen = list(dict.fromkeys([
+            *(case["trace"][-1]["evidence"]["known_at"] for key,case in examples.items() if key!="CONFIRMADO"),
+            *sorted(anchors),
+        ]))
+        for anchor in [t for t in chosen if t!=cut][:2]:
             _,_,other=verify_and_walk(db,manifest,capture,cut=anchor)
             assert (other["state_sha256"],other["replay_sha256"])==independent_prefix(capture,anchor)
         restored, after, resumed = verify_and_walk(db,manifest,capture,checkpoint=deepcopy(saved))
         assert resumed["state_sha256"]==full["state_sha256"] and resumed["card_sha256"]==full["card_sha256"]
         assert before+after==full_events
         subsequent=next(e for e in after if e["case_id"]==first_touch["case_id"])
-        assert subsequent["zone_id"]==first_touch["zone_id"] and subsequent["state"]=="CONFIRMADO"
+        assert subsequent["zone_id"]==first_touch["zone_id"]
+        if not synthetic:
+            assert subsequent["state"]=="CONFIRMADO"
         grams=full["ticks"]
         total_bytes=len(canonical(full_events))
         # One brief per initial handoff/cut; at runtime only relevant deltas leave the engine.

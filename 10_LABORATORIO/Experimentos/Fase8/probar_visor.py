@@ -3,7 +3,8 @@ import argparse
 import os
 from pathlib import Path
 import re
-from subprocess import CREATE_NO_WINDOW, run
+import subprocess
+from shutil import which
 from tempfile import TemporaryDirectory
 
 from visor import document
@@ -19,10 +20,10 @@ def check(report, browser):
         check_page=root/"check.html"
         html=viewer.read_text(encoding="utf8")
         check_page.write_text(html.replace("</html>", "<script>"+script+"</script></html>"), encoding="utf8")
-        result=run([str(browser), "--headless=new","--disable-gpu","--no-first-run",
+        result=subprocess.run([str(browser), "--headless=new","--disable-gpu","--no-first-run",
                     "--disable-background-networking", f"--user-data-dir={root/'profile'}",
                     "--virtual-time-budget=6500","--dump-dom",check_page.as_uri()],
-                   capture_output=True, timeout=90, check=True, creationflags=CREATE_NO_WINDOW)
+                   capture_output=True, timeout=90, check=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         observed=re.search(rb'<body[^>]*data-phase-audit="([^"]+)"',result.stdout)
         if not observed or observed[1]!=b"PASS":
             raise AssertionError(observed[1].decode(errors="replace") if observed else "Missing viewer verdict.")
@@ -33,6 +34,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     defaults=[Path(os.environ.get("ProgramFiles(x86)", ""))/"Microsoft/Edge/Application/msedge.exe",
               Path(os.environ.get("ProgramFiles", ""))/"Microsoft/Edge/Application/msedge.exe"]
+    defaults.extend(Path(x) for p in ("microsoft-edge", "chromium", "google-chrome") if (x:=which(p)))
     parser.add_argument("--browser",type=Path,default=next((p for p in defaults if p.is_file()),None))
     parser.add_argument("reports",nargs="+",type=Path)
     args=parser.parse_args()

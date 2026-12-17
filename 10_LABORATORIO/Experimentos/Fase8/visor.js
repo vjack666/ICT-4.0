@@ -12,7 +12,7 @@
   const format=t=>new Date(1000*t).toISOString().slice(0,16).replace("T"," ");
   const frames=["D1","H4","H1","M15"], controls={};
   let chosen=null,ticks=[],i=0,timer=null,cut=null;
-  E("title").textContent=data.symbol+" · Un escenario de D1 a M15";
+  E("title").textContent=data.symbol+" · Un escenario de D1 a M15"+(data.dataset_kind?" · Datos sintéticos":"");
   let caseNumber=0;
   for(const k of Object.keys(data.examples)){
     const opt=document.createElement("option");opt.value=k;opt.textContent="Caso "+(++caseNumber);E("case").append(opt);
