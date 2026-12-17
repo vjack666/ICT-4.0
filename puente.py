@@ -12,6 +12,7 @@ from threading import Lock
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 import abrir_mt5 as app
+import despacho
 
 server = FastMCP("ICT 4.0")
 root = Path(__file__).resolve().parent
@@ -89,19 +90,23 @@ def abrir_db():
 
 @server.tool(annotations=write)
 def mensaje_ict4(tarea: str, origen: Role, destino: Role, texto: str) -> dict:
-    """Registra una tarea o respuesta interna. No despierta agentes ni autoriza operaciones."""
+    """Registra mensajes. AUTO- solicita activación con coste. Nunca autoriza operaciones."""
     if not re.fullmatch(r"[A-Za-z0-9_-]{4,64}", tarea) or not 1 <= len(texto.strip()) <= 3000:
         raise ValueError("Identificador o mensaje inválido")
-    if (origen == "CEO") == (destino == "CEO"):
+    entrada = origen == destino == "CEO" and tarea.startswith("AUTO-") and texto.startswith("NUBE ")
+    if not entrada and (origen == "CEO") == (destino == "CEO"):
         raise ValueError("Ruta inválida")
     with closing(abrir_db()) as con, con:
         con.execute("BEGIN IMMEDIATE")
-        if destino == "CEO" and not con.execute(
+        if not entrada and destino == "CEO" and not con.execute(
                 "SELECT 1 FROM eventos WHERE tarea=? AND destino=?", (tarea, origen)).fetchone():
             raise ValueError("Falta asignación")
         cur = con.execute("INSERT OR IGNORE INTO eventos(tarea,origen,destino,texto) VALUES(?,?,?,?)",
                           (tarea, origen, destino, texto.strip()))
-        return {"tarea": tarea, "nuevo": bool(cur.rowcount), "activacion_automatica": False}
+        nuevo = bool(cur.rowcount)
+        en_cola = nuevo and despacho.encolar(con, tarea, origen, destino, cur.lastrowid)
+    return {"tarea": tarea, "nuevo": nuevo, "en_cola": en_cola,
+            "ejecucion_confirmada": False}
 
 
 @server.tool(annotations=readonly)

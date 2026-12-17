@@ -22,11 +22,21 @@ mensaje_ict4 recibe tarea, origen, destino y texto. Cada tarea tiene un ID únic
 
 1. La clave Tunnels Read + Use se guarda cifrada para el usuario Windows mediante tunel.ps1 -Configurar. La tarea ICT4-Tunel inicia el cliente al entrar en Windows. Para detenerlo usa Stop-ScheduledTask ICT4-Tunel. No reutilices la clave como token de agentes.
 2. Con el cliente activo registra el MCP privado en ChatGPT y asígnalo únicamente a estos cinco puestos. Verifica en cada puesto el SHA de contrato y una vela de prueba. No des por probada la conexión por tener el canal API habilitado.
-3. Prueba una tarea de lectura por especialista, revisa cada respuesta en el buzón CEO y contrasta su evidencia con la fuente. El buzón no despierta agentes. Para disparos automáticos hace falta habilitar tokens de agentes en Business e implementar el despachador autenticado. No se deben confundir solicitudes aceptadas con ejecuciones terminadas.
+3. Prueba una tarea de lectura por especialista, revisa cada respuesta en el buzón CEO y contrasta su evidencia con la fuente. Los mensajes ordinarios no despiertan agentes. Los envíos AUTO- requieren el despachador con token de agentes. No se deben confundir solicitudes aceptadas con ejecuciones terminadas.
 4. Ejecuta .\.venv\Scripts\python.exe -m unittest test_demo test_puente para pruebas aisladas y .\.venv\Scripts\python.exe test_puente.py para verificación local con datos reales de la demo. Ninguna prueba envía órdenes.
 
 ## Consumo y disponibilidad
 
-Los cinco puestos usan GPT-5.6-Luna y esfuerzo Bajo. El CEO asigna solo las revisiones necesarias. Las respuestas habituales se limitan a tres líneas y mantienen evidencia y bloqueos. No se programan consultas repetitivas. El buzón no inicia modelos.
+Los cinco puestos usan GPT-5.6-Luna y esfuerzo Bajo. El CEO asigna solo las revisiones necesarias. Las respuestas habituales se limitan a tres líneas y mantienen evidencia y bloqueos. No se programan consultas repetitivas. Las comprobaciones locales de cola no inician modelos.
 
 Comprueba fuente en gitlab_ict4. Si GitLab no responde se identifica la última lectura local por SHA. No acredita vigencia ni éxito del respaldo. En ese caso verifica el SHA mediante el conector GitLab antes de aceptar cambios. No tomes decisiones operativas con información desactualizada.
+
+## Coordinación por demanda
+
+Desde el chat privado del CEO escribe «Delega en Analista y Riesgo una comprobación de EURUSD H1 y resume los bloqueos. Sin operar». En el hilo de Dot configurado escribe «ICT4 delega pide al CEO que encargue a Auditoria revisar el protocolo» o «ICT4 estado AUTO-identificador». No se leen otros chats. El historial de Dot no equivale a una automatización permanente.
+
+La entrada de Dot usa mensaje_ict4 con origen y destino CEO, texto comenzando por NUBE y tarea AUTO- única. Es una ruta de entrada declarativa. El CEO usa el mismo ID hacia cada especialista elegido. Al llegar las respuestas de todos los asignados se solicita una sola síntesis del CEO. Comprueba la conversación correspondiente y el buzón. La plataforma puede pedir aprobar cada escritura. Los roles no autentican identidad y ningún mensaje autoriza operar. No compartas el puente ni los puestos con terceros.
+
+La tarea ICT4-Despacho revisa SQLite cada dos minutos durante la sesión de Windows, sin llamadas a GPT si no hay trabajo. Túnel, PC, sesión, conectividad y token vigente son necesarios. Se usa un máximo de 24 activaciones locales por ventana móvil de 24 horas. La cola caduca a los 15 minutos. Cada combinación de tarea, destino y fase se intenta una vez. No reintentes un resultado incierto sin verificar la actividad del puesto. Una ejecución aceptada no prueba que terminó ni que entregó una respuesta.
+
+La copia instalada de despacho.py y agentes.ps1 vive en %LOCALAPPDATA%\ICT4Bridge. Para instalar o renovar el token restringido a Agentes del espacio de trabajo, ejecuta allí agentes.ps1 -Configurar. Se cifra para el usuario de Windows. Para pausar el despacho usa Disable-ScheduledTask ICT4-Despacho. No publiques la base ni los secretos. El token del túnel no sirve para esta API.
