@@ -16,7 +16,30 @@
   const FRAMES={D1:86400,H4:14400,H1:3600,M15:900};
   const PAIRS=["EURUSD","GBPUSD","USDJPY"];
   const METHODS=["A","B","C"];
-  let comparison=null;
+  let comparison=null, preview=false, chosen=null, cursor=null, selection=0, zoom=79;
+  const seconds=()=>FRAMES[el("film-frame").value];
+  function timeIndex(bars, time, strict=false){
+    let lo=0,hi=bars.length;
+    while(lo<hi){const mid=(lo+hi)>>1;if(strict?bars[mid].time<=time:bars[mid].time<time)lo=mid+1;else hi=mid;}
+    return lo;
+  }
+  const asOf=when=>timeIndex(series.bars,when-seconds(),true)-1;
+  function mode(){
+    const label=el("film-mode");
+    label.dataset.mode=preview?"preview":"replay";
+    label.textContent=preview?"Eligiendo inicio · las velas visibles son una vista previa":
+      (timer===null?"Replay pausado":"Reproduciendo")+(cursor===null?"":" · corte "+marketTime(cursor));
+    el("film-pick").textContent=preview?"Cancelar selección":"Elegir vela inicial";
+    el("film-pick").setAttribute("aria-pressed",String(preview));
+    pane.classList.toggle("selecting",preview);
+    if(!preview)el("film-pick-line").hidden=true;
+  }
+  function move(index, newOrigin=false){
+    if(index<0||index>=series.bars.length)return;
+    position=index;cursor=series.bars[index].time+seconds();
+    if(newOrigin)chosen=cursor;
+    draw();
+  }
   let movie=window.ict4Demo, series, chart,prices, floor=0, timer=null, position=0;
   const pane=el("film-chart");
   const marketTime=t=>new Date(t*1000).toISOString().slice(0,16).replace("T"," ");
@@ -58,6 +81,7 @@
   new ResizeObserver(()=>drawZones()).observe(pane);
   function drawZones(){
     if(!series||el("panel-film").hidden)return;
+    if(preview||position<0){overlay.replaceChildren();return;}
     const to=series.bars[position].time;
     window.ICTGeometry.draw(overlay,chart,prices,activeZones.concat(levels).map(item=>({
       ...item,from:series.bars[Math.max(floor,item.at)].time,to,replayReference:item.kind!=="FVG",
@@ -68,7 +92,36 @@
   function msg(x){return x.kind==="FVG"
     ? "Aparece FVG "+(x.dir==="UP"?"alcista":"bajista")+" entre "+num(x.low)+" y "+num(x.high)+"."
     : (x.carried?"Referencia anterior: ":"")+x.kind+" "+(x.dir==="UP"?"alcista":"bajista")+" en el nivel "+num(x.level)+".";}
+  function buttons(){
+    el("film-play").disabled=preview||position===series.bars.length-1;
+    el("film-restart").disabled=preview||chosen===null;
+    el("film-prev").disabled=preview||position<=0;
+    el("film-next").disabled=preview||position===series.bars.length-1;
+    el("film-prev-break").disabled=preview||!nextBreak(true);
+    el("film-next-break").disabled=preview||!nextBreak(false);
+    el("film-fit-levels").disabled=preview||!levels.length;
+    el("film-focus").disabled=preview;
+  }
+  function renderPreview(){
+    const start=Math.max(0,selection-300), end=Math.min(series.bars.length,selection+301);
+    levels=[];activeZones=[];showLevels();overlay.replaceChildren();
+    prices.setData(series.bars.slice(start,end));
+    const endAt=Math.min(end-start+3,selection-start+Math.min(24,zoom/3));
+    chart.timeScale().setVisibleLogicalRange({from:Math.max(-3,endAt-zoom),to:Math.max(10,endAt)});
+    el("film-scrub").value=selection;
+    el("film-tick").textContent="Vista previa · "+marketTime(series.bars[selection].time);
+    el("film-state").textContent="Solo selección de fecha. Los niveles están ocultos.";
+    el("film-events").textContent="Haz clic en una vela para empezar desde su cierre.";
+    mode();buttons();
+  }
   function draw(){
+    if(preview){renderPreview();return;}
+    if(position<0){
+      levels=[];activeZones=[];prices.setData([]);overlay.replaceChildren();showLevels();buttons();mode();
+      el("film-scrub").value=0;el("film-tick").textContent="No hay una vela cerrada en este marco al corte elegido.";
+      el("film-events").textContent="Avanza una vela o vuelve al marco anterior.";
+      el("film-state").textContent="No se muestran velas futuras.";return;
+    }
     const seen=series.events.filter(e=>e.at<=position);
     activeZones=seen.filter(e=>e.kind==="FVG"&&(e.until===null||position<e.until));
     const invalid=seen.filter(e=>e.kind==="FVG"&&e.until===position);
@@ -77,10 +130,9 @@
     floor=movie.history==="FULL"?Math.max(0,position-649):0;
     prices.setData(series.bars.slice(floor,position+1));
     showLevels();
-    el("film-prev-break").disabled=!nextBreak(true);
-    el("film-next-break").disabled=!nextBreak(false);
-    el("film-fit-levels").disabled=!levels.length;
-    chart.timeScale().setVisibleLogicalRange({from:Math.max(-3,position-floor-75),to:Math.max(15,position-floor+4)});
+    buttons();
+    const end=Math.max(15,position-floor+4);
+    chart.timeScale().setVisibleLogicalRange({from:Math.max(-3,end-zoom),to:end});
     requestAnimationFrame(drawZones);
     el("film-scrub").value=position;
     el("film-tick").textContent="Vela "+(position+1)+" de "+series.bars.length+" · "+marketTime(series.bars[position].time);
@@ -101,16 +153,16 @@
     el("film-state").textContent=activeZones.length+" FVG activos · "+(movie.source==="SYNTHETIC"?"Ejemplo sintético":"Captura de ForexClub demo, solo local");
     const current=events.map(msg).concat(invalid.map(e=>"Sale FVG "+num(e.low)+"–"+num(e.high)+": el cierre cruzó el borde contrario."));
     el("film-events").textContent=current.join(" ")||"Sin cambios de herramienta en este cierre.";
-    el("film-prev").disabled=position===0;
-    el("film-next").disabled=position===series.bars.length-1;
     if(position===series.bars.length-1)stop();
+    mode();
   }
   function stop(){
     if(timer!==null){clearInterval(timer);timer=null;}
     el("film-play").textContent="Reproducir";
+    mode();
   }
-  function setFrame(){
-    stop();position=0;floor=0;
+  function setFrame(keepCut=false){
+    stop();preview=false;floor=0;position=0;
     if(comparison){
       const pair=el("film-pair").value;
       movie={symbol:pair,source:comparison.source,frames:comparison.pairs[pair][el("film-section").value]};
@@ -120,13 +172,15 @@
     }
     const view=movie.frames[el("film-frame").value];
     series=comparison?{...view,events:view.variants[el("film-method").value].events}:view;
+    if(keepCut&&cursor!==null){position=asOf(cursor);}
+    else {cursor=series.bars[0].time+seconds();chosen=cursor;zoom=79;}
     el("film-scrub").max=series.bars.length-1;
     const full=movie.history==="FULL";
     el("film-history").hidden=!full;
     if(full){
       const start=marketTime(series.bars[0].time).slice(0,10);
       const end=marketTime(series.bars.at(-1).time).slice(0,10);
-      el("film-date").min=start;el("film-date").max=end;el("film-date").value=start;
+      el("film-date").min=start;el("film-date").max=end;el("film-date").value=position<0?start:marketTime(series.bars[position].time).slice(0,10);
       el("film-history-range").textContent=start+" a "+end+" · "+series.bars.length.toLocaleString("es-EC")+" velas guardadas · Motor actual (A)";
     }
     prices.applyOptions({priceFormat:{type:"price",precision:movie.symbol.endsWith("JPY")?3:5,
@@ -186,7 +240,7 @@
   }
   for(const [id,backward] of [["film-prev-break",true],["film-next-break",false]]){
     el(id).addEventListener("click",()=>{
-      stop();const e=nextBreak(backward);if(e){position=e.at;draw();}
+      stop();const e=nextBreak(backward);if(e)move(e.at);
     });
   }
   el("film-fit-levels").addEventListener("click",()=>{
@@ -198,27 +252,70 @@
     const field=el("film-date");
     if(!field.value||!field.checkValidity())return;
     const time=Date.parse(field.value+"T00:00:00Z")/1000;
-    let lo=0,hi=series.bars.length;
-    while(lo<hi){const mid=(lo+hi)>>1;if(series.bars[mid].time<time)lo=mid+1;else hi=mid;}
-    stop();position=Math.min(lo,series.bars.length-1);draw();
+    stop();const index=Math.min(timeIndex(series.bars,time),series.bars.length-1);
+    if(preview){selection=index;renderPreview();}
+    else move(index,true);
   });
-  el("film-frame").addEventListener("change",setFrame);
-  el("film-pair").addEventListener("change",setFrame);
-  el("film-section").addEventListener("change",setFrame);
-  el("film-method").addEventListener("change",()=>{
-    const index=position;setFrame();position=index;draw();
-  });
-  el("film-focus").addEventListener("click",()=>{stop();position=series.focus;draw();});
-  el("film-play").addEventListener("click",()=>{
-    if(timer!==null){stop();return;}
-    if(position>=series.bars.length-1){position=0;draw();}
+  el("film-frame").addEventListener("change",()=>setFrame(true));
+  el("film-pair").addEventListener("change",()=>setFrame(false));
+  el("film-section").addEventListener("change",()=>setFrame(false));
+  el("film-method").addEventListener("change",()=>setFrame(true));
+  el("film-focus").addEventListener("click",()=>{stop();move(series.focus,true);});
+  function togglePick(){
+    stop();
+    if(preview){preview=false;draw();return;}
+    preview=true;selection=position<=0?series.bars.length-1:position;
+    renderPreview();pane.focus({preventScroll:true});
+  }
+  function play(){
+    if(preview||timer!==null){stop();return;}
+    if(position>=series.bars.length-1)return;
     el("film-play").textContent="Pausar";
-    timer=setInterval(()=>{if(position+1<series.bars.length){position++;draw();}else stop();},
+    timer=setInterval(()=>{if(position+1<series.bars.length)move(position+1);else stop();},
         Number(el("film-speed").value));
+    mode();
+  }
+  function step(n){if(preview)return;stop();move(position+n);}
+  el("film-pick").addEventListener("click",togglePick);
+  el("film-play").addEventListener("click",play);
+  el("film-speed").addEventListener("change",()=>{if(timer!==null){stop();play();}});
+  el("film-prev").addEventListener("click",()=>step(-1));
+  el("film-next").addEventListener("click",()=>step(1));
+  el("film-restart").addEventListener("click",()=>{
+    if(chosen===null||preview)return;
+    stop();cursor=chosen;position=asOf(cursor);draw();
   });
-  el("film-prev").addEventListener("click",()=>{stop();if(position>0){position--;draw();}});
-  el("film-next").addEventListener("click",()=>{stop();if(position<series.bars.length-1){position++;draw();}});
-  el("film-scrub").addEventListener("input",e=>{stop();position=Number(e.target.value);draw();});
+  el("film-scrub").addEventListener("input",e=>{
+    stop();const i=Number(e.target.value);
+    if(preview){selection=i;renderPreview();}
+    else move(i);
+  });
+  chart.subscribeCrosshairMove(e=>{
+    const line=el("film-pick-line");
+    line.hidden=!preview||!e.point||typeof e.time!=="number";
+    if(!line.hidden){
+      const x=chart.timeScale().timeToCoordinate(e.time);
+      if(x===null)line.hidden=true;
+      else line.style.left=x+"px";
+    }
+  });
+  chart.subscribeClick(e=>{
+    if(!preview||typeof e.time!=="number")return;
+    const index=timeIndex(series.bars,e.time);
+    if(series.bars[index]?.time!==e.time)return;
+    preview=false;move(index,true);pane.focus({preventScroll:true});
+  });
+  pane.addEventListener("wheel",()=>requestAnimationFrame(()=>{
+    const r=chart.timeScale().getVisibleLogicalRange();
+    if(r&&Number.isFinite(r.to-r.from))zoom=Math.min(350,Math.max(8,r.to-r.from));
+  }),{passive:true});
+  pane.addEventListener("keydown",e=>{
+    if(e.target!==pane)return;
+    if(e.key==="Escape"&&preview){e.preventDefault();togglePick();}
+    if(preview||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.code==="Space"){e.preventDefault();play();}
+    else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowLeft"?-1:1);}
+  });
   el("film-demo").addEventListener("click",()=>{load(window.ict4Demo);el("film-file-status").textContent="Escena sintética; no son precios reales.";});
   el("film-file").addEventListener("change",async e=>{
     const file=e.currentTarget.files?.[0];if(!file)return;

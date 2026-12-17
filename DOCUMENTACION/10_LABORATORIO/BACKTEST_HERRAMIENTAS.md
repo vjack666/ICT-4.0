@@ -65,3 +65,7 @@ En **Película**, carga el JSON comparativo desde la carpeta local `Backtesting/
 ### Recorrer los tres años en la gráfica
 
 Genera un `*-historico.json` por par con `exportar_pelicula.py <velas.json> --historial-completo`. Guarda las cuatro series de la captura larga y sus eventos del motor A, incluidos los hashes. El Site lo abre en **Cargar película local** sin subirlo. El control **Ir a fecha** y la barra recorren el historial completo; el gráfico dibuja por ventanas para no saturar el navegador. Si no hay vela en la fecha escogida, salta a la primera posterior disponible en ese marco. No se rellenan huecos. La película A/B/C sigue siendo una comparación de escenas, no el archivo de tres años.
+
+### Controles estilo Bar Replay
+
+**Elegir vela inicial** pausa, distingue la vista previa del replay y oculta las herramientas mientras se selecciona. Haz clic sobre una vela para fijar su cierre como inicio; el replay vuelve a ocultar todas las posteriores. **Volver al inicio elegido** restaura ese corte, no el comienzo del archivo. Al pasar entre D1/H4/H1/M15 se conserva el instante máximo de información y se dibuja solo el último cierre efectivamente disponible de cada marco. Si no hay cierre previo no se dibuja ninguno. En la gráfica, espacio y flechas controlan la reproducción. El flujo se inspira en [Bar Replay de TradingView](https://www.tradingview.com/support/solutions/43000474024-how-do-i-turn-bar-replay-on/), sin entregar datos en vivo ni simulación de órdenes.
