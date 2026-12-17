@@ -30,4 +30,8 @@ Las formas activas están en el [contrato visual verificado](CONTRATO_VISUAL_GRA
 | Datos persistentes | DuckDB, Parquet, Polars, Pandera, Pydantic y ECharts se evalúan cuando un volumen o contrato lo necesite. No se instala un segundo sistema para resolver un problema ya cubierto. |
 | Backtesting externo | [Backtrader MCP](https://github.com/cloudQuant/backtrader-mcp) y [Backtester MCP](https://github.com/bcosm/backtester-mcp) se quedan como candidatos no instalados. Antes de integrar uno hace falta probar qué consume, qué ejecuta y cómo conserva nuestra lógica causal y el aislamiento local. El replay actual usa las mismas funciones sin simular entradas. |
 
-Siguiente etapa de ingeniería: comparar opciones **A/B/C** en M15 con las mismas velas; A motor actual, B clasificación única con pivotes antiguos, C misma clasificación de B con pivotes por retroceso. Conservar cruces brutos, comparar el tiempo de extremos emparejados y respetar la evidencia ya revisada. Walk-forward, Monte Carlo, nuevos paneles y simulación no quedan acreditados por la publicación del diseño.
+## Estado de la comparación
+
+La [comparación A/B/C por secciones](../10_LABORATORIO/COMPARACION_ESTRUCTURA_POR_SECCIONES.md) ya se ejecutó en D1, H4, H1 y M15 para EURUSD, GBPUSD y USDJPY: 12 secciones y 156 cortes de causalidad. Se conservaron los cruces brutos, la comparación de extremos emparejados y las películas que muestran el mismo corte entre marcos. A sigue siendo el motor activo; B y C son variantes de laboratorio.
+
+El alcance cerrado es la primera fase visual y de estructura. Walk-forward, Monte Carlo, nuevos detectores, simulación de entradas y otros paneles siguen fuera de esta fase. No hace falta instalar un MCP, cambiar el motor o repetir esta corrida para cerrarla.

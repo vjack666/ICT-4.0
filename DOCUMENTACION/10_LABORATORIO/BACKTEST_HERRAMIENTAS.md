@@ -55,3 +55,9 @@ El auditor escribe el estado en `10_LABORATORIO/Backtesting/Local/Progreso/progr
 [Exportador de película](../../10_LABORATORIO/Backtesting/exportar_pelicula.py): recibe una captura sellada y escribe una ventana visual en `10_LABORATORIO/Backtesting/Local/Peliculas`. La vista abre el JSON mediante **Cargar película local**, en el navegador, sin enviarlo al Site. Se generaron ejemplos privados de EUR/USD, GBP/USD y USD/JPY. Solo se muestran velas/eventos de la ventana incluida; la película no reemplaza la auditoría de los tres años.
 
 La [gramática de zonas y líneas](../04_MOTOR_TECNICO/CONTRATO_VISUAL_GRAFICOS.md) distingue FVG rectangular frente a niveles BOS y CHoCH. El Site no usa flechas para estas herramientas.
+
+### Comparación histórica por secciones
+
+La [prueba A/B/C](COMPARACION_ESTRUCTURA_POR_SECCIONES.md) usa la cohorte acordada de tres años: calibración en los dos primeros y evaluación en el último. Esta cohorte reemplaza la búsqueda abierta del máximo de MT5 para la primera fase. El máximo absoluto del proveedor no quedó certificado y no es requisito de la corrida.
+
+En **Película**, carga el JSON comparativo desde la carpeta local `Backtesting/Local/Peliculas/Comparaciones`. **Mismo momento** conserva el corte M15 al cambiar de marco; **Ejemplo propio del marco** enseña una ruptura histórica de esa temporalidad si existe.
