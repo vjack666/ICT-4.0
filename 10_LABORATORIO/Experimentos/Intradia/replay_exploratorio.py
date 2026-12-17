@@ -76,7 +76,7 @@ def candidate_signal(dev, hours):
     return eligible[DAY], len(signals)
 
 
-def main():
+def receive_exploratory_inputs():
     data = LAB / "Recepcion/Diagnosticos"
     chain = json.loads(sealed_bytes(LAB/"Cadena"/f"recibo-{CHAIN[:12]}.json",CHAIN))
     diagnostic = json.loads(sealed_bytes(data/f"diagnostico-lectura-{RAW_RECEIPT[:12]}.json",RAW_RECEIPT))
@@ -97,6 +97,11 @@ def main():
     tape = validated_tape(json.loads(gzip.decompress(sealed_bytes(data/SAMPLE,TAPE_HASH))), *BOUNDS, 27)
     if len(tape)!=row["ticks"] or tape[-1][1]!=row["last_millisecond_source"]:
         raise ValueError("La cinta no coincide con el recibo.")
+    return dev, tape
+
+
+def main():
+    dev, tape = receive_exploratory_inputs()
     _, commission=development_commission()
     runs = []
     for offset in OFFSETS:

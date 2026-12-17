@@ -19,3 +19,15 @@ La ficha inicial incluye la lectura técnica ya emitida por ICT 3.0 para el mism
 
 ## Próximo corte de migración
 Ampliar la ficha con macro, estados de seguimiento y auditoría. Probar primero un instrumento con una sola captura y los cuatro marcos. Validar en paralelo la coincidencia entre insumo del motor, OHLC exportado y gráfico dibujado. Al cambiar el productor, ejecutar el flujo nuevo en sombra, conciliar evidencias y asegurar un procedimiento de regreso antes de retirar los horarios que hoy alimenta ICT 3.0. No se programa todavía un nuevo proceso de fondo, y la operación final deberá ser de una sola instancia, sin consola visible.
+## Continuidad y devolución de fallos
+
+Para cada bloqueo, Dirección abre un registro con ID, versión, síntomas, hipótesis de causa, fuente, restricción, responsable, alternativa, prueba, evidencia y siguiente condición. Estar bloqueado no detiene las estaciones que no dependen del insumo.
+
+| Entrega devuelta | Responsable de corregir | Nueva verificación |
+| --- | --- | --- |
+| Captura, reloj, calendario, identidad, cobertura o integridad | Sistemas | Comparar el mismo origen y tramo con un comprobante independiente; no inferir el pasado del desfase actual. Registrar cada hueco y conservar los desconocidos. |
+| Ficha causal o contexto que cambia una decisión sin estar en la receta | Técnico y Macro | Repetir el mismo prefijo sin información futura, conservar IDs y comprobar que ocultar etiquetas no cambia decisiones. |
+| Riesgo, bid/ask, costos o salida ambigua | Riesgo, Simulación y Operaciones | Conciliar la posición y la tarifa fechada; separar escenarios ambiguos, volver a probar compras, ventas y cierre horario. No enviar órdenes. |
+| Entrega inconsistente, prueba incompleta o promoción propuesta | JARVIS, Auditoría y Dirección | Congelar la evidencia original, repetir el caso y la regresión, comparar por una vía separada y documentar dictamen. Una corrección no acredita producción. |
+
+Toda estación devuelve un fallo a su responsable para corregir, repetir la prueba afectada y verificar la regresión. Auditoría contrasta la evidencia sin aprovechar resultados para ajustar reglas; Dirección solo reabre la puerta dependiente cuando el criterio se demuestra. No repetir intentos idénticos. Sin una vía legítima, registrar la dependencia y avanzar por el carril experimental separado, sin firmar, abrir OOS o desplegar. Las funciones son responsabilidades de la fábrica: esto no activa agentes ni tareas, no contrata servicios ni autoriza comunicaciones u órdenes.

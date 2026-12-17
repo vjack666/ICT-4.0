@@ -52,7 +52,7 @@ Para cada fecha de Nueva York, usar las velas M15 completas desde las 08:00 de L
 
 ## 3. Plan de trabajo por fases
 
-**Control de fábrica local · 17 dic 2026: 8/23 casillas verificadas (3 de referencia, 4 técnicas de laboratorio y 1 de privacidad).** Una marca acredita solo la entrega indicada. Los bloqueos y recibos se detallan en [Estado del piloto](ESTADO_PILOTO_INTRADIA_EURUSD.md).
+**Control de fábrica local · 17 dic 2026: 9/23 casillas verificadas (3 de referencia, 4 técnicas de laboratorio, 1 de revisión por casilla y 1 de privacidad).** Una marca acredita solo la entrega indicada. Los bloqueos y recibos se detallan en [Estado del piloto](ESTADO_PILOTO_INTRADIA_EURUSD.md).
 
 Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo suspende la conclusión dependiente. Las tareas sin marcar mantienen los permisos y requisitos de su fase.
 
@@ -82,7 +82,7 @@ Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo s
 
 ### Fase 3 · Congelar antes de abrir fechas inéditas
 
-- [ ] **F3.01** · Firmar y fechar en UTC la receta, código futuro, configuración, calendario, versión de zonas, costes, desempates, exclusiones, métricas y decisión estadística. Guardar SHA-256 de cada entrada disponible y verificar que el prefijo histórico no cambió. **No se firma todavía:** faltan comprobantes de hora, bid/ask y comisión. No se abren fechas inéditas.
+- [ ] **F3.01** · Firmar y fechar en UTC la receta, código futuro, configuración, calendario, versión de zonas, costes, desempates, exclusiones, métricas y decisión estadística. Guardar SHA-256 de cada entrada disponible y verificar que el prefijo histórico no cambió. **No se firma todavía:** falta cobertura verificada de hora, calendario, bid/ask y comisión aplicable. Se observaron $4 en otras fechas de la misma demo, sin probar la tarifa del tramo del 9 de octubre. No se abren fechas inéditas.
 - [ ] **F3.02** · Registrar fechas exactas de inicio y fin. Propuesta de un único bloque de 12 meses naturales completos desde el primer mes posterior tanto a la firma como al último dato visto. Reservar la misma fuente. No consultar resultados parciales ni prolongar la ventana según el rendimiento.
 - [ ] **F3.03** · Usar el pasado únicamente para inicializar contexto y swings. Exigir nacimiento H4 dentro del bloque y resultado antes del final. Contabilizar casos de frontera y pendientes aparte. Sellar los datos nuevos al recibirlos sin mirar resultados.
 
@@ -115,7 +115,7 @@ Los 30 resultados y seis meses son mínimos propuestos para este piloto, sin gar
 
 ## 4. Cierre y control de alcance
 
-- [ ] **C.01** · Revisar por separado reproducibilidad técnica, cobertura del dato y evidencia económica. Registrar responsable, fecha, versión, estado y enlace privado por casilla.
+- [x] **C.01** · Revisar por separado reproducibilidad técnica, cobertura del dato y evidencia económica. Registrar responsable, fecha, versión, estado y enlace privado por casilla. **Evidencia:** matriz privada de 23 criterios, con responsable, revisión, fecha, estado, recibo y huella. Reproducción técnica demostrada en laboratorio, cobertura histórica no certificada y sin evaluación económica OOS.
 - [x] **C.02** · Conservar fuera de Git las cotizaciones, capturas, bases y registros operativos. Compartir únicamente resúmenes autorizados. **Evidencia:** No hay datos o recibos del piloto rastreados en Git; el árbol y el historial del directorio privado se comprobaron. Solo se compartió contexto sin datos de mercado.
 - [ ] **C.03** · Mantener fuera del caso base los order blocks, volumen, filtros adicionales, optimización, otros pares y temporalidades inferiores a M15. Medir primero la receta congelada.
 - [ ] **C.04** · Cerrar con un informe, sin promoción automática. Ningún desenlace concede permiso para operar.

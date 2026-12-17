@@ -93,10 +93,12 @@ def simulate(signal, tape, *, covered_through, commission, lane):
     return _solve_quote_path(signal, tape, covered_through=covered_through, commission=commission)
 
 
-def _solve_quote_path(signal, tape, *, covered_through, commission):
+def _solve_quote_path(signal, tape, *, covered_through, commission, slippage=SLIP):
     """Pure shared arithmetic, not an authority for the tape or its clock."""
     if not isinstance(commission, Fraction) or commission < 0:
         raise ValueError("Require explicit full-turn commission, in price units.")
+    if type(slippage) is not int or slippage < 0:
+        raise ValueError("Slippage must be nonnegative integer price units.")
     t, end = utc(signal.confirmed_at), utc(covered_through)
     if (type(signal.direction) is not int or signal.direction not in (-1, 1)
             or any(type(x) is not int for x in (signal.low_h1, signal.high_h1))
@@ -160,7 +162,7 @@ def _solve_quote_path(signal, tape, *, covered_through, commission):
             if adverse and reached:
                 from dataclasses import replace
                 # Preserve the range of calculable stop-first results; never select a winner.
-                stopped = [finish("STOP",px-side*SLIP).net_r for px in adverse]
+                stopped = [finish("STOP",px-side*slippage).net_r for px in adverse]
                 result = replace(result, possible_net_r={"stop_first_min":min(stopped),
                                  "stop_first_max":max(stopped),"target_first":finish("OBJETIVO",target).net_r})
             return result
@@ -175,7 +177,7 @@ def _solve_quote_path(signal, tape, *, covered_through, commission):
         previous = key
         executable_exit = q.bid if side == 1 else q.ask
         if position is None:
-            e = (q.ask if side == 1 else q.bid) + side * SLIP
+            e = (q.ask if side == 1 else q.bid) + side * slippage
             s = signal.low_h1 - PIP if side == 1 else signal.high_h1 + PIP
             r = side * (e-s)
             if r <= 0 or side * (executable_exit-s) <= 0:
@@ -184,9 +186,9 @@ def _solve_quote_path(signal, tape, *, covered_through, commission):
             continue
         _, stop, target, _ = position
         if at >= exit_time.utc:
-            return finish("CIERRE_HORARIO", executable_exit-side*SLIP)
+            return finish("CIERRE_HORARIO", executable_exit-side*slippage)
         if side*(executable_exit-stop) <= 0:
-            return finish("STOP", executable_exit-side*SLIP)
+            return finish("STOP", executable_exit-side*slippage)
         if side*(executable_exit-target) >= 0:
             return finish("OBJETIVO", target)
     if position is None:

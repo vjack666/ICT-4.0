@@ -161,3 +161,34 @@ python -B 10_LABORATORIO/Experimentos/Intradia/auditoria_piloto_sintetica.py
 ```
 
 Dos ejecuciones producen `ensayo-auditoria-3c5e55582433.json` local. **133 pruebas pasaron.** No se añadieron órdenes, métricas reales ni fuentes externas a la ejecución. Para avanzar en la firma se requieren comprobantes verificables de UTC, calendario y comisión de la misma fuente; luego se fija una única ventana futura sin mirar resultados. La evidencia de mercado y los recibos se mantienen exclusivamente en el laboratorio local.
+## ICT4-EURUSD-01 · resolución de bloqueos y vía alternativa
+
+**9/23 criterios verificados (39,13 %).** C.01 queda verificado como control de revisión: la matriz privada `checklist-23-bc43412f5943.json` identifica cada casilla, responsable, evidencia, huella y estado. Distingue reproducibilidad técnica, cobertura no certificada y ninguna evaluación económica OOS. C.01 no certifica las otras 14 casillas.
+
+| Bloqueo y responsable | Qué se comprobó y por qué no se cierra |
+| --- | --- |
+| F1.01, Sistemas: UTC histórico | Contrasté el mismo servidor, recibos de la captura y diarios de terminal. Solo hay diarios del 15–17 de diciembre y no registran el cambio de octubre/noviembre; los avisos públicos no son un ancla de esa cuenta ni conservan la UTC de cada marca. Se conservan las dos hipótesis, sin extrapolar. |
+| F1.03, Sistemas: calendario histórico | Se clasificaron uno por uno los 166 bordes: 156 incluyen un sábado según la etiqueta original del servidor, nueve son intradía y uno cruza día sin sábado. Es geometría, no prueba de un cierre. Se mantienen 0 cierres certificados y UTC nulo. Los avisos general y fechado de noviembre discrepan para el cierre semanal; ningún hueco se rellenó. |
+| F3.01, Riesgo y Simulación: tarifa aplicable | Relectura del histórico demo autorizado. Se reconciliaron por posición 96 idas y vueltas simples: $4,00 por lote completo, con comisión y cargo, entre el 10 de enero de 2025 y el 3 de julio de 2026 (etiquetas originales). Se excluyó una posición no simple. No hubo operación conciliada en el tramo del 9 de octubre. La [guía oficial](https://help.fxclub.org/en/articles/11070368-how-is-commission-charged-in-metatrader) explica la anotación, no la tarifa histórica exacta. Los $4 observados no sustituyen los $7 pactados como supuesto base. |
+
+### Resultado experimental y pruebas
+
+La cuadrícula es fija y no optimiza: dos relojes, comisión de 0/4/7/14 USD por lote de ida y vuelta y deslizamiento adverso de 0/0,1/0,3 pip al entrar y al cerrar cuando corresponde. El spread observado sigue incluido en bid/ask. Los 24 escenarios reproducen el mismo caso ya inspeccionado y todos cierran por hora. Resultado neto: entre −0,238 y −0,201 R con UTC+2; entre −0,202 y −0,165 R con UTC+3. El caso base no cambió (−0,218 y −0,182 R). **No son 24 operaciones ni una prueba de rentabilidad.** No se abrieron fechas inéditas.
+
+Reproducción desde la raíz, con el entorno de laboratorio y los recibos privados ya sellados:
+
+```powershell
+python -B 10_LABORATORIO/Experimentos/Intradia/clasificar_bordes_desarrollo.py
+python -B 10_LABORATORIO/Experimentos/Intradia/sensibilidad_costos.py
+python -B 11_CALIDAD_AUDITORIA/ejecutar_pruebas.py
+```
+
+El cotejo de costos se repite, solo si la demo autorizada ya está abierta, con `python -B 10_LABORATORIO/Experimentos/Intradia/auditar_comision_demo.py --solo-demo-ya-abierta`. No inicia MT5 ni envía órdenes. **138 pruebas aprobadas.** Los recibos de clasificación, costo, sensibilidad y matriz quedan bajo el directorio privado del piloto. La dirección conserva la receta sin aprobar OOS ni desplegar.
+
+### Protocolo prospectivo preparado (no activado)
+
+1. Sistemas registra un tramo **de desarrollo**, marcado de antemano, en EUR/USD de la misma demo. Separa proveedor, servidor, seudónimo de la cuenta y los cuatro marcos cerrados. Se excluyen fechas reservadas.
+2. Registrar el mismo evento en hora original y en un reloj UTC independiente, con identificador y margen de medición, antes de apertura, al cierre y tras la pausa. Repetir a ambos lados de cualquier cambio horario; si cambia el reloj, partir el tramo. Guardar horario, excepción fechada y origen, sin asumir cierres de fin de semana.
+3. Conservar ticks bid/ask en secuencia para el mismo tramo y su comprobante de tarifa vigente, con hash y vigencia. Si no hay tarifa, guardar la explicación; no generar órdenes para obtener un recibo.
+4. `protocolo_prospectivo.py` verifica estructura, hashes, identidad y coherencia de anclas contra el expediente. Devuelve revisión requerida: no declara auténtico el comprobante y no abre ningún bloque reservado.
+5. **Siguiente acción automática al recibir un adjunto válido:** ejecutar validación offline del expediente y confrontarlo por una vía independiente. Si el expediente cubre UTC, calendario y costo de un tramo de desarrollo, auditoría puede reconsiderar únicamente ese tramo. Solo después, con todos los insumos y la regla firmada, se podrá reservar el bloque futuro. No se activaron capturas, tareas ni horarios.
