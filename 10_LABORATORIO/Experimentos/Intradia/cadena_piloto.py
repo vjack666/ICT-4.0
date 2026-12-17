@@ -91,7 +91,7 @@ def observed_development(store):
                 "candidates": list(candidates.values()), "historical_attempts": 0}
 
 
-def synthetic_daybook(signals, tapes):
+def synthetic_daybook(signals, tapes, labels=None):
     """One synthetic attempt per day; keep each rejected candidate and reconcile outcomes."""
     selected = daily_selection(signals)
     by_id = {s.case_id: day for day, s in selected.items()}
@@ -107,8 +107,15 @@ def synthetic_daybook(signals, tapes):
         sim = simulate(signal, quotes, covered_through=until, commission=commission, lane="SYNTHETIC_LAB_ONLY")
         row = asdict(sim)
         row["net_r"] = str(sim.net_r) if sim.net_r is not None else None
+        if sim.possible_net_r is not None:
+            row["possible_net_r"] = {k:str(v) for k,v in sim.possible_net_r.items()}
         row.update(selected=True, ny_day=day.isoformat())
         book.append(row)
+    if labels is not None:
+        # Annotations are delivered only after decisions; never pass them to the selector or solver.
+        for row in book:
+            if row["case_id"] in labels:
+                row["context"] = labels[row["case_id"]]
     outcomes = Counter(row.get("status", row.get("state")) for row in book)
     if len(book) != sum(outcomes.values()) or len(selected) != sum(x["selected"] for x in book):
         raise AssertionError("Synthetic handoff did not reconcile.")

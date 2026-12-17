@@ -1,12 +1,12 @@
 # Estado de ejecución · Piloto intradía EUR/USD
 
-Inicio de laboratorio: 17 de diciembre de 2026. Fuente de alcance: [plan original del PR #3](PLAN_PILOTO_INTRADIA_EURUSD.md). Este estado es independiente; el documento descargado se conserva byte a byte. No se habilitaron órdenes ni se modificó producción.
+Inicio de laboratorio: 17 de diciembre de 2026. Fuente de alcance: [plan original del PR #3](PLAN_PILOTO_INTRADIA_EURUSD.md). Este estado complementa el checklist del plan local. El original sin marcar está en el PR #3 y se conserva en el historial local. No se habilitaron órdenes ni se modificó producción.
 
 | Fase | Estado | Evidencia o siguiente acción |
 |---|---|---|
 | 0 · Referencia | **Verificada** | Clon limpio del commit público `720dc6e`: 89 pruebas y demostración EUR/USD reproducida. Corrida privada: 74.593 M15, 26 confirmados, 40 invalidados y 33 sin evidencia; mismo hash de estado, tres prefijos reconstruidos, reanudación y retroceso. Todo el histórico usado es de desarrollo, no una muestra nueva. |
 | 1 · Reloj y cobertura | **Parcial** | Reloj civil con DST y cuadrícula Londres–NY de 16/20 cierres probados. Las velas preservan las marcas originales del bróker. Hay 166 bordes M15 sin constancia de calendario del servidor; no se etiquetan como cierres de mercado o velas perdidas. Los diagnósticos de seis intervalos de EUR/USD (cuatro sin ticks y dos no disponibles) no acreditan una cinta de cotizaciones ejecutables. Falta constancia fechada de desfase, sesiones del servidor, serie bid/ask ordenada y comisión. |
-| 2 · Simulación | **Parcial, solo sintética** | Se validó un simulador puro con cotizaciones inventadas: un candidato por día, entrada posterior al BOS, lados bid/ask, stop, objetivo, cierre horario, costo explícito, ambigüedad y preservación del prefijo. Todavía no hay integración histórica del registro de candidatos e intentos ni una ejecución del piloto. |
+| 2 · Simulación | **Parcial, solo sintética** | Se validó un simulador puro con cotizaciones inventadas: un candidato por día, entrada posterior al BOS, lados bid/ask, stop, objetivo, cierre horario, costo explícito, ambigüedad y preservación del prefijo. Las tres casillas técnicas de simulación están marcadas para el carril sintético. Todavía no hay una simulación ejecutada con cotizaciones históricas. |
 | 3–5 · Congelado, muestra inédita y decisión | **No iniciadas** | No firmar una receta ni examinar resultados fuera de muestra antes de resolver los bloqueos. No se abrieron fechas nuevas. |
 
 ## Referencias recuperadas y cómo se usaron
@@ -46,3 +46,16 @@ El resultado completo está en `10_LABORATORIO/Backtesting/Local/Piloto_EURUSD/C
 Cuando lleguen documentos legítimos, guardar el dossier y sus adjuntos solo en la carpeta local ignorada `10_LABORATORIO/Backtesting/Local/Piloto_EURUSD/Recepcion/`. Usar `--dossier` con un JSON de esquema `ict4.piloto.recepcion/1`: intervalo original `begin_broker_epoch` y `end_broker_epoch`, y lista `receipts`. Cada entrada contiene `kind` (`CLOCK`, `SESSION_CALENDAR`, `BID_ASK` o `ROUND_TRIP_FEE`), identidad exacta del proveedor/servidor/cuenta demo/símbolo/captura (`provider`, `server`, `account_mode`, `symbol`, `capture_id`), intervalo que cubre, `file` relativo, `sha256` y `origin` fechado identificable. No se registran números de cuenta. La revisión automatizada de archivos nunca certifica la semántica de un documento ni concede permiso de simulación histórica.
 
 La comisión anunciada para otra plataforma o cuenta no es evidencia. El artículo del [soporte de Forex Club](https://help.fxclub.org/en/articles/11070368-how-is-commission-charged-in-metatrader) remite a la especificación y describe el registro al cierre; no se duplica sin conciliación. Tampoco se usa `TimeGMT` del [probador de MetaTrader](https://www.mql5.com/en/docs/dateandtime/timegmt) como prueba independiente del reloj.
+
+
+### Corte checklist por checklist · 17 dic 2026
+
+| Casillas | Estado | Evidencia |
+|---|---|---|
+| F0.01–F0.03 | Completadas | Referencia pública y privada reproducidas con la misma huella. |
+| F1.02 | Completada en laboratorio | Conversión civil y retorno UTC sin ambigüedad para los casos válidos; ventanas de 16/20 cierres. |
+| F2.01–F2.03 | Completadas en el carril sintético | Selección y trazabilidad separadas de la simulación; empate conserva alternativas; prefijo, reanudación y retroceso iguales. |
+| F1.01 y F1.03 | Bloqueadas | Falta evidencia histórica emitida o atribuible al mismo servidor: correspondencia UTC y calendario. |
+| F3, F4, F5, C | Sin marcar | No se congela ni se evalúa fuera de muestra hasta acreditar hora, ticks y costo; tampoco se promueve a producción. |
+
+Pasaron 116 pruebas. El log detallado queda en `checklist-qa-20261217.txt` dentro de la carpeta privada de la cadena. Dos corridas produjeron `recibo-464044b9d4a2.json`. La lista suma **7 de 23 casillas**, no un porcentaje de rentabilidad ni certificación del piloto.

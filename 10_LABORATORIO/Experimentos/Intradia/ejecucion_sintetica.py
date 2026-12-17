@@ -55,6 +55,7 @@ class Outcome:
     target: int | None = None
     exit: int | None = None
     net_r: Fraction | None = None
+    possible_net_r: dict[str, Fraction] | None = None
 
 
 def window(day):
@@ -128,12 +129,12 @@ def simulate(signal, tape, *, covered_through, commission, lane):
             keys = [q.sequence for q in batch]
             if any(type(key) is not int or key < 0 for key in keys) or any(
                     a >= b for a, b in zip(keys, keys[1:])):
-                yield Gap(raw_at)
+                yield tuple(batch)
                 continue
             yield from batch
 
     for q in witnessed_tape():
-        at = utc(q.at)
+        at = utc(q[0].at if isinstance(q, tuple) else q.at)
         if at > end:
             break
         if at <= t and not isinstance(q, Gap):
@@ -142,6 +143,22 @@ def simulate(signal, tape, *, covered_through, commission, lane):
             return uncertain("SIN_COTIZACION_EJECUTABLE_EN_60S")
         if position is not None and at > exit_limit:
             return uncertain("SIN_COTIZACION_PARA_CIERRE_HORARIO")
+        if isinstance(q, tuple):
+            result = uncertain("ORDEN_DE_COTIZACIONES_NO_ACREDITADO")
+            if position is None or at >= exit_time.utc:
+                return result
+            _, stop, target, _ = position
+            quotes = [row.bid if side == 1 else row.ask for row in q if
+                      type(row.bid) is int and type(row.ask) is int and 0 < row.bid <= row.ask]
+            adverse = [px for px in quotes if side*(px-stop)<=0]
+            reached = any(side*(px-target)>=0 for px in quotes)
+            if adverse and reached:
+                from dataclasses import replace
+                # Preserve the range of calculable stop-first results; never select a winner.
+                stopped = [finish("STOP",px-side*SLIP).net_r for px in adverse]
+                result = replace(result, possible_net_r={"stop_first_min":min(stopped),
+                                 "stop_first_max":max(stopped),"target_first":finish("OBJETIVO",target).net_r})
+            return result
         if isinstance(q, Gap):
             return uncertain("CONTINUIDAD_NO_VERIFICADA")
         if (type(q.sequence) is not int or q.sequence < 0

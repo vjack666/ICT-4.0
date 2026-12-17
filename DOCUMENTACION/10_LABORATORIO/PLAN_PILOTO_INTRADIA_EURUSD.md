@@ -52,54 +52,56 @@ Para cada fecha de Nueva York, usar las velas M15 completas desde las 08:00 de L
 
 ## 3. Plan de trabajo por fases
 
-Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo suspende la conclusión dependiente. Las tareas siguientes quedan pendientes de ejecución y autorización independiente.
+**Control de fábrica local · 17 dic 2026: 7/23 casillas verificadas (3 de referencia y 4 técnicas de laboratorio).** Una marca acredita solo la entrega indicada. Los bloqueos y recibos se detallan en [Estado del piloto](ESTADO_PILOTO_INTRADIA_EURUSD.md).
+
+Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo suspende la conclusión dependiente. Las tareas sin marcar mantienen los permisos y requisitos de su fase.
 
 ### Fase 0 · Recuperar la referencia
 
-- [ ] Identificar revisión, entorno, manifiesto, permisos, proveedor, instrumentos y cortes ya vistos. Registrar como desarrollo todo lo inspeccionado.
-- [ ] En una copia aislada, ejecutar las pruebas y la demostración EURUSD de la guía enlazada. Comparar huellas, tres prefijos, reinicio e IDs sin duplicados.
-- [ ] Con acceso autorizado, cotejar el recuento privado y sus hashes por separado.
+- [x] **F0.01** · Identificar revisión, entorno, manifiesto, permisos, proveedor, instrumentos y cortes ya vistos. Registrar como desarrollo todo lo inspeccionado. **Evidencia:** Inventario e identidad de la captura sellada acreditados; todos los datos revisados quedan en desarrollo.
+- [x] **F0.02** · En una copia aislada, ejecutar las pruebas y la demostración EURUSD de la guía enlazada. Comparar huellas, tres prefijos, reinicio e IDs sin duplicados. **Evidencia:** Clon de 720dc6e: 89 pruebas, huellas sintéticas, tres prefijos y reanudación verificados.
+- [x] **F0.03** · Con acceso autorizado, cotejar el recuento privado y sus hashes por separado. **Evidencia:** Eva: 74.593 M15 y 26/40/33; huella de estado 0c6c9f962d02 coincidente.
 
 **Pasa** si coinciden las huellas de cada fuente y el recuento real 26/40/33. **Falla** ante divergencias o datos futuros. **Bloqueo** sin captura original solo se acredita la parte sintética. **Guardar** manifiesto, salida de pruebas, comparación y primer desacuerdo.
 
 ### Fase 1 · Verificar reloj y cobertura
 
-- [ ] Conservar hora original del bróker, servidor, marco, apertura/cierre, hora de disponibilidad, offset por tramo, fuente fechada y hash. Mantener UTC nulo hasta verificar la correspondencia con registros independientes del mismo servidor a ambos lados de cada transición. No extrapolar el desfase actual ni reinterpretar como UTC una etiqueta histórica.
-- [ ] Convertir por fecha desde UTC verificado con [IANA tzdb](https://www.iana.org/time-zones), versión fijada, a Europe/London y America/New_York de forma independiente. Mostrar America/Guayaquil solo para informes. Preservar las velas D1/H4 originales. Probar invierno, verano, semanas de desfase de marzo y octubre/noviembre, horas repetidas e inexistentes. Comprobar ida y vuelta y días con 20 o 16 M15 entre aperturas cuando correspondan cinco o cuatro horas.
-- [ ] Comparar con calendario histórico del servidor. Distinguir cierre documentado, hueco desconocido y salto de precio con flujo íntegro. Detectar duplicados, desorden y falta de M15 subyacentes. No rellenar. Un hueco H4/H1/M15 durante el caso da SIN_EVIDENCIA. Los casos independientes posteriores pueden continuar.
+- [ ] **F1.01** · Conservar hora original del bróker, servidor, marco, apertura/cierre, hora de disponibilidad, offset por tramo, fuente fechada y hash. Mantener UTC nulo hasta verificar la correspondencia con registros independientes del mismo servidor a ambos lados de cada transición. No extrapolar el desfase actual ni reinterpretar como UTC una etiqueta histórica. **Bloqueada:** falta correspondencia histórica documentada con UTC del mismo servidor. Las marcas originales se conservan.
+- [x] **F1.02** · Convertir por fecha desde UTC verificado con [IANA tzdb](https://www.iana.org/time-zones), versión fijada, a Europe/London y America/New_York de forma independiente. Mostrar America/Guayaquil solo para informes. Preservar las velas D1/H4 originales. Probar invierno, verano, semanas de desfase de marzo y octubre/noviembre, horas repetidas e inexistentes. Comprobar ida y vuelta y días con 20 o 16 M15 entre aperturas cuando correspondan cinco o cuatro horas. **Evidencia:** Reloj civil verificado en laboratorio: ida y vuelta UTC, DST, cuatro/cinco horas y 16/20 cierres. No acredita las marcas históricas del bróker.
+- [ ] **F1.03** · Comparar con calendario histórico del servidor. Distinguir cierre documentado, hueco desconocido y salto de precio con flujo íntegro. Detectar duplicados, desorden y falta de M15 subyacentes. No rellenar. Un hueco H4/H1/M15 durante el caso da SIN_EVIDENCIA. Los casos independientes posteriores pueden continuar. **Bloqueada:** falta calendario histórico del servidor; siguen sin clasificar 166 bordes M15. Los huecos no se rellenan.
 
 **Pasa** con conversiones inequívocas y cada intervalo clasificado. **Falla** si se inventa continuidad o se aplica una diferencia fija entre ciudades. **Bloqueo** sin UTC verificado no se asignan sesiones ni se calcula rendimiento de esos tramos. **Guardar** mapa temporal, pruebas de cambio horario, calendario y registro de huecos con límites y casos afectados.
 
 ### Fase 2 · Validar la separación entre señal y ejecución
 
-- [ ] Diseñar en laboratorio un registro separado de candidatos, intentos, entradas y salidas, enlazado al caso original sin modificarlo. Probar compras y ventas, igualdad, mecha, simultaneidad, zonas competidoras, bordes horarios y confirmación sin entrada.
-- [ ] Verificar manualmente el ejemplo y su inverso, spread variable, comisión, salto del stop, doble toque, empate sin secuencia y cierre horario sin precio. Repetir con D1 y Londres ocultos como etiquetas.
-- [ ] Repetir prefijos, retroceso y reinicio con datos sintéticos y fechas de desarrollo. Verificar que cada decisión usa exclusivamente información disponible en su instante.
+- [x] **F2.01** · Diseñar en laboratorio un registro separado de candidatos, intentos, entradas y salidas, enlazado al caso original sin modificarlo. Probar compras y ventas, igualdad, mecha, simultaneidad, zonas competidoras, bordes horarios y confirmación sin entrada. **Evidencia:** Registro separado probado: conserva el caso y el toque, valida compras/ventas y bordes horarios, y no convierte confirmaciones en órdenes. Solo carril sintético para ejecuciones.
+- [x] **F2.02** · Verificar manualmente el ejemplo y su inverso, spread variable, comisión, salto del stop, doble toque, empate sin secuencia y cierre horario sin precio. Repetir con D1 y Londres ocultos como etiquetas. **Evidencia:** Ejemplo e inverso, doble toque, deslizamiento, comisión y saltos probados. Se conservaron las salidas alternativas del empate sin elegir una. Ocultar D1 y Londres no cambia la decisión.
+- [x] **F2.03** · Repetir prefijos, retroceso y reinicio con datos sintéticos y fechas de desarrollo. Verificar que cada decisión usa exclusivamente información disponible en su instante. **Evidencia:** Prefijo guardado, reanudado y rehecho en el carril sintético. Dos corridas de la cadena sobre el tramo de desarrollo dieron el mismo recibo, 464044b9d4a2. No se simularon operaciones con precios históricos.
 
 **Pasa** con todos los resultados esperados, cero duplicados y decisiones idénticas al ocultar contexto. **Falla** si se opera al confirmar, cambia el replay original o se usa información futura. **Bloqueo** sin bid/ask secuenciado, precisión compatible o tarifa acreditada solo cabe ensayo sintético. **Guardar** matriz de casos, cálculos manuales, trazas y hashes de dos corridas.
 
 ### Fase 3 · Congelar antes de abrir fechas inéditas
 
-- [ ] Firmar y fechar en UTC la receta, código futuro, configuración, calendario, versión de zonas, costes, desempates, exclusiones, métricas y decisión estadística. Guardar SHA-256 de cada entrada disponible y verificar que el prefijo histórico no cambió.
-- [ ] Registrar fechas exactas de inicio y fin. Propuesta de un único bloque de 12 meses naturales completos desde el primer mes posterior tanto a la firma como al último dato visto. Reservar la misma fuente. No consultar resultados parciales ni prolongar la ventana según el rendimiento.
-- [ ] Usar el pasado únicamente para inicializar contexto y swings. Exigir nacimiento H4 dentro del bloque y resultado antes del final. Contabilizar casos de frontera y pendientes aparte. Sellar los datos nuevos al recibirlos sin mirar resultados.
+- [ ] **F3.01** · Firmar y fechar en UTC la receta, código futuro, configuración, calendario, versión de zonas, costes, desempates, exclusiones, métricas y decisión estadística. Guardar SHA-256 de cada entrada disponible y verificar que el prefijo histórico no cambió. **No se firma todavía:** faltan comprobantes de hora, bid/ask y comisión. No se abren fechas inéditas.
+- [ ] **F3.02** · Registrar fechas exactas de inicio y fin. Propuesta de un único bloque de 12 meses naturales completos desde el primer mes posterior tanto a la firma como al último dato visto. Reservar la misma fuente. No consultar resultados parciales ni prolongar la ventana según el rendimiento.
+- [ ] **F3.03** · Usar el pasado únicamente para inicializar contexto y swings. Exigir nacimiento H4 dentro del bloque y resultado antes del final. Contabilizar casos de frontera y pendientes aparte. Sellar los datos nuevos al recibirlos sin mirar resultados.
 
 **Pasa** con acta anterior al primer dato evaluable y cero solapamiento de casos. **Falla** si se recicla el replay, se ajusta la receta tras mirar o cambia el histórico sin explicación. **Bloqueo** sin registro de fechas vistas, versión firmada o acceso a una muestra nueva no existe OOS. **Guardar** acta, hashes, inventario de exclusiones y fecha de apertura. Todo cambio posterior crea otra versión y requiere otras fechas.
 
 ### Fase 4 · Ejecutar una evaluación ciega y reconciliar
 
-- [ ] Al finalizar el bloque, procesarlo cronológicamente con la versión sellada. Repetir exactamente la corrida como verificación, sin elegir entre variantes.
-- [ ] Por día guardar cobertura y contexto. Por caso guardar IDs, tiempos originales y UTC, bordes, toque, BOS, decisión y motivo. Por intento guardar bid/ask, spread, costes, E, S, objetivo, salida, duración y R neto.
-- [ ] Conciliar casos nacidos = confirmados + invalidados + sin evidencia + pendientes. Desglosar confirmados en fuera de ventana, no seleccionados y seleccionados. Conciliar seleccionados = sin entrada justificada + entrada incierta + entradas conocidas. Separar salidas resueltas e indeterminadas.
-- [ ] Informar días previstos, íntegros y afectados, operaciones por mes, media y mediana netas en R, suma en R, porcentaje ganador, peor caída acumulada en R desde un máximo y motivos de descarte. Mostrar meses vacíos y costes totales.
+- [ ] **F4.01** · Al finalizar el bloque, procesarlo cronológicamente con la versión sellada. Repetir exactamente la corrida como verificación, sin elegir entre variantes.
+- [ ] **F4.02** · Por día guardar cobertura y contexto. Por caso guardar IDs, tiempos originales y UTC, bordes, toque, BOS, decisión y motivo. Por intento guardar bid/ask, spread, costes, E, S, objetivo, salida, duración y R neto.
+- [ ] **F4.03** · Conciliar casos nacidos = confirmados + invalidados + sin evidencia + pendientes. Desglosar confirmados en fuera de ventana, no seleccionados y seleccionados. Conciliar seleccionados = sin entrada justificada + entrada incierta + entradas conocidas. Separar salidas resueltas e indeterminadas.
+- [ ] **F4.04** · Informar días previstos, íntegros y afectados, operaciones por mes, media y mediana netas en R, suma en R, porcentaje ganador, peor caída acumulada en R desde un máximo y motivos de descarte. Mostrar meses vacíos y costes totales.
 
 **Pasa** si los registros y hashes coinciden y los conteos cuadran, incluso con pérdidas. **Falla** ante diferencias, selección retrospectiva o costes duplicados. **Bloqueo** si falta parte del bloque, conservar el informe parcial sin certificar. **Guardar** diario, embudo, curva en R, recibos de repetición y lista de incertidumbres.
 
 ### Fase 5 · Decidir si hay evidencia suficiente
 
-- [ ] Exigir el bloque completo, al menos 30 operaciones resueltas distribuidas en seis o más meses distintos y cero incertidumbres que puedan cambiar la selección o el resultado. Los huecos exclusivamente descriptivos se informan aparte.
-- [ ] Calcular un intervalo del 95 % para la media neta por operación remuestreando semanas completas de Nueva York, incluidas las vacías. Usar 10.000 réplicas con reemplazo, igual número de semanas, semilla 4001 y percentiles 2,5 y 97,5. En cada réplica dividir suma neta entre operaciones. Si alguna queda sin operaciones, declarar precisión insuficiente.
-- [ ] Publicar una sola decisión con sus límites y el número de operaciones. No buscar después el subgrupo rentable.
+- [ ] **F5.01** · Exigir el bloque completo, al menos 30 operaciones resueltas distribuidas en seis o más meses distintos y cero incertidumbres que puedan cambiar la selección o el resultado. Los huecos exclusivamente descriptivos se informan aparte.
+- [ ] **F5.02** · Calcular un intervalo del 95 % para la media neta por operación remuestreando semanas completas de Nueva York, incluidas las vacías. Usar 10.000 réplicas con reemplazo, igual número de semanas, semilla 4001 y percentiles 2,5 y 97,5. En cada réplica dividir suma neta entre operaciones. Si alguna queda sin operaciones, declarar precisión insuficiente.
+- [ ] **F5.03** · Publicar una sola decisión con sus límites y el número de operaciones. No buscar después el subgrupo rentable.
 
 | Resultado | Decisión |
 | --- | --- |
@@ -113,7 +115,7 @@ Los 30 resultados y seis meses son mínimos propuestos para este piloto, sin gar
 
 ## 4. Cierre y control de alcance
 
-- [ ] Revisar por separado reproducibilidad técnica, cobertura del dato y evidencia económica. Registrar responsable, fecha, versión, estado y enlace privado por casilla.
-- [ ] Conservar fuera de Git las cotizaciones, capturas, bases y registros operativos. Compartir únicamente resúmenes autorizados.
-- [ ] Mantener fuera del caso base los order blocks, volumen, filtros adicionales, optimización, otros pares y temporalidades inferiores a M15. Medir primero la receta congelada.
-- [ ] Cerrar con un informe, sin promoción automática. Ningún desenlace concede permiso para operar.
+- [ ] **C.01** · Revisar por separado reproducibilidad técnica, cobertura del dato y evidencia económica. Registrar responsable, fecha, versión, estado y enlace privado por casilla.
+- [ ] **C.02** · Conservar fuera de Git las cotizaciones, capturas, bases y registros operativos. Compartir únicamente resúmenes autorizados.
+- [ ] **C.03** · Mantener fuera del caso base los order blocks, volumen, filtros adicionales, optimización, otros pares y temporalidades inferiores a M15. Medir primero la receta congelada.
+- [ ] **C.04** · Cerrar con un informe, sin promoción automática. Ningún desenlace concede permiso para operar.
