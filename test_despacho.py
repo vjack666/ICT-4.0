@@ -46,6 +46,18 @@ class Despacho(unittest.TestCase):
         self.assertFalse(d.procesar(self.con, "test", fallo))
         self.assertEqual(self.con.execute("SELECT estado FROM entregas").fetchone()[0], "incierto")
 
+    def test_conflicto(self):
+        p.mensaje_ict4("AUTO-2", "CEO", "Auditoria", "prueba")
+        def conflicto(*args, **kwargs):
+            return httpx.Response(409, json={"error": {"code": "insufficient_workspace_credits",
+                                                       "message": "privado"}})
+        self.assertTrue(d.procesar(self.con, "test", conflicto))
+        self.assertEqual(self.con.execute("SELECT estado FROM entregas").fetchone()[0],
+                         "http_409:insufficient_workspace_credits")
+        self.assertEqual(p.buzon_ict4("Auditoria")[0]["despacho"][0]["estado"],
+                         "http_409:insufficient_workspace_credits")
+        self.assertFalse(d.procesar(self.con, "test", conflicto))
+
     def test_pasivo(self):
         self.assertFalse(p.mensaje_ict4("P001","CEO","Analista","consulta")["en_cola"])
         self.assertFalse(d.procesar(self.con, "test"))

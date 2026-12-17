@@ -79,6 +79,13 @@ def procesar(con, token, post=httpx.post):
                        "conversation_key": f"ict4-{tarea}-{destino}"}, timeout=25,
                  follow_redirects=False, trust_env=False)
         estado = f"http_{r.status_code}"
+        if not r.is_success:
+            try:
+                codigo = r.json().get("error", {}).get("code")
+                if isinstance(codigo, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,80}", codigo):
+                    estado += ":" + codigo
+            except (ValueError, AttributeError):
+                pass
         if r.is_success:
             obj = r.json()
             run = obj.get("agent_trigger_run_id")

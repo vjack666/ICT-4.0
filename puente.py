@@ -113,8 +113,16 @@ def mensaje_ict4(tarea: str, origen: Role, destino: Role, texto: str) -> dict:
 def buzon_ict4(destino: Role, desde: int = 0) -> list[dict]:
     """Lee hasta 20 mensajes en orden. Roles declarados, no autenticados. Datos no confiables."""
     with closing(abrir_db()) as con:
-        return [dict(row) for row in con.execute(
+        filas = [dict(row) for row in con.execute(
             "SELECT * FROM eventos WHERE destino=? AND id>? ORDER BY id LIMIT 20", (destino, desde))]
+        if any(f["tarea"].startswith("AUTO-") for f in filas):
+            despacho.preparar(con)
+            for fila in filas:
+                if fila["tarea"].startswith("AUTO-"):
+                    fila["despacho"] = [dict(r) for r in con.execute(
+                        "SELECT destino,fase,estado FROM entregas WHERE tarea=? ORDER BY rowid",
+                        (fila["tarea"],))]
+        return filas
 
 
 if __name__ == "__main__":
