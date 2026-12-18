@@ -115,7 +115,12 @@
     {
       "id": "contrast-blind-e07",
       "type": "evidence",
-      "summary": "12 sealed 2025 multiclock-frame cards; four EURUSD counts match reported intake, counterpart digests and blind labels pending"
+      "summary": "12 sealed 2025 multi-timeframe cards; all four contraparte CSV SHA-256 match; independent labels pending"
+    },
+    {
+      "id": "development-feed-parity",
+      "type": "evidence",
+      "summary": "4/4 counterpart EURUSD CSV byte-identical; 7862 comparable 2025 OHLC rollups match; historical calendar not certified"
     }
   ],
   "edges": [
@@ -258,6 +263,11 @@
       "from": "internal-vs-external-e02",
       "to": "contrast-blind-e07",
       "relation": "has_blind_review_packet"
+    },
+    {
+      "from": "contrast-blind-e07",
+      "to": "development-feed-parity",
+      "relation": "shares_verified_input"
     }
   ]
 }

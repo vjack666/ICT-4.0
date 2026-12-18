@@ -111,3 +111,11 @@ Preparadas 12 láminas ciegas EUR/USD, cuatro marcos al mismo corte,
 plantilla de dictamen y clave separada. Los cuatro recuentos del otro
 laboratorio coinciden con nuestro manifiesto; falta cotejar sus huellas y
 recibir su lectura independiente. Sin acceso al tramo reservado.
+
+
+## 18 de diciembre de 2026 | Datos del contraste verificados
+
+Los cuatro CSV adjuntos coinciden byte a byte con los EUR/USD del ZIP de
+Eva y su manifiesto. En 2025, las 7862 reconstrucciones OHLC comparables
+coinciden; 162 no se juzgan por duración o cuadrícula. No se reetiquetó
+ningún hueco ni se leyó el precio reservado. Dictamen independiente pendiente.

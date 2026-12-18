@@ -550,12 +550,12 @@ No se abrio la reserva ni se modificaron detector, admision o produccion.
 ### Contraste independiente de la lectura estructural (E02/E07)
 
 - [x] Cotejar los cuatro recuentos declarados con el manifiesto EUR/USD local.
-- [ ] Comparar huellas del otro laboratorio (o filas normalizadas si cambió el formato).
+- [x] Comparar los cuatro CSV adjuntados al otro laboratorio con los originales de Eva: 4/4 idénticos byte a byte por SHA-256.
 - [x] Sellar las fichas ciegas, la plantilla común y la clave por separado.
 - [ ] Intercambiar solo respuestas independientes ya congeladas; juzgar diferencias de pivote y protección.
 - [ ] Congelar la regla aceptada y auditar qué tramos de 2026 permanecen realmente intactos antes de abrirlos.
 
-Recuentos coincidentes, no identidad confirmada del material externo:
+Recuentos y huellas cotejados: los cuatro archivos adjuntos coinciden con los CSV de EUR/USD del ZIP original y su manifiesto.
 
 | Marco | Filas | SHA-256 del CSV declarado por el manifiesto local |
 | --- | ---: | --- |
@@ -576,3 +576,28 @@ y motivo. No confundir el muestreo por controles con una estimación de
 frecuencias. La clave analítica queda local; no equivale a una revisión
 independiente. Las series se conservan privadas. No se ha abierto la reserva,
 cambiado la admisión del setup ni promovido reglas.
+
+
+#### Coherencia del histórico de desarrollo: 18 de diciembre de 2026
+
+Para cada vela madre con duración nominal, se exigió la cuadrícula
+completa de aperturas hijas y que cada hija cerrara en su límite nominal.
+Se reconstruyó apertura de la primera, máximo y mínimo del conjunto y
+cierre de la última, con decimales exactos. Solo se usaron velas con
+apertura y cierre en 2025 según el reloj del bróker. Es un criterio más
+estrecho que los 259 cierres D1 y 24.855 cortes M15 del replay anterior,
+que se filtraron por cierre. Las huellas se comprobaron sobre los archivos
+completos sin usar precios de 2026 para calibrar ni evaluar.
+
+| Reconstrucción | Madres en 2025 | OHLC idénticos / comparables | No comparables |
+| --- | ---: | ---: | --- |
+| D1 desde H4 | 258 | 205/205 | 53 de duración no nominal |
+| H4 desde H1 | 1553 | 1499/1499 | 53 de duración no nominal, 1 cuadrícula incompleta |
+| H1 desde M15 | 6213 | 6158/6158 | 53 de duración no nominal, 1 cuadrícula incompleta, 1 cierre hijo no nominal |
+
+Total: 7862 reconstrucciones comparables, cero diferencias OHLC. Los
+casos no comparables no son necesariamente velas perdidas; no se
+rellenaron y esto no certifica el calendario histórico ni el UTC.
+Evidencia local: `contraste-csv-library-20261218/recibo_coherencia_desarrollo_2025.json`.
+Sigue abierto el contraste de dictámenes ciegos; identidad de datos no
+equivale a validación de la interpretación estructural.
