@@ -13,6 +13,38 @@ from grafica_local import graph, graph_bos
 from ver_bos import render
 
 
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Backtesting"))
+from auditar_historico_forexclub import history_before, historical_rows, compare_aggregations, RESERVE_START
+
+
+class HistoryExpansionTest(unittest.TestCase):
+    def test_pages_only_before_reserve_preserving_volume_and_boundary(self):
+        rows=[{"time":t,"open":1,"high":2,"low":.5,"close":1,"tick_volume":11,
+               "spread":3,"real_volume":0} for t in range(900,5400,900)]
+        class Fake:
+            def copy_rates_from(self,symbol,tf,upper,count):
+                valid=[r for r in rows if r["time"]<=upper]
+                return valid[-count:] or rows[:1]
+            def copy_rates_range(self,symbol,tf,start,end): return []
+            def last_error(self): return (-4,"no data")
+        raw,stop,pages=history_before(Fake(),"EURUSD",900,5300,4)
+        safe=historical_rows(raw)
+        self.assertEqual((len(safe),pages,stop),(5,2,"OLDER_CURSOR_CLAMPED_TO_FIRST_OBSERVED"))
+        self.assertEqual(safe[0][-3:],(11,3,0))
+        self.assertIsNone(safe[-1][1])
+        self.assertEqual(safe[0][1],1800)
+        with self.assertRaises(ValueError):
+            history_before(Fake(),"EURUSD",900,RESERVE_START,4)
+        with self.assertRaises(ValueError):
+            historical_rows(raw+[{**raw[-1],"time":RESERVE_START}])
+        with self.assertRaises(ValueError):
+            historical_rows(raw+raw[-1:])
+        coarse=[(900,2700,1,2,.5,1)]
+        self.assertEqual(compare_aggregations(coarse,safe,1800,900),
+                         {"exactly_covered":1,"ohlc_disagreements":0,"incomplete_intersections":0})
+
+
 NOW = 1797523380
 
 

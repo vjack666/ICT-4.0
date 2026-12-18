@@ -405,3 +405,11 @@ externo de ventanas fijas sobre el mismo pivote previamente interno
 no activo, y otro otorgamiento de desplazamiento con objetivo y
 protección distintos. No se generaliza desde un caso ni se cambia
 el motor, la política o la reserva.
+
+### 2026-12-18 · Ampliación histórica ForexClub demo, antes de la reserva
+
+El auditor de backtesting existente prepara series privadas con
+volumen, límite por fecha, validación OHLC, deduplicación estricta
+y recibo verificable. Los cinco símbolos exactos se confirmaron sin
+activar visibilidad ni alterar la cuenta. La ampliación es un archivo
+de laboratorio separado de la fuente D1 sellada y de la reserva 2026.

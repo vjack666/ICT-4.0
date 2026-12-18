@@ -23,3 +23,33 @@ El calendario condiciona la **certificación**, no el **replay de observación**
 `certificar_memoria.py <tres velas.json> --congelar` guarda el inventario por tramo (IDs y hashes reproducibles) y el protocolo futuro. `releer_huecos_cortos.py <tramos...json>` consulta solo los saltos M15 no comunes, comprueba ambos extremos y guarda cualquier evento de recuperación aparte sin tocar la captura original. `certificar_memoria.py <velas futuras.json> --almacen <base nueva.sqlite3> --evaluar <congelado...json>` verifica receta, hashes, continuidad del tramo base, no mezclas de cuenta y que la vela de inicio sea posterior al preregistro. La guarda conservadora de +3 h evita convertir etiquetas del bróker en UTC histórico por suposición; se requiere la comparación exacta del mismo origen.
 
 Sello de preregistro local: congelado-observacion-7ac6d3907b5c.json. Primera comprobación de datos futuros: 7 de enero de 2027 a las 10:05 Ecuador, una sola vez. No modifica el calendario operativo ni el archivo de velas.
+
+### Ampliación de cinco pares sin abrir 2026
+
+ForexClub demo confirmó los nombres exactos EURUSD, GBPUSD, USDJPY,
+AUDUSD y EURGBP. Se verifica la vinculación demo ya autorizada; no se
+cambia la cuenta, la visibilidad de los símbolos ni parámetros del
+terminal. Los cuatro marcos se piden por separado hasta el 31-dic-2025
+inclusive sobre el entero de tiempo devuelto por MT5. **No se consulta
+la reserva de 2026.** No se impone una ventana de tres años ni se recorta
+D1 para hacerla coincidir con M15.
+
+El auditor existente `10_LABORATORIO/Backtesting/auditar_historico_forexclub.py`
+admite `--ampliar-previo-reserva <PAR> --archivo-privado <carpeta ignorada>`.
+Se ejecuta en Eva con el módulo de vinculación demo local previamente
+aprobado; no se copia su archivo de cuenta al checkout de GitHub.
+Las páginas retroceden con un límite fijo y verifican orden, duplicados
+y contención temporal; si el cursor antiguo no se puede demostrar, la
+salida queda como límite no verificado. `--cota-inicial` solo sella un
+primer tramo de hasta 50.000 velas por serie y no acredita un máximo.
+Conservar cada versión por separado. Solo se comparan agregados de
+marcos cuando M15 cubre el intervalo sin huecos ni una frontera temporal
+atípica. El último registro no recibe un cierre causal observado si
+necesitaría ver la barra siguiente de 2026.
+
+Los archivos privados guardan OHLC, volumen de ticks, volumen real y
+spread, con SHA-256. Las aperturas, límites y huecos evidencian la captura,
+no el calendario. [MetaQuotes documenta el límite del gráfico](https://www.mql5.com/en/docs/python_metatrader5/mt5copyratesfrom_py):
+el terminal reportó 100.000, y no se cambió. Una consulta vacía o un
+error del terminal no prueban retención del bróker. No se infirieron
+UTC histórico, DST ni causas de huecos a partir del reloj actual.
