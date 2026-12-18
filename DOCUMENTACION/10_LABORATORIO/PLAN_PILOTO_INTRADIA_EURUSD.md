@@ -96,6 +96,15 @@ Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo s
 
 **Pasa** con acta firmada antes de abrir o evaluar la muestra, hashes y cero solapamiento de casos; en la ruta prospectiva, el acta también antecede al arranque del bloque. **Falla** si se recicla el replay, se ajusta la receta tras mirar o se cambia el histórico sin explicación. **Bloqueo** sin registro de fechas vistas, versión firmada o acceso a una muestra nueva no existe OOS. **Guardar** acta, hashes, inventario de exclusiones y fecha de apertura. Todo cambio de reglas posterior requiere una versión y unas fechas nuevas. No se reducen los mínimos de F5.01.
 
+**F3.01–F3.02 · Acta de congelación y selección ciega (borrador sin firma)**
+
+- [x] Preparar la ficha del acta: versión exacta del código y la receta, configuración y versión IANA, reglas de desempate, exclusiones, métricas, hashes SHA-256 y comprobación de que el prefijo de desarrollo no cambió. La firma UTC queda vacía hasta verificar los insumos.
+- [x] Definir el inventario previo a elegir fechas: para cada archivo, usar solo proveedor, servidor demo, instrumento, intervalo de cobertura, precisión de hora, procedencia e historial de acceso. Excluir los tramos ya consultados, los que se solapen y los de acceso incierto. Aplicar la prioridad histórica descrita arriba; no abrir precios ni elegir por resultados. Si no hay candidato, conservar la ruta prospectiva sin fijar fecha de arranque.
+- [ ] Acreditar para el tramo elegido los recibos de reloj, calendario, cotizaciones bid/ask y comisión aplicable. El $7 por lote ida y vuelta es solo un supuesto de laboratorio; no se usará como tarifa certificada.
+- [ ] Registrar inicio inclusivo y fin exclusivo, equivalencias UTC para esos cortes y momento de firma. Documentar el tratamiento de semanas parciales en ambos extremos antes de firmar. Sellar archivos originales sin inspeccionar resultados y guardar las exclusiones junto al manifiesto privado.
+
+La captura del 18 de diciembre es de desarrollo: puede acreditar sus propios cortes, pero no reemplaza el calendario ni la tarifa del tramo, no constituye un bloque ciego y no inicia la Fase 4. El preregistro de observación estructural de Fase 8 es otro ejercicio y no sustituye esta acta.
+
 ### Fase 4 · Ejecutar una evaluación ciega y reconciliar
 
 - [ ] **F4.01** · Al finalizar el bloque, procesarlo cronológicamente con la versión sellada. Repetir exactamente la corrida como verificación, sin elegir entre variantes.
