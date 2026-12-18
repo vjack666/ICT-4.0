@@ -188,3 +188,25 @@ Recibo local fractal-C-reapertura-dbcd92b5cd05. 574 prefijos, 163 pruebas,
 Se prepararon 30 casos privados de revisión ciega (controles continuos,
 primeros cierres tras pausa, saltos y efectos posteriores). Falta el
 etiquetado independiente; no se abrió el OOS ni se promovió C2.
+
+## Ruta de C2 a producción: requisitos de paso
+
+Estado: **C2 probada en laboratorio** en el SHA local 5a20a8b. Detector actual
+y variante C quedan congelados como referencias. La ruta describe criterios
+internos propuestos, no una autorización para desplegar. Primer alcance:
+EUR/USD, D1/H4/H1/M15, OBSERVE_ONLY_NO_ORDER, entry_authorized=false.
+
+| Paso | Qué investigar o probar | Evidencia para avanzar |
+| --- | --- | --- |
+| [ ] 1. Auditar las marcas | Revisar los 30 casos ya preparados sin nombres de detector ni clave. Etiquetar cruce al cierre, salto de apertura, caso inválido o evidencia insuficiente; verificar nivel y estado antes y después. | Etiquetas fechadas antes de revelar la clave; discrepancias explicadas. Cero saltos verificados aceptados como ruptura y cero rupturas válidas perdidas **por el filtro de reapertura** en la muestra adjudicada. Si hay dudas, no contarlas como aciertos y añadir casos dirigidos. |
+| [ ] 2. Endurecer la regla | Estudiar cierre viernes/reapertura domingo, feriados, cambio de hora, nivel igual a la apertura, vuelta y nuevo cruce, nivel protegido, duplicados, huecos y reinicio. Usar metadatos locales o fuentes públicas; no contactar al bróker. | En datos sin continuidad comprobable mantener referencia/estado no verificado, no simular la vela. Cero confirmaciones con marcas futuras o duplicadas. Repetición idéntica con mismos datos y configuración. |
+| [ ] 3. Validar en datos nuevos | Sellar versión, umbrales, universo y colección antes de mirar resultados. Auditar cada clase reunida antes de abrir datos reservados. Si el histórico elegible no existe, recoger datos prospectivamente en solo lectura; desarrollo 2024/2025 no se recicla como prueba nueva. | C y C2 consumen las mismas velas. Medir por marco falsos positivos, rupturas válidas perdidas, latencia y porcentaje sin evidencia, con denominadores. Los umbrales de muestra/cobertura se fijan antes de abrir datos, no después. Si se ajusta C2, se reserva otra muestra. |
+| [ ] 4. Probar la integración aislada | Inventariar rutas del detector actual, grafo, exportación y reportes/vistas. Incorporar C2 como opción desactivada; correr la suite sobre el SHA candidato con insumos idénticos al laboratorio. Ensayar restauración. | Modo actual idéntico con C2 apagada; C2 coincide con su replay en las cuatro escalas. Validar formato, reloj, tiempos de proceso, reinicio sin duplicados y que las órdenes sigan deshabilitadas. Ensayo de vuelta a la revisión anterior aprobado. |
+| [ ] 5. Ejecutar en paralelo | Tras aprobar los pasos anteriores y con autorización para usar el entorno, ejecutar C2 en observación separada, sin dirigir el flujo vigente. Umbral operativo propuesto: 10 sesiones comparables con el detector actual y al menos una reapertura semanal observada. | Mismos cortes/símbolo/hash de entrada. Cada diferencia queda atribuida a regla, datos o fallo. Cero órdenes, velas futuras, referencias cruzadas entre capturas o interrupciones causadas por C2. Si no llega la reapertura, no declarar completa la prueba. |
+| [ ] 6. Activar con vuelta probada | Preparar manifiesto SHA, configuración, revisión previa sana, responsable, ventana y plan de vuelta según el [contrato del Versionador](../15_MANTENIMIENTO/Actualizaciones/CONTRATO_VERSIONADOR.md). Solo una vez autorizado, activar en EUR/USD como detector de observación, sin cambiar las órdenes ni ampliar universo. | SHA instalado verificado, primera salida coherente y reinicio comprobado. Ante fallo de cálculo, desfase de velas o inestabilidad, detener C2 y volver a la revisión conocida mediante el procedimiento ya probado; dejar evidencia. |
+
+No se mide rentabilidad para promover esta herramienta: su finalidad es
+clasificar rupturas y contexto con datos verificables sin interrumpir la
+operación. Los pasos 1 y 2 son trabajo de laboratorio inmediato; los pasos 4
+y la preparación de la vuelta se pueden adelantar en paralelo, sin tocar
+producción. La prueba ciega preparada aún no está adjudicada.
