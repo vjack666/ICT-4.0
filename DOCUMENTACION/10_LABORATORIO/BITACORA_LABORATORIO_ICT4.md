@@ -456,3 +456,12 @@ interpretar la demora como ausencia de histórico. Se conserva el
 manifiesto privado con fechas, hashes, cobertura y huecos nominales.
 La ingesta sigue activa; no hay certificación de cobertura máxima
 del bróker ni modificación de la reserva.
+
+### 2026-12-18 | Avance AUDUSD: H1 y M15 corroborados
+
+20 series auditadas con 724.829 velas, antes del corte de la reserva.
+En 148.975 agregaciones con cobertura completa no hubo diferencias
+OHLC. AUDUSD H1/M15 llegaron a la cota antigua observada del terminal;
+H4 se amplió pero sigue con cota sin verificar, y D1 mantiene el tramo
+inicial por timeout. El lector continúa con EURGBP. No se infiere
+el calendario del proveedor a partir de huecos nominales.
