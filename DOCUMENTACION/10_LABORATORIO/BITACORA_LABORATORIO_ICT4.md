@@ -183,3 +183,7 @@ HSI-05: 101 cortes y 20 clips verificados contra la ficha del candidato,
 incluyendo nacimiento e invalidación de FVG en cuatro marcos y
 lectura de DOM en Chromium. HSI-06: código para congelar el candidato
 de desarrollo y mantener bloqueada la apertura de la reserva.
+
+## 18 de diciembre de 2026 | Control de cola de pivotes D1
+
+Filtrar antes de conservar dos pivotes recuperó dos pares completos en 39 cortes comparables; no produjo ningún BOS. Candidato y reserva intactos.

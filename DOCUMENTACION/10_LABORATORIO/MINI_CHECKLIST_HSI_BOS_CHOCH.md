@@ -10,7 +10,8 @@ el nivel protegido principal abre una transición; no confirma un giro.
 vela por vela en 2025. Datos reservados cerrados hasta fijar su ventana,
 versión y criterios; no considerar no visto ningún tramo ya inspeccionado.
 Solo laboratorio, `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`.
-Sin cambios a `main`, producción, MT5, órdenes ni publicación de velas.
+Se versiona el laboratorio en `main` de GitHub; eso no activa producción.
+Sin cambios en MT5, órdenes ni publicación de velas.
 
 ## En orden de ejecución
 
@@ -265,3 +266,17 @@ la escala 2024, el contraste 2025, los hashes del replay y las pruebas.
 ciego y evidencia de qué fechas, fuentes y exportaciones no se
 inspeccionaron. No se usa 2026 entero por defecto. No hay acceso a la
 reserva ni autorización de producción.
+
+### Control adicional D1: orden de selección de pivotes
+
+En los mismos 39 cierres continuos dentro del corredor de desarrollo,
+se comparó guardar dos pivotes y filtrar después frente a filtrar los
+pivotes conocidos del mismo padre y segmento antes de guardar dos.
+La segunda regla recuperó dos por lado en **2 de 39 cierres** (7 y 8 de
+mayo, eje bróker), pero en ambos el precio ni siquiera tocó el mínimo
+interno que debía romper. Resultado: **0 BOS en ambas lecturas**.
+El mismo máximo ajeno al corredor desplazaba un pivote apto; la
+evidencia no decide si ese extremo debería reiniciar la secuencia.
+Corrige la explicación del cero: sí podía haber dos pivotes por
+lado, pero no una ruptura en esos cortes. Contrafactual solo local de
+diagnóstico, sin modificar candidato congelado, fichas ni reserva.
