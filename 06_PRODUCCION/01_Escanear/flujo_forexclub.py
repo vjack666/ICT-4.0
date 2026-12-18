@@ -19,6 +19,7 @@ for stage in ("02_INFRAESTRUCTURA/MT5", "03_DATOS_MERCADO/Validacion",
 from contrato_velas import FRAMES, MODE, canonical, validate
 from forexclub_lectura import snapshot
 from grafica_local import graph
+from estructura_activa import PROFILE, analyze_structure, event_signature, visible_events
 from lectura_fvg import analyze
 
 LOCATIONS = {
@@ -44,19 +45,27 @@ class RenderedRows(HTMLParser):
             f = a.get("data-frame")
             if f not in FRAMES or f in self.parts:
                 raise ValueError("Marco repetido o inválido en el gráfico.")
-            self.parts[f] = {"hash": a.get("data-row-sha256"), "bars": []}
+            self.parts[f] = {"hash": a.get("data-row-sha256"), "bars": [], "structure": [], "reference": (a.get("data-last-choch-level"), a.get("data-last-choch-origin"), a.get("data-last-choch-close-broker"))}
             self.frame = f
         elif tag == "g" and "data-open-broker" in a:
             if self.frame is None:
                 raise ValueError("Vela sin marco en el gráfico.")
             self.parts[self.frame]["bars"].append([int(a["data-open-broker"]), *json.loads(a["data-ohlc"])])
 
+        elif tag == "g" and "data-structure" in a:
+            if self.frame is None:
+                raise ValueError("Estructura sin marco.")
+            self.parts[self.frame]["structure"].append((
+                a["data-structure"], int(a["data-pivot"]), int(a["data-break"]),
+                float(a["data-level"]), float(a["data-close"]), a["data-direction"], a["data-stage"],
+            ))
+
     def handle_endtag(self, tag):
         if tag == "section":
             self.frame = None
 
 
-def verify_rendered(capture, html, graph_hash):
+def verify_rendered(capture, html, graph_hash, structure=None):
     parsed = RenderedRows()
     parsed.feed(html)
     parsed.close()
@@ -67,6 +76,15 @@ def verify_rendered(capture, html, graph_hash):
         if (part["bars"] != [[r[k] for k in ("open_broker_epoch", "open", "high", "low", "close")] for r in source]
                 or part["hash"] != graph_hash[frame]):
             raise ValueError(f"{frame}: las velas realmente dibujadas no concilian.")
+        if structure is not None:
+            expected = [event_signature(e) for e in visible_events(structure["frames"][frame])]
+            ref = structure["last_choch"][frame]
+            ref_fields = (None, None, None) if ref is None else (
+                str(ref["event"]["pivot"]["level"]), ref["capture_id"],
+                str(ref["event"]["break_closed_by_broker_epoch"]),
+            )
+            if part["structure"] != expected or part["reference"] != ref_fields:
+                raise ValueError(f"{frame}: BOS/CHoCH del motor y grafica no concilian.")
     return {f: len(x["bars"]) for f, x in parsed.parts.items()}
 
 
@@ -118,7 +136,13 @@ def persist(capture, root=ROOT):
     source = paths["capture"]
     write_once(source, canonical(capture) + b"\n")
     reading = analyze(json.loads(source.read_bytes()))
-    write_once(paths["analysis"], canonical(reading) + b"\n")
+    reading["structure"] = analyze_structure(capture, root)
+    analysis_raw = canonical(reading) + b"\n"
+    p = paths["analysis"]
+    paths["analysis"] = p.parent / PROFILE / sha256(analysis_raw).hexdigest() / p.name
+    if not paths["analysis"].resolve().is_relative_to(root):
+        raise ValueError("Ruta de analisis no permitida.")
+    write_once(paths["analysis"], analysis_raw)
     captured = validate(json.loads(source.read_bytes()))
     loaded_reading = json.loads(paths["analysis"].read_bytes())
     html, graph_hash = graph(captured, loaded_reading, root)
@@ -131,7 +155,7 @@ def persist(capture, root=ROOT):
         if not paths[kind].resolve().is_relative_to(root):
             raise ValueError("Salida fuera del repositorio.")
     write_once(paths["chart"], data)
-    rendered_count = verify_rendered(captured, paths["chart"].read_text(encoding="utf-8"), graph_hash)
+    rendered_count = verify_rendered(captured, paths["chart"].read_text(encoding="utf-8"), graph_hash, loaded_reading["structure"])
     if captured["row_sha256"] != loaded_reading["row_sha256"] or captured["row_sha256"] != graph_hash:
         raise ValueError("No coinciden las filas de fuente, motor y gráfica.")
     receipt = {
@@ -140,8 +164,11 @@ def persist(capture, root=ROOT):
         "cutoff_utc_epoch": captured["cutoff_utc_epoch"], "clock": captured["clock"],
         "source_revision": captured["source_revision"],
         "state": "SAME_CAPTURE_VERIFIED", "certification_credit": False,
-        "checks": {"canonical_rows_identical": True, "rendered_row_count": rendered_count},
+        "checks": {"canonical_rows_identical": True, "rendered_row_count": rendered_count, "structure_and_reference_identical": True},
         "row_sha256": captured["row_sha256"],
+        "structure_profile": PROFILE,
+        "structure_counts": {f: {k: len(part[k]) for k in ("breaks", "choch")}
+                             for f, part in loaded_reading["structure"]["frames"].items()},
         "events_count": {f: len(loaded_reading["events"][f]) for f in FRAMES},
         "outputs": {k: {"path": p.relative_to(root).as_posix(),
                         "sha256": sha256(p.read_bytes()).hexdigest()}

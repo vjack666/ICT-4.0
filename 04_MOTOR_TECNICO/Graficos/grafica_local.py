@@ -7,21 +7,26 @@ from visor_interactivo import embed_interactive
 from contrato_velas import FRAMES, MODE, canonical, same_rows, validate
 
 
-def _structure(capture, root):
-    from bos_observacion import analyze_bos, analyze_saved
-
-    return analyze_saved(capture, root) if root is not None else analyze_bos(capture)
+from estructura_activa import PROFILE, analyze_structure, visible_events
 
 
 def graph(capture, reading, root=None):
-    structure = _structure(capture, root)
-    page, hashes = _graph(capture, reading, structure["frames"], structure.get("last_choch"))
+    structure = reading.get("structure")
+    if structure is None:
+        structure = analyze_structure(capture, root)
+    if (structure.get("profile") != PROFILE
+            or structure.get("capture_id") != capture["capture_id"]
+            or structure.get("row_sha256") != capture["row_sha256"]
+            or structure.get("cutoff_utc_epoch") != capture["cutoff_utc_epoch"]
+            or structure.get("mode") != MODE or structure.get("entry_authorized") is not False):
+        raise ValueError("La estructura no corresponde al corte de la captura.")
+    page, hashes = _graph(capture, reading, structure["frames"], structure["last_choch"])
     return embed_interactive(page), hashes
 
 
 def graph_bos(capture, root=None):
-    structure = _structure(capture, root)
-    page, hashes = _graph(capture, structure, structure["frames"], structure.get("last_choch"))
+    structure = analyze_structure(capture, root)
+    page, hashes = _graph(capture, structure, structure["frames"], structure["last_choch"])
     return embed_interactive(page), hashes
 
 
@@ -58,7 +63,7 @@ def _graph(capture, reading, structure, references):
             events = structure[frame]["breaks"]
             bos = [event for event in events if event["kind"] == "BOS_OBSERVED"]
             turns = structure[frame]["choch"]
-            for event in sorted(bos+turns,key=lambda x:x["break_open_broker_epoch"])[-8:]:
+            for event in visible_events(structure[frame]):
                 pivot = event["pivot"]
                 level = pivot["level"]
                 origin = pivot["pivot_open_broker_epoch"]
@@ -68,10 +73,12 @@ def _graph(capture, reading, structure, references):
                 label = "CHoCH" if event["kind"] == "CHOCH_OBSERVED" else "BOS"
                 color = "#b8a0ff" if label == "CHoCH" else "#ffcf73"
                 direction = "alcista" if event["direction"] == "UP" else "bajista"
+                stage = {"CONTINUACION": "continuación", "AVISO_GIRO": "aviso de giro",
+                         "CONFIRMA_GIRO": "confirma el giro"}[event["stage"]]
                 marks.append(
                     f'<g data-structure="{label}" data-pivot="{origin}" data-break="{crossed}" data-level="{level}" '
-                    f'data-close="{event["close"]}" data-direction="{event["direction"]}">'
-                    f'<title>{label} {direction}: nivel {level}; cierre {event["close"]}</title>'
+                    f'data-close="{event["close"]}" data-direction="{event["direction"]}" data-stage="{event["stage"]}">'
+                    f'<title>{label} {direction}, {stage}: nivel {level}; cierre {event["close"]}</title>'
                     f'<line x1="{left:.2f}" x2="{right:.2f}" y1="{y(level):.2f}" y2="{y(level):.2f}" '
                     f'stroke="{color}" stroke-width="2" stroke-dasharray="5 3"/>'
                     f'<circle class="pivot" cx="{left:.2f}" cy="{y(level):.2f}" r="3" fill="{color}"/>'
@@ -83,6 +90,8 @@ def _graph(capture, reading, structure, references):
                 side = "por encima" if event["direction"] == "UP" else "por debajo"
                 note = (f'Último BOS: cerró en {event["close"]}, {side} del nivel {event["pivot"]["level"]}. '
                         'Es una ruptura observada, no una entrada.')
+                if event["stage"] == "CONFIRMA_GIRO":
+                    note += " Este BOS confirmó el giro que avisó el CHoCH."
             else:
                 note = "Sin BOS: no se marcó una ruptura de continuación en estas velas."
             reference = (references or {}).get(frame)

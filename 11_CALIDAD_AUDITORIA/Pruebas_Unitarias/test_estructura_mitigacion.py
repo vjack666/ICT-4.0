@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"10_LABORATORIO/Backtesting"))
 from exportar_pelicula import demo,lab_frame
 from estructura_mitigacion import RangeTouches,confirmed_structure,mitigation
+from estructura_activa import confirmed_structure as active_rules
 
 
 def bars(values):
@@ -29,6 +30,14 @@ class NewStructure(unittest.TestCase):
         for i in range(1,len(rows)):
             self.assertEqual(confirmed_structure(rows[:i],900,points),
                              [e for e in got if e[0]<=rows[i-1]["closed_by_broker_epoch"]])
+
+    def test_promoted_rules_match_frozen_lab_before_and_after_gap(self):
+        rows=bars([(c-1,c+1,c) for c in (10,10,10,10,13,11,7,9,5)])
+        points=[pivot("UP",11,0),pivot("DOWN",6,1),pivot("UP",12,2),pivot("DOWN",8,3),
+                pivot("DOWN",6,6),pivot("UP",10,7)]
+        for sample in (rows, rows[:6]+rows[7:]):
+            for n in range(1,len(sample)+1):
+                self.assertEqual(active_rules(sample[:n],900,points),confirmed_structure(sample[:n],900,points))
 
     def test_stale_opposite_level_does_not_confirm_turn(self):
         rows=bars([(c-1,c+1,c) for c in (10,10,10,10,13,11,7,5,4)])
