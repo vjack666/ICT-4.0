@@ -24,3 +24,7 @@ El filtro cambia el nivel protegido que sigue defendiendo cada detector;
 el cruce de precio fue visible y no equivale automáticamente a un BOS.
 Cuatro comparaciones por caso, 171 pruebas locales. C2 sigue en laboratorio:
 no se abrió OOS ni se desplegó. Solo se publica documentación.
+
+## 18 de diciembre de 2026 | Respuestas sobre fractales y sesgo D1
+
+[Informe y checklist de seguimiento](RESPUESTAS_AUDITORIA_FRACTAL_D1.md) y [259 dictámenes por cierre](Evidencias/dictamen_d1_259_cierres.csv), resultados derivados. Revisión independiente pendiente. No incluye velas originales ni datos reservados.
