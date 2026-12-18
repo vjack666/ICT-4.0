@@ -39,7 +39,7 @@ Sin cambios a `main`, producción, MT5, órdenes ni publicación de velas.
   pivote conocido antes de la vela; si no hay autoridad o continuidad
   acreditable, abstenerse. **Cierre:** pruebas de mecha, cierre, salto,
   empate, pivote futuro y cruce de varios niveles en la misma vela.
-- [ ] **HSI-03 · Construir las dos memorias por temporalidad.** Mantener
+- [x] **HSI-03 · Construir las dos memorias por temporalidad.** Mantener
   estados interno y principal simultáneos, con vínculo al movimiento padre,
   máximos y mínimos protegidos, y referencia al último CHoCH de cada alcance.
   Guardar por separado autoridad, interacción y vigencia de cada nivel:
@@ -76,7 +76,7 @@ Añadir a la bitácora y al plan padre: ID, fecha, versión o SHA, comando
 reproducible, fuente y hash, período, marco, conteo con denominador, fallos
 y siguiente paso. El grafo de mercado guarda hechos al corte; Engram y
 Graphify documentan decisiones y dependencias, no sustituyen ese grafo.
-**Siguiente casilla:** HSI-03. HSI-04 puede preparar la revisión en
+**Siguiente casilla:** HSI-04. HSI-04 puede preparar la revisión en
 paralelo sin enseñar la clave ni publicar datos.
 
 ## HSI-01: dictamen de rescate (18-dic-2026)
@@ -156,3 +156,52 @@ salida local. El recibo agregado `recibo_hsi02.json` incluye SHA-256 de
 fuente y flujo por marco. No publicar el grafo ni las velas.
 Las dos memorias, el nivel protegido correcto y los dictámenes siguen
 pendientes en HSI-03 y HSI-04.
+
+## HSI-03: dos memorias y parentesco causal (laboratorio)
+
+La memoria **principal** es la lectura C2 congelada, no una etiqueta
+independiente. La **interna** usa desplazamiento a la mitad de la escala
+2024 de cada marco como hipótesis registrada, sin conteo fijo ni ajuste
+para forzar señales. Busca pivotes posteriores al BOS padre, conocidos
+antes de la apertura. Solo procesa un cierre dentro del corredor formado
+por la protección externa y el siguiente extremo externo confirmado.
+Sin corredor o continuidad suficiente, no inventa una ruptura.
+
+Un cruce sobre la protección interna abre una transición del hijo, no
+cambia la memoria principal. El giro interno exige un par fresco
+posterior a la advertencia y otro cierre de confirmación. El padre y
+ambos niveles guardan identidad y momento de conocimiento; un padre
+nuevo o perder el corredor suspende/reinicia la lectura interna, sin
+borrar la referencia al último CHoCH. Una repetición del mismo BOS se
+evita dentro del mismo padre, no mediante consumo global.
+
+| Marco | Cierres 2025 | Corredor previo conocido | BOS internos | CHoCH internos | Cierres internos contra principal | Prefijos |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| D1 | 259 | 57 | 0 | 0 | 0 | 14 |
+| H4 | 1554 | 504 | 2 | 0 | 4 | 16 |
+| H1 | 6214 | 2448 | 9 | 2 | 16 | 25 |
+| M15 | 24855 | 10276 | 41 | 13 | 155 | 23 |
+
+Se restauraron **32,882 cierres** desde el diario
+y se regeneraron **78 prefijos** sin información
+posterior. La capa nueva no alteró ningún estado o ancla principal; es
+un control de aislamiento, no prueba de que C2 acierta. Los casos
+sintéticos sí muestran las dos direcciones simultáneas en los cuatro marcos.
+
+**Límite D1:** hubo 57 cierres con corredor previo,
+39 continuos que cerraron dentro, y
+18 con un pivote admitido por lado; ninguno
+tuvo dos admitidos por lado para iniciar esa estructura. No hubo BOS
+interno D1 con esta regla en 2025. No se relaja la regla para rellenarlo.
+El primer prototipo conservaba estados fuera del corredor y repetía
+algunos cruces sobre el mismo pivote. En el candidato corregido los BOS
+internos bajaron de 65 a 52 y los avisos de 18 a 15;
+no se interpreta la diferencia como mejora de acierto.
+
+Ejecutable `10_LABORATORIO/Experimentos/memoria_jerarquica_hsi.py`,
+grafo y panel HTML privados en
+`10_LABORATORIO/Backtesting/Local/Metodologia_Causal_C2/hsi03-memoria-v4`.
+El panel dibuja únicamente los estados ya emitidos. Nada se conecta al
+motor activo. HSI-04 mantiene pendiente el dictamen ciego de los 84
+casos, el contraste de los 259 cierres y la evaluación de qué niveles
+merecen autoridad. No se abrió la reserva.

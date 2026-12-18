@@ -171,3 +171,7 @@ experimental al escáner ni a la gráfica de producción. HSI-02 separa
 2.016 cruces al cierre, 37 saltos y siete casos insuficientes entre
 2.060 eventos C2 del desarrollo. Cinco controles específicos; sin OOS.
 Sigue HSI-03, memorias interna y principal.
+
+## 18 de diciembre de 2026 | HSI-03: doble memoria experimental
+
+Restaurados 32882 cierres y 78 prefijos; 52 BOS internos y 15 avisos. Principal C2 intacta por construcción. D1 no formó un par suficiente; no se modifica el umbral. Sigue revisión ciega.

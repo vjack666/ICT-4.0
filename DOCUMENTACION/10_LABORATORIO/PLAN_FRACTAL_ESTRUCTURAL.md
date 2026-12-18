@@ -770,3 +770,5 @@ reservados quedan fuera de GitHub.
 
 HSI-02 cerrado como capa observacional. F-03a, F-04a y F-05a siguen
 pendientes; la clasificación de un cruce no determina su autoridad.
+
+**HSI-03 (prototipo de F-03a):** dos memorias causales probadas. 175 cortes internos a contramano no alteraron la memoria principal. D1 no formó un par de estructura suficiente en el corredor; no se da la jerarquía por validada sin el contraste ciego.

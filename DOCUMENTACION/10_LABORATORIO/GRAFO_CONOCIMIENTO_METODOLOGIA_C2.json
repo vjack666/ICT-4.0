@@ -146,6 +146,11 @@
       "id": "hsi02-candle-evidence",
       "type": "evidence",
       "summary": "2025 C2 emitted cohort: 2016 closed crosses, 37 opening jumps, 7 insufficient; no authority assignment."
+    },
+    {
+      "id": "hsi03-nested-memory",
+      "type": "evidence",
+      "summary": "Frozen C2 principal plus nested experimental state. 32882 restored cuts, 175 opposed child cuts; independent review pending."
     }
   ],
   "edges": [
@@ -318,6 +323,11 @@
       "from": "hsi01-source-audit",
       "to": "hsi02-candle-evidence",
       "relation": "uses_causal_price_evidence_without_legacy_activation"
+    },
+    {
+      "from": "hsi02-candle-evidence",
+      "to": "hsi03-nested-memory",
+      "relation": "checks_same_frame_scope_without_external_override"
     }
   ]
 }
