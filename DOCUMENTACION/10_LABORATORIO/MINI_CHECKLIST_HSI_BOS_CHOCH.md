@@ -221,7 +221,10 @@ por sí solo. No encontré dictámenes independientes entregados. No se
 ajustaron reglas ni se abrieron respuestas por adelantado.
 
 Local en `10_LABORATORIO/Backtesting/Local/Metodologia_Causal_C2/hsi04-revision-v2`:
-`FICHAS_CIEGAS_PRIVADO.html` y `PLANTILLA_ENTREGA_PRIVADA.json`.
+`FICHAS_CIEGAS_PRIVADO.html`, `259_CIERRES_D1_PRIVADO.html` y
+`PLANTILLA_ENTREGA_PRIVADA.json`. El panel diario se construyó
+solo con velas D1, sin leer estados del motor; el zoom de 60 velas
+es presentación, no regla ni horizonte fijo del clasificador.
 Ejecutable: `revision_ciega_hsi04.py` (`prepare` → `lock` → `compare`).
 La comparación reporta por separado desacuerdo, falta de evidencia y
 sesgos opuestos u omitidos; la tabla mecánica no equivale a precisión
