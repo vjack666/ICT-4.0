@@ -203,3 +203,9 @@ Primera prueba de desarrollo del 17 dic: dos referencias y dos ticks nuevos de l
 ```
 
 Para acreditar un tramo nuevo, ejecutar la comprobación en cada corte relevante y a ambos lados de los cambios de hora. Incorporar el horario fechado y la comisión en el mismo expediente. Una sola comprobación de UTC+2 no se extrapola a otros cortes o fechas.
+
+### Alternativa OOS histórica, sin esperar doce meses de captura nueva
+
+La casilla F3.02 permite ahora seleccionar un tramo histórico ciego sin acortar el bloque ni bajar sus requisitos. El inventario por metadatos de los dos archivos sellados de replay EUR/USD devolvió el mismo rango de etiquetas originales (18 de diciembre de 2023 a 17 de diciembre de 2026) y 297.097 eventos por archivo; no son dos bloques temporales independientes. El archivo de desarrollo ya inspeccionado no se reutiliza como muestra ciega. No se abrió un bloque nuevo ni se confirmó disponibilidad de otro tramo elegible del mismo servidor. La casilla sigue pendiente y el piloto permanece en 9/23. La captura de Nueva York ya agendada sigue siendo desarrollo.
+
+La contraprueba técnica se anotó en F2.03: con una M15 retirada de una copia, dos repeticiones coinciden, el caso dependiente queda sin evidencia y el replay continúa con 25 confirmaciones posteriores. 125 pruebas unitarias pasaron con las dependencias de laboratorio. El recibo se conserva en el laboratorio privado; no contiene un resultado de rentabilidad.
