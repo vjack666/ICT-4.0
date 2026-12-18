@@ -87,3 +87,12 @@ para la mecha, 188 pruebas; ninguna ruptura nueva habilitada.
 de desarrollo, dos conservaron la protección: el H4 bajista conocido de
 EUR/USD y uno M15 alcista nuevo de GBP/USD, en semanas diferentes.
 No se replicó H4 en otra semana; no promover la señal. 191 pruebas.
+
+## 18 de diciembre de 2026 · E04/E05/E06
+
+El [Plan del Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md) separa marcas
+estructurales y admisión. Replay Fase 8: 32 escenarios, 22 toques, 7
+confirmados, 19 invalidados y 6 sin evidencia. Retirar D1 no cambia
+los 24.855 cortes; exigir sesgo alineado al nacimiento retendría solo
+3 de 7 confirmaciones. El umbral C2 sigue congelado tras medir sensibilidad.
+192 pruebas; sin publicar velas ni cambiar producción.

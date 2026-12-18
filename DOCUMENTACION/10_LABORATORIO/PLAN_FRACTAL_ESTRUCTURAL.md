@@ -464,3 +464,52 @@ Recibo local ciclo-replicacion-ancla/recibo_replicacion.json.
 Próximo control: buscar casos en semanas nuevas, predefinir la etiqueta
 con protección previa y no compensar poca muestra con más marcos del mismo
 episodio. Ninguna ampliación operativa ni acceso al OOS en este ciclo.
+
+### Vía paralela: lectura estructural y construcción de setups
+
+Los casos de reapertura no son el denominador de oportunidades. Separar
+E01–E08 del armado del setup. En este ciclo conservar ambos motores:
+C2 para recuentos estructurales; el replay Fase 8 para el embudo del setup.
+No mezclar sus eventos ni cambiar sus reglas. Hacer E05 (funnel con motivos)
+y E06 (quitar solo los eventos D1 y comparar resultados) en EUR/USD 2025.
+Probar qué efecto tendría interpretar D1 como filtro obligatorio, sin
+implementarlo en el motor. No publicar velas ni desbloquear OOS.
+
+E04: sensibilidad exploratoria EUR/USD con multiplicadores 0,75 / 1 / 1,25
+sobre la escala de 2024, decididos antes de ejecutar; 2025 se mira solo
+como desarrollo. No seleccionar el factor por cantidad de marcas o sesgo.
+
+#### Resultado del embudo y de la prueba sin D1 (desarrollo 2025)
+
+| Medida | Resultado |
+| --- | --- |
+| Reaperturas/recruces bajo condición estricta, tres pares | 2 de 68: no equivale a oportunidades totales |
+| BOS observados por C2, EUR/USD | H4 66, H1 282, M15 1.145 |
+| Embudo separado del replay Fase 8, EUR/USD | 42 BOS H4 y 309 FVG H4; 32 escenarios compuestos; 22 alcanzaron toque H1; 7 confirmados, 19 invalidados, 6 sin evidencia por hueco M15 |
+| Quitar eventos D1 en Fase 8 | 24.855 cortes M15; cero cambios en transiciones |
+| Exigir D1 de C2 alineado al nacimiento (contrafactual) | 7 de 32 seguían disponibles, 3 de 7 confirmados se conservarían; 4 confirmados se perderían (1 con D1 neutral, 3 en transición) |
+
+En el código observado, el setup nace de BOS H4 y FVG H4 vinculados, espera
+toque H1 y confirmación M15. D1 se registra como contexto, no interviene
+en esa admisión. La prueba no acredita otros flujos ni la rentabilidad.
+Las cifras de BOS C2 y Fase 8 no se suman ni se usan indistintamente.
+
+E04: al multiplicar el umbral C2 por 0,75 / 1 / 1,25 los días D1 con
+dirección fueron 168 / 89 / 71; los BOS H4 fueron 84 / 66 / 51.
+El umbral mueve la cobertura, no nos dice qué marca es correcta.
+No se eligió una variante por cantidad. Mantener D1 informativo; el siguiente
+control ciego debe distinguir continuación interna, reversión externa y
+no-eventos en cortes iguales. Vincular esa investigación con el setup sin
+cambiar la regla de admisión ni abrir datos reservados.
+
+- [x] E01: recuento estructural de referencia; pendiente juzgar aciertos y omisiones.
+- [x] E04: sensibilidad de desarrollo, sin elegir ganador.
+- [x] E05: embudo con descartes de escenarios y huecos.
+- [x] E06: prueba de independencia de D1 en el replay Fase 8.
+- [ ] E02/E07: comparar a ciegas la estructura interna y la externa, con controles de no-evento.
+- [ ] E03/E08: validar persistencia y diferencias por régimen en evidencia independiente.
+
+Evidencia privada: embudo-e05-e06, recibos de embudo y sensibilidad; 192
+pruebas. Los tipos de cambio de referencia del BCE son orientación diaria,
+no OHLC H4, ni un indicador del calendario del bróker. ZIP existente en Eva:
+no se publicó ni se trasladó. main, producción y OOS intactos.

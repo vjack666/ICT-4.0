@@ -91,6 +91,26 @@
       "id": "same-anchor-replication",
       "type": "evidence",
       "summary": "Two exploratory same-anchor continuation candidates across development symbols/weeks, one H4 and one M15, insufficient for promotion"
+    },
+    {
+      "id": "separate-denominators",
+      "type": "evidence",
+      "summary": "C2 structural marks and legacy setup admission use distinct rules and denominators"
+    },
+    {
+      "id": "d1-ablation",
+      "type": "evidence",
+      "summary": "Removing D1 from 2025 legacy setup changed no transition; requiring aligned bias would retain 3 of 7 confirmations"
+    },
+    {
+      "id": "sensitivity-e04",
+      "type": "evidence",
+      "summary": "D1 bias days strongly change with threshold; no sensitivity variant selected"
+    },
+    {
+      "id": "internal-vs-external-e02",
+      "type": "pending",
+      "summary": "Blindly test internal continuation versus external-level breach at same known historical cut"
     }
   ],
   "edges": [
@@ -208,6 +228,26 @@
       "from": "allow-promotion",
       "to": "same-anchor-replication",
       "relation": "development_only_not_a_gate_pass"
+    },
+    {
+      "from": "d1-ablation",
+      "to": "separate-denominators",
+      "relation": "tests_independent_frames"
+    },
+    {
+      "from": "sensitivity-e04",
+      "to": "c2-5a20a8b",
+      "relation": "varies_scale_for_research_only"
+    },
+    {
+      "from": "internal-vs-external-e02",
+      "to": "separate-denominators",
+      "relation": "requires_structural_labeling"
+    },
+    {
+      "from": "objective-01",
+      "to": "internal-vs-external-e02",
+      "relation": "tracks_open_question"
     }
   ]
 }
