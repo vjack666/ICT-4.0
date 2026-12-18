@@ -10,6 +10,7 @@ from forexclub_lectura import clock_offset, date_range_rows, maximum_rows, snaps
 from contrato_velas import FRAMES, same_rows, seal, validate
 from lectura_fvg import analyze, fvg_events
 from grafica_local import graph, graph_bos
+from estructura_activa import analyze_structure
 from ver_bos import render
 
 
@@ -194,11 +195,19 @@ class ForexClubPipeline(unittest.TestCase):
             row.update(high=high, low=low, close=close, open=close)
         c["row_sha256"] = same_rows(c)
         c = seal(c)
-        for rendered, hashes in (graph(c, analyze(c)), graph_bos(c)):
+        reading = analyze(c)
+        reading["structure"] = analyze_structure(c)
+        for rendered, hashes in (graph(c, reading), graph_bos(c)):
             self.assertEqual(rendered.count('data-structure="CHoCH"'),1)
             self.assertIn('data-close="6.9" data-direction="DOWN"',rendered)
             self.assertIn('data-level="7"',rendered)
-            self.assertEqual(verify_rendered(c,rendered,hashes)["M15"], len(bars))
+            self.assertEqual(verify_rendered(c, rendered, hashes, reading["structure"])["M15"], len(bars))
+            with self.assertRaisesRegex(ValueError, "no concilian"):
+                verify_rendered(c, rendered.replace('data-stage="AVISO_GIRO"', 'data-stage="CONFIRMA_GIRO"', 1),
+                                hashes, reading["structure"])
+            with self.assertRaisesRegex(ValueError, "no concilian"):
+                verify_rendered(c, rendered.replace('data-last-choch-level="7"', 'data-last-choch-level="99"', 1),
+                                hashes, reading["structure"])
 
     def test_fvg_is_prefix_causal_and_not_a_weekend_gap(self):
         c = snapshot(count=4,demo=example(),clock=lambda: NOW)
@@ -214,6 +223,8 @@ class ForexClubPipeline(unittest.TestCase):
             r, p = persist(c,root)
             self.assertEqual(persist(c,root),(r,p))
             self.assertEqual(r["checks"]["rendered_row_count"],{f:4 for f in FRAMES})
+            self.assertTrue(r["checks"]["structure_and_reference_identical"])
+            self.assertTrue((root / r["outputs"]["analysis"]["path"]).is_file())
             self.assertEqual(r["state"],"SAME_CAPTURE_VERIFIED")
             self.assertFalse(r["certification_credit"])
             self.assertFalse(r["entry_authorized"])
