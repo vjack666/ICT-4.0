@@ -7,6 +7,9 @@ from expectativas import FRAMES, MODE, briefing, digest
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "04_MOTOR_TECNICO/Memoria"))
 from estado_mercado import apply, empty
+sys.path.insert(0, str(ROOT / "04_MOTOR_TECNICO/Multitemporal/D1"))
+from contexto_diario import contexto_diario
+
 
 SCHEMA = "ict4.cursor_visual/1"
 
@@ -59,10 +62,12 @@ class Projection:
                 raise ValueError("Future object in visual projection.")
             frames[frame] = {"closed": obj["last_time"], "structure": obj["structure"],
                              "objects": items, "gap": self.gaps.get(frame)}
+        brief = briefing(replay.state)
+        context = contexto_diario(brief["D1"], self.market["D1"], cut)
         return deepcopy({
             "schema": SCHEMA, "mode": MODE, "entry_authorized": False,
             "source": replay.source, "cut": cut, "clock": "BROKER_ORIGINAL_NO_UTC_CERTIFICADO", "state_sha256": digest(replay.state),
-            "frames": frames, "briefing": briefing(replay.state), "changes": step["changes"],
+            "frames": frames, "briefing": brief, "contexto_d1": context, "changes": step["changes"],
             "object_changes": self.visual_changes,
         })
 

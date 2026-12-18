@@ -9,6 +9,15 @@
     if(cursor){
       require(body.dataset.cursorState===cursor.state_sha256 && cursor.cut===cut,"cursor hash/cut mismatch");
       require(E("details").textContent.includes(cursor.state_sha256.slice(0,12)),"narrative cursor hash mismatch");
+      if(cursor.contexto_d1){
+        const d=cursor.contexto_d1, t=E("context").textContent;
+        require(d.cut===cut && d.applies_to.join("/") === "H4/H1/M15","D1 context has different cutoff or frames");
+        require(t.includes("D1 (contexto de H4/H1/M15)") && !d.entry_authorized,"D1 context not rendered");
+        if(d.status==="REFERENCIA_NO_VERIFICADA"){
+          require(t.includes("referencia no verificada") && !d.bias && !d.range &&
+                  t.includes(String(d.reference_range.low.level)),"stale D1 shown as current");
+        }
+      }
     }
     if(expected.replay_kind==="M15_DETERMINISTA"){
       const index=Number(body.dataset.m15Position);

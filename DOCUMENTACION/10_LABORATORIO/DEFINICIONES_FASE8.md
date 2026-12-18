@@ -31,3 +31,15 @@ Desde la raíz, ejecuta con Python de la venv los scripts del [laboratorio](../.
 - `ficha_diaria.py <memoria-sellada.sqlite3> AAAA-MM-DD` proyecta la ficha del primer cierre M15 de ese día del bróker y los cambios posteriores. No envía nada.
 - `visor.py <informe.json>` crea un HTML sin conexiones externas; `probar_visor.py <informe.json>` prueba avance, retroceso, resolución y ausencia de velas futuras en Edge sin ventana visible.
 - Los precios, estados y recibos de ejecución permanecen en la carpeta local del laboratorio. Ningún archivo con OHLC se incorpora a Git.
+
+## Ensayo de sesgo D1: contexto para los cuatro marcos
+
+- [x] Preservar la referencia ICT2 y adaptar su idea de estructura confirmada sin cola fija ni votación entre marcos.
+- [x] Distinguir contexto vigente, giro pendiente, memoria no verificada e insuficiencia; no sustituir un hueco con velas inventadas.
+- [x] Compartir la misma ficha D1 al corte con H4/H1/M15; comprobar que no cambia los casos ni sus decisiones.
+
+Fuente recuperada sin cambios: [narrative.py de ICT2](https://github.com/vjack666/ict2.0/blob/f453bf2a9d35997cec774048a7ead25237399ac9/engine/bias/narrative.py), blob f9c1765650d39e6c7c863aa28c75f8fe68f4bf87. La copia .ref queda en Multitemporal/D1/Fuentes_ICT2; no se importa. El adaptador activo de laboratorio es Multitemporal/D1/contexto_diario.py. Reutiliza la estructura sellada en vez del recorte de la versión antigua, sus ventanas, dependencias y votación entre marcos.
+
+Regla: tomar los swings ya confirmados y el BOS/CHoCH conocido en el corte, no el color de la última vela. Un BOS da dirección solo si el rango vigente está acreditado por el replay; un CHoCH advierte de un giro, no confirma dirección por sí solo. Tras un salto, los extremos se pueden mostrar como referencia no verificada, pero no como rango vigente. Si no hay evidencia suficiente, no adjudicar una dirección. H4, H1 y M15 reciben la misma ficha D1 en el corte actual; ninguna condición D1 excluye un setup.
+
+Evidencia: 152 pruebas aprobadas. En 12 meses de desarrollo, 29/29 casos pasaron de contexto insuficiente a referencia no verificada; 0 rangos vigentes nuevos. Se conservaron identificación, toques y desenlaces (10 confirmados, 7 invalidados y 12 sin evidencia) y la huella del estado. También pasó la prueba de Chromium sobre el visor de EUR/USD, con la ficha compartida al avanzar y retroceder. Recibo privado: ensayo-sesgo-d1-e03671996c5a.json. Sin cambios al detector, producción, órdenes, rentabilidad ni muestra ciega.

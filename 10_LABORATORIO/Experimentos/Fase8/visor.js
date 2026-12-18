@@ -98,9 +98,17 @@
       requestAnimationFrame(c.redraw);
     }
     if(live){
-      const d=live.briefing.D1, m=live.frames.M15.gap;
-      E("context").textContent="D1 al corte: "+d.bias+" · "+d.status+
-        (d.range?" · rango "+d.range.low.level+" a "+d.range.high.level:"");
+      const d=live.briefing.D1, m=live.frames.M15.gap, daily=live.contexto_d1;
+      const biasLabel={UP:"alcista",DOWN:"bajista"};
+      const marks={VIGENTE:"vigente",GIRO_PENDIENTE:"giro pendiente",REFERENCIA_NO_VERIFICADA:"referencia no verificada",INSUFICIENTE:"insuficiente"};
+      const levels=daily?.range || daily?.reference_range;
+      E("context").textContent=daily ?
+        "D1 (contexto de H4/H1/M15): "+marks[daily.status]+
+        (daily.bias?" | sesgo "+biasLabel[daily.bias]:
+          daily.reference_bias?" | último BOS "+biasLabel[daily.reference_bias]:"")+
+        (levels?" | "+(daily.range?"rango ":"rango de referencia ")+levels.low.level+" a "+levels.high.level:"") :
+        "D1 al corte: "+d.bias+" | "+d.status+
+        (d.range?" | rango "+d.range.low.level+" a "+d.range.high.level:"");
       const C=scenario ? live.changes.find(x=>x.scenario_id===scenario.id) : live.changes.at(-1);
       const P=scenario ? live.briefing.pending.find(x=>x.id===scenario.id) : live.briefing.pending.at(-1);
       E("status").textContent=C ? labels[C.stage]+": "+(explanations[C.what]??C.what) :
