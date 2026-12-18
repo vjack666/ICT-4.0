@@ -98,9 +98,17 @@
       requestAnimationFrame(c.redraw);
     }
     if(live){
-      const d=live.briefing.D1, m=live.frames.M15.gap;
-      E("context").textContent="D1 al corte: "+d.bias+" · "+d.status+
-        (d.range?" · rango "+d.range.low.level+" a "+d.range.high.level:"");
+      const d=live.contexto_d1, m=live.frames.M15.gap;
+      const dir={UP:"alcista",DOWN:"bajista"};
+      const label={VIGENTE:"vigente",GIRO_PENDIENTE:"giro pendiente",
+        REFERENCIA_NO_VERIFICADA:"referencia no verificada",INSUFICIENTE:"insuficiente"};
+      const range=d?.status==="VIGENTE"?d.range:null, reference=d?.reference_range;
+      E("context").textContent=d ? "D1 (contexto de H4/H1/M15): "+label[d.status]+
+        (d.bias&&d.status==="VIGENTE"?" | sesgo "+dir[d.bias]:
+          d.reference_bias?" | último BOS "+dir[d.reference_bias]:"")+
+        (range?" | rango "+range.low.level+" a "+range.high.level:
+          reference?" | rango de referencia "+reference.low.level+" a "+reference.high.level:"") :
+        "D1 al corte: contexto no acreditado.";
       const C=scenario ? live.changes.find(x=>x.scenario_id===scenario.id) : live.changes.at(-1);
       const P=scenario ? live.briefing.pending.find(x=>x.id===scenario.id) : live.briefing.pending.at(-1);
       E("status").textContent=C ? labels[C.stage]+": "+(explanations[C.what]??C.what) :

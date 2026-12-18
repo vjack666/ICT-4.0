@@ -247,3 +247,18 @@ prefijos independientes y 518 lecturas tras reiniciar SQLite.
 El archivo histórico permanece separado de las proyecciones que
 consume el visor. Dashboard calculado en laboratorio; momento interno
 significa dirección estructural, no un oscilador ni consejo de entrada.
+
+### 2026-12-18 · Controles históricos en el mismo laboratorio
+
+Base GitHub/Eva `dbb1ac1`: 219/219 en regresión inicial. Tras cotejar
+las cinco rutas con `a2b6b7b`, se mantuvo la demo SQLite actual y se
+adaptaron solo la proyección del contexto D1 y las fronteras
+sintéticas UTC. Se reutilizan `expectativas.briefing`,
+`proyeccion_visual.Projection` y `auditoria_piloto_sintetica.boundary`.
+El control de visualización viejo no se reincorpora a producción.
+Caso clave: un BOS previo a un hueco queda como referencia aun si
+subsisten máximos/mínimos; el CHoCH pendiente no confirma giro.
+Límites UTC sintéticos verificados hasta un microsegundo del fin,
+sin arrastrar costos/resultados no elegibles. Pasaron 222 pruebas.
+No se usó reserva ni se certificó tiempo histórico.
+Demo sintetica EURUSD: 20.352 cierres M15, tres prefijos, reinicio y Chromium PASS; manifiesto exacto y mismo hash de replay a8d9f27b.

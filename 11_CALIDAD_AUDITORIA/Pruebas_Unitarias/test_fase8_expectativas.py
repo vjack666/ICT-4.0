@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENT = ROOT / "10_LABORATORIO/Experimentos/Fase8"
 sys.path.insert(0, str(EXPERIMENT))
-from expectativas import advance, briefing, canonical, initial
+from expectativas import advance, briefing, canonical, contexto_diario, initial
 
 
 def evt(frame, t, kind, oid=None, parent=None, **payload):
@@ -28,6 +28,28 @@ def birth(t, tag="a", lo=100, hi=102):
 
 
 class Fase8(unittest.TestCase):
+    def test_context_does_not_promote_pre_gap_bos_or_pending_choch(self):
+        daily={"high":{"level":12,"object_id":"h","origin":63,"known_at":70},
+               "low":{"level":8,"object_id":"l","origin":64,"known_at":70},
+               "last_close":{"known_at":75},"gap":{"known_at":60,"next_open":60},
+               "status":"SUFICIENTE","bias":"UP"}
+        prior={"id":"old","known":49,"origin":44,"direction":"UP"}
+        structure={"last_bos":prior,"last_choch":None}
+        stale=contexto_diario(daily,structure,75)
+        self.assertEqual((stale["status"],stale["bias"],stale["range"]),("REFERENCIA_NO_VERIFICADA",None,None))
+        self.assertEqual(stale["reference_bias"],"UP")
+        self.assertFalse(stale["entry_authorized"])
+        structure["last_bos"]={**prior,"known":74,"origin":62}
+        current=contexto_diario(daily,structure,75)
+        self.assertEqual((current["status"],current["bias"]),("VIGENTE","UP"))
+        self.assertEqual(current["applies_to"],["H4","H1","M15"])
+        structure["last_choch"]={"id":"c","known":76,"origin":65,"direction":"DOWN"}
+        daily["bias"]="TURN_PENDING_DOWN"
+        with self.assertRaises(ValueError):
+            contexto_diario(daily,structure,75)
+        pending=contexto_diario(daily,structure,76)
+        self.assertEqual((pending["status"],pending["bias"]),("GIRO_PENDIENTE",None))
+
     def test_controlled_case_uses_only_closes_and_keeps_ids(self):
         s=initial("EURUSD")
         t=14400

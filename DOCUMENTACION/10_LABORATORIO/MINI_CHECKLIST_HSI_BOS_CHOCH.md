@@ -590,3 +590,29 @@ visibilidad al confirmar, navegación hacia atrás, cambio de método,
 búsqueda sin futuro e invalidación fuera del modo activo. La regresión
 Python pasó 219 pruebas. No cambia el estado de validación de H4/H1/M15
 ni se marcan completadas las pruebas reservadas.
+
+### Continuidad C2 · controles recuperados
+
+- [x] Reproducir la base de 219 pruebas de `dbb1ac1` en Eva y confirmar
+  que `Desarrollo_GitHub` coincida con GitHub `main`.
+- [x] Cotejar las cinco variantes de código del archivo `a2b6b7b`:
+  `Fase8/demo_publica.py`, `proyeccion_visual.py`,
+  `verificar_visor.js`, `visor.js` e
+  `Intradia/auditoria_piloto_sintetica.py`.
+- [x] Mantener la lectura SQLite de la demo actual; su cambio no era
+  un control perdido. Conservar también el reductor que ya reseteaba
+  dirección al detectar un hueco. Añadir únicamente al contexto
+  visual recuperado la distinción causal entre referencia y sesgo.
+- [x] Restaurar la frontera sintética por instante UTC, reutilizando el
+  clasificador de intervalo semiabierto y manteniendo separada la
+  frontera por día. No acredita las horas ni el calendario del bróker.
+
+**Resultado:** el visor Fase 8 separa último BOS/rango histórico del
+sesgo y rango vigentes. La referencia anterior al hueco no recupera
+vigencia si falta un BOS posterior con origen conocido; un CHoCH
+pendiente no confirma giro. La selección UTC sintética incluye el
+inicio, excluye el fin y retira los casos pendientes o fuera del
+bloque antes de entregar costos o resultados a un agregador. Tres
+regresiones nuevas; 222 pruebas de la suite. Previo control MSG V2
+se conserva sin cambios. HSI-04/06 y la reserva siguen cerrados a
+uso como verdad y no se marcó ningún cambio para producción.

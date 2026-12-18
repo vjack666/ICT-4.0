@@ -3,7 +3,7 @@
 No input files, no market connector and no support for opening a blind sample.
 """
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from fractions import Fraction
 from random import Random
 from statistics import median
@@ -31,6 +31,38 @@ def boundary(birth_day, finish_day, start, end):
     if finish_day >= end:
         return "RESULTADO_FUERA"
     return "DENTRO"
+
+
+def partition_synthetic_boundaries(cases, *, start, end, lane):
+    """Apply the existing half-open boundary rule to explicit synthetic UTC instants."""
+    if lane != SYNTHETIC:
+        raise ValueError("Synthetic fixtures only.")
+
+    def check_utc(value):
+        if not isinstance(value, datetime) or value.utcoffset() != timedelta(0):
+            raise ValueError("Expected an explicit UTC instant.")
+
+    check_utc(start)
+    check_utc(end)
+    if not start < end:
+        raise ValueError("The block must be nonempty.")
+    usable, excluded, seen = [], {}, set()
+    for row in cases:
+        ident = row["id"]
+        if not isinstance(ident, str) or not ident or ident in seen:
+            raise ValueError("Invalid or duplicate case ID.")
+        seen.add(ident)
+        birth, finish = row["birth_h4_utc"], row["result_available_utc"]
+        check_utc(birth)
+        if finish is not None:
+            check_utc(finish)
+        state = boundary(birth, finish, start, end)
+        if state == "DENTRO":
+            usable.append({k: v for k, v in row.items()
+                           if k not in {"birth_h4_utc", "result_available_utc"}})
+        else:
+            excluded[ident] = state
+    return usable, excluded
 
 
 def percentile(sorted_values, p):

@@ -49,6 +49,45 @@ def daily_card(daily):
             "status": "SUFICIENTE" if adequate else "CONTEXTO_INSUFICIENTE"}
 
 
+def contexto_diario(daily, structure, cut):
+    """Project D1 observation only, keeping stale structural references separate."""
+    bos, choch = (structure.get(k) for k in ("last_bos", "last_choch"))
+    high, low, gap = (daily.get(k) for k in ("high", "low", "gap"))
+    def stamp(event):
+        return event.get("known_at", event.get("known"))
+    for ev in (daily.get("last_close"), high, low, gap, bos, choch):
+        if ev is not None:
+            known = stamp(ev)
+            if type(known) is not int or known > cut or ev.get("origin", known) > known:
+                raise ValueError("Future evidence in D1 context.")
+    bounds = None
+    if high and low and all(isfinite(x["level"]) for x in (high,low)) and low["level"] < high["level"]:
+        bounds = {side: {k: e[k] for k in ("level","origin","known_at","object_id")}
+                  for side,e in (("high",high),("low",low))}
+    def established(ev):
+        return ev is not None and (gap is None or
+            (stamp(ev) >= stamp(gap) and ev.get("origin",stamp(ev)) >= gap.get("next_open",stamp(gap))))
+    given = daily["bias"]
+    range_current = bounds is not None and daily["status"] == "SUFICIENTE" and (
+        gap is None or min(high["origin"],low["origin"]) >= gap.get("next_open",stamp(gap)))
+    turn = (range_current and given in ("TURN_PENDING_UP","TURN_PENDING_DOWN") and established(choch)
+            and choch["direction"]==given.removeprefix("TURN_PENDING_") and
+            (bos is None or stamp(choch)>=stamp(bos)))
+    verified = (range_current and given in ("UP","DOWN") and established(bos) and bos["direction"]==given
+                and (choch is None or stamp(bos)>stamp(choch)))
+    status = ("VIGENTE" if verified else "GIRO_PENDIENTE" if turn else
+              "REFERENCIA_NO_VERIFICADA" if gap is not None and bos is not None else "INSUFICIENTE")
+    def summary(ev):
+        return None if ev is None else {k: ev[k] for k in ("id","known","direction")}
+    return {"schema":"ict4.contexto_d1/1","cut":cut,"status":status,
+            "bias":given if verified else None,"turn_watch":given if turn else None,
+            "reference_bias":bos["direction"] if bos is not None else None,
+            "range":bounds if verified else None,"reference_range":bounds if not verified else None,
+            "last_bos":summary(bos),"last_choch":summary(choch),
+            "gap_at":stamp(gap) if gap is not None else None,
+            "applies_to":["H4","H1","M15"],"entry_authorized":False}
+
+
 def briefing(state):
     return {"schema": SCHEMA, "mode": MODE, "entry_authorized": False,
             "symbol": state["symbol"], "cut": state["stamp"], "D1": daily_card(state["daily"]),

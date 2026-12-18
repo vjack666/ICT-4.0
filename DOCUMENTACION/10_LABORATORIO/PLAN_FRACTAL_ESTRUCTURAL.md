@@ -804,3 +804,15 @@ ni se certifica una regla de autoridad sin validación independiente.
 diario D1 ni el linaje SLA. El [checklist HSI](MINI_CHECKLIST_HSI_BOS_CHOCH.md)
 registra diferencias de protección, límites de autoridad y pruebas
 de reconstrucción. La evidencia sigue siendo de desarrollo, no reserva.
+
+### Continuidad del laboratorio existente
+
+Punto de partida: MSG V2 sobre `dbb1ac1`. Publicar solo destinos de
+GitHub confirmados explícitamente, desde `Desarrollo_GitHub`; la raíz
+GitLab se mantiene separada. El archivo C2 es referencia, no origen
+para una fusión general. El [checklist HSI/SLA](MINI_CHECKLIST_HSI_BOS_CHOCH.md)
+registra los dos controles recuperados, sin reabrir lo ya verificado.
+Continuar con comparaciones descriptivas de SLA-10/11 sobre D1
+desarrollo y 84 observaciones exploratorias; conservar abstención,
+métodos y evidencia por separado. Sin tocar reserva, producción ni
+operación de MT5.

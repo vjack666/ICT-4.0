@@ -1,11 +1,11 @@
 import sys
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos/Intradia"))
-from auditoria_piloto_sintetica import evaluate_synthetic, boundary, proposed_block, weekly_interval, SYNTHETIC
+from auditoria_piloto_sintetica import evaluate_synthetic, boundary, proposed_block, weekly_interval, SYNTHETIC, partition_synthetic_boundaries
 
 
 class AuditPilotRehearsal(unittest.TestCase):
@@ -30,6 +30,29 @@ class AuditPilotRehearsal(unittest.TestCase):
         self.assertEqual(boundary(a,b,a,b),"RESULTADO_FUERA")
         self.assertEqual(boundary(a,b-timedelta(days=1),a,b),"DENTRO")
         self.assertEqual(boundary(a,None,a,b),"PENDIENTE")
+
+    def test_utc_partition_routes_subday_edges_before_any_aggregation(self):
+        a=datetime(2030,1,1,12,tzinfo=timezone.utc)
+        b=a+timedelta(hours=1)
+        tick=timedelta(microseconds=1)
+        def row(id,born,end):
+            return {"id":id,"birth_h4_utc":born,"result_available_utc":end,"cost":7,"net_r":2}
+        sample=[row("before",a-tick,a),row("in",a,b-tick),row("outcome_at_end",a,b),
+                row("pending",a,None),row("birth_at_end",b,b)]
+        accepted,excluded=partition_synthetic_boundaries(sample,start=a,end=b,lane=SYNTHETIC)
+        self.assertEqual(accepted,[{"id":"in","cost":7,"net_r":2}])
+        self.assertEqual(excluded,{"before":"NACIMIENTO_FUERA","outcome_at_end":"RESULTADO_FUERA",
+                                   "pending":"PENDIENTE","birth_at_end":"NACIMIENTO_FUERA"})
+
+    def test_utc_partition_rejects_naive_mixed_and_non_synthetic_inputs(self):
+        a=datetime(2030,1,1,12,tzinfo=timezone.utc)
+        b=a+timedelta(hours=1)
+        for t in (a.replace(tzinfo=None),a.astimezone(timezone(timedelta(hours=2)))):
+            with self.assertRaises(ValueError):
+                partition_synthetic_boundaries([{"id":"x","birth_h4_utc":t,"result_available_utc":None}],
+                                               start=a,end=b,lane=SYNTHETIC)
+        with self.assertRaises(ValueError):
+            partition_synthetic_boundaries([],start=a,end=b,lane="OOS_REAL")
 
     def test_favorable_negative_and_zero_rehearsals_not_evidence(self):
         for value, expected in ((1,"FAVORABLE_PRELIMINAR"),(-1,"DESFAVORABLE"),(0,"INCONCLUSO")):

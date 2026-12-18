@@ -9,6 +9,16 @@
     if(cursor){
       require(body.dataset.cursorState===cursor.state_sha256 && cursor.cut===cut,"cursor hash/cut mismatch");
       require(E("details").textContent.includes(cursor.state_sha256.slice(0,12)),"narrative cursor hash mismatch");
+      const daily=cursor.contexto_d1, label=E("context").textContent;
+      require(daily && daily.cut===cut && !daily.entry_authorized &&
+        daily.applies_to.join("/") === "H4/H1/M15","D1 context cut / authorization mismatch");
+      require(label.includes("D1 (contexto de H4/H1/M15)"),"Missing D1 context");
+      if(daily.status!=="VIGENTE"){
+        require(!daily.bias && !daily.range && !label.includes("| sesgo "),"Stale D1 shown as current");
+      }
+      if(daily.status==="REFERENCIA_NO_VERIFICADA"){
+        require(label.includes("referencia no verificada"),"Missing stale-reference label");
+      }
     }
     if(expected.replay_kind==="M15_DETERMINISTA"){
       const index=Number(body.dataset.m15Position);
