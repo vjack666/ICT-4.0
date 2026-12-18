@@ -210,3 +210,49 @@ clasificar rupturas y contexto con datos verificables sin interrumpir la
 operación. Los pasos 1 y 2 son trabajo de laboratorio inmediato; los pasos 4
 y la preparación de la vuelta se pueden adelantar en paralelo, sin tocar
 producción. La prueba ciega preparada aún no está adjudicada.
+
+### Ejecución del checklist: preparación sin despliegue
+
+Responsable: Dot. Base documental e9e580d; candidato congelado 5a20a8b.
+Se preservan los 30 IDs, el recibo y la clave existente. No se consultará
+OOS ni producción. La revisión de referencia automatizada es un control
+adicional y no sustituye el dictamen independiente. En paralelo, probar
+la integridad de los artefactos y restauración en una carpeta aislada.
+Si falta evidencia o autorización, conservar el bloqueo exacto.
+
+### Recibo de ejecución: revisión inicial y preintegración
+
+- Paso 1 **EN REVISIÓN**. Se conservaron los 30 casos, se reconstruyeron sus
+  velas disponibles al corte y se selló el paquete sin nombres del detector
+  ni resultados. Control mecánico OHLC independiente del código detector,
+  sellado antes de cruzar con la clave: 5 saltos descartados a favor de C2,
+  14 aciertos de ambas versiones, 8 sin evidencia suficiente y 3 cruces
+  continuos marcados por C y no por C2. En esos tres cierres (dos H1 y uno M15)
+  cambió el estado estructural después de **la misma reapertura del 7 de abril
+  de 2025** en el eje del archivo. El control prueba el lado de apertura y
+  cierre, no que el BOS completo de C fuera correcto. No se presume que sean
+  tres fallos independientes ni se ajustó el candidato sobre esos casos.
+  Pendiente: adjudicación separada y verificar qué ancla/nivel seguía válido.
+- Paso 2 **PARCIAL**. Cobertura adicional sintética: igualdad de cierre, mecha,
+  salto sin recruce, posible recruce sin continuidad acreditada, nivel aún
+  desconocido, hueco y ambos sentidos. Ninguna de estas pruebas certifica el
+  calendario histórico del servidor.
+- Paso 3 **SIN ABRIR**. Propuesta para registrar antes de la primera lectura:
+  mínimo 12 sesiones distintas, 3 reaperturas y 20 casos adjudicados con las
+  clases de decisión cubiertas; no sumar dos escalas de una misma reapertura
+  como observaciones independientes. Cero fallos de causalidad, cierres
+  duplicados, saltos adjudicados dados por ruptura o pérdidas atribuibles al
+  cambio en cruces estructurales válidos. Para cruces comunes, informar
+  latencia y exigir que la mediana de C2 no empeore más de una vela cerrada de
+  su escala. No contar `SIN_EVIDENCIA` como aprobado ni cambiar umbrales
+  después de ver el tramo. Estos mínimos son una puerta interna, no una
+  garantía estadística ni un calendario confirmado.
+- Paso 4 **PARCIAL**. Copia SQLite restaurada con el SHA original e integridad
+  validada; los 30 casos volvieron idénticos. Observador exclusivamente de
+  laboratorio, apagado por defecto; compara cierres idénticos en D1/H4/H1/M15,
+  no usa red ni publica, y dos procesos separados emitieron el mismo recibo
+  al mismo corte. No es instalación del motor ni prueba de la vuelta del
+  runtime. Pasaron 170 pruebas. Los recibos están bajo `Revision_Ciega`
+  en la corrida local C2.
+- Pasos 5 y 6 **NO INICIADOS**. Sigue pendiente la revisión de estructura, el
+  tramo reservado, la verificación operativa y la autorización correspondiente.

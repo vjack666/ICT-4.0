@@ -31,3 +31,11 @@ reapertura que ya empieza al otro lado del nivel no confirma un BOS o CHoCH.
 D1 quedó idéntico. BOS H4 67→66, H1 290→282 y M15 1.152→1.145.
 163 pruebas y 574 prefijos. Pendiente revisión ciega de 30 casos y OOS;
 sin producción, órdenes ni publicación de datos crudos.
+
+## 18 de diciembre de 2026 · Revisión inicial del plan C2
+
+Control local sellado de 30 casos: C2 separa 5 saltos, dos métodos aciertan
+en 14, quedan 8 indeterminados y 3 cruces posteriores no reproducidos por C2
+(vinculados a la misma reapertura). No se confunde cruce OHLC con BOS completo.
+Restauración de SQLite y observador aislado verificados. 170 pruebas.
+C2 sigue en laboratorio; el OOS, observación operativa y producción, intactos.
