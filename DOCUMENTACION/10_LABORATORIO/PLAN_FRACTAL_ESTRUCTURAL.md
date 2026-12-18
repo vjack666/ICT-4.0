@@ -778,3 +778,12 @@ acredita la paridad de 101 cortes en Chromium local sin activar el
 motor. F-05a se limita al visor experimental; no se da por hecha
 la integración de todos los visores. El candidato de desarrollo se
 puede congelar, pero la reserva sigue cerrada. Ver mini-checklist.
+
+### Continuación SLA: autoridad antes de promoción
+
+El seguimiento se mantiene en [el checklist HSI, sección SLA](MINI_CHECKLIST_HSI_BOS_CHOCH.md#sla--autoridad-causal-de-niveles-estructurales-d1-primero).
+El primer contraste separa el pivote que se cruzó del que protege el
+movimiento. Aunque cuatro BOS cruzaron el mismo precio en ambos métodos,
+ninguno eligió la misma protección. La fase siguiente prueba la
+procedencia del nivel y su autoridad sin modificar el candidato HSI.
+Conservar la opción de no atribuir autoridad y el registro a fecha de corte.

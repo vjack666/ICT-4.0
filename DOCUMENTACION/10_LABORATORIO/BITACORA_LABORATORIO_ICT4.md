@@ -202,3 +202,18 @@ manifiesto de identidad. Dos variantes causales con diez BOS internos
 cada una: las diez quedarían fuera por el corredor C2, sin acreditar
 por ello que las rupturas fueran correctas. Se preserva el candidato
 y la reserva; no se desbloquea la revisión final.
+
+### 2026-12-18 · SLA D1, linaje inicial, base a2278804
+
+Auditados cuatro BOS y un CHoCH comunes en el grafo C2 de solo lectura,
+contexto 2024 y 259 cierres de desarrollo 2025. BOS: 0/4 coinciden en
+protección y 0/4 en origen; fija conserva dos anclas y asigna dos,
+desplazamiento asigna cuatro. CHoCH: 1/1 mismo origen y precio, diferente
+confirmación. C2 no aportaba estado direccional a la apertura en los
+cinco cortes. Los 40 cierres bajistas externos de desplazamiento
+coinciden con transición interna; el árbol de causas para la variante
+fija separa persistencia, falta de pivotes, geometría y discontinuidad.
+Se mantiene autoridad externa indeterminada; no se certifica HSI.
+Próxima prueba: origen del impulso, ruptura que respalda cada protección
+y falsos cambios de autoridad bajo controles. Sin reserva, clave,
+velas privadas publicadas ni cambios operativos.

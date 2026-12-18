@@ -360,3 +360,54 @@ y los desacuerdos contra la validez del ancla, separando estructura
 observada, autoridad y falta de evidencia. Mantener las variantes
 aisladas de producción. Sin clave abierta, candidato congelado sin
 cambios, sin reserva, HSI-04 y HSI-06 abiertos.
+
+## SLA · Autoridad causal de niveles estructurales (D1 primero)
+
+Extensión de HSI, no sustitución. Investiga por qué un nivel merece
+proteger una estructura; no busca aumentar la cantidad de señales.
+Control congelado sin cambios, 2024 como contexto y 259 cierres D1
+de 2025 para desarrollo. Las 84 fichas siguen siendo evidencia
+exploratoria y no etiquetas verdaderas por defecto.
+
+- [x] **SLA-01** Trazar los cuatro BOS comunes por cierre, tipo y precio.
+- [x] **SLA-02** Trazar el CHoCH común y verificar su nivel y disponibilidad.
+- [x] **SLA-03** Explicar la discrepancia de protección en los cuatro BOS.
+- [ ] **SLA-04** Reconstruir el movimiento causal completo: origen, impulso, ruptura y posible padre; no solo el pivote.
+- [ ] **SLA-05** Distinguir autoridad interna, externa y no determinada con evidencia de invalidación y controles.
+- [x] **SLA-06** Explicar la falta de sesgo bajista de la variante fija en D1.
+- [x] **SLA-07** Explicar por qué el desplazamiento no muestra direcciones opuestas en D1.
+- [ ] **SLA-08** Comparar hipótesis causales de autoridad: origen del swing, origen del impulso, confirmación por ruptura y ausencia de corredor; abstenerse si falta evidencia.
+- [ ] **SLA-09** Registrar adquisición, parentesco, reemplazo, suspensión e invalidación en grafo inmutable por corte.
+- [ ] **SLA-10** Repetir los 259 cierres D1 con el clasificador SLA y probar invariancia por prefijo.
+- [ ] **SLA-11** Contrastar contra las 84 fichas sin tratar su dictamen exploratorio como verdad.
+- [ ] **SLA-12** Extender a H4/H1/M15 solo después de resolver la lectura D1.
+- [ ] **SLA-13** Verificar paridad del nuevo grafo con la gráfica y el replay.
+- [ ] **SLA-14** Obtener dictamen independiente; no abrir reserva ni clave antes de sus condiciones.
+
+### Primer recibo SLA: qué protege cada lectura
+
+- Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide
+  el origen, precio ni momento de confirmación del pivote protegido.
+  La variante fija conservó el ancla previa en dos casos y asignó una
+  nueva en dos; el desplazamiento asignó una nueva en los cuatro.
+- El CHoCH comparte precio y origen del ancla, pero no la fecha en que
+  cada método podía conocerla. En los cinco cortes C2 no tenía dirección
+  al abrir la vela, por lo que faltó corredor. Esto no acredita autoridad.
+- Ventanas fijas: entraron a 2025 sin dirección. Registraron cuatro BOS
+  externos alcistas, ningún CHoCH externo y un tramo de 190 cierres con
+  sesgo alcista. De los 259 cortes, 189 ya abrían con ese estado, 39 no
+  tenían dos pivotes por lado, 29 no tenían máximos y mínimos descendentes
+  simultáneos y dos tenían una discontinuidad sin resolver. La persistencia
+  y los requisitos de pivotes explican el cero bajista **en esta corrida**.
+- En desplazamiento, los 40 cierres de sesgo externo bajista coincidieron
+  con transición interna, no con un sesgo interno alcista. La escala interna
+  no confirmó un sesgo bajista en el año: 16 cortes alcanzaron el requisito
+  de pivotes descendentes sin activar el cruce y 96 no lo alcanzaron cuando
+  la máquina podía arrancar dirección. Eso explica el cero de oposición
+  simultánea; no muestra que el mercado careciera de retrocesos.
+
+Reproducir con `10_LABORATORIO/Experimentos/auditar_linaje_sla_d1.py`
+y el paquete local del grafo C2 verificado. El recibo agregado se puede
+compartir; el linaje por caso queda privado. Los niveles de los cinco
+casos siguen con autoridad externa **no determinada**. HSI-04 y HSI-06
+siguen abiertos. Sin reserva, clave, producción ni órdenes.

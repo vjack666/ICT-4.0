@@ -171,6 +171,11 @@
       "id": "hsi04-independent-scales-control",
       "type": "evidence",
       "summary": "Separate fixed and displacement lanes on 259 D1 development cuts; 10 internal BOS each, all filtered by the C2 corridor; no ground truth or promotion."
+    },
+    {
+      "id": "sla-d1-lineage",
+      "kind": "experimental_evidence",
+      "description": "Four matching BOS have different protective prices and origins; authority remains unknown. One CHoCH shares origin and price but not confirmation."
     }
   ],
   "edges": [
@@ -373,6 +378,16 @@
       "from": "hsi04-blind-ready",
       "to": "hsi04-independent-scales-control",
       "relation": "exploratory_reproduction_not_independent_attestation"
+    },
+    {
+      "from": "hsi04-independent-scales-control",
+      "to": "sla-d1-lineage",
+      "relation": "separates_crossed_price_from_structural_authority"
+    },
+    {
+      "from": "sla-d1-lineage",
+      "to": "hsi06-freeze-gate",
+      "relation": "development_only_no_promotion_or_holdout"
     }
   ]
 }
