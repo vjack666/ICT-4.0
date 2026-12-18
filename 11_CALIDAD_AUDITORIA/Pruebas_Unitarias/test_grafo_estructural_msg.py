@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos"))
-from grafo_estructural_msg import METHODS, as_of, lifecycle, persist, validate
+from grafo_estructural_msg import METHODS, as_of, journal, lifecycle, persist, validate
 
 
 class MarketGraphTests(unittest.TestCase):
@@ -53,3 +53,23 @@ class MarketGraphTests(unittest.TestCase):
                     cx.execute("UPDATE events SET at=2")
             finally:
                 cx.close()
+
+    def test_namespaced_symbol_keeps_frozen_default_and_no_collisions(self):
+        stamp=1451606400
+        def series(offset):
+            return [{"open_broker_epoch":stamp+i*86400,
+                     "closed_by_broker_epoch":stamp+(i+1)*86400,
+                     "open":1+offset,"high":1.08+offset,"low":.99+offset,"close":1.01+offset}
+                    for i in range(12)]
+        a,b=series(0),series(.4)
+        labels={row["closed_by_broker_epoch"]:"CONTINUOUS" for row in a}
+        source=([],labels)
+        frozen=journal(a,{},"fixed",.02,source)
+        other=journal(b,{},"fixed",.02,source,symbol="GBPUSD")
+        named=journal(a,{},"fixed",.02,source,symbol="EURUSD")
+        self.assertEqual(frozen,journal(a,{},"fixed",.02,source,symbol=None))
+        self.assertTrue(all(e["symbol"]=="GBPUSD" for e in other))
+        self.assertTrue(all(e["symbol"]=="EURUSD" for e in named))
+        self.assertTrue({e["id"] for e in named}.isdisjoint(e["id"] for e in other))
+        validate(named)
+        validate(other)

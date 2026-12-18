@@ -465,3 +465,57 @@ OHLC. AUDUSD H1/M15 llegaron a la cota antigua observada del terminal;
 H4 se amplió pero sigue con cota sin verificar, y D1 mantiene el tramo
 inicial por timeout. El lector continúa con EURGBP. No se infiere
 el calendario del proveedor a partir de huecos nominales.
+
+### 2026-12-18 | Cierre de cobertura y replay D1 en cinco pares
+
+ForexClub demo: 1.104.908 velas en 20 series, con SHA-256 por archivo,
+recibos, extremos temporales y huecos nominales en manifiesto privado.
+Todas terminan el 31-dic-2025 en eje del bróker.
+
+| Par | D1 (velas · primera fecha) | H4 | H1 | M15 |
+| --- | --- | --- | --- | --- |
+| USDJPY | 9.421 · 1989-10-16 | 44.434 · 1989-10-16 | 93.978 · 2010-11-05 | 75.927 · 2022-12-09 |
+| AUDUSD | 7.018 · 1999-01-04 | 42.021 · 1999-01-04 | 93.978 · 2010-11-05 | 75.918 · 2022-12-09 |
+| EURGBP | 7.018 · 1999-01-04 | 42.033 · 1999-01-04 | 93.978 · 2010-11-05 | 75.914 · 2022-12-09 |
+| EURUSD | 7.295 · 1997-12-11 | 42.312 · 1997-12-11 | 94.002 · 2010-11-04 * | 75.915 · 2022-12-09 |
+| GBPUSD | 9.420 · 1989-10-18 | 44.432 · 1989-10-18 | 93.978 · 2010-11-05 | 75.916 · 2022-12-09 |
+
+* EURUSD H1: tres verificaciones por cursor devolvieron error MT5 -1;
+  no se pudo corroborar el límite. Las otras 19 son cotas observadas en
+  el terminal, no límites del archivo del proveedor. Véase
+  [referencia de MetaQuotes](https://www.mql5.com/en/docs/python_metatrader5/mt5copyratesrange_py).
+  En 235.509 intersecciones completas no hubo diferencias OHLC;
+  17.396 intersecciones no completas quedaron separadas. Sin imputación.
+
+EURUSD contiene 275 registros pre-1999 en D1 y 275 en H4; EURGBP
+no devolvió ninguno. Los tramos EURUSD se preservan como procedencia
+no acreditada y se excluyen de replay. El [BCE](https://www.ecb.europa.eu/pub/pdf/mobu/mb199901en.pdf#page=17)
+documenta la referencia ECU/euro y el inicio de negociación en enero
+de 1999. No se ha probado si ForexClub usó ECU, una reconstrucción u
+otra fuente anterior. No se infiere el origen por volumen o coincidencia.
+
+Replay D1 de desarrollo 2012–2018: 9.085 cortes de cinco pares, con
+2011 solo como contexto. Pasaron 80 verificaciones causales por prefijo
+(4 por par, método y política); 2.442 eventos de estructura y autoridad
+tuvieron contraparte recíproca exacta en tipo/sentido/instante/alcance.
+No hubo un ascenso desde una protección interna previamente activa entre
+225 otorgamientos externos tras BOS; no se acredita una regla de ascenso.
+La prueba que exige evidencia nueva descartó las 12 reactivaciones
+externas que aceptaba la comparadora, sin demostrar que fueran falsas.
+Persistencia MSG separada por símbolo; no se abrió validación ni 2026.
+
+Control EURUSD 2025 sellado: 1.554/1.554 prefijos idénticos bajo tres
+políticas. Habilitar únicamente las 9 fronteras decisivas de junio o las
+16 de octubre recupera cada autoridad; cualquier prefijo acumulativo
+incompleto no. La del 17-jun es control no determinante. El BOS superior
+del 13-jun es un otorgamiento externo nuevo, no un ascenso desde un
+nivel interno activo. La reactivación del 26-jun no pasa el criterio de
+objetivo nuevo. Las invalidaciones se conservaron en las tres políticas
+(2 fijo / 3 desplazamiento). No se promovió calendario ni candidato.
+
+Reproducción: función `replay_five_development` del diario existente
+`grafo_estructural_msg.py`, con manifiesto local verificado y destino
+privado. Regresión de repositorio: 236 pruebas aprobadas. Control de
+reapertura: `journal(..., preserve_on_pause=gate_filter)` sobre los
+prefijos D1 sellados y evidencia M15 truncada al mismo corte; comparar
+con conservadora y `resume_evidence=proof_gate(rows)`.

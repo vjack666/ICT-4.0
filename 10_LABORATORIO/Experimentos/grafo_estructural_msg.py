@@ -68,7 +68,7 @@ def lifecycle(prior, kind, point, cut, scope, parent_id=None, evidence_fresh=Fal
     return new,actions
 
 
-def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None, preserve_on_pause=None, calendar_fact=None):
+def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None, preserve_on_pause=None, calendar_fact=None, symbol=None):
     observed,labels=replay(rows,method,scale,snaps) if source is None else source
     by_cut={(x["lane"],x["cut"]):x for x in observed}
     levels={}
@@ -83,10 +83,10 @@ def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume
     origin_cuts={b[O]:b[T] for b in rows}
     last_pause_open=prior_candle=None
     def emit(kind,side,cut,obj,origin,price,refs,payload):
-        item={"symbol":"EURUSD","frame":"D1","method":method,"version":VERSION,"kind":kind,
+        item={"symbol":symbol or "EURUSD","frame":"D1","method":method,"version":VERSION,"kind":kind,
               "lane":side,"object_id":obj,"at":cut,"available_at":cut,"origin":origin,
               "price":price,"references":refs,"payload":payload}
-        item["id"]=identify(VERSION,method,side,kind,cut,obj)
+        item["id"]=identify(*( (symbol,) if symbol is not None else () ),VERSION,method,side,kind,cut,obj)
         out.append(item)
         return item["id"]
     for i,b in enumerate(rows):
@@ -267,3 +267,124 @@ if __name__=="__main__":
     a=cli.parse_args()
     result,seconds,size=audit(a.bundle,a.dest)
     print(json.dumps({"receipt":result,"elapsed_seconds":seconds,"db_bytes":size},sort_keys=True,indent=2))
+
+# Extensión D1 aislada: usa el diario y la geometría ya existentes.
+def replay_five_development(manifest_path, output):
+    """Run the preregistered development cut only; no validation or holdout rows enter the engine."""
+    import csv
+    import gzip
+    from datetime import datetime, timezone
+    from math import log
+    from statistics import median
+    from fractal_estructural import run_frame
+    from contrastar_msg_exploratorio_d1 import proof_gate, reciprocal_rows
+    from proyectar_msg_v2 import LIFECYCLE, project, structural_states
+    symbols=("EURUSD","GBPUSD","USDJPY","AUDUSD","EURGBP")
+    def epoch(y): return int(datetime(y,1,1,tzinfo=timezone.utc).timestamp())
+    lower,split,stop=map(epoch,(2011,2012,2019))
+    manifest_path=Path(manifest_path).resolve(strict=True)
+    manifest=json.loads(manifest_path.read_bytes())
+    output=Path(output).resolve()
+    archive=manifest_path.parent.parent
+    if not output.is_relative_to(manifest_path.parent) or manifest.get("entry_authorized") is not False:
+        raise ValueError("Use the existing private OBSERVE_ONLY archive.")
+    output.mkdir(exist_ok=True)
+    results={}
+    for symbol in symbols:
+        meta=manifest["series"][symbol+"_D1"]
+        file=(archive/meta["file"]).resolve(strict=True)
+        if not file.is_relative_to(archive) or digest(file)!=meta["sha256"]:
+            raise ValueError("Unverified source")
+        rows=[]
+        with gzip.open(file,"rt",newline="",encoding="utf-8") as f:
+            for record in csv.DictReader(f):
+                opened=int(record[O])
+                if opened>=stop:
+                    break
+                if opened<lower:
+                    continue
+                closed=int(record[T]) if record[T] else None
+                if closed is None or not opened<closed<stop:
+                    continue
+                rows.append({O:opened,T:closed,**{k:float(record[k]) for k in ("open","high","low","close")}})
+        warm=[r for r in rows if r[T]<split]
+        cuts=[r[T] for r in rows if r[T]>=split]
+        if len(warm)<200 or not cuts or len({r[O] for r in rows})!=len(rows):
+            raise ValueError("Insufficient independently bounded development data")
+        scale=median(log(r["high"]/r["low"]) for r in warm)
+        if not 0<scale<1:
+            raise ValueError("Invalid warm-up scale")
+        def c2_context(bars):
+            with closing(sqlite3.connect(":memory:")) as db:
+                db.executescript("CREATE TABLE nodes(id TEXT PRIMARY KEY,method TEXT,frame TEXT,kind TEXT,t INTEGER,data TEXT); CREATE TABLE edges(src TEXT,relation TEXT,dst TEXT);")
+                def emit(ref,m,frame,kind,t,val,edges):
+                    db.execute("INSERT INTO nodes VALUES (?,?,?,?,?,?)",(ref,m,frame,kind,t,encode(val).decode()))
+                    db.executemany("INSERT INTO edges VALUES (?,?,?)",[(ref,rel,dst) for rel,dst in edges])
+                run_frame(bars,86400,scale,"C2","D1",split,emit)
+                return records(db,"D1")[1]
+        base=c2_context(rows)
+        mirror_rows=reciprocal_rows(rows)
+        mirror_base=c2_context(mirror_rows)
+        baselines={}; report={}
+        for method in METHODS:
+            prior=journal(rows,base,method,scale,symbol=symbol)
+            candidate=journal(rows,base,method,scale,resume_evidence=proof_gate(rows),symbol=symbol)
+            probes=[len(warm)+1,len(rows)//2,len(rows)-1,len(rows)]
+            for n in sorted(set(probes)):
+                sample=rows[:n]
+                state=c2_context(sample)
+                for name,full in (("baseline",prior),("new_evidence",candidate)):
+                    partial=journal(sample,state,method,scale,
+                        resume_evidence=proof_gate(sample) if name=="new_evidence" else None,symbol=symbol)
+                    if partial!=[e for e in full if e["at"]<=sample[-1][T]]:
+                        raise ValueError(f"Prefix mismatch {symbol}/{method}/{name}/{n}")
+            validate(prior); validate(candidate)
+            states,labels=structural_states(rows,method,scale)
+            project(prior,[cuts[0],cuts[-1]],states,labels)
+            selected=lambda events:Counter(f'{e["lane"]}:{e["kind"]}' for e in events if e["at"]>=split and e["kind"]!="CANDLE")
+            report[method]={"baseline":dict(selected(prior)),"requires_new_evidence":dict(selected(candidate)),"prefixes_per_policy":len(set(probes))}
+            def markers(events, invert=False):
+                lookup={e["id"]:e for e in events}
+                result=set()
+                for e in events:
+                    if e["at"]<split or e["kind"] not in LIFECYCLE|{"BOS","CHOCH"}:
+                        continue
+                    side=(e["payload"]["point"]["side"] if e["kind"] in LIFECYCLE
+                          else lookup[e["references"]["target"]]["payload"]["side"])
+                    if invert: side={"UP":"DOWN","DOWN":"UP"}[side]
+                    result.add((e["at"],e["lane"],e["kind"],e["origin"],side,
+                                e["payload"].get("scope"),e["payload"].get("validity")))
+                return result
+            def promotion_candidates(events):
+                from itertools import groupby
+                index={e["id"]:e for e in events}; previous_inner=None
+                matches=0; external=0
+                geom=lambda s:(s["origin"],s["side"],s["level"])
+                for cut, group in groupby(events,key=lambda e:e["at"]):
+                    start=previous_inner
+                    for e in group:
+                        if e["lane"]=="inner" and e["kind"] in LIFECYCLE:
+                            previous_inner=e["payload"]
+                        if cut<split or e["lane"]!="outer" or e["kind"]!="ACQUIRED":
+                            continue
+                        if index[e["references"]["evidence"]]["kind"]!="BOS":
+                            raise ValueError("New external authority without BOS")
+                        external+=1
+                        if start and start["validity"]=="ACTIVE" and geom(start["point"])==geom(e["payload"]["point"]):
+                            matches+=1
+                return {"external_grants_after_bos":external,"same_previously_active_internal_level":matches}
+            inverse=journal(mirror_rows,mirror_base,method,scale,symbol=symbol)
+            a,b=markers(prior),markers(inverse,True)
+            report[method]["baseline_reciprocal_symmetry"]={"original_events":len(a),"mirror_events":len(b),
+                                                             "original_unmatched":len(a-b),"mirror_unmatched":len(b-a)}
+            report[method]["baseline_promotion_candidates"]=promotion_candidates(prior)
+            baselines[method]=prior
+        dest=output/(symbol+"_MSG_D1.sqlite3")
+        persist(dest,baselines)
+        results[symbol]={"source_sha256":meta["sha256"],"graph_sha256":digest(dest),"context_bars":len(warm),
+                         "cuts":len(cuts),"first_cut":cuts[0],"last_cut":cuts[-1],"scale_context_only":scale,"methods":report}
+        print(json.dumps({symbol:results[symbol]},sort_keys=True),flush=True)
+    receipt={"mode":MODE,"entry_authorized":False,"applied_scope":"D1_DEVELOPMENT_ONLY","validation_opened":False,
+             "holdout_opened":False,"manifest_sha256":digest(manifest_path),"symbols":results}
+    freeze(output/"D1_DESARROLLO_5_PARES_AUTORIDAD.json",encode(receipt)+b"\n")
+    return receipt

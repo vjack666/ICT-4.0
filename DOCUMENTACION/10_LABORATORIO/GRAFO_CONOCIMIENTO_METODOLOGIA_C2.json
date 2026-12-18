@@ -3,6 +3,11 @@
   "entry_authorized": false,
   "nodes": [
     {
+      "id": "msg-d1-five-development",
+      "type": "evidence",
+      "summary": "Five symbols, isolated causal MSG replay, 2011 warm-up and 2012–2018 development; validation unopened"
+    },
+    {
       "id": "audit-a0918a3",
       "type": "evidence",
       "summary": "Cadence and fixed five-bar count audit"
@@ -199,6 +204,11 @@
     }
   ],
   "edges": [
+    {
+      "from": "msg-d1-journal",
+      "to": "msg-d1-five-development",
+      "relation": "reuses_causal_diary_with_symbol_identity_and_controls"
+    },
     {
       "from": "lab-7217e81",
       "to": "audit-a0918a3",

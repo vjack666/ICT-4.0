@@ -1069,3 +1069,12 @@ exploratorias sin usar las etiquetas para formar su criterio.
 - [x] Contrastar los 7 otorgamientos externos de desplazamiento, sin repetir los cierres que conservan el mismo estado. Cuatro están completamente dentro del corredor fijo; solo dos comparten pivote, objetivo y corte de ruptura con un BOS interno fijo. La mera contención no acredita parentesco.
 - [x] Retirar individualmente, en prefijos del desarrollo sellado, las excepciones de calendario entre el otorgamiento del padre y cada BOS coincidente. Junio: 9/9 retiradas suspenden el padre y dejan el pivote interno en UNKNOWN; octubre: 16/17. Conservar solo la reapertura más reciente no recuperó ninguno.
 - [ ] Acreditar las 25 fronteras determinantes con evidencia histórica del servidor demo, o validar por separado una reactivación por evidencia nueva que no presuponga continuidad. Usar los dos casos contenidos sin la misma ruptura como controles negativos. Sin acreditar SLA-14 ni promover la regla experimental.
+
+- [x] D1 en cinco pares: separar identidad por símbolo, persistir MSG V2,
+  y comparar 9.085 cortes de desarrollo contra política conservadora.
+- [x] Auditar 25 reaperturas acumulativas y confirmar los trazos causales
+  en 1.554 prefijos del control previo. Contrastar simetría y el supuesto
+  de ascenso de nivel en el desarrollo de cinco pares.
+- [ ] Validar en partición 2019–2023 una vez fijado el criterio de aceptación
+  e incluir revisión independiente. Sin ejemplo histórico acreditado de
+  ascenso activo ni calendario demo confirmado. No extender a otros marcos.
