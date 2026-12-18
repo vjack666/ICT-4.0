@@ -513,3 +513,36 @@ Evidencia privada: embudo-e05-e06, recibos de embudo y sensibilidad; 192
 pruebas. Los tipos de cambio de referencia del BCE son orientación diaria,
 no OHLC H4, ni un indicador del calendario del bróker. ZIP existente en Eva:
 no se publicó ni se trasladó. main, producción y OOS intactos.
+
+### E02: inventario de contexto entre M15 y H4 (lectura preliminar)
+
+- [x] Confirmar el alcance en el codigo local y contar casos candidatos sin tocar el motor.
+- [ ] Preparar laminas anonimas con controles de no-evento, mecha, hueco y cierre propio.
+- [ ] Contrastar con revision visual independiente antes de etiquetar pivotes internos o externos.
+
+El motor activo ejecuta cada marco por separado, pero mantiene una sola
+tendencia, aviso y ancla por marco. C2 tambien expone un solo estado y
+estructura activa por marco y corte; `EXTERNAL_CANDIDATE` es una etiqueta por
+magnitud, no demuestra jerarquia estructural. No cambiar la admision del setup.
+
+En EUR/USD 2025, de 1.145 BOS M15 aceptados por C2: 304 fueron en sentido
+contrario a H4 con ancla intacta incluso en la mecha, 272 alineados con
+ancla intacta, 4 pasaron el ancla solo con mecha, 17 cerraron del otro lado
+sin cambio H4 al mismo corte, 1 coincidió con un cambio H4 y 547 no tenian
+H4 direccional con proteccion identificable al abrir M15. Por separado,
+29 CHoCH H4 cerraron del otro lado de su propia proteccion anterior y
+pasaron a transicion, no confirmaron giro en ese corte.
+
+Reproduccion: usar solo la SQLite C2 sellada de desarrollo, SHA-256
+`2b92626724726812481fcf2effcc33eae93e6fe266586bc5671321d7178c3425`.
+Para cada BOS M15 aceptado, tomar la vela del mismo cierre y el ultimo
+`BIAS` H4 disponible en la apertura M15; seguir su arista `active_structure`
+hasta el BOS protegido. Buscar el estado/ancla H4 en el cierre M15 para
+distinguir coincidencias de corte, luego comparar cierre y extremo M15
+con el nivel en direccion invalidadora. Para los CHoCH H4 aceptados,
+seguir `break_close` y repetir el contraste con su propio H4 previo.
+Intervalo: [2025-01-01, 2026-01-01), reloj del replay, no UTC certificado.
+
+Los 304 son ejemplos de coexistencia entre marcos, no oportunidades
+ni validacion de dos estructuras simultaneas dentro del mismo marco.
+No se abrio la reserva ni se modificaron detector, admision o produccion.

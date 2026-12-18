@@ -96,3 +96,10 @@ confirmados, 19 invalidados y 6 sin evidencia. Retirar D1 no cambia
 los 24.855 cortes; exigir sesgo alineado al nacimiento retendría solo
 3 de 7 confirmaciones. El umbral C2 sigue congelado tras medir sensibilidad.
 192 pruebas; sin publicar velas ni cambiar producción.
+
+## 18 de diciembre de 2026 | E02: inventario cruzado M15/H4
+
+La [lectura preliminar E02](PLAN_FRACTAL_ESTRUCTURAL.md#e02-inventario-de-contexto-entre-m15-y-h4-lectura-preliminar)
+confirma 304 BOS M15 contra un H4 con proteccion intacta, y 29 avisos H4
+tras un cierre propio al otro lado del ancla. Son recuentos del grafo C2
+sellado, no etiquetas independientes ni oportunidades. Pendiente E07.
