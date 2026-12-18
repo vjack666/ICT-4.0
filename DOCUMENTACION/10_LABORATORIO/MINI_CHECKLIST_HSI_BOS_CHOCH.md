@@ -378,8 +378,8 @@ exploratoria y no etiquetas verdaderas por defecto.
 - [x] **SLA-07** Explicar por qué el desplazamiento no muestra direcciones opuestas en D1.
 - [x] **SLA-08** Comparar hipótesis causales de autoridad: origen del swing, origen del impulso, confirmación por ruptura y ausencia de corredor; abstenerse si falta evidencia.
 - [x] **SLA-09** Registrar adquisición, parentesco, reemplazo, suspensión e invalidación en grafo inmutable por corte.
-- [ ] **SLA-10** Repetir los 259 cierres D1 con el clasificador SLA y probar invariancia por prefijo.
-- [ ] **SLA-11** Contrastar contra las 84 fichas sin tratar su dictamen exploratorio como verdad.
+- [x] **SLA-10** Repetir los 259 cierres D1 con el clasificador SLA y probar invariancia por prefijo.
+- [x] **SLA-11** Contrastar contra las 84 fichas sin tratar su dictamen exploratorio como verdad.
 - [ ] **SLA-12** Extender a H4/H1/M15 solo después de resolver la lectura D1.
 - [ ] **SLA-13** Verificar paridad del nuevo grafo con la gráfica y el replay.
 - [ ] **SLA-14** Obtener dictamen independiente; no abrir reserva ni clave antes de sus condiciones.
@@ -616,3 +616,63 @@ bloque antes de entregar costos o resultados a un agregador. Tres
 regresiones nuevas; 222 pruebas de la suite. Previo control MSG V2
 se conserva sin cambios. HSI-04/06 y la reserva siguen cerrados a
 uso como verdad y no se marcó ningún cambio para producción.
+
+### SLA-10/11 · Comparación de autoridad al corte, solo desarrollo D1
+
+En los 259 cierres de 2025, con 2024 de contexto, se distinguió lo que
+detecta cada método de lo que puede sostener con protección activa.
+Se reconstruyó el diario y su proyección con los prefijos truncados;
+las 84 fichas se leyeron como observaciones exploratorias, no como
+clave ni verdad de mercado.
+
+| Observación | Ventanas | Desplazamiento |
+| --- | ---: | ---: |
+| Dirección externa del detector | 190 | 119 |
+| Dirección externa con protección acreditable en este control | 10 (alcistas) | 18 (13 alcistas, 5 bajistas) |
+| Dirección interna del detector | 151 | 132 |
+| Dirección interna con protección activa del mismo alcance | 0 | 0 |
+| Tablero: transición estructural / evidencia insuficiente | 61 / 198 | 107 / 152 |
+
+Cuando ambos métodos sostienen una protección externa en el mismo
+corte (5 cierres), ninguno elige el mismo pivote. Ventanas aporta
+protección solo en otros 5 cortes, desplazamiento solo en otros 13, y
+en 236 ninguno la acredita. Esto no mide cuál tiene razón. La dirección
+interna es un indicador estructural, no una medición de velocidad.
+El control no pudo confirmar una fase de continuación/retroceso con
+autoridad interna y externa simultáneamente.
+
+**Origen del cero interno:** los 4 BOS anidados de ventanas y el 1
+de desplazamiento que SLA-45 veía como candidatos tenían la protección
+externa **suspendida** en el diario MSG al corte. Los cinco quedaron con
+autoridad interna no acreditada. Se conservan sus eventos; no se
+confunde no acreditar autoridad con inexistencia del movimiento.
+
+**84 fichas:** 64 con nivel y 20 de régimen. Los 20 regímenes quedaron
+indeterminados bajo esta regla. En las 64 fichas de nivel hubo 26
+cruces al cierre, 14 cruces de mecha sin cierre más allá, 12 sin
+alcanzar el nivel y 12 con evidencia insuficiente en la frontera.
+El método causal conservador coincidió en 14 contactos sin ruptura
+y no hizo pasar un cruce al cierre por ruptura estructural solo
+porque el precio atravesara la línea. Deja como desacuerdo exploratorio
+14 avisos internos y 5 rupturas externas, no como errores adjudicados.
+
+El próximo contraste debe aislar la recuperación del padre tras
+reapertura, sin promover el nivel por un salto ni usar en revisión
+ciega las fichas ya vistas. HSI-04, HSI-06 y SLA-14 no se cierran
+con este experimento.
+
+En los 26 cruces confirmados, ambos métodos abstuvieron por los mismos
+motivos: 14 cierres sin BOS/CHoCH del método, 2 con evento sobre un
+pivote de identidad distinta y 10 con pivote coincidente sin autoridad
+activa suficiente. No se comparó solo el precio: el origen del nivel,
+el lado y el valor de precio exacto deben corresponder.
+De los 259 cortes, 205 se trataron como continuos, 52 como reaperturas
+de fin de semana aún no acreditadas y 2 como huecos no resueltos.
+En los cinco BOS internos candidatos la suspensión del padre se debió
+a continuidad no verificada, no a ruptura externa confirmada.
+
+El [recibo agregado](Evidencias/SLA10_11_D1_AGREGADO.json) no revela
+velas, IDs de casos, niveles, claves ni datos de reserva. El auditor
+`10_LABORATORIO/Experimentos/contrastar_msg_exploratorio_d1.py`
+reutiliza los diarios y valida los 518 prefijos y 168 evaluaciones
+exploratorias sin usar las etiquetas para formar su criterio.

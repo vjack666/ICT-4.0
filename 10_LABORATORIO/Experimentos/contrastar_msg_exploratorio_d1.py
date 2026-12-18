@@ -1,0 +1,297 @@
+"""SLA-10/11 shadow comparison: reuse MSG V2, HSI-02 and the exploratory D1 transfer."""
+import argparse
+from collections import Counter, defaultdict
+from contextlib import closing
+from decimal import Decimal
+import json
+from pathlib import Path
+import re
+import sqlite3
+
+from auditar_linaje_sla_d1 import METHODS
+from contrastar_fractales_sin_corredor_hsi import END, O, SPLIT, T, digest, encode, freeze, records
+from evidencia_cruce_hsi import CONTINUOUS, STEP, classify
+from grafo_estructural_msg import MODE, as_of, journal, validate
+from proyectar_msg_v2 import LIFECYCLE, project, structural_states
+from revision_ciega_hsi04 import CUE, DAILY, FAMILIES, REGIME, private_root
+
+ABSTAIN="INDETERMINADO"
+DIRECTION={"BULLISH","BEARISH"}
+OHLC=(O,T,"open","high","low","close")
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def geom(origin, side, price):
+    return origin,side,Decimal(str(price))
+
+
+def active(state, lane):
+    return state and state["payload"]["validity"]=="ACTIVE" and state["payload"]["scope"]==(
+        "EXTERNAL_CANDIDATE" if lane=="outer" else "INTERNAL_CANDIDATE")
+
+
+def accreditation(state, direction, lane):
+    return bool(active(state,lane) and
+                state["payload"]["point"]["side"]=={"BULLISH":"DOWN","BEARISH":"UP"}.get(direction))
+
+
+def decision(states, context, cut, continuous):
+    out={}
+    for lane in ("outer","inner"):
+        direction=states[lane][cut]
+        item=context.get(lane)
+        valid=item["payload"]["validity"] if item else "UNAVAILABLE"
+        credited=(continuous and accreditation(item,direction,lane))
+        out[lane]={"claimed":direction,"eligible":direction if credited else ABSTAIN,
+                   "validity":valid,
+                   "protection":geom(item["origin"],item["payload"]["point"]["side"],item["price"]) if credited else None}
+    return out
+
+
+def read_transfer(root, known_rows, cuts):
+    # Read the review transfer and its identity only; never enumerate a private key directory.
+    review=load(root/"HSI04_DICTAMEN_EXPLORATORIO.json")
+    manifest=load(root.parent/"MANIFIESTO_REVISION.json")
+    if review["independent_attestation"] is not False or review["manifest_sha256"]!=digest(root.parent/"MANIFIESTO_REVISION.json"):
+        raise ValueError("Expected the known, nonattested exploratory review")
+    if list(map(int,manifest["daily_ids"]))!=cuts or set(review["daily"])!={str(x) for x in cuts}:
+        raise ValueError("Exploratory daily population differs")
+    if len(manifest["case_ids"])!=FAMILIES["cases"] or set(review["cases"])!=set(manifest["case_ids"]):
+        raise ValueError("Exploratory case population differs")
+    zipmanifest=load(root/"MANIFIESTO_SHA256.json")["sha256"]
+    if zipmanifest["INDICE_REVISION.json"]!=digest(root/"INDICE_REVISION.json"):
+        raise ValueError("Review index differs from package")
+    index=load(root/"INDICE_REVISION.json")["cases"]
+    if set(index)!=set(review["cases"]):
+        raise ValueError("Unexpected case index")
+    cases={}
+    for key,meta in sorted(index.items()):
+        filename=meta["case_file"]
+        if not re.fullmatch(r"CASOS/[a-f0-9]{14}\.json",filename) or filename!=f"CASOS/{key}.json":
+            raise ValueError("Invalid blind transfer path")
+        path=root/filename
+        if zipmanifest[filename]!=digest(path):
+            raise ValueError("Case bytes differ from package manifest")
+        c=load(path)
+        cut=c["cut_broker_epoch"]
+        bars=c["ohlc"]
+        level=c["level_under_review"]
+        if (c["case_id"]!=key or c["frame"]!="D1" or cut not in cuts or cut!=meta["cut_broker_epoch"]
+                or len(bars)<2 or bars[-1][T]!=cut
+                or [x[T] for x in bars]!=sorted({x[T] for x in bars})
+                or any(not x[O]<x[T]<=cut or x[T] not in known_rows
+                       or any(x[k]!=known_rows[x[T]][k] for k in OHLC) for x in bars)
+                or (level is not None and not level["origin"]<level["known_at"]<=bars[-1][O])):
+            raise ValueError("Exploratory case not a causal prefix of the sealed D1 series")
+        observed=manifest["case_ids"][key]
+        if observed!=("LEVEL" if level else "REGIME"):
+            raise ValueError("Case family differs from manifest")
+        if review["cases"][key]["label"] not in (CUE if level else REGIME):
+            raise ValueError("Invalid exploratory case category")
+        cases[key]=c
+    if any(x["bias"] not in DAILY for x in review["daily"].values()):
+        raise ValueError("Unexpected exploratory bias")
+    return cases,review
+
+
+def case_observation(case, candle_label, before, now, events_at_cut, known):
+    level=case["level_under_review"]
+    if not level:
+        if before["outer"]["eligible"]!=now["outer"]["eligible"] or now["outer"]["eligible"]==ABSTAIN or now["inner"]["eligible"]==ABSTAIN:
+            return ABSTAIN,"NO_CONTINUOUS_DUAL_AUTHORITY","REGIME"
+        phase="CONTINUACION" if now["outer"]["eligible"]==now["inner"]["eligible"] else "RETROCESO"
+        return phase,"STRUCTURAL_PROXY_NOT_CONFIRMATION","REGIME"
+    bars=case["ohlc"]
+    raw=classify(bars[-2],bars[-1],{"id":"review","side":level["side"],"origin":level["origin"],
+                                   "known":level["known_at"],"level":level["price"]},
+                 candle_label,STEP["D1"])
+    geometry=raw["classification"]
+    if geometry in {"WICK_CROSS","TOUCH"}:
+        return "RETEST_SIN_RUPTURA","CANDLE_CONTACT_ONLY",geometry
+    if geometry!="CLOSE_CROSS":
+        return ABSTAIN,raw["reason"],geometry
+    query=geom(level["origin"],level["side"],level["price"])
+    found=set(); structures=0; matched=0
+    for e in events_at_cut:
+        if e["kind"] not in {"BOS","CHOCH"}:
+            continue
+        structures+=1
+        target=known.get(e["references"]["target"])
+        if not target or target["available_at"]>bars[-1][O]:
+            raise ValueError("Structural break target was not available at opening")
+        if geom(target["origin"],target["payload"]["side"],target["price"])!=query:
+            continue
+        matched+=1
+        scope=e["payload"]["scope"]
+        outer_before=before["outer"]["protection"]
+        outer_now=now["outer"]["protection"]
+        inner_before=before["inner"]["protection"]
+        if e["lane"]=="outer" and scope=="EXTERNAL_CANDIDATE" and outer_before and (
+            (e["kind"]=="CHOCH" and outer_before==query) or
+            (e["kind"]=="BOS" and before["outer"]["eligible"]==now["outer"]["eligible"] and outer_now)):
+            found.add("RUPTURA_EXTERNA")
+        if (e["lane"]=="inner" and scope=="INTERNAL_CANDIDATE" and inner_before and
+            outer_before and outer_before==outer_now and
+            (e["kind"]=="BOS" or inner_before==query)):
+            found.add("AVISO_INTERNO")
+    if len(found)==1:
+        return found.pop(),"MATCHED_CAUSAL_SCOPE",geometry
+    reason=("CONFLICTING_SCOPE" if found else "TARGET_MATCH_BUT_NO_ACTIVE_SCOPE" if matched else
+            "STRUCTURE_EVENT_DIFFERENT_TARGET" if structures else "NO_STRUCTURAL_EVENT_AT_CLOSE")
+    return ABSTAIN,reason,geometry
+
+
+def table(counts):
+    return [{"key":list(k) if isinstance(k,tuple) else k,"count":v} for k,v in sorted(counts.items())]
+
+
+def evaluate(read_events, rows, states, labels, frames, cases, cuts):
+    """Compute interpretations without consulting the exploratory judgments."""
+    state={}; known={}; now={}; reports={}; protected={}; counters=defaultdict(Counter)
+    opening={"outer":{"eligible":ABSTAIN,"protection":None},"inner":{"eligible":ABSTAIN,"protection":None}}
+    ix=0
+    grouped=defaultdict(list)
+    for key,c in cases.items():
+        grouped[c["cut_broker_epoch"]].append((key,c))
+    for b in rows:
+        cut=b[T]
+        before=opening
+        events=[]
+        while ix<len(read_events) and read_events[ix]["at"]<=cut:
+            e=read_events[ix]
+            if e["at"]!=cut or e["available_at"]>cut or e["id"] in known:
+                raise ValueError("Event outside applicable close")
+            events.append(e);known[e["id"]]=e
+            if (cut in cuts and e["kind"]=="BOS" and e["lane"]=="inner" and
+                e["payload"]["scope"]=="INTERNAL_CANDIDATE"):
+                parent=known[e["references"]["parent"]]
+                expected=known[parent["references"]["protection"]]["object_id"]
+                current_outer=state.get("outer")
+                validity=(current_outer["payload"]["validity"] if current_outer else "UNAVAILABLE")
+                relationship=("SAME_PIVOT" if current_outer and current_outer["object_id"]==expected
+                              else "DIFFERENT_OR_UNAVAILABLE_PIVOT")
+                counters["inner_bos_candidate_parent_validity"][(validity,relationship)]+=1
+            if e["kind"] in LIFECYCLE:
+                state[e["lane"]]=e
+            ix+=1
+        now=decision(states,state,cut,labels[cut]==CONTINUOUS)
+        if cut in cuts:
+            protected[cut]=now
+            for side,state_at_cut in now.items():
+                counters[f"{side}_claimed"][state_at_cut["claimed"]]+=1
+                counters[f"{side}_eligible"][state_at_cut["eligible"]]+=1
+                counters[f"{side}_protection_validity"][state_at_cut["validity"]]+=1
+                if state_at_cut["eligible"]==ABSTAIN:
+                    reason=("NON_CONTINUOUS" if labels[cut]!=CONTINUOUS else
+                            "NON_DIRECTIONAL" if state_at_cut["claimed"] not in DIRECTION else
+                            "NO_ACTIVE_MATCHING_PROTECTION")
+                    counters[f"{side}_abstention"][reason]+=1
+            dash=frames[cut]["dashboard"]
+            counters["msg_market_phase"][dash["Fase de mercado"]]+=1
+            for key,case in grouped[cut]:
+                reports[key]=case_observation(case,labels[cut],before,now,events,known)
+        opening=now
+    if ix!=len(read_events) or len(protected)!=len(cuts) or len(reports)!=len(cases):
+        raise ValueError("Partial causal projection")
+    return protected,reports,counters
+
+
+def summarized(predictions,cases,review):
+    comparison=defaultdict(Counter)
+    for key,(label,reason,geometry) in predictions.items():
+        family="level" if cases[key]["level_under_review"] else "regime"
+        exploratory=review["cases"][key]["label"]
+        comparison[f"{family}_exploratory_concordance"][(label,exploratory)]+=1
+        comparison[f"{family}_decision_reason"][reason]+=1
+        comparison[f"{family}_geometry"][geometry]+=1
+    return {k:table(v) for k,v in comparison.items()}
+
+
+def audit(bundle,archive,review_root,msg_replay,output):
+    output=private_root(output)
+    if output.is_dir() or output.suffix!=".json":
+        raise ValueError("Write only an aggregate JSON output path")
+    seal=load(bundle/"recibo.json")
+    receipt=load(msg_replay.parent/"MSG_V2_INTEGRIDAD_AGREGADA.json")
+    source=bundle/"estructura.sqlite3"
+    if (seal["entry_authorized"] is not False or receipt["entry_authorized"] is not False
+        or receipt["holdout_opened"] is not False or receipt["schema"]!="MSG_V2"
+        or digest(source)!=seal["sqlite_sha256"] or receipt["source_sha256"]!=seal["sqlite_sha256"]
+        or digest(msg_replay)!=receipt["replay_sha256"]):
+        raise ValueError("Unexpected evidence source or modified projection")
+    with closing(sqlite3.connect(source.resolve().as_uri()+"?mode=ro",uri=True)) as cx:
+        rows,snaps=records(cx,"D1")
+    cuts=[b[T] for b in rows if SPLIT<=b[T]<END]
+    if len(cuts)!=FAMILIES["daily"] or cuts!=sorted(set(cuts)) or any(b[T]>=END for b in rows):
+        raise ValueError("Not development-only D1")
+    cases,review=read_transfer(review_root,{b[T]:b for b in rows},cuts)
+    replay=load(msg_replay)
+    outcomes={}; by_method={}
+    for method in METHODS:
+        scale=seal["scales"]["D1"]
+        states,labels=structural_states(rows,method,scale)
+        with closing(sqlite3.connect(archive.resolve().as_uri()+"?mode=ro",uri=True)) as cx:
+            history=as_of(cx,method,cuts[-1])
+            validate(history)
+            if history!=journal(rows,snaps,method,scale):
+                raise ValueError("SQLite journal not reproducible")
+            built,_=project(history,cuts,states,labels)
+            if built!=replay["frames"][method]:
+                raise ValueError("Saved MSG projection diverges")
+            views={f["cut"]:f for f in built}
+            eligible,pred,counts=evaluate(history,rows,states,labels,views,cases,cuts)
+            grouped_cases=defaultdict(dict)
+            for k,v in cases.items():
+                grouped_cases[v["cut_broker_epoch"]][k]=v
+            prefix_count=0
+            # Check each observer interpretation against a fresh event journal on the truncated candle prefix.
+            for ix,bar in enumerate(rows):
+                cut=bar[T]
+                if cut not in views:
+                    continue
+                prefix=rows[:ix+1]
+                newh=journal(prefix,snaps,method,scale)
+                if newh!=as_of(cx,method,cut):
+                    raise ValueError("Unexpected future or archive divergence")
+                st,la=structural_states(prefix,method,scale)
+                partial,_=project(newh,[cut],st,la)
+                ps,pc,_=evaluate(newh,prefix,st,la,{cut:partial[0]},grouped_cases[cut],[cut])
+                if (ps[cut]!=eligible[cut] or partial[0]["dashboard"]!=views[cut]["dashboard"]
+                    or any(pc[k]!=pred[k] for k in pc)):
+                    raise ValueError("Interpretation differs under prefix")
+                prefix_count+=1
+        by_method[method]=eligible
+        by_bias=Counter((s["outer"]["eligible"],review["daily"][str(c)]["bias"]) for c,s in eligible.items())
+        outcomes[method]={"diagnostics":{k:table(v) for k,v in counts.items()},
+                          "daily_exploratory_concordance":table(by_bias),
+                          "causal_prefix_checks":prefix_count,
+                          **summarized(pred,cases,review)}
+    compare={}
+    fixed,moving=(by_method[m] for m in METHODS)
+    for side in ("outer","inner"):
+        tally=Counter()
+        for cut in cuts:
+            a,b=fixed[cut][side]["protection"],moving[cut][side]["protection"]
+            key=("SAME_PIVOT" if a==b else "DIFFERENT_PIVOT") if a and b else (
+                "FIXED_ONLY" if a else "DISPLACEMENT_ONLY" if b else "NEITHER_CREDITED")
+            tally[key]+=1
+        compare[side]=table(tally)
+    result={"mode":MODE,"entry_authorized":False,"holdout_opened":False,"answer_key_opened":False,
+            "development_cuts":len(cuts),"exploratory_cases":len(cases),
+            "exploratory_attestation":False,"classified_as_ground_truth":False,
+            "msg_projection_sha256":receipt["replay_sha256"],"methods":outcomes,"protection_comparison":compare}
+    output.parent.mkdir(parents=True,exist_ok=True)
+    freeze(output,encode(result))
+    return result
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ("bundle","archive","review_root","msg_replay","output"):
+        p.add_argument(name,type=Path)
+    a=p.parse_args()
+    result=audit(a.bundle,a.archive,a.review_root,a.msg_replay,a.output)
+    print(json.dumps(result,indent=2))

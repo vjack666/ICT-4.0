@@ -262,3 +262,17 @@ Límites UTC sintéticos verificados hasta un microsegundo del fin,
 sin arrastrar costos/resultados no elegibles. Pasaron 222 pruebas.
 No se usó reserva ni se certificó tiempo histórico.
 Demo sintetica EURUSD: 20.352 cierres M15, tres prefijos, reinicio y Chromium PASS; manifiesto exacto y mismo hash de replay a8d9f27b.
+
+### 2026-12-18 · SLA-10/11, contraste D1 con base 89ca2ea
+
+Se reusaron el diario SQLite, la proyección MSG V2, HSI-02 y el paquete
+exploratorio HSI-04. Se verificaron 259 cierres de 2025 por método y
+84 fichas por método, con 518 prefijos nuevos; los resultados de comparación
+se calcularon después de construir los dictámenes de laboratorio.
+Las protecciones externas activas coinciden en disponibilidad en cinco
+cierres, nunca en pivote. La causa de los cinco BOS internos no
+acreditados fue un padre en pausa por continuidad no verificada.
+Los 26 cruces de cierre se separaron en 14 sin evento, dos sobre
+otro pivote y diez sin alcance activo. Se mantiene la condición de
+independencia para cerrar HSI-04 y las restricciones de HSI-06.
+Regresion completa: 224 pruebas PASS. Recibo SLA10/11 SHA-256 58223950d69d894da15c7dcba933ab61b541d58f3666c8c159afd9baf053079e.

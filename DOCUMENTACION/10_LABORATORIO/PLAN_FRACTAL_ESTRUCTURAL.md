@@ -816,3 +816,11 @@ Continuar con comparaciones descriptivas de SLA-10/11 sobre D1
 desarrollo y 84 observaciones exploratorias; conservar abstención,
 métodos y evidencia por separado. Sin tocar reserva, producción ni
 operación de MT5.
+
+**Avance después de la recuperación C2:** el contraste SLA-10/11 de
+desarrollo está documentado en el checklist HSI/SLA. La falta de
+autoridad interna no equivale a ausencia de estructura: cinco BOS
+anidados quedaron bloqueados por protección principal suspendida.
+Usar este resultado como hipótesis para examinar reaperturas en el
+mismo diario MSG V2, no para elegir método, relajar automáticamente
+la pausa o certificar por cobertura.
