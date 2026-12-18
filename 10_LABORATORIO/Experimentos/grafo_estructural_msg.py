@@ -436,13 +436,25 @@ def replay_five_development(manifest_path, output, *, compare_96h=False, audit_e
                         if kind not in chosen or ep["closes"]>chosen[kind]["closes"]:
                             chosen[kind]=ep
                     pick=sorted({e["first_cut"] for e in chosen.values()}|{e["last_cut"] for e in chosen.values()})
-                    panels[method]=project(shadow,pick,states96,labels96)[0]
+                    p0,_=project(prior,cuts,states,labels,split_bias=True)
+                    p1,_=project(shadow,cuts,states96,labels96,split_bias=True)
+                    counters={}
+                    for key,projection,row_key in (("conservative",p0,"baseline"),("tolerated96",p1,"candidate")):
+                        tally=Counter()
+                        for row,frame in zip(audit["cuts"],projection,strict=True):
+                            code=frame["dashboard"]["Evidencia del sesgo"]
+                            if frame["cut"]!=row["cut"] or (code=="SUPPORTED_BY_OWN_GRAPH")!=row[row_key]["supported"]:
+                                raise ValueError("Engine and projected accreditation disagree.")
+                            tally[code]+=1
+                        counters[key]=dict(tally)
+                    panels[method]=project(shadow,pick,states96,labels96,split_bias=True)[0]
+                    audit["layer_projection_parity"]=counters
                     report[method]["episode_audit"]={k:v for k,v in audit.items() if k not in ("episodes","cuts","reacquisitions_after_invalidation")}
                     report[method]["episode_audit"]["reacquisition_checks"]={k:len(v) for k,v in audit["reacquisitions_after_invalidation"].items()}
             baselines[method]=prior
         if audit_episodes:
-            freeze(output/(symbol+"_EPISODIOS_AUTORIDAD_PRIVADO.json"),encode(paired)+b"\n")
-            freeze(output/(symbol+"_MSG_V2_EJEMPLOS_PRIVADO.json"),encode({"schema":"MSG_V2","synthetic":False,"frames":panels}))
+            freeze(output/(symbol+"_EPISODIOS_ACREDITACION_PRIVADO.json"),encode(paired)+b"\n")
+            freeze(output/(symbol+"_MSG_V2_CAPAS_PRIVADO.json"),encode({"schema":"MSG_V2","synthetic":False,"frames":panels}))
             freeze(output/"VISOR_MSG_V2.html",render())
         dest=output/(symbol+"_MSG_D1.sqlite3")
         persist(dest,baselines)
@@ -451,5 +463,5 @@ def replay_five_development(manifest_path, output, *, compare_96h=False, audit_e
         print(json.dumps({symbol:results[symbol]},sort_keys=True),flush=True)
     receipt={"mode":MODE,"entry_authorized":False,"applied_scope":"D1_DEVELOPMENT_ONLY","validation_opened":False,
              "holdout_opened":False,"manifest_sha256":digest(manifest_path),"symbols":results}
-    freeze(output/("D1_DESARROLLO_5_PARES_CONTINUIDAD96.json" if compare_96h and not audit_episodes else "D1_EPISODIOS_AUTORIDAD_5_PARES_AGREGADO.json" if audit_episodes else "D1_DESARROLLO_5_PARES_AUTORIDAD.json"),encode(receipt)+b"\n")
+    freeze(output/("D1_DESARROLLO_5_PARES_CONTINUIDAD96.json" if compare_96h and not audit_episodes else "D1_ACREDITACION_5_PARES_AGREGADO.json" if audit_episodes else "D1_DESARROLLO_5_PARES_AUTORIDAD.json"),encode(receipt)+b"\n")
     return receipt

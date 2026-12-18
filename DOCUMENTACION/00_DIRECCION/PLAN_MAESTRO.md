@@ -36,3 +36,7 @@ La auditoría por episodios D1 separa dirección, momentum y autoridad.
 La mayor autoridad retenida por 96 h no acredita una mejora de sesgo.
 Antes de validar o extender, contrastar ejemplos privados con revisión
 independiente y congelar la metodología conforme al plan fractal.
+
+D1 ahora presenta por separado la dirección recordada y la acreditada
+por el grafo. Los casos de mayor alcance siguen en laboratorio, con
+anexo ciego previo a dictamen independiente y sin pasar a H4.

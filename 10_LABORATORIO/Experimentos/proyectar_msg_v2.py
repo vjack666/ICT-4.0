@@ -134,8 +134,27 @@ def dashboard(cut, states, labels, current, integrity):
             "Incertidumbre":"Referencias sin resolver" if integrity else "Experimental; no certificada"}
 
 
-def project(events,cuts,states,labels):
-    index=0; resolver=Resolver(); frames=[]; current={}; integrity=0
+def accredited_direction(remembered, authority, close, *, qualifying_bos):
+    """A remembered direction cannot output an accredited bias by itself."""
+    if remembered not in {"BULLISH","BEARISH"}:
+        return "UNKNOWN","NO_REMEMBERED_DIRECTION"
+    if not authority:
+        return "UNKNOWN","NO_PROTECTION"
+    status=authority["payload"]["validity"]
+    if status!="ACTIVE":
+        return "UNKNOWN",status
+    if not qualifying_bos:
+        return "UNKNOWN","NO_CAUSAL_BOS"
+    p=authority["payload"]["point"]; direction="BULLISH" if p["side"]=="DOWN" else "BEARISH"
+    if remembered!=direction:
+        return "UNKNOWN","DIRECTION_CONFLICT"
+    if close is None or (close<p["level"] if direction=="BULLISH" else close>p["level"]):
+        return "UNKNOWN","PROTECTION_NOT_RESPECTED"
+    return direction,"SUPPORTED_BY_OWN_GRAPH"
+
+
+def project(events,cuts,states,labels,*,split_bias=False):
+    index=0; resolver=Resolver(); frames=[]; current={}; integrity=0; last_inner=None
     for cut in cuts:
         delta={k:[] for k in ("candles","nodes","edges","unresolved","unknown")}
         while index<len(events) and events[index]["at"]<=cut:
@@ -145,8 +164,34 @@ def project(events,cuts,states,labels):
             integrity+=len(bad)
             if candle: delta["candles"].append(candle)
             if node["kind"] in LIFECYCLE: current[node["lane"]]=node
+            if split_bias and node["lane"]=="inner" and node["kind"] in {"BOS","CHOCH"}:
+                point=resolver.events.get(events[index]["references"]["target"])
+                if point:
+                    last_inner={"event":node["kind"],"direction":point["payload"]["side"],"cut":node["at"]}
             index+=1
-        frames.append({"cut":cut,"dashboard":dashboard(cut,states,labels,current,integrity),"delta":delta})
+        view=dashboard(cut,states,labels,current,integrity)
+        if split_bias:
+            candle_at_cut=resolver.candles[cut]["payload"]
+            node=current.get("outer")
+            signal=(resolver.events.get(resolver.events[node["id"]]["references"].get("evidence")) if node else None)
+            bos=bool(signal and signal["kind"]=="BOS" and signal["lane"]=="outer" and
+                     signal["at"]<=cut and signal["payload"]["scope"]=="EXTERNAL_CANDIDATE" and
+                     signal["references"]["protection"] in resolver.events and
+                     resolver.events[signal["references"]["protection"]]["object_id"]==node["object_id"])
+            remembered=states["outer"][cut]
+            bias,reason=accredited_direction(remembered,node,candle_at_cut["close"],qualifying_bos=bos)
+            view.pop("Sesgo externo")
+            view.pop("Momento interno (estructura)")
+            translated={"BULLISH":"Alcista","BEARISH":"Bajista","TRANSITION":"En transición","UNKNOWN":"Indeterminado"}
+            view={"Dirección externa recordada":translated.get(remembered,remembered),
+                  "Sesgo acreditado por el grafo (laboratorio)":translated[bias],"Evidencia del sesgo":reason,
+                  "Estructura interna":translated.get(states["inner"][cut],states["inner"][cut]),
+                  "Último impulso interno observado":("Sin BOS/CHoCH interno observado" if not last_inner else
+                      f'{last_inner["event"]} {"alcista" if last_inner["direction"]=="UP" else "bajista"}; no implica vigencia'),
+                  **view}
+            if bias=="UNKNOWN" and view["Fase de mercado"] not in ("Transición estructural","Sin evidencia suficiente"):
+                view["Fase de mercado"]="Sin evidencia suficiente"
+        frames.append({"cut":cut,"dashboard":view,"delta":delta})
     return frames,resolver.summary
 
 
@@ -228,7 +273,7 @@ def compare_bias_authority(histories, lane_states, bars, cuts):
                 phase="INSUFFICIENT"
             snapshots[cut]={"bias":outer_bias,"momentum":inner_bias,"protected_direction":direction,
                 "authority":o["payload"]["validity"] if o else "ABSENT","phase":phase,
-                "supported":bool(live and respected and outer_bias==direction),
+                "supported":accredited_direction(outer_bias,o,bar["close"],qualifying_bos=bool(linked))[0] in directional,
                 "grant":linked[0]["id"] if live else None,
                 "bos":linked[1]["id"] if live else None,"target":linked[2]["id"] if live else None,
                 "protection":linked[3]["id"] if live else None,

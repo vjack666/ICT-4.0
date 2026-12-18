@@ -117,3 +117,22 @@ class MarketGraphTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"new qualifying BOS"):
             compare_bias_authority({"conservative":[],"tolerated96":[*graph,bad]},
                    {"conservative":states,"tolerated96":states},bars,[4,5,6,7])
+
+    def test_accreditation_obeys_direction_authority_and_closed_protection(self):
+        from proyectar_msg_v2 import accredited_direction
+        for direction,side,intact,breached,opposite in (("BULLISH","DOWN",1.6,1.1,"BEARISH"),
+                                                     ("BEARISH","UP",1.2,1.7,"BULLISH")):
+            p={"side":side,"level":1.4}
+            active={"payload":{"point":p,"validity":"ACTIVE"}}
+            self.assertEqual(accredited_direction(direction,active,intact,qualifying_bos=True),
+                             (direction,"SUPPORTED_BY_OWN_GRAPH"))
+            self.assertEqual(accredited_direction(opposite,active,intact,qualifying_bos=True),
+                             ("UNKNOWN","DIRECTION_CONFLICT"))
+            self.assertEqual(accredited_direction(direction,active,breached,qualifying_bos=True),
+                             ("UNKNOWN","PROTECTION_NOT_RESPECTED"))
+            self.assertEqual(accredited_direction(direction,active,intact,qualifying_bos=False),
+                             ("UNKNOWN","NO_CAUSAL_BOS"))
+            for status in ("UNKNOWN","SUSPENDED","INVALIDATED","REPLACED"):
+                node={"payload":{"point":p,"validity":status}}
+                self.assertEqual(accredited_direction(direction,node,intact,qualifying_bos=True),
+                                 ("UNKNOWN",status))

@@ -1090,3 +1090,10 @@ exploratorias sin usar las etiquetas para formar su criterio.
 - [x] Documentar puerta de aceptación y preparar ejemplos de los cinco pares.
 - [ ] Confirmación independiente de fases y episodios antes de congelar
   la metodología y abrir validación; cero excepciones por cobertura.
+
+- [x] Agrupar los 107 cierres sin respaldo en cuatro episodios con causa
+  trazada; separar dirección recordada y sesgo acreditado en MSG V2.
+- [x] Contrastar ascenso interno→externo desde el mismo pivote y comparar
+  el objetivo vigente con el original. Anexo ciego de ocho fichas listo.
+- [ ] Dictamen independiente sobre los candidatos de ascenso y sus controles
+  antes de congelar reglas o abrir validación.

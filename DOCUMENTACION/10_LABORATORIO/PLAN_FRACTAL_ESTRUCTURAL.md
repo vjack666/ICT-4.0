@@ -959,3 +959,14 @@ contra el conservador congelado antes de validar o extender autoridad.
    Si no hay casos positivos verificables para una etiqueta, no promoverla.
 6. Solo después de resolver ese control, abrir 2019–2023 una vez bajo
    la metodología congelada, sin calibrar con esas fechas. 2026 sigue sellado.
+
+### Regla de acreditación y prueba de ascenso
+
+Dirección recordada es contexto, no sesgo. Acreditar solo si el último
+nivel significativo mantiene autoridad externa, tiene un BOS causal
+enlazado, no contradice el sentido de la memoria y sigue respetado al
+cierre. Una mecha no confirma ruptura, pero puede descartar el origen
+de un impulso particular bajo el contrato actual. En ascensos comparar
+identidad, estado activo, padre y objetivos al abrir; guardar además
+el objetivo original para la revisión. No aplicar la prueba de
+reactivación pospausa a un nivel interno que nunca perdió autoridad.

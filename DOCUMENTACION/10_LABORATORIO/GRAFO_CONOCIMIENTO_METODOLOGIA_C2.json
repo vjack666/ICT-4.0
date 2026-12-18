@@ -3,6 +3,11 @@
   "entry_authorized": false,
   "nodes": [
     {
+      "id": "msg-d1-accredited-bias",
+      "type": "evidence",
+      "summary": "107 unsupported directional closes in four episodes, separate remembered and accredited bias"
+    },
+    {
       "id": "msg-d1-authority-bias-episodes",
       "type": "evidence",
       "summary": "Matched 9085 D1 closes by policy; retained protection is not additional directional coverage"
@@ -209,6 +214,11 @@
     }
   ],
   "edges": [
+    {
+      "from": "msg-d1-authority-bias-episodes",
+      "to": "msg-d1-accredited-bias",
+      "relation": "projects_causal_protected_authority_without_forcing_direction"
+    },
     {
       "from": "msg-d1-five-development",
       "to": "msg-d1-authority-bias-episodes",

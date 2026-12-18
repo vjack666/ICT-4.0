@@ -640,3 +640,46 @@ fichas, se limitó cada prefijo a su corte y se verificó el ZIP. No
 contiene dictámenes del motor, tabla de selección ni datos reservados.
 SHA-256 del paquete: `c4cb53a866a372c576aa4bcb939bbd6a4940c75429d6cf5bf4f321aa21f5493e`.
 La entrega al dueño no sustituye el dictamen independiente firmado.
+
+### 2026-12-18 | Acreditación separada y autoridad ascendente
+
+Los 107 cierres direccionales ganados sin respaldo se agrupan en cuatro
+episodios. Los cuatro empezaron con BOS externo observado en cierre
+continuo, pero sin alcance reconocido: el origen del movimiento
+ya había sido atravesado por mecha antes del BOS
+(`ORIGIN_WICK_BREACHED_BEFORE_BOS`).
+
+| Par / método | Inicio disponible, eje bróker | Cierres | Estado |
+| --- | --- | ---: | --- |
+| AUDUSD / desplazamiento | 12-oct-2015 | 30 | Indeterminado |
+| AUDUSD / fijo | 23-ene-2015 | 31 | Indeterminado |
+| EURUSD / fijo | 14-nov-2016 | 24 | Suspendido |
+| USDJPY / fijo | 10-nov-2016 | 22 | Indeterminado |
+
+No se eliminan las observaciones ni se fuerza un sentido: MSG V2 muestra
+por separado dirección recordada, sesgo acreditado en el laboratorio,
+estructura interna, último impulso interno observado, fase y protección.
+El sesgo acreditado exige autoridad externa activa, BOS causal enlazado,
+dirección compatible y protección respetada al cierre. La lectura del
+impulso interno refleja un evento previo; no garantiza que siga vigente.
+Comprobada paridad entre la auditoría y la proyección en 36.340
+combinaciones corte–detector–política, con 9.085 cortes por combinación.
+Las 238 pruebas previas más una prueba de la distinción: 239 aprobadas.
+No se cambió la lógica de detección ni la referencia conservadora.
+
+En desarrollo, el control de ascenso encontró con 96 h cuatro
+candidatos en los que el mismo nivel interno era activo al abrir y
+el BOS externo posterior superó el objetivo interno. Conservadora:
+0/90 fijo, 0/135 desplazamiento; 96 h: 3/94 fijo, 1/118 desplazamiento.
+Al congelar también el objetivo del padre en el corte de origen,
+solo tres pasan: el cuarto supera el objetivo actualizado pero no
+el original. Mantener como contraste, no activar una promoción.
+No sustituir la prueba de ascenso desde autoridad interna activa por
+la de reactivación tras pausa: son estados de origen distintos.
+
+Se preparó un anexo ciego de ocho fichas con casos y controles;
+el ZIP no lleva etiquetas, veredictos ni claves y no contiene
+velas posteriores al corte de cada ficha. SHA-256:
+`a068c1ab2f045c979ce65840686760ad61527ef527cafefedaba78a293240874`.
+Usar junto al paquete previo de 27, no como sustituto de la revisión
+independiente. Validación 2019–2023 y reserva 2026 siguen cerradas.
