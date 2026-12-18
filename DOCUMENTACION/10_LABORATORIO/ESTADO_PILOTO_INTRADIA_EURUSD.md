@@ -217,3 +217,12 @@ Para acreditar un tramo nuevo, ejecutar la comprobación en cada corte relevante
 La casilla F3.02 permite ahora seleccionar un tramo histórico ciego sin acortar el bloque ni bajar sus requisitos. El inventario por metadatos de los dos archivos sellados de replay EUR/USD devolvió el mismo rango de etiquetas originales (18 de diciembre de 2023 a 17 de diciembre de 2026) y 297.097 eventos por archivo; no son dos bloques temporales independientes. El archivo de desarrollo ya inspeccionado no se reutiliza como muestra ciega. No se abrió un bloque nuevo ni se confirmó disponibilidad de otro tramo elegible del mismo servidor. La casilla sigue pendiente y el piloto permanece en 9/23. La captura de Nueva York ya agendada sigue siendo desarrollo.
 
 La contraprueba técnica se anotó en F2.03: con una M15 retirada de una copia, dos repeticiones coinciden, el caso dependiente queda sin evidencia y el replay continúa con 25 confirmaciones posteriores. 125 pruebas unitarias pasaron con las dependencias de laboratorio. El recibo se conserva en el laboratorio privado; no contiene un resultado de rentabilidad.
+
+### Auditoría de 12 meses conocidos de EUR/USD
+
+Del 1 de diciembre de 2025 al corte exclusivo del 1 de diciembre de 2026, en etiquetas del bróker, no UTC certificado. Se eligieron por recencia antes de correr y se reutilizó el archivo sellado de desarrollo. Los 68 nacimientos anteriores solo aportaron contexto. Dos corridas coincidieron byte a byte.
+
+- 259 cierres D1, 1.554 H4, 6.214 H1 y 24.853 M15.
+- 29 escenarios nacidos dentro del bloque: 10 confirmados por BOS M15 después del toque H1, 7 invalidados por cierre del lado opuesto, 12 sin evidencia por huecos y 0 pendientes al corte. En mayo no nació ningún escenario; eso no equivale a un mes sin datos.
+- 57 bordes M15 sin causa acreditada: 53 coinciden con los otros pares y 4 no devolvieron ticks en la consulta archivada. Ninguno se declaró cierre normal ni se rellenaron velas.
+- Recibo privado: auditoria-12m-da9a5b5e484b.json. Incluye desglose mensual y causas. Sin prueba económica, sin órdenes y sin apertura de la muestra ciega. El plan sigue en 9/23.
