@@ -1,0 +1,247 @@
+"""MSG D1 laboratory journal. Consume sealed development evidence; never consult reserve."""
+import argparse
+from collections import Counter, defaultdict
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+import time
+
+from auditar_linaje_sla_d1 import METHODS
+from contrastar_fractales_sin_corredor_hsi import END, O, SPLIT, T, digest, encode, extract, freeze, records
+from evidencia_cruce_hsi import CONTINUOUS
+from memoria_jerarquica_hsi import identify
+from reconstruir_autoridad_sla_d1 import replay
+
+VERSION="MSG_D1_V1"
+MODE="OBSERVE_ONLY_NO_ORDER"
+
+
+def hypotheses(event, pivots, segment):
+    """Compare causal nominations, never vote them into structural truth."""
+    p=event["protection"]
+    t=event["target"]
+    eligible=[x for x in pivots if x["side"]==p["side"] and x["known"]<=event["opened"] and
+              segment[x["origin"]]==segment[event["opened"]]]
+    before=[x for x in eligible if x["origin"]<t["origin"]]
+    after=[x for x in eligible if t["origin"]<x["origin"]<event["opened"]]
+    extreme=(min if p["side"]=="DOWN" else max)([x["level"] for x in after],default=None)
+    matches=[x for x in after if x["level"]==extreme]
+    return {"swing_origin":max(before,key=lambda x:x["origin"])["id"] if before else None,
+            "displacement_origin":matches[0]["id"] if len(matches)==1 else None,
+            "break_confirmed":p["id"] if event["scope"]!="UNKNOWN" else None}
+
+
+def lifecycle(prior, kind, point, cut, scope, parent_id=None, evidence_fresh=False):
+    """State change only, never infer trend or use a future follow-up."""
+    actions=[]
+    if kind in ("GAP","PARENT_LOST"):
+        if prior and prior["validity"]=="ACTIVE":
+            new={**prior,"validity":"SUSPENDED","suspended_at":cut}
+            return new,[("SUSPENDED",new,"CONTINUITY_UNVERIFIED" if kind=="GAP" else "PARENT_NOT_ACTIVE_IN_MSG")]
+        return prior,actions
+    if kind=="CHOCH":
+        if prior and prior["point"]["id"]==point["id"] and prior["validity"] in ("ACTIVE","SUSPENDED","UNKNOWN"):
+            new={**prior,"validity":"INVALIDATED"}
+            return new,[("INVALIDATED",new,"OWN_CLOSED_CROSS")]
+        return prior,actions
+    if kind!="BOS":
+        raise ValueError("Unknown lifecycle input")
+    same=prior and prior["point"]["id"]==point["id"] and prior["validity"] not in ("INVALIDATED","REPLACED")
+    if same:
+        if prior["validity"]=="SUSPENDED" and scope!="UNKNOWN" and evidence_fresh:
+            new={**prior,"validity":"ACTIVE","scope":scope,"parent_id":parent_id}
+            return new,[("RESUMED",new,"FRESH_CLOSED_EVIDENCE_AFTER_GAP")]
+        if prior["validity"]=="UNKNOWN" and scope!="UNKNOWN":
+            new={**prior,"validity":"ACTIVE","scope":scope,"parent_id":parent_id}
+            return new,[("ACQUIRED",new,"SCOPE_FIRST_JUSTIFIED")]
+        if prior["validity"]=="ACTIVE" and (scope=="UNKNOWN" or parent_id!=prior["parent_id"]):
+            new={**prior,"validity":"SUSPENDED","suspended_at":cut}
+            return new,[("SUSPENDED",new,"PARENT_SCOPE_NO_LONGER_SUPPORTED")]
+        return prior,actions
+    if prior and prior["validity"] not in ("INVALIDATED","REPLACED"):
+        old={**prior,"validity":"REPLACED"}
+        actions.append(("REPLACED",old,"DIFFERENT_PROTECTION_AT_OWN_BOS"))
+    new={"point":point,"validity":"ACTIVE" if scope!="UNKNOWN" else "UNKNOWN","scope":scope,
+         "parent_id":parent_id,"suspended_at":None}
+    actions.append(("ACQUIRED" if scope!="UNKNOWN" else "AUTHORITY_UNKNOWN",new,"BOS_SCOPE_EVIDENCE"))
+    return new,actions
+
+
+def journal(rows, snaps, method, scale, source=None):
+    observed,labels=replay(rows,method,scale,snaps) if source is None else source
+    by_cut={(x["lane"],x["cut"]):x for x in observed}
+    levels={}
+    contexts={}
+    book=defaultdict(list)
+    for side in ("outer","inner"):
+        points,segments,_=extract(rows,method,side=="inner",scale)
+        contexts[side]=(points,segments)
+        for p in points:
+            book[p["known"]].append((side,p))
+    out=[]; active={}; basis={}; parent_points={}
+    origin_cuts={b[O]:b[T] for b in rows}
+    def emit(kind,side,cut,obj,origin,price,refs,payload):
+        item={"symbol":"EURUSD","frame":"D1","method":method,"version":VERSION,"kind":kind,
+              "lane":side,"object_id":obj,"at":cut,"available_at":cut,"origin":origin,
+              "price":price,"references":refs,"payload":payload}
+        item["id"]=identify(VERSION,method,side,kind,cut,obj)
+        out.append(item)
+        return item["id"]
+    for i,b in enumerate(rows):
+        cut,opened=b[T],b[O]
+        candle=emit("CANDLE","data",cut,str(cut),opened,b["close"],{},b)
+        for side,point in sorted(book[cut],key=lambda x:(x[0],x[1]["id"])):
+            # The detector exposes the pivot origin only when confirmed. No backdated candidate.
+            levels[point["id"]]=emit("FRACTAL_CONFIRMED",side,cut,point["id"],point["origin"],point["level"],
+                                     {"confirmation_candle":candle,"origin_candle_cut":origin_cuts[point["origin"]]},
+                                     {"side":point["side"]})
+        for side in ("outer","inner"):
+            previous=active.get(side)
+            def states(changes, supporting):
+                for tag,state,reason in changes:
+                    p=state["point"]
+                    emit(tag,side,cut,p["id"],p["origin"],p["level"],
+                         {"level":levels[p["id"]],"evidence":supporting,"parent":state["parent_id"]},
+                         {**state,"reason":reason})
+            if i and labels[cut]!=CONTINUOUS:
+                active[side],changes=lifecycle(previous,"GAP",None,cut,"UNKNOWN")
+                states(changes,candle)
+            current=active.get(side)
+            outer_state=active.get("outer")
+            if side=="inner" and current and current["parent_id"]:
+                parent_point=parent_points[current["parent_id"]]
+                if not outer_state or outer_state["point"]["id"]!=parent_point or outer_state["validity"]!="ACTIVE":
+                    active[side],changes=lifecycle(current,"PARENT_LOST",None,cut,"UNKNOWN")
+                    states(changes,candle)
+            x=by_cut.get((side,cut))
+            if not x:
+                continue
+            p,t=x["protection"],x["target"]
+            parent=x["parent"]
+            pg=basis[parent["allocation_event_id"]] if parent else None
+            origin=emit("MOVEMENT",side,cut,x["id"],p["origin"],p["level"],
+                        {"start":levels[p["id"]],"target":levels[t["id"]],"close":candle},x["impulse"])
+            bid=emit(x["kind"],side,cut,x["id"],t["origin"],t["level"],
+                     {"movement":origin,"close":candle,"target":levels[t["id"]],"protection":levels[p["id"]],
+                      "parent":pg,"previous_allocation":basis.get(x["last_allocation_event"])},
+                     {"scope":x["scope"],"reason":x["reason"],
+                      "hypotheses":hypotheses(x,*contexts[side]) if x["kind"]=="BOS" else {}})
+            basis[x["id"]]=bid
+            if side=="outer" and x["kind"]=="BOS":
+                parent_points[bid]=p["id"]
+            current=active.get(side)
+            accepted=x["scope"]
+            if side=="inner" and (not pg or not outer_state or
+                outer_state["point"]["id"]!=parent_points[pg] or outer_state["validity"]!="ACTIVE"):
+                accepted="UNKNOWN"
+            fresh=bool(current and current["suspended_at"] is not None and
+                       x["target"]["known"]>current["suspended_at"] and
+                       labels[cut]==CONTINUOUS and accepted!="UNKNOWN")
+            active[side],changes=lifecycle(current,x["kind"],p,cut,accepted,pg,fresh)
+            states(changes,bid)
+    return out
+
+def persist(path, histories):
+    with closing(sqlite3.connect(path)) as cx, cx:
+        cx.executescript("""
+        CREATE TABLE IF NOT EXISTS events(
+            seq INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE,
+            method TEXT NOT NULL, at INTEGER NOT NULL, data TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS by_cut ON events(method,at,seq);
+        CREATE TRIGGER IF NOT EXISTS no_event_replace BEFORE INSERT ON events
+            WHEN EXISTS(SELECT 1 FROM events WHERE id=NEW.id OR seq=NEW.seq)
+            BEGIN SELECT RAISE(ABORT,'Append-only journal'); END;
+        CREATE TRIGGER IF NOT EXISTS no_event_update BEFORE UPDATE ON events
+            BEGIN SELECT RAISE(ABORT,'Append-only journal'); END;
+        CREATE TRIGGER IF NOT EXISTS no_event_delete BEFORE DELETE ON events
+            BEGIN SELECT RAISE(ABORT,'Append-only journal'); END;
+        """)
+        existing=list(cx.execute("SELECT id,data FROM events ORDER BY seq"))
+        incoming=[(e["id"],encode(e).decode("utf-8")) for m in METHODS for e in histories[m]]
+        if existing:
+            if existing!=incoming:
+                raise ValueError("Refuse to overwrite an existing journal; choose a new artifact.")
+        else:
+            cx.executemany("INSERT INTO events(id,method,at,data) VALUES(?,?,?,?)",
+                           [(eid,json.loads(data)["method"],json.loads(data)["at"],data) for eid,data in incoming])
+
+
+def as_of(cx, method, cut):
+    return [json.loads(data) for data, in cx.execute(
+        "SELECT data FROM events WHERE method=? AND at<=? ORDER BY at,seq",(method,cut))]
+
+
+def validate(events):
+    known=set()
+    for e in events:
+        if e["id"] in known or not e["origin"]<=e["available_at"]==e["at"]:
+            raise ValueError("Duplicate or backdated event")
+        for name,ref in e["references"].items():
+            if ref is not None and name!="origin_candle_cut" and ref not in known:
+                raise ValueError("Absent or forward reference")
+            if name=="origin_candle_cut" and ref>e["at"]:
+                raise ValueError("Future origin candle")
+        known.add(e["id"])
+
+
+def audit(bundle,dest):
+    start=time.perf_counter()
+    path=bundle/"estructura.sqlite3"
+    seal=json.loads((bundle/"recibo.json").read_bytes())
+    if seal["entry_authorized"] is not False or digest(path)!=seal["sqlite_sha256"]:
+        raise ValueError("Unexpected or executable source")
+    with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+        rows,snaps=records(db,"D1")
+    cuts=[i for i,b in enumerate(rows) if SPLIT<=b[T]<END]
+    if len(cuts)!=259 or any(x[T]>=END for x in rows):
+        raise ValueError("Unexpected development interval")
+    scale=seal["scales"]["D1"]
+    history={m:journal(rows,snaps,m,scale) for m in METHODS}
+    for items in history.values():
+        validate(items)
+    dest.mkdir(parents=True,exist_ok=True)
+    db_path=dest/"MSG_D1_PRIVADO.sqlite3"
+    persist(db_path,history)
+    receipt={"version":VERSION,"mode":MODE,"entry_authorized":False,"holdout_opened":False,
+             "source_sha256":seal["sqlite_sha256"],"methods":{}}
+    with closing(sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro",uri=True)) as cx:
+        for m,events in history.items():
+            checks=0
+            for i in cuts:
+                actual=as_of(cx,m,rows[i][T])
+                partial=journal(rows[:i+1],snaps,m,scale)
+                if actual!=partial:
+                    raise ValueError("Future leak or restart mismatch")
+                checks+=1
+            available=Counter(); agree=Counter(); boxes=Counter()
+            level_coords={e["object_id"]:(e["origin"],e["price"],e["payload"]["side"])
+                          for e in events if e["kind"]=="FRACTAL_CONFIRMED"}
+            for e in events:
+                if e["at"]<SPLIT:
+                    continue
+                boxes[e["kind"]]+=1
+                if e["kind"]=="BOS":
+                    candidates=e["payload"]["hypotheses"]
+                    available.update(k for k,v in candidates.items() if v is not None)
+                    keys=tuple(candidates)
+                    for i,a in enumerate(keys):
+                        for b in keys[i+1:]:
+                            if candidates[a] and candidates[b]:
+                                agree[f"{a}/{b}/both"]+=1
+                                if level_coords[candidates[a]]==level_coords[candidates[b]]:
+                                    agree[f"{a}/{b}/same"]+=1
+            receipt["methods"][m]={"checked_prefixes":checks,"event_counts_2025":dict(boxes),
+                                   "candidates_available":dict(available),"candidate_agreement":dict(agree)}
+    freeze(dest/"recibo_msg_d1.json",encode(receipt))
+    freeze(dest/"MSG_EVENTOS_D1_PRIVADO.json",encode(history))
+    return receipt,round(time.perf_counter()-start,2),db_path.stat().st_size
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("bundle",type=Path)
+    cli.add_argument("dest",type=Path)
+    a=cli.parse_args()
+    result,seconds,size=audit(a.bundle,a.dest)
+    print(json.dumps({"receipt":result,"elapsed_seconds":seconds,"db_bytes":size},sort_keys=True,indent=2))

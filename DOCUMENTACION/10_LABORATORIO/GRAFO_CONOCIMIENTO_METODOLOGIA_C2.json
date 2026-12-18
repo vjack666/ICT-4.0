@@ -181,6 +181,11 @@
       "id": "sla45-d1-scope",
       "kind": "experimental_evidence",
       "description": "259 cuts per method, four BOS with different leg origins; shared CHoCH remains internal. Stable allocation and parent as-of inputs prepared; SLA-09 authority graph pending."
+    },
+    {
+      "id": "msg-d1-journal",
+      "kind": "experimental_evidence",
+      "description": "Append-only D1 journal and offline chart, 518 prefix comparisons. D1 development only; no promotion."
     }
   ],
   "edges": [
@@ -398,6 +403,11 @@
       "from": "sla-d1-lineage",
       "to": "sla45-d1-scope",
       "relation": "tests_causal_origin_protection_and_parent_scope"
+    },
+    {
+      "from": "sla45-d1-scope",
+      "to": "msg-d1-journal",
+      "relation": "consumes_qualified_protection_without_recalculating_in_viewer"
     }
   ]
 }

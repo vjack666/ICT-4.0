@@ -230,3 +230,11 @@ La observación posterior termina en reapertura no certificada en los
 31 registros de BOS; no se usó para clasificar al corte. Se verificaron
 referencias temporales para alimentar SLA-09. Candidato congelado y
 reserva intactos; no se creó el grafo de autoridad todavía.
+
+### 2026-12-18 · MSG D1 y comparación SLA-08, base 2b3e7a6
+
+Diario SQLite en solo adición, dos métodos en paralelo y 518
+reconstrucciones causales verificadas. Primer visor D1 sin red,
+inspector por corte, líneas BOS/CHoCH y navegación por cierre.
+Demo sintética y caso privado comprobados en Chromium. No se
+seleccionó ganador ni se abrió reserva, clave o producción.

@@ -794,3 +794,8 @@ estrecha. El grafo de SLA-09 se alimentará del primer BOS que asigna
 el ancla, del padre que esa asignación identifica y de los cambios
 posteriores por separado. Ver la evidencia y los límites en el
 [checklist HSI](MINI_CHECKLIST_HSI_BOS_CHOCH.md).
+
+**MSG D1:** el [checklist HSI](MINI_CHECKLIST_HSI_BOS_CHOCH.md) contiene
+las 18 tareas y los comandos reproducibles. El historial y el visor
+D1 no cambian el candidato de HSI. No se expanden temporalidades
+ni se certifica una regla de autoridad sin validación independiente.

@@ -376,8 +376,8 @@ exploratoria y no etiquetas verdaderas por defecto.
 - [x] **SLA-05** Distinguir autoridad interna, externa y no determinada con evidencia de invalidación y controles.
 - [x] **SLA-06** Explicar la falta de sesgo bajista de la variante fija en D1.
 - [x] **SLA-07** Explicar por qué el desplazamiento no muestra direcciones opuestas en D1.
-- [ ] **SLA-08** Comparar hipótesis causales de autoridad: origen del swing, origen del impulso, confirmación por ruptura y ausencia de corredor; abstenerse si falta evidencia.
-- [ ] **SLA-09** Registrar adquisición, parentesco, reemplazo, suspensión e invalidación en grafo inmutable por corte.
+- [x] **SLA-08** Comparar hipótesis causales de autoridad: origen del swing, origen del impulso, confirmación por ruptura y ausencia de corredor; abstenerse si falta evidencia.
+- [x] **SLA-09** Registrar adquisición, parentesco, reemplazo, suspensión e invalidación en grafo inmutable por corte.
 - [ ] **SLA-10** Repetir los 259 cierres D1 con el clasificador SLA y probar invariancia por prefijo.
 - [ ] **SLA-11** Contrastar contra las 84 fichas sin tratar su dictamen exploratorio como verdad.
 - [ ] **SLA-12** Extender a H4/H1/M15 solo después de resolver la lectura D1.
@@ -459,3 +459,62 @@ verificaron 518 prefijos y controles de padre intacto, cruce externo
 propio, ausencia de ancla previa, contexto futuro, huecos y mechas.
 SLA-04/05 cerrados como auditoría de laboratorio; SLA-08/09 y la
 certificación HSI siguen pendientes. Sin reserva, clave ni producción.
+
+### MSG: historial estructural y visor D1 (extensión SLA-09/SLA-13)
+
+- [x] **MSG-01** Auditar y reutilizar la memoria de mercado, el journal HSI, el linaje SLA y la gráfica local.
+- [x] **MSG-02** Contrato D1 de nodos y relaciones temporales con ID estable, origen, disponibilidad, corte y evidencia.
+- [x] **MSG-03** Persistir el historial en SQLite indexado, solo adición; el artefacto sellado no se sobrescribe.
+- [x] **MSG-04** Distinguir adquisición provisional de autoridad no determinada.
+- [x] **MSG-05** Suspender ante falta de continuidad o pérdida del padre y reanudar solo con un BOS admisible y evidencia nueva.
+- [x] **MSG-06** Registrar sustitución e invalidación por cruce propio confirmado, sin borrar el historial.
+- [x] **MSG-07** Reconstruir el historial D1 en cualquier corte del desarrollo.
+- [x] **MSG-08** Primer visor interactivo D1, privado y sin conexión.
+- [x] **MSG-09** Vincular nodo, vela/cierre y línea de precio en ambas direcciones.
+- [x] **MSG-10** Compartir el mismo corte entre nodos, gráfica, inspector y cronología.
+- [ ] **MSG-11** Filtro efectivo H4, H1 y M15 cuando haya evidencia validada para sus grafos. Por ahora se indica que no fueron evaluados.
+- [ ] **MSG-12** Vista paralela de protecciones por método. Primer visor: selector de método y recuentos simultáneos, no doble gráfica.
+- [x] **MSG-13** Inspector de precio, origen, disponibilidad, evidencia y estados de la protección.
+- [x] **MSG-14** Verificar 259 cierres D1 por método (518 comparaciones con el prefijo truncado).
+- [x] **MSG-15** Reabrir SQLite y comprobar coincidencia con la reconstrucción desde cero.
+- [ ] **MSG-16** Contrastar H4, H1 y M15 con pruebas causales propias antes de ampliar.
+- [ ] **MSG-17** Completar perfil de memoria y render bajo carga. D1 inicial: 20,8 s con prueba de prefijos y 1.024.000 bytes en SQLite en Eva.
+- [x] **MSG-18** Preparar ZIP privado reproducible con visor, demo sintética, captura y recibo.
+
+**SLA-08, comparación D1:** se compararon candidato anterior al
+obstáculo (último pivote del swing), origen del desplazamiento (extremo
+único de pivotes confirmados posteriores al obstáculo) y ancla asociada
+a ruptura con alcance justificable. Ninguna gana automáticamente.
+Ventanas: desplazamiento y ruptura coincidieron en 4 de 5 casos donde
+ambos tenían nivel; desplazamiento: 8 de 8. Los nominados de swing y
+desplazamiento difirieron en los 7 casos comparables de ventanas y en
+los 14 de desplazamiento. Este último contraste no es tasa de error:
+por diseño uno considera pivotes anteriores y el otro posteriores.
+No hay regla definitiva ni validación independiente.
+
+**SLA-09:** la tabla de eventos conserva el ID del pivote y enlaza
+las acciones al evento y al padre conocidos a esa fecha. Solo publica
+un fractal a partir de su confirmación: el detector reutilizado no
+emite una señal de candidato anterior a ese punto. Un cruce exige
+vela cerrada. La falta de continuidad suspende, no invalida; la
+reanudación requiere evidencia nueva. En 2025 hubo 11 suspensiones y
+1 reanudación entre ambos diarios (no son necesariamente sucesos de
+mercado únicos); los controles cubren sustitución e invalidación.
+
+**Visor D1 y alcance:** SQLite/Python estándar y Lightweight Charts ya
+disponible; el panel de relaciones no requiere instalar NetworkX o
+Cytoscape.js. El selector no inventa relaciones entre temporalidades.
+Las búsquedas y el inspector se filtran por corte; el archivo privado
+contiene ambos historiales de desarrollo completos para poder navegar.
+BOS y CHoCH son líneas diferenciadas; el diario de autoridad D1 no
+genera FVG ni entradas. La paridad multitemporal formal de SLA-13
+sigue pendiente. Se probaron ambos HTML reales en Chromium, y pasaron
+217 pruebas de regresión. No se publicaron datos privados.
+
+**Reproducir** desde el repositorio, con el paquete C2 local sellado y
+un directorio privado de salida ya identificado:
+```text
+python 10_LABORATORIO/Experimentos/grafo_estructural_msg.py RUTA_C2 RUTA_PRIVADA
+python 10_LABORATORIO/Experimentos/visor_msg_d1.py RUTA_PRIVADA/visor.html --events RUTA_PRIVADA/MSG_EVENTOS_D1_PRIVADO.json
+python 10_LABORATORIO/Experimentos/visor_msg_d1.py RUTA_PRIVADA/demo.html
+```
