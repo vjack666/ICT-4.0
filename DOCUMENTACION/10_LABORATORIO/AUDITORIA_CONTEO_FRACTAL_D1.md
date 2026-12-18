@@ -40,3 +40,13 @@ Al último cierre de cada uno de 259 días de 2025 hubo causas que se superponen
 3. Separar medición de un salto. Si hay un salto no acreditado, conservar el último rango y dirección como referencia, no como vigentes. No rellenar, extrapolar horarios ni confirmar rupturas apoyadas en continuidad no demostrada.
 4. Usar los pivotes confirmados para un BOS por cierre; un CHoCH advierte, no cambia por sí solo la dirección. D1 es contexto compartido al mismo corte para H4/H1/M15, sin veto.
 5. Comparar una sola regla a la vez con 2024 fijo y 2025 causal: extremos correctos/omitidos, retraso de confirmación, continuidad, estabilidad y cobertura del sesgo. Medir también ejemplos negativos. Más marcas por sí solas no son una mejora.
+
+## Ensayo causal de distancia y grafo
+
+- [x] Reusar el pivote por desplazamiento del laboratorio y congelar su escala con 2024.
+- [x] Guardar evidencias como vértices y dependencias; distinguir candidato, rango vigente local y referencia.
+- [x] Comparar 2025 y validar prefijos, reconstrucción desde cero y que H4/H1/M15 no cambien.
+
+**Resultado.** Se reutilizó el detector de giros por movimiento y el clasificador estructural del laboratorio, con umbral 0,520003 % fijado con las velas D1 de 2024. Para declarar dirección local, el grafo exige que el pivote roto, el extremo protegido y el rango pertinente correspondan al segmento actual. Los saltos no acreditados no se convierten en cierres de mercado. En 2025 se observaron 62 swings y cinco rupturas candidatas (cuatro BOS y un CHoCH); ninguna da sesgo vigente con esa comprobación de continuidad. Son 30 cierres D1 con rango medible sin dirección confirmada y 229 con referencia no verificada. No son cinco eventos adicionales del ensayo anterior: aquí se usó el clasificador estructural del motor y la comprobación de procedencia dentro del segmento.
+
+El grafo guarda 1.247 nodos y 3.434 relaciones para 2024–2025: cierre, salto, origen y confirmación de extremo, ruptura, nivel protegido y versiones de contexto. El ensayo validó 260 prefijos y reconstrucción idéntica desde cero. Asoció a los 24.855 cortes M15 el último contexto D1 conocido; los 32 escenarios originales conservaron su desenlace (7 confirmados, 19 invalidados, 6 sin evidencia). Al nacer, tres tenían rango medible y 29 solo referencia. La asociación informa a H4/H1/M15, no reescribe sus decisiones ni se conectó a producción. El grafo privado se exporta en JSON y GraphML; recibo: ensayo-grafo-d1-bca7f023536e.json. No se probó reanudación desde una sesión persistida: el control fue reconstruir desde cero.
