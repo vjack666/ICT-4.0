@@ -297,3 +297,66 @@ reconstruir la estructura interna dentro de sus límites y justificar
 las abstenciones. La clave permanece separada hasta bloquear todos los
 dictámenes. HSI-04 y HSI-06 siguen abiertos. No se modifica el
 candidato congelado ni se abre la reserva.
+
+### HSI-04: contraste recibido y experimento sin condicionar la detección al corredor
+
+**Reproducción.** Ejecutado el Python de contraste del revisor con los
+mismos prefijos y solo una adaptación de rutas. Coinciden las etiquetas
+de las 84 fichas y los 259 cierres. Reportó 175 cierres direccionales
+(130 alcistas y 45 bajistas), 24 direcciones opuestas dentro del mismo
+marco, 14 avisos internos, 5 posibles rupturas externas y 40 fichas
+indeterminadas. Son etiquetas exploratorias: el revisor declaró no
+tener independencia ciega absoluta, ya conocía los agregados y su
+plantilla conserva `independent_attestation=false`. Por tanto no se
+sella como dictamen final ni se abre la clave.
+
+**SHA-256: no hubo corrupción.** El hash `37efe14b…` corresponde a
+`MANIFIESTO_SHA256.json` (lista de integridad del ZIP); `4a41afa4…`
+corresponde al manifiesto de identidad de revisión que la plantilla
+devuelta debe conservar. Se comprobaron los 351 miembros listados, la
+identidad de la plantilla y la huella del ZIP original. No se deben
+igualar hashes de objetos distintos ni cambiar la plantilla sellada.
+
+**Experimento reproducible:** `contrastar_fractales_sin_corredor_hsi.py`
+sobre D1 EUR/USD, contexto 2024 y los 259 cierres de desarrollo 2025.
+Detecta cada escala sin consultar la otra; solo después intenta unir
+el evento interno con un padre y una protección ya conocidos.
+Ventanas 5+5 y 2+2, o desplazamiento con escala congelada 2024 y su
+mitad. Ambos detectores usan la misma máquina de estados causal, no
+las etiquetas del revisor; un cierre contra un ancla no confirma giro
+por sí solo. Límites de calendario no acreditados no se tratan como
+cruces continuos. Se reconstruyeron los 259 prefijos por método y
+las dos escalas de cada uno (1.036 reconstrucciones de capa).
+
+| Lectura D1 | Principal direccional | Interna direccional | Direcciones opuestas | BOS / CHoCH internos |
+| --- | ---: | ---: | ---: | ---: |
+| HSI congelado con corredor C2 | 89 | 0 | 0 | 0 / 0 |
+| Geometría del revisor, otro método de estado | 175 | 157 | 24 | No comparable |
+| Ventanas fijas + máquina experimental | 190 | 151 | 46 | 10 / 2 |
+| Desplazamiento + máquina experimental | 119 | 132 | 0 | 10 / 1 |
+
+La geometría del revisor asigna dirección interna a 157 cierres a partir
+del recuento reproducido, no a partir de una señal de BOS.
+Los 190 cierres direccionales de la variante fija son todos alcistas;
+en 30 el C2 congelado era bajista. No se elige por mayor cobertura.
+El desplazamiento tuvo cero direcciones opuestas en la lectura
+simultánea, aunque sí detectó BOS internos.
+
+Al aplicar **a posteriori** el mismo corredor C2 a los mismos diez
+BOS internos de cada variante, en ambas lecturas nueve no tenían
+corredor y uno cayó fuera. Es evidencia directa de un cuello de botella
+en estos candidatos, no prueba de que existieran diez rupturas
+estructurales válidas ni de que el corredor sea la única diferencia.
+Entre ambas variantes coinciden cinco eventos por cierre, tipo y precio:
+cuatro BOS y un CHoCH. Ninguno tuvo corredor C2. En los cuatro BOS
+las variantes difieren en el precio del nivel que protegería el
+movimiento; solo el CHoCH comparte nivel protegido. El enlace con el padre experimental
+solo fue posible en cuatro BOS de la fija y uno del desplazamiento.
+Se conserva como evidencia el resto sin otorgarle poder para cambiar
+la protección principal.
+
+**Siguiente prueba de laboratorio:** comparar los cinco eventos comunes
+y los desacuerdos contra la validez del ancla, separando estructura
+observada, autoridad y falta de evidencia. Mantener las variantes
+aisladas de producción. Sin clave abierta, candidato congelado sin
+cambios, sin reserva, HSI-04 y HSI-06 abiertos.

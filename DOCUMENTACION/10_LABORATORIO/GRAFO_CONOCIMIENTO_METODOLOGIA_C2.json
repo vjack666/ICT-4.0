@@ -166,6 +166,11 @@
       "id": "hsi06-freeze-gate",
       "type": "decision",
       "summary": "Only development candidate can be frozen; independent labels and provably unseen window remain prerequisites."
+    },
+    {
+      "id": "hsi04-independent-scales-control",
+      "type": "evidence",
+      "summary": "Separate fixed and displacement lanes on 259 D1 development cuts; 10 internal BOS each, all filtered by the C2 corridor; no ground truth or promotion."
     }
   ],
   "edges": [
@@ -363,6 +368,11 @@
       "from": "hsi04-blind-ready",
       "to": "hsi06-freeze-gate",
       "relation": "blocked_until_independent_review"
+    },
+    {
+      "from": "hsi04-blind-ready",
+      "to": "hsi04-independent-scales-control",
+      "relation": "exploratory_reproduction_not_independent_attestation"
     }
   ]
 }

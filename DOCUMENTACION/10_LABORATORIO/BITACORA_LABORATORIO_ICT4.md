@@ -193,3 +193,12 @@ Filtrar antes de conservar dos pivotes recuperó dos pares completos en 39 corte
 Rubén coordina la entrega privada a GPT. Paquete sellado: 84 fichas,
 259 prefijos D1 y contexto 2024, sin decisiones ni clave. Queda
 pendiente el dictamen. Candidato congelado y reserva cerrada.
+
+## 18 de diciembre de 2026 | HSI: dos escalas sin corredor previo
+
+Reproducidas 84/84 etiquetas exploratorias y 259/259 estados del
+revisor. Diferencia de hashes aclarada: manifiesto de integridad y
+manifiesto de identidad. Dos variantes causales con diez BOS internos
+cada una: las diez quedarían fuera por el corredor C2, sin acreditar
+por ello que las rupturas fueran correctas. Se preserva el candidato
+y la reserva; no se desbloquea la revisión final.
