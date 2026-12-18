@@ -601,3 +601,18 @@ rellenaron y esto no certifica el calendario histórico ni el UTC.
 Evidencia local: `contraste-csv-library-20261218/recibo_coherencia_desarrollo_2025.json`.
 Sigue abierto el contraste de dictámenes ciegos; identidad de datos no
 equivale a validación de la interpretación estructural.
+
+
+### Seguimiento de las preguntas de GPT
+
+[Respuestas trazables y ficha de 259 cierres](RESPUESTAS_AUDITORIA_FRACTAL_D1.md).
+Estos ítems amplían los experimentos abiertos; no son otro plan ni
+autorizan despliegue.
+
+- [x] Conciliar el cero del adaptador antiguo con los 89 de C2 y separar los 170 cierres sin dirección por motivo.
+- [x] Medir qué sobrevivió al corte de 2024 y auditar las reaperturas direccionales D1 sin imputar cierres.
+- [ ] F-01 (E01/E04) Auditar igualdad, repetición y doble extremo: comparar la base contra la regla asimétrica ICT3 y contra desplazamiento, una sola decisión a la vez, con ID, origen, confirmación y motivo por evento. No asumir el orden de dos extremos en la misma vela.
+- [ ] F-02 (E02/E05) Registrar el motivo de cada nivel consumido sin BOS (24 en el corte D1), distinguir aviso válido de omisión y comparar con niveles no consumidos; auditar eventos positivos, negativos y huecos.
+- [ ] F-03 (E02/E07) Contrastar a ciegas las 12 fichas ya selladas, luego probar jerarquía interna/externa y ciclo de vida por marco: activo, consumido, reemplazado, invalidado o suspendido. Exigir reconstrucción por corte sin reescribir el pasado.
+- [ ] F-04 (E03/E08) Revisar una muestra por régimen de los 67 rangos, 96 transiciones y siete incertidumbres; medir etiquetas correctas y estructura omitida, no maximizar cobertura. No usar 2026 para ajustar.
+- [ ] F-05 (paridad de laboratorio) Emitir la misma evidencia del motor a ficha y gráfica: última dirección histórica, estado vigente, ID de ancla, marco, hora conocida y motivo. Probar paridad por prefijo e invalidación visible antes de integrar el replay candidato.

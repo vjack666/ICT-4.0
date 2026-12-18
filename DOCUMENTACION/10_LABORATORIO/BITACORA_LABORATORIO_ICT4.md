@@ -119,3 +119,12 @@ Los cuatro CSV adjuntos coinciden byte a byte con los EUR/USD del ZIP de
 Eva y su manifiesto. En 2025, las 7862 reconstrucciones OHLC comparables
 coinciden; 162 no se juzgan por duración o cuadrícula. No se reetiquetó
 ningún hueco ni se leyó el precio reservado. Dictamen independiente pendiente.
+
+
+## 18 de diciembre de 2026 | Respuestas de auditoría fractal D1
+
+Contestadas las dos listas de GPT, con ficha local de 259 cierres.
+C2 marcó 89 con dirección y separó los 170 restantes: 67 rangos, 96
+transiciones y siete incertidumbres. En el clasificador se observaron
+32 niveles consumidos, 24 sin BOS en ese cierre. Agregados F-01 a F-05
+al plan existente; ninguno se da por validado por este recuento.
