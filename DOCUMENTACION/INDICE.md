@@ -150,6 +150,8 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Bitácora del laboratorio ICT 4.0](10_LABORATORIO/BITACORA_LABORATORIO_ICT4.md)
 - [Informe del replay 2024–2025](10_LABORATORIO/INFORME_REPLAY_CONTEXTO_2024_2025.md)
 - [Auditoría de las rupturas discrepantes de C2](10_LABORATORIO/INFORME_AUDITORIA_C2.md)
+- [Respuestas de auditoría fractal D1](10_LABORATORIO/RESPUESTAS_AUDITORIA_FRACTAL_D1.md)
+- [Mini-checklist HSI: auditoría BOS y CHoCH](10_LABORATORIO/MINI_CHECKLIST_HSI_BOS_CHOCH.md)
 
 - [Auditoría de bases históricas para ICT 4.0](10_LABORATORIO/Migracion_ICT3/AUDITORIA_BASE_HISTORICA_ICT4.md)
 - [Catálogo de fuentes migradas](10_LABORATORIO/Migracion_ICT3/CATALOGO_FUENTES_MIGRADAS.md)
