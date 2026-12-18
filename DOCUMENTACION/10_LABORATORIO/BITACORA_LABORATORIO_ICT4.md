@@ -754,3 +754,7 @@ El candado acepta anotaciones estructuradas de protección con precio
 y confirmación causal hasta el corte, sin forzar un valor cuando es nulo.
 242 pruebas aprobadas; ambas lecturas internas se mantienen separadas
 del dictamen externo exigido. Congelamiento, 2019–2023 y 2026 cerrados.
+
+
+## 18-dic-2026 | Adjudicación focalizada D1
+Dos casos revisados con MSG V2 en Eva y datos previos a cada corte; se preservan los 15 asimétricos. GBPUSD: continuidad cambia la escala del BOS; no promueve el protector interno. EURGBP: nivel local roto, pero no el protector exterior; la política conservadora suspende sin acreditar reversión. Espejo de desplazamiento invierte las direcciones, sin ascensos. 244 pruebas; sin cambios al motor y sin abrir reservas. Paquete privado no ciego; no sustituye una evaluación externa.

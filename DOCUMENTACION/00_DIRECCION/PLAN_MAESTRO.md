@@ -40,3 +40,7 @@ independiente y congelar la metodología conforme al plan fractal.
 D1 ahora presenta por separado la dirección recordada y la acreditada
 por el grafo. Los casos de mayor alcance siguen en laboratorio, con
 anexo ciego previo a dictamen independiente y sin pasar a H4.
+
+
+## Seguimiento Objetivo 01 · D1
+Adjudicación técnica focalizada registrada en el [checklist HSI/SLA/MSG](../10_LABORATORIO/MINI_CHECKLIST_HSI_BOS_CHOCH.md#adjudicación-focalizada-d1-base-601a9fa). El desacuerdo es de continuidad/escala en un caso y de autoridad del protector en otro. Falta dictamen ciego independiente; no hay cambio al candidato ni apertura de particiones.

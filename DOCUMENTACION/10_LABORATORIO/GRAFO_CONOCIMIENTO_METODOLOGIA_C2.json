@@ -211,6 +211,11 @@
       "id": "sla1011-calendar-four-frames",
       "type": "evidence",
       "summary": "Four-frame calendar boundary and DST compatibility audit; 52 weekly, 2 holiday-related, demo schedule unverified; private MSG V2 policy comparison and five evidence cards"
+    },
+    {
+      "id": "msg-d1-opposing-adjudication",
+      "type": "evidence",
+      "summary": "Two development-only opposing cases: continuity changes scale in one; competing protection lacks proved external authority in the other. No promotion; independent gate remains."
     }
   ],
   "edges": [
@@ -458,6 +463,11 @@
       "from": "sla1011-d1-exploratory",
       "to": "sla1011-calendar-four-frames",
       "relation": "tests_calendar_sensitivity_without_promoting_alternative_or_unsealing_review"
+    },
+    {
+      "from": "msg-d1-accredited-bias",
+      "to": "msg-d1-opposing-adjudication",
+      "relation": "isolates_continuity_scale_and_protected_fractal_authority"
     }
   ]
 }

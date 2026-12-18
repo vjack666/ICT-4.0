@@ -1004,3 +1004,7 @@ antes de elegir entre el límite vigente y el original.
 - Al aprobar: anotar versión exacta, hashes de paquetes y dictámenes,
   hipótesis y controles, tomar un congelamiento inmutable y recién ahí
   correr la validación fijada, sin reajustar con esos resultados.
+
+
+## Contraste de las dos discrepancias D1
+La auditoría focalizada de la base 601a9fa separa un cambio de escala por política (GBPUSD) de un protector intermedio sin autoridad externa probada (EURGBP). No promueve fractales ni sustituye el dictamen ciego. Ver controles y reproducción en [checklist HSI/SLA/MSG](MINI_CHECKLIST_HSI_BOS_CHOCH.md#adjudicación-focalizada-d1-base-601a9fa).

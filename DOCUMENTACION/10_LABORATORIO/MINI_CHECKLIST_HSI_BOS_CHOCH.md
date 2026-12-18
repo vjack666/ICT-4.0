@@ -1108,3 +1108,14 @@ exploratorias sin usar las etiquetas para formar su criterio.
   jerarquías; resolver discrepancias materiales. Lectura interna no acredita.
 - [ ] Congelar metodología y versión solo con la puerta aprobada;
   no abrir 2019–2023 ni extender hacia H4 antes.
+
+
+## Adjudicación focalizada D1 (base `601a9fa`)
+
+- [x] Reconstruidos dos históricos causales, dos detectores y dos políticas, con espejo sintético: 16 controles de prefijo y 16 de paridad entre corte aislado y avance incremental. No se repitió el universo.
+- [x] Comparadas escala, protección y continuidad: en GBPUSD el mismo BOS es interno con 96 h y externo tras la suspensión conservadora, pero acredita un pivote externo distinto del interno. En EURGBP el revisor tomó un protector intermedio; el externo no fue cruzado. Ninguna ruta prueba ascenso interno a externo.
+- [x] Revisada la conservación: los anclajes alcistas con 96 h acumularon 26 y 10 decisiones de preservación, respectivamente, sin toque ni ruptura posterior al BOS que los acreditó. Esto no demuestra que sean la única escala válida.
+- [x] Conservados los 15 casos de dirección asimétrica sin reetiquetar. Se preservaron 242 pruebas y se añadieron dos verificaciones diagnósticas (244 aprobadas). El visor pasó 23 comprobaciones Chromium por caso, incluidas navegación causal, cambio de método e invalidación.
+- [ ] Dictamen independiente sobre la identidad del protector y su escala. Mantener explícita la incertidumbre cuando las políticas divergen. Sin cambio al candidato, congelamiento ni acceso a validación 2019–2023 o reserva 2026.
+
+Reproducción local desde el checkout verificado: `python -B -X utf8 10_LABORATORIO/Experimentos/adjudicar_episodios_d1.py MANIFIESTO_PRIVADO RUTA_PRIVADA_NUEVA`. En Windows, usar una ruta de salida corta. El script valida la fuente y recorta a los dos cierres; la evaluación de mercado, las velas, los razonamientos y los gráficos son privados. `OBSERVE_ONLY_NO_ORDER`; `entry_authorized=false`.
