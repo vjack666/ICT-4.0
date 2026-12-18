@@ -136,6 +136,11 @@
       "id": "bos-ict2-control",
       "type": "evidence",
       "summary": "ICT2 geometry benchmark on 2025; 6 exact matches among 24 non-BOS D1 levels. Shadow hierarchy is not independent validation."
+    },
+    {
+      "id": "hsi01-source-audit",
+      "type": "evidence",
+      "summary": "ICT3 delegates to ICT2; deny Enterprise historical bonus, origin-dated swings and length placeholders; preserve immutable known-at guards."
     }
   ],
   "edges": [
@@ -298,6 +303,11 @@
       "from": "d1-blind-f02b",
       "to": "bos-ict2-control",
       "relation": "compares_historical_reference_without_promotion"
+    },
+    {
+      "from": "bos-ict2-control",
+      "to": "hsi01-source-audit",
+      "relation": "distinguishes_reuse_from_independent_evidence"
     }
   ]
 }

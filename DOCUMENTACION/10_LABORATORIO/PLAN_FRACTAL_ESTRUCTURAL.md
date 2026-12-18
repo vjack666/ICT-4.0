@@ -751,3 +751,7 @@ sobre grafo sellado, ledger F-02a y el .ref. Recibo local en
 
 Ver [clasificador jerárquico BOS / CHoCH](MINI_CHECKLIST_HSI_BOS_CHOCH.md).
 Es una lista operativa hija; los criterios de cierre del plan padre no cambian.
+
+HSI-01 cerrado como auditoría de fuentes y controles temporales, no como
+validación estructural. El mini-checklist conserva la matriz y los
+límites de reutilización. F-03a sigue abierto.

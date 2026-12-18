@@ -149,3 +149,7 @@ independiente; ninguna etiqueta de mercado se declara validada.
 ## 18 de diciembre de 2026 | Rescate BOS anterior
 
 ICT2 .ref reproducido como control causal en D1/H4/H1/M15, no como reemplazo. En D1 recupera 6 de 24 cruces con el mismo nivel. Clasificación sombra separa 3 internos candidatos, 4 avisos sobre protección, 3 cruces por otro pivote y 14 sin base suficiente. Pendientes dictamen independiente y grafo de doble alcance.
+
+## 18 de diciembre de 2026 | HSI-01 auditado
+
+ICT3 reutiliza ICT2; adaptar corte y ciclo POI. Enterprise no se activa: el pivote marca la fecha de origen, el detector indicado usa longitud en vez de ruptura y la memoria ve desenlaces posteriores. Dos controles causales y sus negativos verificados sobre la memoria ICT4. Sin datos reservados. Sigue HSI-02.
