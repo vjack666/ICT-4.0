@@ -32,7 +32,7 @@ Sin cambios a `main`, producción, MT5, órdenes ni publicación de velas.
   requisito; usar desplazamiento causal como hipótesis principal.
   **Cierre:** matriz de rescate y pruebas mínimas que detecten escrituras
   retrospectivas y resultados que dependan de velas futuras.
-- [ ] **HSI-02 · Separar evidencia de decisión.** Registrar primero
+- [x] **HSI-02 · Separar evidencia de decisión.** Registrar primero
   mecha/barrido, cruce al cierre, salto de reapertura o evidencia
   insuficiente. Después decidir si fue BOS o CHoCH interno/externo, cruce
   sin confirmar o reversión confirmada. El cruce debe referenciar un
@@ -76,7 +76,7 @@ Añadir a la bitácora y al plan padre: ID, fecha, versión o SHA, comando
 reproducible, fuente y hash, período, marco, conteo con denominador, fallos
 y siguiente paso. El grafo de mercado guarda hechos al corte; Engram y
 Graphify documentan decisiones y dependencias, no sustituyen ese grafo.
-**Siguiente casilla:** HSI-02. HSI-04 puede preparar la revisión en
+**Siguiente casilla:** HSI-03. HSI-04 puede preparar la revisión en
 paralelo sin enseñar la clave ni publicar datos.
 
 ## HSI-01: dictamen de rescate (18-dic-2026)
@@ -120,5 +120,39 @@ separada de C2 y no se vuelven a contar aquí.
 
 Prueba dirigida:
 `python -B -m unittest discover -s 11_CALIDAD_AUDITORIA/Pruebas_Unitarias -p test_hsi01_causalidad_legados.py -v`.
-Siguiente: **HSI-02**, registrar primero la evidencia de la vela sin
+Siguiente tras HSI-01: **HSI-02**, registrar primero la evidencia de la vela sin
 convertir automáticamente un cruce en BOS.
+
+## HSI-02: evidencia al cierre, separada de la estructura
+
+Implementado solo en laboratorio: `10_LABORATORIO/Experimentos/evidencia_cruce_hsi.py`.
+Primero guarda evidencia por nivel conocido: toque, mecha, cruce al cierre,
+salto de apertura, ausencia de interacción o evidencia insuficiente.
+El cruce requiere cierre estrictamente más allá: igualdad no rompe.
+Una reapertura sin continuidad acreditada no autoriza un cruce al
+cierre; si abre del otro lado, se registra el salto y si el rango
+permite **observar** regreso al otro lado, no la trayectoria de ticks.
+Un hueco no verificado se conserva como insuficiente. No se cambia
+sesgo, vigencia ni jerarquía aquí.
+
+| Marco | Cruces al cierre | Saltos | Insuficiente |
+| --- | ---: | ---: | ---: |
+| D1 | 10 | 0 | 2 |
+| H4 | 91 | 1 | 4 |
+| H1 | 377 | 11 | 0 |
+| M15 | 1.538 | 25 | 1 |
+
+Muestra: 2.060 eventos BOS/CHoCH/REOPEN_JUMP ya emitidos por C2 en el
+desarrollo 2025. No es un censo de toques ni una medida de acierto.
+Entre los eventos aceptados por C2, 14 abrieron del otro lado y siete
+quedaron sin evidencia de continuidad según la regla HSI-02. Son
+discrepancias para revisar, no una sentencia de que C2 falló en 21 casos.
+La regla es simétrica y conserva dos resultados si una vela interactúa
+con dos niveles. Las pruebas cubren igualdad, mecha, salto, hueco,
+repetición y extensión con pivotes futuros, sin leer el tramo reservado.
+
+Reproducir con el ejecutable, el grafo sellado C2 y una carpeta de
+salida local. El recibo agregado `recibo_hsi02.json` incluye SHA-256 de
+fuente y flujo por marco. No publicar el grafo ni las velas.
+Las dos memorias, el nivel protegido correcto y los dictámenes siguen
+pendientes en HSI-03 y HSI-04.

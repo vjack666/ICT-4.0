@@ -767,3 +767,6 @@ continua a partir de HSI-01 (a2b6b7b) y no reactiva componentes.
 Los dos historiales de GitLab y GitHub se conservan; se trasladan
 archivos revisados, no el historial privado. Los datos originales y
 reservados quedan fuera de GitHub.
+
+HSI-02 cerrado como capa observacional. F-03a, F-04a y F-05a siguen
+pendientes; la clasificación de un cruce no determina su autoridad.

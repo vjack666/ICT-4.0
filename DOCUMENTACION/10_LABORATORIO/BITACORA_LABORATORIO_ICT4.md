@@ -163,3 +163,11 @@ ICT2 .ref reproducido como control causal en D1/H4/H1/M15, no como reemplazo. En
 ## 18 de diciembre de 2026 | HSI-01 auditado
 
 ICT3 reutiliza ICT2; adaptar corte y ciclo POI. Enterprise no se activa: el pivote marca la fecha de origen, el detector indicado usa longitud en vez de ruptura y la memoria ve desenlaces posteriores. Dos controles causales y sus negativos verificados sobre la memoria ICT4. Sin datos reservados. Sigue HSI-02.
+
+## 18 de diciembre de 2026 | Consolidación GitHub y HSI-02
+
+El laboratorio pasó a GitHub main en 7adf21e sin conectar la lectura
+experimental al escáner ni a la gráfica de producción. HSI-02 separa
+2.016 cruces al cierre, 37 saltos y siete casos insuficientes entre
+2.060 eventos C2 del desarrollo. Cinco controles específicos; sin OOS.
+Sigue HSI-03, memorias interna y principal.

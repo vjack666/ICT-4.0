@@ -141,6 +141,11 @@
       "id": "hsi01-source-audit",
       "type": "evidence",
       "summary": "ICT3 delegates to ICT2; deny Enterprise historical bonus, origin-dated swings and length placeholders; preserve immutable known-at guards."
+    },
+    {
+      "id": "hsi02-candle-evidence",
+      "type": "evidence",
+      "summary": "2025 C2 emitted cohort: 2016 closed crosses, 37 opening jumps, 7 insufficient; no authority assignment."
     }
   ],
   "edges": [
@@ -308,6 +313,11 @@
       "from": "bos-ict2-control",
       "to": "hsi01-source-audit",
       "relation": "distinguishes_reuse_from_independent_evidence"
+    },
+    {
+      "from": "hsi01-source-audit",
+      "to": "hsi02-candle-evidence",
+      "relation": "uses_causal_price_evidence_without_legacy_activation"
     }
   ]
 }
