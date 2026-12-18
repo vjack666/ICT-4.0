@@ -433,3 +433,15 @@ En los dos casos prioritarios retiradas de 9/9 y 16/17 fronteras,
 respectivamente, dejaron el padre suspendido y el pivote interno en
 UNKNOWN sin cambiar su geometría. Esto acota el problema de calendario,
 no acredita la política alternativa. No se tocó la reserva ni la clave.
+
+### 2026-12-18 | Corte de verificación de la ingesta de cinco pares
+
+El corte de cobertura inicial validó 20/20 series (306.588 velas)
+contra archivos y recibos privados, incluidos los ocho archivos de
+referencia sin perder filas. En 60.786 ventanas completas de agregación
+D1/H4, H4/H1 y H1/M15 no hubo discrepancias OHLC. Los intervalos sin
+cobertura completa se contabilizan aparte; su origen no se infiere del
+tamaño del hueco. La primera ampliación D1 recuperó años adicionales
+partiendo del punto de control, con límite antiguo corroborado para el
+terminal; los otros intentos de ampliación siguen abiertos. Las fechas
+están en el eje del bróker, no implican UTC histórico certificado.
