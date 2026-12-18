@@ -39,3 +39,12 @@ en 14, quedan 8 indeterminados y 3 cruces posteriores no reproducidos por C2
 (vinculados a la misma reapertura). No se confunde cruce OHLC con BOS completo.
 Restauración de SQLite y observador aislado verificados. 170 pruebas.
 C2 sigue en laboratorio; el OOS, observación operativa y producción, intactos.
+
+## 18 de diciembre de 2026 · Rastreo causal de C2
+
+[Informe de auditoría de C2](INFORME_AUDITORIA_C2.md). Los tres cruces
+discrepantes (dos H1, uno M15) comparten la reapertura del 7 de abril.
+El filtro cambia el nivel protegido que sigue defendiendo cada detector;
+el cruce de precio fue visible y no equivale automáticamente a un BOS.
+Cuatro comparaciones por caso, 171 pruebas. C2 sigue en laboratorio:
+no se abrió OOS ni se desplegó.

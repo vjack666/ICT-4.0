@@ -95,3 +95,15 @@ class ReopeningTests(unittest.TestCase):
         rows,pivots=reopen_fixture(1.23,1.24)
         self.assertEqual(confirmed_structure_reopen(rows,1,pivots,set()),
                          confirmed_structure(rows,1,pivots))
+
+    def test_diagnostic_trace_does_not_change_the_detector(self):
+        from rastrear_c2 import trace
+        rows,pivots=reopen_fixture(1.23,1.24)
+        target={"id":"opaque","side":"UP","level":1.2}
+        opens={r[O]:r[O]+100 for r in rows}
+        closes={r[T]:r[T]+100 for r in rows}
+        for reopens in (set(),{5}):
+            result, detail=trace(rows,1,pivots,reopens,closes,opens,{106:[target]})
+            self.assertEqual(result,confirmed_structure_reopen(rows,1,pivots,reopens))
+            self.assertEqual(detail["opaque"]["tested_side"],
+                             {"opens_at":102,"side":"UP","matches_reviewed_level":True})

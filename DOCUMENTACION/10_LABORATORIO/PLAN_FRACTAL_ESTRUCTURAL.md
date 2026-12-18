@@ -256,3 +256,8 @@ Si falta evidencia o autorización, conservar el bloqueo exacto.
   en la corrida local C2.
 - Pasos 5 y 6 **NO INICIADOS**. Sigue pendiente la revisión de estructura, el
   tramo reservado, la verificación operativa y la autorización correspondiente.
+
+**Rastreo de las tres discrepancias:** ver [informe de auditoría C2](INFORME_AUDITORIA_C2.md).
+La reapertura común explica el cambio del nivel protegido. Se probó con y sin
+ese cambio manteniendo cada prefijo. Sigue pendiente adjudicar la estructura
+en controles independientes antes de abrir OOS.

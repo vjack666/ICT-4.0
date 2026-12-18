@@ -213,3 +213,4 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Definiciones de la fase 8](10_LABORATORIO/DEFINICIONES_FASE8.md)
 
 - [Criterios de cierre del histórico y prueba futura](10_LABORATORIO/CIERRE_HISTORICO_Y_PRUEBA_FUTURA.md)
+- [Auditoría de las rupturas discrepantes de C2](10_LABORATORIO/INFORME_AUDITORIA_C2.md)
