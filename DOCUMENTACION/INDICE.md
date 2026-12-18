@@ -207,6 +207,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Plan y evidencias del replay determinista](10_LABORATORIO/PLAN_REPLAY_DETERMINISTA.md)
 - [Bitácora del laboratorio ICT 4.0](10_LABORATORIO/BITACORA_LABORATORIO_ICT4.md)
 - [Auditoría del sesgo D1, fractales y grafo](10_LABORATORIO/AUDITORIA_CONTEO_FRACTAL_D1.md)
+- [Investigación estructural A–D](10_LABORATORIO/PLAN_FRACTAL_ESTRUCTURAL.md)
 - [Checklist operativo de la fase 8](10_LABORATORIO/CHECKLIST_OPERATIVO_FASE8.md)
 - [Reproducir el backtest público](10_LABORATORIO/REPRODUCIR_BACKTEST_PUBLICO.md)
 - [Definiciones de la fase 8](10_LABORATORIO/DEFINICIONES_FASE8.md)

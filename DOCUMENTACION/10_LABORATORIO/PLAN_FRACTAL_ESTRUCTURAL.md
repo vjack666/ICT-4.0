@@ -1,0 +1,142 @@
+# ICT4-D1-FRACTAL-01: comparación estructural A–D
+
+Responsable: Dot. Base: a0918a3 y grafo 87d2296. Alcance: laboratorio EURUSD,
+D1/H4/H1/M15. Sin órdenes, despliegue, OOS reservado ni publicación de velas.
+
+- [x] Identificar detector activo, adaptaciones y captura ya auditada.
+- [x] Congelar métodos y escala de 2024 antes del ensayo 2025.
+- [x] Comparar A exacto, B con continuidad de calendario, C por desplazamiento y D adaptativo.
+- [x] Persistir entidades y estado por escala, con enlaces visibles al corte.
+- [x] Verificar prefijos, reinicio de lectura, casos sintéticos y reproducibilidad.
+- [x] Emitir métricas estructurales y comparación visual para el mismo periodo.
+- [x] Registrar hallazgos en bitácora y Engram.
+- [ ] Revisión independiente y OOS, solo después de fijar candidato.
+
+A: motor activo sin cambios. B conserva sus cinco barras; solo mueve el reloj
+analítico entre barras cuando la discontinuidad es un fin de semana esperado
+bajo hipótesis explícita, no evidencia certificada del servidor. C: desplazamiento
+logarítmico por escala fijado como mediana del rango logarítmico de 2024.
+D: mismo método causal de cambio direccional; escala previa suavizada en tiempo
+observado (EWMA de rangos, vida media de 5 días activos); acotada a 0.5–2 veces
+la escala base, sin reajustes con los resultados de 2025. Un hueco no verificado
+separa segmentos; no se insertan velas. El aviso Forex comercial consultado no
+identifica de forma inequívoca el feed demo ni su reloj histórico y no se acepta
+como prueba concluyente de sus cierres.
+
+Métricas: extremos, tamaño relativo a escala común, latencia, cobertura,
+persistencia, transiciones, coherencia con nivel probado, rechazos por calendario,
+causalidad por prefijos, tamaño/resumen y tiempo. Lo pequeño no significa falso:
+las etiquetas humanas ciegas son una puerta aparte.
+
+## Protocolo de verificación
+
+Ejecutar desde la raíz de ICT 4.0 en Eva con el Python del proyecto, en orden:
+
+```powershell
+& .\.venv\Scripts\python.exe -B -X utf8 10_LABORATORIO/Experimentos/ensayar_fractal_estructural.py
+& .\.venv\Scripts\python.exe -B -X utf8 10_LABORATORIO/Experimentos/verificar_grafo_fractal.py <carpeta-de-la-corrida>
+```
+
+Los valores de tiempo son del eje sellado del bróker, no UTC histórico acreditado.
+La API de sesiones de [MetaQuotes](https://www.mql5.com/en/docs/marketinformation/symbolinfosessiontrade)
+trabaja por día de la semana. Hay un [aviso de Libertex de diciembre 2025](https://libertex.org/news/trading-hours-change-19)
+sobre Forex el 25 de diciembre, pero no se extrapoló al feed demo ni a otros días.
+El cambio direccional por desplazamiento tiene precedente en la
+[literatura de tiempo intrínseco](https://arxiv.org/abs/0809.1040).
+El umbral adaptativo del ensayo no es una recomendación de ese estudio.
+
+El grafo SQLite enlaza extremo, cierre que lo confirmó, fractal, ruptura, nivel
+protegido, FVG, barrido de liquidez y estado de sesgo. El estado incluye la causa
+y referencia al corte anterior. Cada escala conserva su propio estado y solo
+consulta el último contexto superior disponible al corte, sin alterar señales
+inferiores. El horizonte transversal de un fin de semana **sigue provisional**.
+Los FVG usan la geometría existente, no una separación de sesión; un hueco no
+verificado impide dar seguimiento a zonas afectadas. **CHoCH es una alerta**,
+no un cambio automático de dirección. Una invalidación es un cierre al otro lado
+del nivel protegido, no una mecha. El resultado se puede reabrir y consultar
+históricamente; no se afirma que la detección pueda reanudar a mitad de ejecución
+desde un checkpoint del algoritmo. Las fichas tienen costo medido en bytes,
+no en tokens de un modelo; el replay invoca cero llamadas a LLM.
+Como corroboración general, [Forex Club publica su pausa habitual entre viernes y domingo](https://www.fxclub.org/faq/kak-rabotaet-forex-club); no identifica cada borde del archivo ni sus horarios extraordinarios. No se imputaron velas.
+
+## Resultado D1 (EUR/USD, 259 cierres en 2025)
+
+| Variante | Extremos | BOS locales / CHoCH locales | Direccional | Neutral | En transición | Sin evidencia | Latencia mediana |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A: actual | 14 | 0 / 0 | 0 | 0 | 0 | 259 | 2 velas / 96 h |
+| B: continuidad provisional | 63 | 6 / 3 | 96 | 81 | 69 | 13 | 2 velas / 48 h |
+| C: distancia fija | 70 | 8 / 4 | 89 | 67 | 96 | 7 | 1 vela / 24 h |
+| D: distancia adaptativa | 58 | 6 / 2 | 76 | 62 | 114 | 7 | 1 vela / 48 h |
+
+Los relojes sirven para comparar al interior de la misma captura, no para
+certificar sesiones. Hubo 52 fines de semana compatibles con la hipótesis y
+2 saltos sin causa acreditada en D1. Los rechazos de ventanas bajaron de
+209 a 8 al cambiar solo esa política. De los extremos detectados se enlazaron
+61/68/56 movimientos en B/C/D; ninguno quedó debajo del umbral común D1.
+Esto no demuestra que no haya falsos positivos: falta un etiquetado ciego
+de relevancia y falsos/omitidos. Los cambios de estado fueron 0/8/10/7 en
+A/B/C/D; la estabilidad de A se debe a que no salió de UNKNOWN.
+
+B es el control para aislar cuánto aporta el calendario. C merece la primera
+revisión manual comparada porque reduce la latencia sin imponer una cantidad
+de velas; D detecta menos y pasa más días en transición. No se elige un
+ganador por cobertura. Para aislar el aporte de una ruptura real, revisar
+primero los bordes con fin de semana y los dos saltos sin acreditar, y comparar
+marcas discrepantes con el precio, usando su fecha de confirmación. Mantener
+después una ventana intacta con reglas congeladas, fuera de 2024–2025.
+
+### Incidencia controlada
+
+El primer ensayo abortó al verificar el primer prefijo: el comprobador
+reemplazaba el hash del inicio del mismo cierre por el de un evento intermedio.
+Se corrigió para capturar un único límite por cierre. Se cerró explícitamente
+la conexión SQLite al abortar en Windows. No se relajaron las comparaciones
+del detector ni se alteraron las velas.
+
+Los dos saltos D1 que el ensayo dejó sin acreditar son 31-dic-2024 → 2-ene-2025
+y 24-dic-2025 → 26-dic-2025. Coinciden respectivamente con los avisos oficiales
+de Libertex para [Año Nuevo 2025](https://libertex.org/news/trading-hours-change-due-upcoming-holidays-46)
+y [Navidad 2025](https://libertex.org/news/trading-hours-change-19). Quedan
+como **compatibles con feriado**, sin demostrar el calendario histórico del
+servidor demo ni aplicar retrospectivamente esa hipótesis a la corrida congelada.
+
+## Resultado multitemporal y evidencia
+
+| Variante | H4: extremos / BOS | H1: extremos / BOS | M15: extremos / BOS |
+|---|---:|---:|---:|
+| A | 359 / 32 | 1.577 / 225 | 6.264 / 986 |
+| B | 415 / 67 | 1.634 / 268 | 6.332 / 1.038 |
+| C | 418 / 67 | 1.690 / 290 | 6.808 / 1.152 |
+| D | 308 / 51 | 1.158 / 217 | 4.711 / 837 |
+
+C y D confirmaron con mediana de una vela en las cuatro escalas, frente a dos
+en A y B. Solo cuentan como comparables las piernas entre extremos opuestos
+del mismo segmento. C y D filtran por amplitud: un conteo bajo de movimientos
+diminutos no mide exactitud por sí solo. Se usaron 1.554 H4, 6.214 H1 y 24.855 M15;
+no se abrió el OOS reservado.
+
+- Recibo local fractal-A-D-a60357832aed/recibo.json. Las velas y el grafo quedan en Eva.
+- 1.148 reconstrucciones por hash de nodos, estado y relaciones intratemporales
+  (todos los prefijos D1, nueve por variante en cada escala menor). 48 consultas
+  al reabrir la base, con pruebas de retroceso.
+- 814.150 nodos, 2.812.804 relaciones, cero aristas futuras o sin destino.
+  Cada escala recibe el último estado ya observable de las superiores.
+- SQLite: 497.688.576 bytes, incluyendo índices. Ficha final por escala y
+  variante: 366–1.052 bytes; cero llamadas a un LLM. Los tiempos por bloque
+  quedan separados del hash y no son un benchmark industrial.
+- 159 pruebas de regresión aprobadas. Cambios exclusivamente en laboratorio.
+
+### Auditoría del grafo y aperturas
+
+El comprobador SQL independiente del detector encontró cero inconsistencias
+de causalidad, cero sesgos direccionales sin BOS aceptado y ninguna orden
+habilitada. Se reconstruyó un corte histórico H4 de C con 4.967 nodos
+visibles y cero futuros. La comparación HTML tiene cuatro bandas y 1.036 marcas.
+
+Hallazgo para la siguiente iteración: de 47 BOS aceptados en el primer cierre
+tras un fin de semana provisional, 32 ya habían abierto al otro lado del
+nivel (B 10, C 15, D 7). Ninguno de esos 32 fue D1. No dar esos casos por
+ruptura respaldada por el movimiento de la vela: separar salto de reapertura
+y cruce durante una sesión, y medir cuánto cambia la estructura en los mismos
+cortes. Los números originales quedan como evidencia exploratoria, no se
+reescriben. El control SQL no sustituye revisión ciega de las marcas ni OOS.

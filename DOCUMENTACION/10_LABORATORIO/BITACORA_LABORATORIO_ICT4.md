@@ -13,3 +13,13 @@
 | Evidencia de reloj de desarrollo | En la apertura de la prueba del 18 se observó UTC+2 en la demo. | No extrapolar al histórico. El segundo corte de la prueba está pendiente al redactar esta entrada. |
 
 Los resultados nuevos son referencias de la rama local de laboratorio; **esta publicación actualiza documentación, no incorpora el código nuevo ni los datos originales**. No se abrió la muestra ciega, no se desplegó nada ni se enviaron órdenes.
+
+## 18 de diciembre de 2026 · ICT4-D1-FRACTAL-01
+
+[Comparación de fractales A–D](PLAN_FRACTAL_ESTRUCTURAL.md): foto 2024 y replay
+EUR/USD 2025 en cuatro escalas. En D1: A 0, B 96, C 89, D 76 cierres con sesgo
+direccional experimental de 259. C y D: 1 vela de latencia mediana; A y B: 2.
+Comprobados 1.148 prefijos, 159 pruebas y causalidad del grafo en SQLite.
+Hallazgo: 32 de 47 BOS de reapertura ya habían abierto más allá del nivel.
+Calendario histórico del demo no acreditado; sin revisión ciega u OOS,
+sin promoción, publicación de datos crudos ni cambios en producción.
