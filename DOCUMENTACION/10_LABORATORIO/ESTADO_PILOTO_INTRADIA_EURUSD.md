@@ -204,6 +204,13 @@ Primera prueba de desarrollo del 17 dic: dos referencias y dos ticks nuevos de l
 
 Para acreditar un tramo nuevo, ejecutar la comprobación en cada corte relevante y a ambos lados de los cambios de hora. Incorporar el horario fechado y la comisión en el mismo expediente. Una sola comprobación de UTC+2 no se extrapola a otros cortes o fechas.
 
+### Prueba de Nueva York del 18 de diciembre de 2026 (desarrollo)
+
+- [x] **Apertura, 08:00 Ecuador (13:00 UTC).** Recibo privado guardado: el reloj de la demo coincidió con UTC+2 para este corte. No autoriza entradas ni prueba el desfase de velas antiguas.
+- [ ] **Cierre, 16:01 Ecuador (21:01 UTC).** Comparar el reloj con la apertura y comprobar las 32 velas M15 cerradas esperadas entre 08:00 y 16:00, sus precios contra las cotizaciones y cualquier hueco. Conservar las velas válidas, sin rellenar faltantes ni sustituir fuentes.
+- [ ] **Dictamen del tramo.** Verificar el recibo completo: cobertura, conciliación OHLC, calidad y orden de las cotizaciones y coincidencia de ambos relojes. Una fila en el minuto de cierre no demuestra un precio ejecutable. Esta prueba no acredita calendario histórico, comisión ni rentabilidad. El plan maestro no cambia por registrar la apertura.
+
+
 ### Alternativa OOS histórica, sin esperar doce meses de captura nueva
 
 La casilla F3.02 permite ahora seleccionar un tramo histórico ciego sin acortar el bloque ni bajar sus requisitos. El inventario por metadatos de los dos archivos sellados de replay EUR/USD devolvió el mismo rango de etiquetas originales (18 de diciembre de 2023 a 17 de diciembre de 2026) y 297.097 eventos por archivo; no son dos bloques temporales independientes. El archivo de desarrollo ya inspeccionado no se reutiliza como muestra ciega. No se abrió un bloque nuevo ni se confirmó disponibilidad de otro tramo elegible del mismo servidor. La casilla sigue pendiente y el piloto permanece en 9/23. La captura de Nueva York ya agendada sigue siendo desarrollo.
