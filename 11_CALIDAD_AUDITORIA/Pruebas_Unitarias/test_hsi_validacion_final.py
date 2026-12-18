@@ -132,6 +132,13 @@ class EpisodeReviewAcceptance(unittest.TestCase):
             bad=copy.deepcopy(good);bad["cases"]["one"][field]=val
             with self.assertRaises(ValueError):
                 validate_episode_submission(template,cuts,bad)
+        structured=copy.deepcopy(good)
+        structured["cases"]["one"]["known_protection"]={"price":"1.23",
+            "confirmed_by_broker_epoch":cuts["one"],"date_broker_axis":"2012-01-03"}
+        self.assertEqual(validate_episode_submission(template,cuts,structured),structured)
+        structured["cases"]["one"]["known_protection"]["confirmed_by_broker_epoch"]+=1
+        with self.assertRaises(ValueError):
+            validate_episode_submission(template,cuts,structured)
         bad=copy.deepcopy(good);bad["unexposed_to_engine_verdicts"]=False
         with self.assertRaises(ValueError):
             validate_episode_submission(template,cuts,bad)

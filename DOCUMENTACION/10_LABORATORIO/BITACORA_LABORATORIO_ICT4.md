@@ -736,3 +736,21 @@ Distingue lectura interna de una entrega externa declarada y no
 concede por sí solo aprobación de independencia, congelamiento ni
 validación. Dos pruebas sintéticas nuevas: 242 aprobadas. Se dejó
 el plan de congelamiento listo, sin elegir ni activar una regla.
+
+### Cotejo de las 27 fichas de fases, sin certificar
+
+Lectura técnica ciega interna separada de la implementación, cerrada antes
+del cotejo. Comparación de dirección categórica contra sesgo acreditado
+del candidato: 6 coincidencias direccionales, 2 direcciones opuestas,
+9 solo direccionales para el lector, 6 solo acreditadas en el grafo
+y 4 sin dirección en ambos. La selección es diagnóstica, no frecuencia
+poblacional. En los dos desacuerdos opuestos el lector vio reversión
+bajista, mientras la variante 96 h conservaba protección externa alcista
+activa con impulso interno bajista. La conservadora acredita bajista en
+uno y suspende la autoridad alcista en el otro. Esto delimita la pregunta
+de padre/escala y no justifica cambiar una regla por conteo.
+
+El candado acepta anotaciones estructuradas de protección con precio
+y confirmación causal hasta el corte, sin forzar un valor cuando es nulo.
+242 pruebas aprobadas; ambas lecturas internas se mantienen separadas
+del dictamen externo exigido. Congelamiento, 2019–2023 y 2026 cerrados.

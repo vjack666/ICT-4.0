@@ -1,6 +1,7 @@
 """HSI-04: prepare a private blind review and lock judgments before reveal."""
 import argparse
 import math
+from decimal import Decimal, InvalidOperation
 from collections import Counter
 from datetime import datetime, timezone
 import csv
@@ -240,10 +241,23 @@ def validate_episode_submission(template, cuts, reply):
                 if not isinstance(value,str) or not value.strip():
                     raise ValueError("State your decision or uncertainty, with explicit evidence.")
             elif field=="decision_cut":
-                if value is not None and (type(value) is not int or value>cuts[key]):
+                if value is not None and (type(value) is not int or not 1293840000<=value<=cuts[key]):
                     raise ValueError("Decision timestamp is not available at the cutoff.")
             elif value is not None:
-                if type(value) not in (int,float) or not math.isfinite(value) or value<=0:
+                if field=="known_protection" and isinstance(value,dict):
+                    expected={"price","confirmed_by_broker_epoch","date_broker_axis"}
+                    stamp=value.get("confirmed_by_broker_epoch")
+                    if (set(value)!=expected or type(stamp) is not int or not 1293840000<=stamp<=cuts[key]
+                        or not isinstance(value["date_broker_axis"],str) or not value["date_broker_axis"].strip()
+                        or type(value["price"]) not in (str,int,float)):
+                        raise ValueError("Structured protection needs a causal confirmation and price.")
+                    try:
+                        price=Decimal(str(value["price"]))
+                    except InvalidOperation as exc:
+                        raise ValueError("Malformed protection price.") from exc
+                    if not price.is_finite() or price<=0:
+                        raise ValueError("Malformed protection price.")
+                elif type(value) not in (int,float) or not math.isfinite(value) or value<=0:
                     raise ValueError("Unknown levels must be null; other levels must be positive prices.")
     return reply
 
