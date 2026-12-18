@@ -57,3 +57,12 @@ Se explicaron 7 casos D1 inciertos y 96 transiciones pendientes. C3 no alteró
 el sesgo diario en ninguno de los 259 cierres; no se promueve. 178 pruebas.
 Pendiente etiquetado ciego independiente y validación reservada. Rama aislada,
 sin promoción ni cambios al motor de producción.
+
+## 18 de diciembre de 2026 · Objetivo 01 y revisión ciega ampliada
+
+[Plan de lectura estructural](PLAN_FRACTAL_ESTRUCTURAL.md). Anotados 27 casos
+sin ver las marcas del detector: 17 reaperturas del panel y 10 controles
+negativos. C2 conserva los 4 cruces intravela que abrieron del lado previo
+y no etiqueta los 10 saltos sin recruce; quedan 3 recruces de reapertura
+que deben estudiarse aparte. No se exige una cuota de sesgo. Sin OOS,
+despliegue ni modificación de main.

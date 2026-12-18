@@ -273,6 +273,22 @@ Entrada: el grafo sellado C/C2 de desarrollo, 2024 para calibración y
 - [ ] Separar controles automáticos, revisión ciega y validación externa.
 - [x] Guardar evidencia, sostener continuidad de investigación y documentar límites.
 
+## Objetivo 01 · Lectura estructural fiable del mercado
+
+Reconstruir y explicar la estructura acumulada de EUR/USD en D1/H4/H1/M15
+usando fractales dinámicos y un grafo causal. La herramienta debe distinguir
+cruce de precio y ruptura estructural, identificar niveles protegidos,
+retrocesos, continuaciones, giros y rangos, y explicar por qué conserva o
+invalida un sesgo. Debe poder reconstruir cualquier corte del replay sin
+velas posteriores. No se exige porcentaje de días con sesgo: primero
+calidad y evidencia; cobertura y precisión se miden, no se fuerzan.
+
+Cierre solo con replay reproducible, revisión ciega y validación estructural
+independiente, más datos reservados. Si queda un límite insuperable,
+documentar lo que se probó y qué conclusión no puede sostenerse.
+El laboratorio no modifica main ni producción y no ejecuta órdenes.
+
+
 Hipótesis experimental C3 (no aprobada): un cruce bruto fallido no consume el
 objetivo para siempre. Marcar por separado nivel cruzado y nivel consumido por
 BOS/CHoCH. Un nivel previamente cruzado sigue inhabilitado como protección
@@ -334,3 +350,36 @@ reaperturas independientes y días de transición prolongada, añadir controles
 sin evento y cerrar criterios antes de acceder a datos reservados.
 El reloj/calendario del servidor y la calidad comparativa externa siguen
 sin acreditar. Ni main, ni producción, ni órdenes.
+
+### Revisión ciega de 17 reaperturas + 10 controles
+
+La anotación geométrica se selló antes de consultar las marcas C/C2,
+con un solo episodio por semana. Se añadieron 10 reaperturas distintas
+sin marcas de ambos detectores, para comprobar también casos negativos.
+
+| Lectura de velas sin ver la variante | Casos | BOS/CHoCH aceptados C | BOS/CHoCH aceptados C2 |
+| --- | ---: | ---: | ---: |
+| Abrió más allá del nivel y no volvió a cruzarlo | 10 | 6 | 0 |
+| Abrió más allá, volvió al otro lado y cerró más allá | 3 | 3 | 0 |
+| Abrió del lado previo y cruzó al cierre | 4 | 4 | 4 |
+| Controles sin cierre más allá | 10 | 0 | 0 |
+
+El punto débil de C2 es **no distinguir tres recruces observables
+de un salto sin regreso**. OHLC prueba que volvió a visitar el otro lado
+antes de cerrar, pero no da precio ejecutable ni prueba por sí sola un
+BOS con el nivel protegido correcto. Se anotan esos tres como
+**candidatos de recruce**, no como falsos negativos estructurales ya probados.
+Siguiente hipótesis: una marca separada de recruce de reapertura y un
+ensayo de continuidad/protección, sin volver a activar los saltos puros.
+Se trata de una revisión geométrica ciega, no una validación externa
+estructural y no estima una tasa general de aciertos. OOS cerrado.
+
+En los tres recruces, el estado anterior coincidía entre las variantes:
+dos eran continuaciones bajistas con protección intacta (H4 y H1) y el tercero
+empezaba en transición (H1). C emitió dos continuaciones y un giro; C2 los
+conservó como saltos. Esta diferencia orienta una hipótesis comprobable:
+separar y estudiar los recruces que refuerzan una estructura ya vigente
+antes de permitir que un recruce confirme un giro. No se aplicó el cambio.
+
+Resultados sellados reproducidos: 181 pruebas y recibo privado
+revision-ciega-17/recibo_geometria_ciega.json. Ni main ni OOS cambiaron.

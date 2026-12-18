@@ -40,7 +40,7 @@
     {
       "id": "blind-panel",
       "type": "pending",
-      "summary": "Review 17 independent reopening controls without detector labels"
+      "summary": "17 distinct reopening cases: geometric reading sealed; structural adjudication still pending"
     },
     {
       "id": "historical-clock",
@@ -70,7 +70,17 @@
     {
       "id": "blind-null-controls",
       "type": "pending",
-      "summary": "Independent review including opener/close, omissions and non-events before out of sample"
+      "summary": "Ten additional marked-negative reopenings; no observed close beyond their protected level"
+    },
+    {
+      "id": "objective-01",
+      "type": "goal",
+      "summary": "Causal and reproducible structural reading, dynamic fractals, no mandatory daily-bias coverage"
+    },
+    {
+      "id": "recross-evidence",
+      "type": "evidence",
+      "summary": "Three reopening bars recrossed visibly and remained unconfirmed in C2; candidate, not certified BOS"
     }
   ],
   "edges": [
@@ -148,6 +158,21 @@
       "from": "blind-null-controls",
       "to": "blind-panel",
       "relation": "broadens"
+    },
+    {
+      "from": "objective-01",
+      "to": "allow-promotion",
+      "relation": "requires_evidence_gate"
+    },
+    {
+      "from": "recross-evidence",
+      "to": "blind-panel",
+      "relation": "sealed_price_observation"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "recross-evidence",
+      "relation": "requires_structural_adjudication"
     }
   ]
 }
