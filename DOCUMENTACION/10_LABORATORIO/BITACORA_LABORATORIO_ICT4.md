@@ -128,3 +128,7 @@ C2 marcó 89 con dirección y separó los 170 restantes: 67 rangos, 96
 transiciones y siete incertidumbres. En el clasificador se observaron
 32 niveles consumidos, 24 sin BOS en ese cierre. Agregados F-01 a F-05
 al plan existente; ninguno se da por validado por este recuento.
+
+## 18 de diciembre de 2026 | Revisión externa incorporada
+
+Siete subchecks en el plan existente cruzan INV-01 a INV-10 con F-01 a F-05. Prioridad: conciliar la causa de los 24 niveles D1 consumidos sin BOS. Las dos memorias por marco y la separación entre sesgo, momentum, fase y protección son hipótesis de laboratorio.

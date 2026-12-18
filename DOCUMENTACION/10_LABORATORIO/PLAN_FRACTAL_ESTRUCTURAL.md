@@ -616,3 +616,22 @@ autorizan despliegue.
 - [ ] F-03 (E02/E07) Contrastar a ciegas las 12 fichas ya selladas, luego probar jerarquía interna/externa y ciclo de vida por marco: activo, consumido, reemplazado, invalidado o suspendido. Exigir reconstrucción por corte sin reescribir el pasado.
 - [ ] F-04 (E03/E08) Revisar una muestra por régimen de los 67 rangos, 96 transiciones y siete incertidumbres; medir etiquetas correctas y estructura omitida, no maximizar cobertura. No usar 2026 para ajustar.
 - [ ] F-05 (paridad de laboratorio) Emitir la misma evidencia del motor a ficha y gráfica: última dirección histórica, estado vigente, ID de ancla, marco, hora conocida y motivo. Probar paridad por prefijo e invalidación visible antes de integrar el replay candidato.
+
+
+### Revisión externa: autoridad de cada ruptura (INV-01 a INV-10)
+
+La opinión externa confirma que pudo leer la auditoría y el CSV en GitHub.
+Sus hipótesis no son todavía un replay independiente. Los siguientes
+subchecks se añaden a F-01…F-05 para evitar repetir planes o experimentos.
+
+- [ ] **F-01a · INV-01/02/03.** Comparar en el mismo prefijo cinco velas estrictas, continuidad por sesiones compatibles y desplazamiento. Etiquetar por separado cierre acreditado, pausa compatible y hueco sin explicar; no inferir que toda pausa es normal. No reiniciar ni conservar autoridad por costumbre: probarlo con controles.
+- [ ] **F-02a · INV-05.** Conciliar 32 niveles consumidos D1: 8 con BOS y 24 sin BOS. Para cada uno registrar nivel, hora desde la que se conoce, dirección, cierre, hueco, estado/ancla antes y después y condición exacta que lo admitió o no. Registrar mecha, salto y cierre como fenómenos distintos, sin asumir que las tres geometrías consumen niveles.
+- [ ] **F-02b · INV-05/06.** Separar la causa mecánica de la decisión correcta. Contrastar los 24 sin BOS con ocho BOS y controles de no consumo; en las 96 transiciones, probar si una ancla externa previa seguía justificadamente vigente y medir omisiones, avisos válidos y casos indeterminados.
+- [ ] **F-03a · INV-04/09.** Probar en D1, H4, H1 y M15 memoria interna y externa simultánea, con IDs, relación padre-hijo, niveles ancla y ciclo de vida. Un quiebre interno no cambia la protección externa; una infracción solo cambia el alcance que la pudo conocer. Auditar cierres, mechas y huecos con láminas y sin reescribir el pasado.
+- [ ] **F-04a · INV-06/07/08.** Cotejar dictámenes independientes congelados contra los 259 registros; medir desacuerdos por régimen, incluyendo los 67 rangos y las 96 transiciones. Reportar por separado acuerdo, falso cambio de sesgo, estructura omitida y falta de evidencia; los recuentos del propio motor no son referencia independiente.
+- [ ] **F-05a · INV-09.** Emitir cuatro campos separados a ficha y gráfica: sesgo estructural, momentum, fase y estado de protección. Comparar IDs, valores, vigencia e invalidaciones al mismo corte; D1 sigue como contexto, sin añadir filtros.
+- [ ] **Validación reservada · INV-10.** Congelar criterios, código, parámetros y fechas realmente no vistas antes de leer la reserva. Repetir prefijos y replay base, incluido el efecto en los 32 escenarios, sin retocar por cobertura. No afirmar que todo 2026 es muestra nueva si un tramo ya fue usado.
+
+**Orden aprobado para el laboratorio:** F-02a primero; los 12 casos de
+F-03 se pueden revisar en paralelo. Ninguna variante cambia el motor antes
+de conocer los resultados del control. Órdenes y producción quedan fuera.
