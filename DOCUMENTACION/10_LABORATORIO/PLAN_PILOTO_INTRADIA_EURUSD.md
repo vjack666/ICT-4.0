@@ -86,6 +86,8 @@ Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo s
 - [ ] **F3.02** · Registrar fechas exactas de inicio y fin antes de abrir la muestra. Prioridad: un bloque histórico ciego de 12 meses naturales completos de EUR/USD del mismo servidor demo, sin solapamiento con datos inspeccionados. Si no se acredita, la alternativa es un bloque prospectivo con la misma duración, desde el primer mes posterior a la firma y al último dato visto. No consultar resultados parciales ni prolongar la ventana según el rendimiento. **Pendiente:** aún no hay un bloque ciego elegible acreditado.
 - [ ] **F3.03** · Usar el pasado únicamente para inicializar contexto y swings. Exigir nacimiento H4 dentro del bloque y resultado antes del final. Contabilizar casos de frontera y pendientes aparte. Sellar los datos nuevos al recibirlos sin mirar resultados.
 
+Ver [bitácora de laboratorio](BITACORA_LABORATORIO_ICT4.md) para los hallazgos del 18 de diciembre.
+
 **F3.03 · Checklist de laboratorio (sin abrir fechas reservadas)**
 
 - [x] Una zona nacida antes del bloque queda fuera del libro de resultados; su historial puede usarse como contexto.
