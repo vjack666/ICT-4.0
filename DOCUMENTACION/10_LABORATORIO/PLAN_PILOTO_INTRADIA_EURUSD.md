@@ -86,6 +86,12 @@ Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo s
 - [ ] **F3.02** · Registrar fechas exactas de inicio y fin antes de abrir la muestra. Prioridad: un bloque histórico ciego de 12 meses naturales completos de EUR/USD del mismo servidor demo, sin solapamiento con datos inspeccionados. Si no se acredita, la alternativa es un bloque prospectivo con la misma duración, desde el primer mes posterior a la firma y al último dato visto. No consultar resultados parciales ni prolongar la ventana según el rendimiento. **Pendiente:** aún no hay un bloque ciego elegible acreditado.
 - [ ] **F3.03** · Usar el pasado únicamente para inicializar contexto y swings. Exigir nacimiento H4 dentro del bloque y resultado antes del final. Contabilizar casos de frontera y pendientes aparte. Sellar los datos nuevos al recibirlos sin mirar resultados.
 
+**F3.03 · Checklist de laboratorio (sin abrir fechas reservadas)**
+
+- [x] Una zona nacida antes del bloque queda fuera del libro de resultados; su historial puede usarse como contexto.
+- [x] El nacimiento H4 justo al inicio es admisible; un nacimiento en el corte final o un resultado disponible en ese corte o después quedan fuera.
+- [x] Los casos de frontera y los pendientes quedan separados. Cambiar sus retornos o costos ficticios no altera el total. Pasaron 149 pruebas; no se abrió ni se selló una muestra reservada.
+
 **Ruta histórica sin esperar un año.** Antes de abrir precios, inventariar solo rangos, identidad del servidor, historial de acceso y comprobantes. Excluir todo rango conocido o de exposición incierta. Si hay varios bloques elegibles, reservar los 12 meses completos más recientes dentro de un solo tramo elegible, por fecha y no por rendimiento. Acreditar procedencia, UTC y calendario fechados, bid/ask y costos aplicables, y definir por separado el contexto previo y las fronteras. Un archivo nuevo no demuestra que sus fechas sean nuevas.
 
 **Pasa** con acta firmada antes de abrir o evaluar la muestra, hashes y cero solapamiento de casos; en la ruta prospectiva, el acta también antecede al arranque del bloque. **Falla** si se recicla el replay, se ajusta la receta tras mirar o se cambia el histórico sin explicación. **Bloqueo** sin registro de fechas vistas, versión firmada o acceso a una muestra nueva no existe OOS. **Guardar** acta, hashes, inventario de exclusiones y fecha de apertura. Todo cambio de reglas posterior requiere una versión y unas fechas nuevas. No se reducen los mínimos de F5.01.

@@ -1,11 +1,11 @@
 import sys
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos/Intradia"))
-from auditoria_piloto_sintetica import evaluate_synthetic, boundary, proposed_block, weekly_interval, SYNTHETIC
+from auditoria_piloto_sintetica import evaluate_synthetic, boundary, proposed_block, weekly_interval, partition_synthetic_boundaries, SYNTHETIC
 
 
 class AuditPilotRehearsal(unittest.TestCase):
@@ -30,6 +30,45 @@ class AuditPilotRehearsal(unittest.TestCase):
         self.assertEqual(boundary(a,b,a,b),"RESULTADO_FUERA")
         self.assertEqual(boundary(a,b-timedelta(days=1),a,b),"DENTRO")
         self.assertEqual(boundary(a,None,a,b),"PENDIENTE")
+
+    def test_h4_birth_and_available_result_gate_the_ledger_at_exact_utc_edges(self):
+        start = datetime(2030, 1, 1, tzinfo=timezone.utc)
+        end = datetime(2031, 1, 1, tzinfo=timezone.utc)
+        step = timedelta(microseconds=1)
+        row = self.fixture(2)[0]
+        cases = [
+            dict(row, id="before", birth_h4_utc=start-step, result_available_utc=start),
+            dict(row, id="inside", birth_h4_utc=start, result_available_utc=end-step),
+            dict(row, id="exact_end", birth_h4_utc=start, result_available_utc=end),
+            dict(row, id="late", birth_h4_utc=start, result_available_utc=end+step),
+            dict(row, id="new_block", birth_h4_utc=end, result_available_utc=end+step),
+            dict(row, id="pending", birth_h4_utc=start, result_available_utc=None),
+        ]
+        cases[1]["ny_day"] = (end-step).date()
+        # Preserve the report's NY-day semantics: the fixture's UTC end is 19:00 NY.
+        ledger, excluded = partition_synthetic_boundaries(cases, start=start, end=end, lane=SYNTHETIC)
+        self.assertEqual(excluded, {"before":"NACIMIENTO_FUERA", "exact_end":"RESULTADO_FUERA",
+                                   "late":"RESULTADO_FUERA", "new_block":"NACIMIENTO_FUERA",
+                                   "pending":"PENDIENTE"})
+        self.assertEqual([r["id"] for r in ledger], ["inside"])
+        report = self.run_report(ledger)
+        self.assertEqual((report["n"], report["net_sum"], report["total_cost"]), (1, 2, Fraction(7,100)))
+        for r in cases:
+            if r["id"] != "inside":
+                r.update(net_r=Fraction(9999), cost=Fraction(9999))
+        clean, recheck = partition_synthetic_boundaries(cases[::-1], start=start, end=end, lane=SYNTHETIC)
+        self.assertEqual((clean, recheck), (ledger, excluded))
+        self.assertEqual(self.run_report(clean), report)
+
+    def test_boundary_gate_rejects_naive_reversed_duplicate_and_reserved_inputs(self):
+        start = datetime(2030, 1, 1, tzinfo=timezone.utc)
+        end = datetime(2031, 1, 1, tzinfo=timezone.utc)
+        row = {"id":"a", "birth_h4_utc":start, "result_available_utc":None}
+        for rows, lane in (([row], "OOS_REAL"), ([row,row], SYNTHETIC),
+                           ([dict(row, birth_h4_utc=start.replace(tzinfo=None))], SYNTHETIC),
+                           ([dict(row, result_available_utc=start-timedelta(seconds=1))], SYNTHETIC)):
+            with self.subTest(rows=rows, lane=lane), self.assertRaises(ValueError):
+                partition_synthetic_boundaries(rows, start=start, end=end, lane=lane)
 
     def test_favorable_negative_and_zero_rehearsals_not_evidence(self):
         for value, expected in ((1,"FAVORABLE_PRELIMINAR"),(-1,"DESFAVORABLE"),(0,"INCONCLUSO")):
