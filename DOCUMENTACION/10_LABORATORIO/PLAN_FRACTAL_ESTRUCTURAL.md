@@ -699,3 +699,50 @@ plantilla y clave separada en
 hasta cada cierre. SHA-256 del paquete:
 `5e83985f7d75146368b535ffaac302a5f52fa795179109109e23e0d27003cdaa`.
 Sin 2026 reservado, órdenes, cambios al motor ni publicación.
+
+### Rescate del clasificador BOS: control ICT 2.0 (18-dic-2026)
+
+- [x] **F-03a, preparación.** Auditar el `bos.py.ref` ya rescatado,
+  contrastar los contratos anteriores y ejecutar un control en EUR/USD.
+  `bos.py.ref` marca cruces de cierre de un pivote confirmado, pero no
+  sabe si es interno o externo. Se adaptó al laboratorio solo su
+  geometría, conservando la ventana antigua para usarla como control,
+  no como requisito de ICT 4.0. No se usa ATR ni volumen en este control.
+- [ ] Comparar la hipótesis de jerarquía con dictamen ciego y luego
+  probar dos memorias independientes por temporalidad. No reactivar
+  el detector antiguo como reemplazo.
+
+| Marco | Cruces control ICT2 | BOS candidatos C2 | Mismo cierre, lado y nivel |
+| --- | ---: | ---: | ---: |
+| D1 | 16 | 8 | 2 |
+| H4 | 105 | 66 | 21 |
+| H1 | 401 | 282 | 73 |
+| M15 | 1722 | 1145 | 255 |
+
+El control ICT2 detectó 6/24 descartes D1 con el mismo cierre, lado y
+nivel; en otros 4 detectó otro nivel o lado y en 14 no detectó cruce.
+Marcó cuatro D1 sobre cortes no continuos; esto no demuestra cuatro
+errores, y tampoco que más cruces signifiquen mejor estructura. La
+corrida reprodujo 259 prefijos D1 y tres por cada marco restante.
+
+Prueba sombra sobre los mismos 24 descartes, sin reetiquetar BOS:
+3 candidatos a ruptura interna con protección intacta, 4 avisos de
+ruptura del propio nivel protegido, 3 cierres que atraviesan la
+protección al cruzar otro pivote y 14 sin base suficiente para
+clasificar (4 geometría, 10 protección previa). No son dictámenes
+independientes. No cambia ningún sesgo ni activa entradas.
+
+Referencias: `04_MOTOR_TECNICO/Estructura/BOS/Fuentes_ICT2/bos.py.ref`
+y su documento `02_MSS_CHOCH.md.ref`; [jerarquía ICT2](https://github.com/vjack666/ict2.0/blob/f453bf2a9d35997cec774048a7ead25237399ac9/.hermes/plans/2026-08-16_1345_JERARQUIA_SWING_HTF.md);
+[contrato SMC-SYSTEMS](https://github.com/vjack666/SMC-SYSTEMS/blob/a546fc218dde32689910abb7584c6964a37bf15f/docs/plan/CONTRATO_BOS_CHOCH_CANONICO.md).
+Del contrato se rescata distinguir cruce por cierre, ciclo de vida por
+evento y aviso de giro, no la ventana fija ni exigir dos cierres a todo.
+El motor ICT2 mantiene una protección operativa, no dos memorias
+dentro del mismo marco; su tabla histórica además puede reescribir
+estados anteriores. ICT3 y Enterprise v6 aportan referencias históricas
+pero no se importan como clasificador. Sentinel no estuvo accesible en
+la consulta al árbol fijado. Sin 2026 reservado, publicación ni producción.
+
+Reproducción: `10_LABORATORIO/Experimentos/comparar_bos_ict2_ref.py`
+sobre grafo sellado, ledger F-02a y el .ref. Recibo local en
+`10_LABORATORIO/Backtesting/Local/Metodologia_Causal_C2/rescate-bos-ict2-v2`.

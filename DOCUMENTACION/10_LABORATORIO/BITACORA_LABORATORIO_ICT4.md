@@ -145,3 +145,7 @@ TRANSITION (96 cierres). Las dos esperas de cinco cierres volvieron a
 esperar una ruptura al confirmarse un pivote sustituto. Preparadas 84
 fichas privadas, 85 comprobaciones por prefijo. Pendiente dictamen
 independiente; ninguna etiqueta de mercado se declara validada.
+
+## 18 de diciembre de 2026 | Rescate BOS anterior
+
+ICT2 .ref reproducido como control causal en D1/H4/H1/M15, no como reemplazo. En D1 recupera 6 de 24 cruces con el mismo nivel. Clasificación sombra separa 3 internos candidatos, 4 avisos sobre protección, 3 cruces por otro pivote y 14 sin base suficiente. Pendientes dictamen independiente y grafo de doble alcance.

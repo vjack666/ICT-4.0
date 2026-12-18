@@ -131,6 +131,11 @@
       "id": "d1-blind-f02b",
       "type": "evidence",
       "summary": "64 level cases and 20 regime cuts; 85 causal prefixes; six spent-level streaks; independent verdict pending"
+    },
+    {
+      "id": "bos-ict2-control",
+      "type": "evidence",
+      "summary": "ICT2 geometry benchmark on 2025; 6 exact matches among 24 non-BOS D1 levels. Shadow hierarchy is not independent validation."
     }
   ],
   "edges": [
@@ -288,6 +293,11 @@
       "from": "d1-consumption-f02a",
       "to": "d1-blind-f02b",
       "relation": "provides_frozen_comparison_key"
+    },
+    {
+      "from": "d1-blind-f02b",
+      "to": "bos-ict2-control",
+      "relation": "compares_historical_reference_without_promotion"
     }
   ]
 }
