@@ -736,6 +736,40 @@ No se vuelve a generar ni se sustituye la rúbrica.
 Validado con el ZIP real en solo lectura y una entrega sintética.
 Sin dictamen real recibido: no se creó una adjudicación de los dos cortes.
 
+**Contraste del dictamen exploratorio de las dos fichas.**
+Se contrastó el texto recibido con el ZIP verificado y los 259 cierres
+sellados. El revisor ya conocía resultados agregados; el JSON mencionado
+no fue adjuntado. No se selló como dictamen independiente. Sus cuatro
+clasificaciones coinciden con ventanas fijas usando el calendario
+experimental. Con el calendario conservador ese método no acredita
+ninguna de las cuatro (dos protecciones externas suspendidas y dos
+internas indeterminadas); desplazamiento considera externa a la
+referencia B en ambas políticas. Ausencia de acreditación no equivale
+a refutación del dictamen geométrico.
+
+La vela del 2 de junio superó el máximo local, pero su reapertura no
+está acreditada; el cruce admisible de ambos métodos se observa en la
+vela del 5, disponible en el corte del 6. El pivote del 29 de mayo recibe
+una asignación externa nueva en ventanas fijas al corte del 13 de junio,
+tras el cruce de la vela del 12 sobre el máximo de abril. Justo antes,
+su autoridad interna estaba indeterminada o suspendida, no activa.
+Por tanto el ejemplo apoya evaluar una adquisición externa nueva con
+prueba propia, no convertir automáticamente una autoridad interna activa
+ni reetiquetar retrospectivamente sus cierres previos. Desplazamiento
+concedió otra protección al mismo corte frente a un objetivo diferente.
+En octubre, su nueva autoridad bajista no fue la invalidación de la
+protección de ventanas fijas: corresponde a otro linaje.
+
+En los 259 cierres hay tres otorgamientos externos de ventanas fijas
+por política: uno tiene antecedente interno del mismo pivote. Hay siete
+otorgamientos externos por desplazamiento: ninguno con ese antecedente.
+Los otros cinco pares del contraste no reproducen el conflicto exacto.
+Los controles espejo por dirección, de mecha, de salto y de discontinuidad
+validan la geometría, no la jerarquía. No se modifica el motor ni se
+abre la reserva. Recibo privado reproducido con `verify_priority_packet`,
+`records`, `journal`, `project` y `evaluate`: SHA-256
+`58bc764cec3cf6c990ffcd89351193e15787276a0a960662ef6f34e88fe1f18b`.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

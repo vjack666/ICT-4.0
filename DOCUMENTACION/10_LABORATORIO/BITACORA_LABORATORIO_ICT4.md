@@ -394,3 +394,14 @@ Se reutilizó el control de revisión HSI-04 para validar la plantilla
 devuelta y sellarla sin abrir la clave ni comparar dictámenes.
 Las pruebas usan únicamente una entrega sintética; no hay dictamen
 real, cambios del motor ni certificación.
+
+### 2026-12-18 · Dictamen exploratorio y cambio de alcance D1
+
+Se contrastaron cuatro asignaciones de las dos fichas, sin sellar
+como independiente el texto del revisor. La ruptura local citada
+del 2 de junio no acredita un BOS; el cruce admisible quedó
+disponible el 6. En el corte del 13 se observó un nuevo otorgamiento
+externo de ventanas fijas sobre el mismo pivote previamente interno
+no activo, y otro otorgamiento de desplazamiento con objetivo y
+protección distintos. No se generaliza desde un caso ni se cambia
+el motor, la política o la reserva.

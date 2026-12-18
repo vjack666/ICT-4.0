@@ -885,3 +885,10 @@ invalidado al cierre. Los otros cinco son dos encajes geométricos
 sin coincidencia completa, dos trayectos que no encajan y un padre
 no disponible a tiempo. Esto no justifica reclasificar automáticamente;
 se mantiene pendiente el dictamen independiente.
+
+**Adquisición progresiva, hipótesis exploratoria:** el antecedente
+interno de un pivote no se reetiqueta. En un caso ventanas fijas
+otorgó autoridad externa tras el cruce de un objetivo mayor, pero
+el nivel no estaba activo como interno inmediatamente antes. No
+se trata como promoción automática: falta evidencia repetida e
+independiente antes de cambiar la regla.
