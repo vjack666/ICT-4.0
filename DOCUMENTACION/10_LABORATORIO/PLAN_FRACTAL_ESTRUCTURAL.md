@@ -746,3 +746,8 @@ la consulta al árbol fijado. Sin 2026 reservado, publicación ni producción.
 Reproducción: `10_LABORATORIO/Experimentos/comparar_bos_ict2_ref.py`
 sobre grafo sellado, ledger F-02a y el .ref. Recibo local en
 `10_LABORATORIO/Backtesting/Local/Metodologia_Causal_C2/rescate-bos-ict2-v2`.
+
+### Mini-checklist HSI (F-02b a F-05a)
+
+Ver [clasificador jerárquico BOS / CHoCH](MINI_CHECKLIST_HSI_BOS_CHOCH.md).
+Es una lista operativa hija; los criterios de cierre del plan padre no cambian.
