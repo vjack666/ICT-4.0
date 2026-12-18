@@ -824,3 +824,13 @@ anidados quedaron bloqueados por protección principal suspendida.
 Usar este resultado como hipótesis para examinar reaperturas en el
 mismo diario MSG V2, no para elegir método, relajar automáticamente
 la pausa o certificar por cobertura.
+
+**Recuperación de autoridad D1.** Continuar dentro del mismo laboratorio
+y del [checklist HSI/SLA/MSG](MINI_CHECKLIST_HSI_BOS_CHOCH.md).
+SLA-10/11 conservan su verificación de desarrollo y amplían la aceptación:
+repetir los 259 cierres con ambos métodos, distinguir pausas esperadas no
+verificadas de huecos desconocidos y contrastar los cinco BOS y las 84
+fichas con controles simétricos. SLA-13 exige paridad de transiciones y
+regresiones sobre MSG V2; SLA-14 exige dictamen independiente. La
+confirmación posterior de un pivote anterior a la pausa no prueba
+continuidad. No abrir reserva, alterar el candidato ni promover a producción.

@@ -384,6 +384,61 @@ exploratoria y no etiquetas verdaderas por defecto.
 - [ ] **SLA-13** Verificar paridad del nuevo grafo con la gráfica y el replay.
 - [ ] **SLA-14** Obtener dictamen independiente; no abrir reserva ni clave antes de sus condiciones.
 
+#### Criterios pendientes de recuperación de autoridad D1
+
+SLA-10 y SLA-11 siguen **verificadas en desarrollo** por su contraste y
+recibo existentes. Estos criterios amplían la aceptación, no añaden tareas al
+conteo SLA ni sustituyen la evidencia anterior.
+
+**SLA-10 · Suspensiones y recuperación**
+- [ ] Trazar todas las suspensiones D1, su pivote y causalidad; distinguir
+  reaperturas esperadas por calendario (sin asumir que el bróker las confirmó)
+  de huecos de origen desconocido y tramos continuos.
+- [ ] Separar conservación como referencia, reactivación efectiva,
+  sustitución e invalidación. Un retesteo sin BOS válido no reactiva;
+  un BOS posterior a una invalidación, si tiene fundamento propio, otorga
+  autoridad nueva. No retrotraer efectos al hueco.
+- [ ] Comparar ventanas fijas y desplazamiento en los 259 cierres diarios
+  de desarrollo, con línea base congelada y prefijos independientes. Separar
+  origen, confirmación y evidencia de un trayecto posterior a la pausa:
+  la fecha de confirmación por sí sola no acredita continuidad.
+
+**SLA-11 · Casos y controles**
+- [ ] Reevaluar los cinco BOS internos candidatos sobre el pivote de un
+  padre suspendido (cuatro fijos, uno por desplazamiento); explicar qué
+  acredita o impide la reactivación y el efecto sobre el hijo.
+- [ ] Contrastar las 84 fichas existentes sin usar sus etiquetas para
+  ajustar reglas ni como verdad de referencia. Registrar abstenciones.
+- [ ] Probar falsas reactivaciones e invalidaciones con controles
+  alcistas y bajistas: salto sin cierre válido, retesteo sin BOS, pivote
+  anterior a la pausa confirmado después, movimiento nuevo acreditado y
+  BOS posterior a una invalidación.
+
+**SLA-13 · Integración y regresión**
+- [ ] Verificar paridad por corte entre motor de laboratorio, grafo MSG V2,
+  visor y replay: misma identidad de asignación, momento efectivo, evidencia
+  y motivo. Distinguir visualmente reanudación y autoridad nueva.
+- [ ] Repetir la base de 224 pruebas y añadir pruebas causales, de regresión
+  y de reinicio para las transiciones de recuperación. No extender a otros
+  marcos mientras D1 no se resuelva.
+
+**SLA-14 · Validación independiente**
+- [ ] Obtener un dictamen independiente sobre las reglas de recuperación,
+  con controles positivos y negativos, sin revelar la clave sellada ni
+  abrir la reserva. No certificar solo por cobertura o por el contraste
+  exploratorio.
+
+**Observación inicial (base `c5c6801`, 259 cierres por método).**
+El diario MSG registra cuatro suspensiones de autoridad externa en
+ventanas fijas y siete por desplazamiento, todas asociadas a reaperturas
+semanales esperadas sin verificar. Son eventos de suspensión, no el
+número de pausas del histórico. Ventanas fijas registra una reanudación
+externa, y desplazamiento ninguna. En la reanudación observada, el
+pivote objetivo nació antes de la última pausa: la confirmación
+posterior pasó la regla vigente. Es un caso para contrastar la regla,
+no una falsa reactivación ya dictaminada. La regla y el candidato
+congelado siguen intactos.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

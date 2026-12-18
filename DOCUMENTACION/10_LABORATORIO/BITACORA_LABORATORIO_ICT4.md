@@ -276,3 +276,20 @@ Los 26 cruces de cierre se separaron en 14 sin evento, dos sobre
 otro pivote y diez sin alcance activo. Se mantiene la condición de
 independencia para cerrar HSI-04 y las restricciones de HSI-06.
 Regresion completa: 224 pruebas PASS. Recibo SLA10/11 SHA-256 58223950d69d894da15c7dcba933ab61b541d58f3666c8c159afd9baf053079e.
+
+### 2026-12-18 · Ampliación de aceptación SLA-10/11/13/14
+
+Base `c5c6801`: relectura de 259 cierres D1 de desarrollo por método
+desde SQLite sellado de solo lectura; se reutilizaron el linaje y diario
+MSG con validación de referencias. No se ejecutó una variante nueva ni
+se alteró el resultado anterior. Ventanas fijas: cuatro suspensiones
+externas y una reanudación. Desplazamiento: siete suspensiones externas
+y ninguna reanudación. Las once suspensiones corresponden a reaperturas
+semanales esperadas sin verificar, no a huecos desconocidos. En la
+reanudación fija, el objetivo del BOS nació antes de la última pausa y
+se confirmó después de la suspensión. La agrupación geométrica permite
+unir fines de semana esperados; no es evidencia de continuidad del bróker.
+Se añadió el contraste de recuperación al checklist y al plan maestro
+existentes. Quedan pendientes la prueba comparativa de reglas, las 84
+fichas, los controles simétricos, la paridad completa y el dictamen
+independiente. Sin cambios en la clave, la reserva ni producción.
