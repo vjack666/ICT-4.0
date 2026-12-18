@@ -12,6 +12,7 @@ from bias_d1_grafo import canonical
 from bos_observacion import structure
 from estructura_activa import confirmed_structure
 from estructura_reapertura_lab import confirmed_structure_reopen
+from estructura_consumo_lab import confirmed_structure_consumption
 from lectura_fvg import fvg_events
 
 DAY = 86400
@@ -95,9 +96,10 @@ def detect(rows, step, scale, method):
     work = norm if alternative else rows
     pivots = structure(work,step)["pivots"] if method in "AB" else displacement(
         work,step,scale,method=="D")
-    if method == "C2":
+    if method in ("C2","C3"):
         reopenings = {b[O] for b in norm if labels[tt[b[T]]] == "EXPECTED_WEEKEND_UNVERIFIED"}
-        breaks = confirmed_structure_reopen(work,step,pivots,reopenings)
+        policy = confirmed_structure_reopen if method=="C2" else confirmed_structure_consumption
+        breaks = policy(work,step,pivots,reopenings)
     else:
         breaks = confirmed_structure(work,step,pivots)
     def remap(p):

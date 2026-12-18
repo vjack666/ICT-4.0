@@ -1,0 +1,153 @@
+{
+  "schema": "ict4.research.graph/1",
+  "entry_authorized": false,
+  "nodes": [
+    {
+      "id": "audit-a0918a3",
+      "type": "evidence",
+      "summary": "Cadence and fixed five-bar count audit"
+    },
+    {
+      "id": "lab-7217e81",
+      "type": "evidence",
+      "summary": "C/D displacement controls, 2024 calibration and 2025 replay"
+    },
+    {
+      "id": "c2-5a20a8b",
+      "type": "evidence",
+      "summary": "Reopening distinction; daily directional coverage unchanged"
+    },
+    {
+      "id": "cluster-apr7",
+      "type": "evidence",
+      "summary": "Three discrepant marks isolated to one reopening, c5f7ded"
+    },
+    {
+      "id": "checks-2025",
+      "type": "evidence",
+      "summary": "52 distinct weekly reopenings; controls grouped across scales"
+    },
+    {
+      "id": "lineage-2025",
+      "type": "evidence",
+      "summary": "Protected-level checks for 3,018 observed BOS across C and C2"
+    },
+    {
+      "id": "d1-overlay",
+      "type": "method",
+      "summary": "Causal movement classification separated from bias"
+    },
+    {
+      "id": "blind-panel",
+      "type": "pending",
+      "summary": "Review 17 independent reopening controls without detector labels"
+    },
+    {
+      "id": "historical-clock",
+      "type": "limit",
+      "summary": "Demo broker clock/calendar unverified"
+    },
+    {
+      "id": "allow-promotion",
+      "type": "gate",
+      "summary": "Independent adjudication, pre-registered reserved validation; laboratory only"
+    },
+    {
+      "id": "active-protected-2025",
+      "type": "evidence",
+      "summary": "40,064 directional closes; no accepted close beyond the protected level"
+    },
+    {
+      "id": "d1-unclassified-trace",
+      "type": "evidence",
+      "summary": "Seven unknown closes explained and 96 pending transitions traced to causal gates"
+    },
+    {
+      "id": "c3-d1-retest-consumption",
+      "type": "negative_result",
+      "summary": "C3 changes level consumption and passes synthetic recross; same 259 daily bias states"
+    },
+    {
+      "id": "blind-null-controls",
+      "type": "pending",
+      "summary": "Independent review including opener/close, omissions and non-events before out of sample"
+    }
+  ],
+  "edges": [
+    {
+      "from": "lab-7217e81",
+      "to": "audit-a0918a3",
+      "relation": "addresses"
+    },
+    {
+      "from": "c2-5a20a8b",
+      "to": "lab-7217e81",
+      "relation": "refines"
+    },
+    {
+      "from": "cluster-apr7",
+      "to": "c2-5a20a8b",
+      "relation": "tests"
+    },
+    {
+      "from": "checks-2025",
+      "to": "cluster-apr7",
+      "relation": "broadens"
+    },
+    {
+      "from": "lineage-2025",
+      "to": "checks-2025",
+      "relation": "same_frozen_input"
+    },
+    {
+      "from": "d1-overlay",
+      "to": "c2-5a20a8b",
+      "relation": "extends_without_mutating"
+    },
+    {
+      "from": "blind-panel",
+      "to": "checks-2025",
+      "relation": "sampled_from"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "blind-panel",
+      "relation": "requires"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "historical-clock",
+      "relation": "limits"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "lineage-2025",
+      "relation": "technical_evidence_only"
+    },
+    {
+      "from": "active-protected-2025",
+      "to": "lineage-2025",
+      "relation": "checks_through_every_directional_close"
+    },
+    {
+      "from": "d1-unclassified-trace",
+      "to": "d1-overlay",
+      "relation": "explains_unclassified_states"
+    },
+    {
+      "from": "c3-d1-retest-consumption",
+      "to": "d1-unclassified-trace",
+      "relation": "tests_one_mechanism"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "blind-null-controls",
+      "relation": "requires"
+    },
+    {
+      "from": "blind-null-controls",
+      "to": "blind-panel",
+      "relation": "broadens"
+    }
+  ]
+}

@@ -48,3 +48,12 @@ El filtro cambia el nivel protegido que sigue defendiendo cada detector;
 el cruce de precio fue visible y no equivale automáticamente a un BOS.
 Cuatro comparaciones por caso, 171 pruebas. C2 sigue en laboratorio:
 no se abrió OOS ni se desplegó.
+
+## 18 de diciembre de 2026 · Metodología causal, ciclo multisesión
+
+[Plan y recibo del ciclo](PLAN_FRACTAL_ESTRUCTURAL.md). 52 grupos de reapertura;
+C2 quitó 15 BOS de apertura adelantada y conservó 6 cruces al cierre.
+Se explicaron 7 casos D1 inciertos y 96 transiciones pendientes. C3 no alteró
+el sesgo diario en ninguno de los 259 cierres; no se promueve. 178 pruebas.
+Pendiente etiquetado ciego independiente y validación reservada. Rama aislada,
+sin promoción ni cambios al motor de producción.

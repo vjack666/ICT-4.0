@@ -107,3 +107,20 @@ class ReopeningTests(unittest.TestCase):
             self.assertEqual(result,confirmed_structure_reopen(rows,1,pivots,reopens))
             self.assertEqual(detail["opaque"]["tested_side"],
                              {"opens_at":102,"side":"UP","matches_reviewed_level":True})
+
+    def test_c3_needs_a_new_real_close_through_after_raw_cross(self):
+        from estructura_consumo_lab import confirmed_structure_consumption
+        rows=[{O:i,T:i+1,"open":o,"close":c} for i,(o,c) in enumerate(
+            [(1.,1.)]*4+[(1.15,1.23),(1.23,1.15),(1.15,1.24)])]
+        pivots=[{"direction":side,"level":level,PO:i,PT:i+1} for side,level,i in
+            (("UP",1.1,0),("DOWN",.9,1),("UP",1.2,2),("DOWN",.8,3),("DOWN",.95,5))]
+        self.assertEqual(confirmed_structure_reopen(rows,1,pivots,set()),[])
+        result=confirmed_structure_consumption(rows,1,pivots,set())
+        self.assertEqual([(x[0],x[1]) for x in result],[(7,"BOS")])
+        self.assertEqual(confirmed_structure_consumption(rows[:6],1,pivots,set()),[])
+
+    def test_c3_does_not_turn_an_opening_jump_into_a_bos(self):
+        from estructura_consumo_lab import confirmed_structure_consumption
+        rows,pivots=reopen_fixture(1.23,1.24)
+        result=confirmed_structure_consumption(rows,1,pivots,{5})
+        self.assertEqual([(e[0],e[1]) for e in result],[(6,"REOPEN_JUMP"),(8,"BOS")])

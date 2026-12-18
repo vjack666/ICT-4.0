@@ -261,3 +261,76 @@ Si falta evidencia o autorización, conservar el bloqueo exacto.
 La reapertura común explica el cambio del nivel protegido. Se probó con y sin
 ese cambio manteniendo cada prefijo. Sigue pendiente adjudicar la estructura
 en controles independientes antes de abrir OOS.
+
+## Ciclo de investigación causal multisesión
+
+Propietario: Dot. Rama de laboratorio separada desde c5f7ded; no tocar main.
+Entrada: el grafo sellado C/C2 de desarrollo, 2024 para calibración y
+2025 para replay. No incluir la muestra reservada ni el runtime.
+- [x] Contrastar las reaperturas por grupos independientes, no por número de marcas.
+- [x] Verificar causalidad y vigencia de los niveles protegidos en cada alcance.
+- [x] Añadir una vista de clasificación estructural y explicar todos los cierres D1.
+- [ ] Separar controles automáticos, revisión ciega y validación externa.
+- [x] Guardar evidencia, sostener continuidad de investigación y documentar límites.
+
+Hipótesis experimental C3 (no aprobada): un cruce bruto fallido no consume el
+objetivo para siempre. Marcar por separado nivel cruzado y nivel consumido por
+BOS/CHoCH. Un nivel previamente cruzado sigue inhabilitado como protección
+opuesta. Nunca aceptar un salto de reapertura, un cruce sin cierre, ni
+continuidad a través de hueco no acreditado. Primero estudiar solo D1 y
+los mismos 259 cierres, sin abrir fechas reservadas.
+
+### Ciclo verificado: reaperturas, protección y explicación D1
+
+- **Reaperturas:** 52 semanas distintas, 208 bordes observados en cuatro
+  marcos, no 208 repeticiones independientes. C marcó 15 BOS en 11 semanas
+  con apertura ya al otro lado del nivel. C2 no marcó ninguno de esa clase
+  y conservó los seis BOS en los que la apertura no estaba ya al otro lado
+  (cinco semanas). Registró 23 saltos en 15 semanas como observaciones,
+  no como rupturas. Panel local ciego: 17 reaperturas distintas, sin
+  incluir la del 7 de abril ya investigada. Aún sin etiquetas independientes;
+  hay que añadir controles sin marcas antes de estimar errores generales.
+- **Niveles:** auditoría SQL independiente del algoritmo detector:
+  3.018 BOS aceptados entre C y C2 con pivote y protección opuesta
+  conocidos al abrir la vela de prueba. En 40.064 cierres direccionales
+  de las cuatro escalas, no hubo cierres más allá del nivel protegido
+  que siguieran marcados activos. Esto prueba coherencia y causalidad
+  dentro del modelo, no cuál nivel representa mejor el mercado.
+- **Los 259 cierres D1** quedaron clasificados con motivos, sin cambiar
+  el sesgo original: 67 en rango sin dirección confirmada; 49 retrocesos
+  con protección intacta; 32 de tendencia vigente sin BOS nuevo; 4 de
+  continuación con BOS; 3 de giro confirmado; 1 de primera estructura
+  confirmada; 4 de alerta de giro; 92 de transición todavía sin confirmar;
+  y 7 inciertos. Los 7 son 2 bordes sin acreditar, 3 sin extremos nuevos y
+  2 con solo un lado confirmado. Rango medible no implica consolidación
+  predictiva. Se compararon los 259 prefijos por método sin información futura.
+- **Las 96 transiciones D1:** 4 fueron el propio cierre de alerta;
+  40 esperaban una nueva pareja de giros; 31 tenían pareja y esperaban
+  una ruptura al cierre; 21 tenían niveles frescos ya cruzados y consumidos.
+  Duraciones por episodio: 28, 35, 17 y 16 cierres. Los 96 motivos se
+  reprodujeron cierre por cierre con su prefijo, sin usar el día posterior.
+- **Prueba de corrección C3:** separar un cruce observado de consumir un nivel
+  por un BOS o CHoCH confirmado sí permite un recruce legítimo en pruebas
+  sintéticas. Sin embargo, **no cambia ninguno de los 259 estados D1**
+  ni los conteos estructurales sobre este desarrollo. Pasaron 259 prefijos
+  por variante y C2 se reprodujo con su hash original. No promover C3
+  ni relajar la confirmación por estos resultados.
+- **Fractales sin conteo fijo:** conservar C2 (0,520003 % D1 calibrado
+  solo en 2024) como candidata y D como referencia adaptativa. Con
+  los mismos cierres D1, C2 dio 70 extremos y D dio 58, ambas con una
+  vela de latencia mediana. Menos extremos o más días con sesgo no
+  establecen validez superior. No se recalibró con 2025.
+- **Evidencia:** 178 pruebas. Recibos privados de metodología,
+  transiciones y C3; las salidas se guardan por hash. Grafo causal de
+  mercado ampliado con una vista D1 enlazada por cierre y con evidencia
+  anterior; [grafo de conocimiento de este ciclo](GRAFO_CONOCIMIENTO_METODOLOGIA_C2.json)
+  separado y versionado. Las velas y las claves ciegas no se publican.
+
+**Dirección recomendada para la investigación:** conservar C2 como candidato
+de laboratorio y añadir la clasificación de movimiento como capa descriptiva,
+no como otro filtro de entrada. Una ruptura de precio y un BOS ya no se
+deben presentar como si fueran lo mismo. Siguiente ciclo: adjudicar
+reaperturas independientes y días de transición prolongada, añadir controles
+sin evento y cerrar criterios antes de acceder a datos reservados.
+El reloj/calendario del servidor y la calidad comparativa externa siguen
+sin acreditar. Ni main, ni producción, ni órdenes.
