@@ -372,8 +372,8 @@ exploratoria y no etiquetas verdaderas por defecto.
 - [x] **SLA-01** Trazar los cuatro BOS comunes por cierre, tipo y precio.
 - [x] **SLA-02** Trazar el CHoCH común y verificar su nivel y disponibilidad.
 - [x] **SLA-03** Explicar la discrepancia de protección en los cuatro BOS.
-- [ ] **SLA-04** Reconstruir el movimiento causal completo: origen, impulso, ruptura y posible padre; no solo el pivote.
-- [ ] **SLA-05** Distinguir autoridad interna, externa y no determinada con evidencia de invalidación y controles.
+- [x] **SLA-04** Reconstruir el movimiento causal completo: origen, impulso, ruptura y posible padre; no solo el pivote.
+- [x] **SLA-05** Distinguir autoridad interna, externa y no determinada con evidencia de invalidación y controles.
 - [x] **SLA-06** Explicar la falta de sesgo bajista de la variante fija en D1.
 - [x] **SLA-07** Explicar por qué el desplazamiento no muestra direcciones opuestas en D1.
 - [ ] **SLA-08** Comparar hipótesis causales de autoridad: origen del swing, origen del impulso, confirmación por ruptura y ausencia de corredor; abstenerse si falta evidencia.
@@ -411,3 +411,51 @@ y el paquete local del grafo C2 verificado. El recibo agregado se puede
 compartir; el linaje por caso queda privado. Los niveles de los cinco
 casos siguen con autoridad externa **no determinada**. HSI-04 y HSI-06
 siguen abiertos. Sin reserva, clave, producción ni órdenes.
+
+### SLA-04/05: movimiento de origen y alcance de la protección (D1)
+
+La auditoría reconstruyó los 259 cierres de desarrollo de 2025 con
+contexto de 2024. Se identifican la vela de origen, la confirmación,
+el obstáculo cruzado, el cierre que confirma el cruce, el BOS al que
+se asignó por primera vez la protección y la permanencia del padre.
+Se registran duración, desplazamiento, pivotes alternativos conocidos
+al abrir, discontinuidades y mechas. Una mecha posterior al origen pero
+anterior al BOS no se confunde con una invalidación de una protección
+todavía no asignada: debilita la tesis de ese origen.
+
+- En los **cuatro BOS comunes**, ventanas fijas eligió una protección
+  anterior al pivote cruzado y desplazamiento eligió una posterior.
+  En uno de esos casos una mecha previa al BOS ya había atravesado el
+  origen elegido por la escala fija, pero no el de desplazamiento.
+- En 10 BOS de la escala estrecha por método, ventanas sostuvo **4
+  candidatos internos y 6 indeterminados**; desplazamiento, **1 interno y
+  9 indeterminados**. De los cuatro BOS comunes, solo uno recibió
+  alcance interno, y solo con ventanas. La falta de padre o estar
+  fuera de su rango no convierte una ruptura en externa.
+- El **CHoCH común** fue un cruce del ancla interna previa en ambas
+  lecturas; la protección externa siguió intacta. No es un giro externo.
+  Como controles positivos de escala externa, sus detectores propios
+  dieron 4 BOS por ventanas y 7 por desplazamiento; en este último
+  también hubo 2 cruces de su propia protección. Son candidatos, no
+  validación independiente ni recuento de sucesos únicos entre escalas.
+- Los 31 seguimientos posteriores de BOS (por método y escala) se
+  abstuvieron al llegar a una reapertura sin certificar. No se usó
+  ninguna vela posterior para cambiar la decisión del corte inicial.
+
+**Entrada preparada para SLA-09 (grafo pendiente):** los eventos
+tienen IDs deterministas; las asignaciones conservan el primer BOS del
+ancla, incluso si después hay otra continuación. Las relaciones al
+pivote cruzado, a la protección, a su asignación anterior y al padre
+se conservan por separado. El origen, disponibilidad, adquisición e
+invalidación no comparten un reloj lógico. La referencia posterior
+queda separada del registro al corte. Los eventos/velas por caso no
+van al repositorio. La próxima implementación debe añadir eventos
+inmutables de suspensión, sustitución e invalidación, y explicar qué
+evidencia habilita la reanudación tras una reapertura.
+
+Reproducción: `10_LABORATORIO/Experimentos/reconstruir_autoridad_sla_d1.py`
+con el paquete C2 local sellado, sobre el eje horario del bróker. Se
+verificaron 518 prefijos y controles de padre intacto, cruce externo
+propio, ausencia de ancla previa, contexto futuro, huecos y mechas.
+SLA-04/05 cerrados como auditoría de laboratorio; SLA-08/09 y la
+certificación HSI siguen pendientes. Sin reserva, clave ni producción.

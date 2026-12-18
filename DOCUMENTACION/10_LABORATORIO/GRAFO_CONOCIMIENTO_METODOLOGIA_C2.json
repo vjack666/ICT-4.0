@@ -176,6 +176,11 @@
       "id": "sla-d1-lineage",
       "kind": "experimental_evidence",
       "description": "Four matching BOS have different protective prices and origins; authority remains unknown. One CHoCH shares origin and price but not confirmation."
+    },
+    {
+      "id": "sla45-d1-scope",
+      "kind": "experimental_evidence",
+      "description": "259 cuts per method, four BOS with different leg origins; shared CHoCH remains internal. Stable allocation and parent as-of inputs prepared; SLA-09 authority graph pending."
     }
   ],
   "edges": [
@@ -388,6 +393,11 @@
       "from": "sla-d1-lineage",
       "to": "hsi06-freeze-gate",
       "relation": "development_only_no_promotion_or_holdout"
+    },
+    {
+      "from": "sla-d1-lineage",
+      "to": "sla45-d1-scope",
+      "relation": "tests_causal_origin_protection_and_parent_scope"
     }
   ]
 }

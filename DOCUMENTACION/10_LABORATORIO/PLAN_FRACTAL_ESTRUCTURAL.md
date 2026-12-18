@@ -787,3 +787,10 @@ movimiento. Aunque cuatro BOS cruzaron el mismo precio en ambos métodos,
 ninguno eligió la misma protección. La fase siguiente prueba la
 procedencia del nivel y su autoridad sin modificar el candidato HSI.
 Conservar la opción de no atribuir autoridad y el registro a fecha de corte.
+
+**Resultado SLA-04/05:** el linaje al corte y el alcance candidato se
+pueden reconstruir sin ascender automáticamente un BOS de escala
+estrecha. El grafo de SLA-09 se alimentará del primer BOS que asigna
+el ancla, del padre que esa asignación identifica y de los cambios
+posteriores por separado. Ver la evidencia y los límites en el
+[checklist HSI](MINI_CHECKLIST_HSI_BOS_CHOCH.md).

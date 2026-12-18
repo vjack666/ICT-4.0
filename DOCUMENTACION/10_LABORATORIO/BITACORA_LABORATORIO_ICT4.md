@@ -217,3 +217,16 @@ Se mantiene autoridad externa indeterminada; no se certifica HSI.
 Próxima prueba: origen del impulso, ruptura que respalda cada protección
 y falsos cambios de autoridad bajo controles. Sin reserva, clave,
 velas privadas publicadas ni cambios operativos.
+
+### 2026-12-18 · SLA-04/05, trayectoria y ámbito D1, base edcbd0b
+
+Reconstrucción causal de 259 cortes por método y verificación de 518
+prefijos. Los cuatro BOS comunes comparan una protección situada antes
+del pivote cruzado (fija) con una situada después (desplazamiento).
+El CHoCH común rompe la protección interna, con padre intacto en
+ambas lecturas. De diez BOS estrechos por método, solo 4 de la fija
+y 1 del desplazamiento tienen suficiente evidencia de anidamiento.
+La observación posterior termina en reapertura no certificada en los
+31 registros de BOS; no se usó para clasificar al corte. Se verificaron
+referencias temporales para alimentar SLA-09. Candidato congelado y
+reserva intactos; no se creó el grafo de autoridad todavía.
