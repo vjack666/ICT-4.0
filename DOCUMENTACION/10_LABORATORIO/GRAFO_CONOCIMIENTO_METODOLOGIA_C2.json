@@ -3,6 +3,11 @@
   "entry_authorized": false,
   "nodes": [
     {
+      "id": "msg-d1-authority-bias-episodes",
+      "type": "evidence",
+      "summary": "Matched 9085 D1 closes by policy; retained protection is not additional directional coverage"
+    },
+    {
       "id": "msg-d1-five-development",
       "type": "evidence",
       "summary": "Five symbols, isolated causal MSG replay, 2011 warm-up and 2012–2018 development; validation unopened"
@@ -204,6 +209,11 @@
     }
   ],
   "edges": [
+    {
+      "from": "msg-d1-five-development",
+      "to": "msg-d1-authority-bias-episodes",
+      "relation": "separates_direction_authority_momentum_and_phase"
+    },
     {
       "from": "msg-d1-journal",
       "to": "msg-d1-five-development",

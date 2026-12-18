@@ -31,3 +31,8 @@ El laboratorio compara continuidad hasta 96 h inclusive en D1;
 los huecos menores ya no se investigan exhaustivamente. Causa no
 verificada por defecto, discontinuidad mayor para reevaluar. El criterio
 conservador queda como comparador y la reserva sigue sellada.
+
+La auditoría por episodios D1 separa dirección, momentum y autoridad.
+La mayor autoridad retenida por 96 h no acredita una mejora de sesgo.
+Antes de validar o extender, contrastar ejemplos privados con revisión
+independiente y congelar la metodología conforme al plan fractal.

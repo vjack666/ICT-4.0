@@ -1083,3 +1083,10 @@ exploratorias sin usar las etiquetas para formar su criterio.
   y las dos fichas; probar umbral, simetría y reaperturas sin ruptura falsa.
 - [ ] Revisión independiente de preservaciones e invalidaciones antes
   de certificar la política o extenderla a H4/H1/M15.
+
+- [x] Casar 9.085 cortes por política/detector y agrupar ganancias/pérdidas
+  en episodios MSG V2 con trazabilidad de la protección.
+- [x] Verificar el CHoCH del 7-oct-2024 y separar invalidación de reversión.
+- [x] Documentar puerta de aceptación y preparar ejemplos de los cinco pares.
+- [ ] Confirmación independiente de fases y episodios antes de congelar
+  la metodología y abrir validación; cero excepciones por cobertura.

@@ -934,3 +934,28 @@ autoridad al reabrir si el nivel resiste; suspender si la apertura o el
 cierre lo comprometen. Mecha aislada no basta. No promover señales sobre
 el borde, no inventar velas y separar lo que supere 96 h. Comparar
 contra el conservador congelado antes de validar o extender autoridad.
+
+### Puerta previa a la validación de autoridad D1 (18-dic-2026)
+
+1. Congelar versión, hashes de entrada, parámetros, corpus de episodios
+   por par y los criterios de abajo. El comparador conservador y la
+   regla de 96 h siguen disponibles. Cero referencias futuras, rupturas
+   fabricadas en reapertura o reactivaciones sin un nuevo BOS causal.
+2. Retroceso compatible: movimiento interno contrario y anidado con
+   autoridad externa vigente e indemne. Confirmar continuación solo
+   después de BOS de retorno; no confundirlo con reversión.
+3. Consolidación: techo y piso causales observados, rechazos en ambos
+   extremos, sin cierre válido que salga. Un rango compatible o
+   indeterminado no acredita consolidación.
+4. Reversión: CHoCH externo válido, transición, nuevos pivotes causales
+   del lado contrario y BOS externo al cierre, con nueva protección.
+   Reconfirmar el lado previo es una hipótesis distinta y no resucita
+   una protección invalidada.
+5. Revisión independiente sobre episodios de cada par: incluir ambos
+   sentidos, casos admitidos y controles negativos (mecha, reapertura,
+   autoridad suspendida y pivote viejo), dictamen sellado antes de mostrar
+   veredictos. Exigir 100 % en controles duros de causalidad y seguridad.
+   Documentar los desacuerdos estructurales; no resolverlos con cobertura.
+   Si no hay casos positivos verificables para una etiqueta, no promoverla.
+6. Solo después de resolver ese control, abrir 2019–2023 una vez bajo
+   la metodología congelada, sin calibrar con esas fechas. 2026 sigue sellado.

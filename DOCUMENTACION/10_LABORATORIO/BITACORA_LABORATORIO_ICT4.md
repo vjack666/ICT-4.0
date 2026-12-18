@@ -567,3 +567,49 @@ Recibos privados de desarrollo/fichas+intervalos:
 Reproducción: `replay_five_development(..., compare_96h=True)` y
 `journal(..., tolerate_96h=True)`, frente a los mismos datos y opciones
 sin la regla. Validación 2019–2023 y reserva 2026 cerradas. No despliegue.
+
+### 2026-12-18 | Autoridad y sesgo D1 por episodios comparables
+
+Mismos 9.085 cierres (2012–2018, cinco pares) por detector y política.
+Los episodios son secuencias contiguas en el orden de velas observadas
+con la misma identidad de autoridad comparada y estados de sesgo.
+Cada fila privada retiene asignación, BOS, objetivo, protección,
+momentum interno y fase. No se cuentan cierres repetidos como nuevas
+rupturas ni como dictámenes independientes.
+
+| Detector | Ganó dirección | Perdió dirección | Saldo | Episodios ganados / perdidos |
+| --- | ---: | ---: | ---: | ---: |
+| Fijo | 859 | 672 | +187 | 33 / 43 |
+| Desplazamiento | 656 | 867 | −211 | 32 / 76 |
+
+Cero cortes con autoridad externa activa y sesgo bruto no direccional
+en cualquiera de las dos políticas. La diferencia proviene de retener
+más autoridad sobre dirección que el comparador ya tenía: 1.899
+de 2.738 cierres con autoridad nuevamente activa (fijo), y 2.178 de
+2.808 (desplazamiento), mantuvieron el mismo sesgo direccional. Los
+867 desplazamientos perdidos están en transición; 764 siguen a CHoCH
+externo y 103 a un borde/reapertura según el evento del inicio de la
+transición. AUDUSD explica −275 netos; GBPUSD compensa +140. Es una
+atribución del diario, no causalidad validada con etiquetas externas.
+
+Ganancias fijas: 782/859 con autoridad activa del mismo lado, protección
+respetada y vínculo causal al BOS; 53 con autoridad indeterminada y 24
+suspendida no acreditan dirección. Para desplazamiento 626/656 están
+respaldadas por su propio grafo, 30 indeterminadas. Ninguna es validación
+independiente. El panel privado compara los mismos cortes para los cinco
+pares con el visor existente; no se subieron velas a GitHub.
+
+Control EURUSD: vela que abrió 4-oct-2024 y quedó disponible en el corte
+7-oct cruza su protección al cierre desde el lado válido. El ingreso
+3→4-oct era continuo y el nivel se conocía al abrir. Ambas políticas
+invalidan el fijo; no se confirma reversión por CHoCH solo. Ninguna
+protección invalidada recobró autoridad en los cuatro diarios del
+control, ni en los veinte diarios de desarrollo comparados. El
+contrafactual localizado permitió reconfirmación original después de
+esa advertencia solo con pivotes nuevos y BOS posterior: tres nuevas
+asignaciones fijas, ninguna reusó la protección invalidada (10 prefijos).
+Hipótesis, no promoción ni ajuste sobre resultados reservados.
+
+Reproducción: `replay_five_development(..., compare_96h=True, audit_episodes=True)`.
+Recibo agregado SHA-256: `b16bbbae979c69586676d971ee647c64a6dcbfc1a090f730ff340e24571db3fe`.
+238 pruebas aprobadas, incluidas las 237 anteriores.

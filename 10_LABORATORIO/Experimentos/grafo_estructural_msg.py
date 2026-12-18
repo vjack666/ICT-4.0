@@ -280,7 +280,7 @@ if __name__=="__main__":
     print(json.dumps({"receipt":result,"elapsed_seconds":seconds,"db_bytes":size},sort_keys=True,indent=2))
 
 # Extensión D1 aislada: usa el diario y la geometría ya existentes.
-def replay_five_development(manifest_path, output, *, compare_96h=False):
+def replay_five_development(manifest_path, output, *, compare_96h=False, audit_episodes=False):
     """Run the preregistered development cut only; no validation or holdout rows enter the engine."""
     import csv
     import gzip
@@ -289,7 +289,7 @@ def replay_five_development(manifest_path, output, *, compare_96h=False):
     from statistics import median
     from fractal_estructural import run_frame
     from contrastar_msg_exploratorio_d1 import proof_gate, reciprocal_rows
-    from proyectar_msg_v2 import LIFECYCLE, project, structural_states
+    from proyectar_msg_v2 import LIFECYCLE, compare_bias_authority, project, render, structural_states
     from itertools import groupby
     symbols=("EURUSD","GBPUSD","USDJPY","AUDUSD","EURGBP")
     def epoch(y): return int(datetime(y,1,1,tzinfo=timezone.utc).timestamp())
@@ -337,7 +337,7 @@ def replay_five_development(manifest_path, output, *, compare_96h=False):
         base=c2_context(rows)
         mirror_rows=reciprocal_rows(rows)
         mirror_base=c2_context(mirror_rows)
-        baselines={}; report={}
+        baselines={}; report={}; paired={}; panels={}
         for method in METHODS:
             prior=journal(rows,base,method,scale,symbol=symbol)
             candidate=journal(rows,base,method,scale,resume_evidence=proof_gate(rows),symbol=symbol)
@@ -426,7 +426,24 @@ def replay_five_development(manifest_path, output, *, compare_96h=False):
                     "causal_prefix_checks":len(set(probes)),"reopening_breaks":0,
                     "reciprocal_symmetry":{"events":len(c),"mirror_events":len(d),
                                            "original_unmatched":len(c-d),"mirror_unmatched":len(d-c)}}
+                if audit_episodes:
+                    audit=compare_bias_authority({"conservative":prior,"tolerated96":shadow},
+                        {"conservative":states,"tolerated96":states96},rows,cuts)
+                    paired[method]=audit
+                    chosen={}
+                    for ep in audit["episodes"]:
+                        kind=ep["type"]
+                        if kind not in chosen or ep["closes"]>chosen[kind]["closes"]:
+                            chosen[kind]=ep
+                    pick=sorted({e["first_cut"] for e in chosen.values()}|{e["last_cut"] for e in chosen.values()})
+                    panels[method]=project(shadow,pick,states96,labels96)[0]
+                    report[method]["episode_audit"]={k:v for k,v in audit.items() if k not in ("episodes","cuts","reacquisitions_after_invalidation")}
+                    report[method]["episode_audit"]["reacquisition_checks"]={k:len(v) for k,v in audit["reacquisitions_after_invalidation"].items()}
             baselines[method]=prior
+        if audit_episodes:
+            freeze(output/(symbol+"_EPISODIOS_AUTORIDAD_PRIVADO.json"),encode(paired)+b"\n")
+            freeze(output/(symbol+"_MSG_V2_EJEMPLOS_PRIVADO.json"),encode({"schema":"MSG_V2","synthetic":False,"frames":panels}))
+            freeze(output/"VISOR_MSG_V2.html",render())
         dest=output/(symbol+"_MSG_D1.sqlite3")
         persist(dest,baselines)
         results[symbol]={"source_sha256":meta["sha256"],"graph_sha256":digest(dest),"context_bars":len(warm),
@@ -434,5 +451,5 @@ def replay_five_development(manifest_path, output, *, compare_96h=False):
         print(json.dumps({symbol:results[symbol]},sort_keys=True),flush=True)
     receipt={"mode":MODE,"entry_authorized":False,"applied_scope":"D1_DEVELOPMENT_ONLY","validation_opened":False,
              "holdout_opened":False,"manifest_sha256":digest(manifest_path),"symbols":results}
-    freeze(output/("D1_DESARROLLO_5_PARES_CONTINUIDAD96.json" if compare_96h else "D1_DESARROLLO_5_PARES_AUTORIDAD.json"),encode(receipt)+b"\n")
+    freeze(output/("D1_DESARROLLO_5_PARES_CONTINUIDAD96.json" if compare_96h and not audit_episodes else "D1_EPISODIOS_AUTORIDAD_5_PARES_AGREGADO.json" if audit_episodes else "D1_DESARROLLO_5_PARES_AUTORIDAD.json"),encode(receipt)+b"\n")
     return receipt

@@ -94,3 +94,26 @@ class MarketGraphTests(unittest.TestCase):
                 wick={**bar,"open":2,"close":2,"high":3.1,"low":.9}
                 self.assertFalse(compromised_at_reopening(wick,point))
                 self.assertNotEqual(classify(prev,wick,point,label,step)["classification"],"CLOSE_CROSS")
+
+    def test_episode_counts_observations_and_episodes_separately(self):
+        from proyectar_msg_v2 import compare_bias_authority
+        p={"origin":1,"known":2,"side":"DOWN","level":1.2}
+        def e(id,kind,at,price=None,refs=None,payload=None):
+            return {"id":id,"kind":kind,"at":at,"available_at":at,"origin":1,
+                    "lane":"outer","price":price,"references":refs or {},"payload":payload or {}}
+        graph=[e("p","FRACTAL_CONFIRMED",2,1.2),e("t","FRACTAL_CONFIRMED",2,1.4),
+               e("b","BOS",4,1.4,{"target":"t","protection":"p"}),
+               e("g","ACQUIRED",4,1.2,{"evidence":"b"},{"validity":"ACTIVE","point":p})]
+        bars=[dict(open_broker_epoch=t-1,closed_by_broker_epoch=t,close=1.3) for t in range(3,8)]
+        states={"inner":{t:"UNKNOWN" for t in range(3,8)},"outer":{t:"UNKNOWN" for t in range(3,8)}}
+        paired=compare_bias_authority({"conservative":[],"tolerated96":graph},
+                   {"conservative":states,"tolerated96":states},bars,[4,5,6,7])
+        k="ACTIVE_NO_DIRECTION:tolerated96"
+        self.assertEqual(paired["counts"][k],4)
+        self.assertEqual(paired["episodes_by_case"][k],1)
+        self.assertEqual(paired["episodes"][0]["first_trace"]["candidate"]["bos"],"b")
+        self.assertTrue(all(not r["candidate"]["supported"] for r in paired["cuts"]))
+        bad=e("same_price","ACQUIRED",6,1.2,{"evidence":"b"},{"validity":"ACTIVE","point":p})
+        with self.assertRaisesRegex(ValueError,"new qualifying BOS"):
+            compare_bias_authority({"conservative":[],"tolerated96":[*graph,bad]},
+                   {"conservative":states,"tolerated96":states},bars,[4,5,6,7])

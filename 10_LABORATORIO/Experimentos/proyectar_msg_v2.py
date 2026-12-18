@@ -150,6 +150,123 @@ def project(events,cuts,states,labels):
     return frames,resolver.summary
 
 
+def compare_bias_authority(histories, lane_states, bars, cuts):
+    """Pair observed cuts, trace graph grants, and retain contiguous episodes."""
+    from collections import defaultdict
+    directional={"BULLISH","BEARISH"}
+    keys=("conservative","tolerated96")
+    def state_for(events,states):
+        from grafo_estructural_msg import validate
+        validate(events)
+        registry={}; current={}; grants={}; snapshots={}
+        index=0; invalidations={}; regrants=[]; reversals=set(); pending_reversal=None
+        for bar in bars:
+            cut=bar[T]; this=[]
+            while index<len(events) and events[index]["at"]<=cut:
+                e=events[index]; index+=1; this.append(e); registry[e["id"]]=e
+                if e["kind"] not in LIFECYCLE:
+                    continue
+                side=e["lane"]; pt=e["payload"]["point"]; px=(pt["origin"],pt["side"],pt["level"])
+                direction="BULLISH" if pt["side"]=="DOWN" else "BEARISH"
+                if e["kind"]=="INVALIDATED":
+                    invalidations[side,px]=e
+                    if side=="outer":
+                        pending_reversal=(direction,e["at"])
+                        reversals.clear()
+                if e["kind"] in {"ACQUIRED","RESUMED"}:
+                    evidence=registry[e["references"]["evidence"]]
+                    if evidence["kind"]!="BOS" or evidence["at"]!=e["at"]:
+                        raise ValueError("Active authority without new qualifying BOS")
+                    target=registry[evidence["references"]["target"]]
+                    level=registry[evidence["references"]["protection"]]
+                    if max(target["at"],level["at"])>bar[O]:
+                        raise ValueError("BOS relied on unconfirmed geometry")
+                    earlier=invalidations.get((side,px))
+                    if earlier and earlier["at"]<cut:
+                        regrants.append({"prior":earlier["id"],"grant":e["id"],"at":cut,
+                            "target_known_after_invalidation":target["at"]>earlier["at"]})
+                    if e["kind"]=="ACQUIRED":
+                        grants[side,px]=(e,evidence,target,level)
+                    if side=="outer" and pending_reversal:
+                        old_direction,invalidated_at=pending_reversal
+                        if (direction!=old_direction and min(target["at"],level["at"])>invalidated_at
+                                and min(target["origin"],level["origin"])>=invalidated_at):
+                            reversals.add(e["id"])
+                        pending_reversal=None
+                current[side]=e
+            if cut not in cuts:
+                continue
+            outer_bias,inner_bias=(states[lane][cut] for lane in ("outer","inner"))
+            o,i=(current.get(lane) for lane in ("outer","inner"))
+            active=lambda v:bool(v and v["payload"]["validity"]=="ACTIVE")
+            live=active(o); inner=active(i)
+            linked=None; direction=None; respected=False; fresh_reversal=False; in_corridor=False
+            if live:
+                p=o["payload"]["point"]
+                direction="BULLISH" if p["side"]=="DOWN" else "BEARISH"
+                lookup=(p["origin"],p["side"],p["level"])
+                linked=grants["outer",lookup]
+                grant,bos,target,level=linked
+                respected=bar["close"]>=level["price"] if direction=="BULLISH" else bar["close"]<=level["price"]
+                lo,hi=sorted((level["price"],target["price"]))
+                in_corridor=lo<=bar["close"]<=hi
+                fresh_reversal=grant["id"] in reversals
+            if live and not respected:
+                phase="PROTECTION_CONTRADICTED_PENDING_REVIEW"
+            elif outer_bias=="TRANSITION" or inner_bias=="TRANSITION":
+                phase="TRANSITION"
+            elif live and fresh_reversal and outer_bias==direction:
+                phase="REVERSAL_WITH_NEW_PIVOTS_AND_OPPOSITE_BOS"
+            elif (live and inner and i["payload"]["parent_id"]==linked[1]["id"]
+                  and inner_bias in directional and inner_bias!=direction and in_corridor):
+                phase="PULLBACK_COMPATIBLE"
+            elif live and in_corridor and inner_bias not in directional:
+                phase="RANGE_COMPATIBLE_UNCONFIRMED"
+            elif live and outer_bias==direction:
+                phase="DIRECTION_WITH_CAUSAL_AUTHORITY"
+            else:
+                phase="INSUFFICIENT"
+            snapshots[cut]={"bias":outer_bias,"momentum":inner_bias,"protected_direction":direction,
+                "authority":o["payload"]["validity"] if o else "ABSENT","phase":phase,
+                "supported":bool(live and respected and outer_bias==direction),
+                "grant":linked[0]["id"] if live else None,
+                "bos":linked[1]["id"] if live else None,"target":linked[2]["id"] if live else None,
+                "protection":linked[3]["id"] if live else None,
+                "last_authority_event":o["id"] if o else None,
+                "events_at_cut":[(e["lane"],e["kind"]) for e in this]}
+        return snapshots,regrants
+    cuts=set(cuts); output={k:state_for(histories[k],lane_states[k]) for k in keys}
+    count=Counter(); by_case=defaultdict(Counter); episodes=[]; live={}; rows=[]
+    for position,cut in enumerate(sorted(cuts)):
+        a,b=(output[k][0][cut] for k in keys)
+        tags=[]
+        if a["bias"] in directional and b["bias"] not in directional:
+            tags.append("DIRECTION_LOST")
+        if b["bias"] in directional and a["bias"] not in directional:
+            tags.append("DIRECTION_GAINED")
+        for name,s in zip(keys,(a,b)):
+            if s["authority"]=="ACTIVE" and s["bias"] not in directional:
+                tags.append("ACTIVE_NO_DIRECTION:"+name)
+        row={"cut":cut,"baseline":a,"candidate":b,"cases":tags};rows.append(row)
+        for label in tags:
+            count[label]+=1
+            target=b if not label.endswith(":conservative") else a
+            by_case[label][target["phase"]]+=1
+            if label=="DIRECTION_GAINED":
+                by_case[label]["SUPPORTED_BY_OWN_GRAPH" if b["supported"] else "NOT_SUPPORTED_BY_OWN_GRAPH"]+=1
+            fingerprint=(a["last_authority_event"],b["last_authority_event"],a["bias"],b["bias"])
+            old=live.get(label)
+            if old is None or old["last_position"]!=position-1 or old["fingerprint"]!=fingerprint:
+                old={"type":label,"first_cut":cut,"closes":0,"fingerprint":fingerprint,
+                     "first_trace":row,"phases":Counter()}
+                episodes.append(old);live[label]=old
+            old["last_position"]=position;old["last_cut"]=cut;old["closes"]+=1
+            old["phases"][target["phase"]]+=1
+    return {"counts":dict(count),"episodes_by_case":dict(Counter(e["type"] for e in episodes)),
+            "phases":{k:dict(v) for k,v in by_case.items()},"episodes":episodes,"cuts":rows,
+            "reacquisitions_after_invalidation":{k:output[k][1] for k in keys}}
+
+
 def persist_frames(path, frames):
     with closing(sqlite3.connect(path)) as cx, cx:
         cx.executescript("""
