@@ -210,7 +210,40 @@ def summarized(predictions,cases,review):
     return {k:table(v) for k,v in comparison.items()}
 
 
-def audit(bundle,archive,review_root,msg_replay,output):
+def origin_after_pause(last_pause_open,target,bar):
+    """Conservative filter in shadow only; does not confer scope or prove continuity."""
+    return last_pause_open is not None and last_pause_open<=target["origin"]<=target["known"]<=bar[O]
+
+
+def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,base,base_cases,base_counts):
+    # No alternative journal is persisted or offered to the regular viewer.
+    alternative=journal(rows,snaps,method,scale,resume_gate=origin_after_pause)
+    validate(alternative)
+    projections,_=project(alternative,cuts,states,labels)
+    views={f["cut"]:f for f in projections}
+    shadow,shadow_cases,shadow_counts=evaluate(alternative,rows,states,labels,views,cases,cuts)
+    prefix_checks=0
+    for i,b in enumerate(rows):
+        cut=b[T]
+        if cut in views:
+            prefix=journal(rows[:i+1],snaps,method,scale,resume_gate=origin_after_pause)
+            if prefix!=[e for e in alternative if e["at"]<=cut]:
+                raise ValueError("Recovery shadow diverges from causal prefix")
+            prefix_checks+=1
+    def resumes(items):
+        return sum(e["kind"]=="RESUMED" and SPLIT<=e["at"]<END for e in items)
+    def parents(counts):
+        return table(counts["inner_bos_candidate_parent_validity"])
+    return {"causal_prefix_checks":prefix_checks,
+            "resumed_base":resumes(history),"resumed_shadow":resumes(alternative),
+            "changed_eligible_bias_cuts":{lane:sum(base[k][lane]["eligible"]!=shadow[k][lane]["eligible"]
+                                                  for k in cuts) for lane in ("outer","inner")},
+            "changed_case_observations":sum(shadow_cases[k]!=base_cases[k] for k in base_cases),
+            "inner_candidate_parents_base":parents(base_counts),
+            "inner_candidate_parents_shadow":parents(shadow_counts)}
+
+
+def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False):
     output=private_root(output)
     if output.is_dir() or output.suffix!=".json":
         raise ValueError("Write only an aggregate JSON output path")
@@ -229,7 +262,7 @@ def audit(bundle,archive,review_root,msg_replay,output):
         raise ValueError("Not development-only D1")
     cases,review=read_transfer(review_root,{b[T]:b for b in rows},cuts)
     replay=load(msg_replay)
-    outcomes={}; by_method={}
+    outcomes={}; by_method={}; contrasts={}
     for method in METHODS:
         scale=seal["scales"]["D1"]
         states,labels=structural_states(rows,method,scale)
@@ -263,6 +296,9 @@ def audit(bundle,archive,review_root,msg_replay,output):
                     or any(pc[k]!=pred[k] for k in pc)):
                     raise ValueError("Interpretation differs under prefix")
                 prefix_count+=1
+        if compare_recovery:
+            contrasts[method]=recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,
+                                                cases,eligible,pred,counts)
         by_method[method]=eligible
         by_bias=Counter((s["outer"]["eligible"],review["daily"][str(c)]["bias"]) for c,s in eligible.items())
         outcomes[method]={"diagnostics":{k:table(v) for k,v in counts.items()},
@@ -283,6 +319,9 @@ def audit(bundle,archive,review_root,msg_replay,output):
             "development_cuts":len(cuts),"exploratory_cases":len(cases),
             "exploratory_attestation":False,"classified_as_ground_truth":False,
             "msg_projection_sha256":receipt["replay_sha256"],"methods":outcomes,"protection_comparison":compare}
+    if compare_recovery:
+        result["recovery_shadow"]={"rule":"ORIGIN_OF_BOS_TARGET_NOT_BEFORE_LATEST_REOPENING",
+                                   "methods":contrasts}
     output.parent.mkdir(parents=True,exist_ok=True)
     freeze(output,encode(result))
     return result
@@ -292,6 +331,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("bundle","archive","review_root","msg_replay","output"):
         p.add_argument(name,type=Path)
+    p.add_argument("--compare-recovery",action="store_true")
     a=p.parse_args()
-    result=audit(a.bundle,a.archive,a.review_root,a.msg_replay,a.output)
+    result=audit(a.bundle,a.archive,a.review_root,a.msg_replay,a.output,compare_recovery=a.compare_recovery)
     print(json.dumps(result,indent=2))

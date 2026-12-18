@@ -439,6 +439,28 @@ posterior pasó la regla vigente. Es un caso para contrastar la regla,
 no una falsa reactivación ya dictaminada. La regla y el candidato
 congelado siguen intactos.
 
+**Contraste de recuperación (solo desarrollo).**
+En el auditor existente, añadir `--compare-recovery` y usar un
+archivo de salida privado distinto. Se lee el mismo SQLite y se
+reproduce la proyección MSG V2 sellada sin cambiarla. El filtro
+experimental exige que el origen del objetivo del BOS no sea anterior
+a la última reapertura observada. No basta confirmar el pivote tarde;
+el filtro no demuestra que su protección se mantuviera durante el hueco.
+
+- Ventanas fijas: reanudaciones de 1 a 0; cambió la elegibilidad del
+  sesgo externo en 3 de 259 cierres. Desplazamiento: 0 a 0, sin
+  diferencias de elegibilidad.
+- Ningún cambio interno, en el estado suspendido de los cinco padres
+  candidatos, ni en el dictamen de las 84 fichas por método.
+- Pasaron 518 prefijos causales del contraste experimental y 226 pruebas
+  de regresión, incluidas comprobaciones simétricas del origen y de
+  otorgamiento nuevo tras invalidación. No se persiste el diario
+  experimental ni se reemplazan el grafo o visor vigentes.
+- No es una regla certificada: impide una reanudación dudosa, pero no
+  resuelve los cinco bloqueos. Falta contrastar evidencia afirmativa
+  de recuperación y falsas invalidaciones usando tramos observados,
+  verificar paridad de la futura integración y obtener dictamen independiente.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

@@ -68,7 +68,7 @@ def lifecycle(prior, kind, point, cut, scope, parent_id=None, evidence_fresh=Fal
     return new,actions
 
 
-def journal(rows, snaps, method, scale, source=None):
+def journal(rows, snaps, method, scale, source=None, *, resume_gate=None):
     observed,labels=replay(rows,method,scale,snaps) if source is None else source
     by_cut={(x["lane"],x["cut"]):x for x in observed}
     levels={}
@@ -81,6 +81,7 @@ def journal(rows, snaps, method, scale, source=None):
             book[p["known"]].append((side,p))
     out=[]; active={}; basis={}; parent_points={}
     origin_cuts={b[O]:b[T] for b in rows}
+    last_pause_open=None
     def emit(kind,side,cut,obj,origin,price,refs,payload):
         item={"symbol":"EURUSD","frame":"D1","method":method,"version":VERSION,"kind":kind,
               "lane":side,"object_id":obj,"at":cut,"available_at":cut,"origin":origin,
@@ -90,6 +91,8 @@ def journal(rows, snaps, method, scale, source=None):
         return item["id"]
     for i,b in enumerate(rows):
         cut,opened=b[T],b[O]
+        if i and labels[cut]!=CONTINUOUS:
+            last_pause_open=opened
         candle=emit("CANDLE","data",cut,str(cut),opened,b["close"],{},b)
         for side,point in sorted(book[cut],key=lambda x:(x[0],x[1]["id"])):
             # The detector exposes the pivot origin only when confirmed. No backdated candidate.
@@ -138,6 +141,9 @@ def journal(rows, snaps, method, scale, source=None):
             fresh=bool(current and current["suspended_at"] is not None and
                        x["target"]["known"]>current["suspended_at"] and
                        labels[cut]==CONTINUOUS and accepted!="UNKNOWN")
+            if (resume_gate is not None and fresh and x["kind"]=="BOS" and
+                    current["validity"]=="SUSPENDED" and current["point"]["id"]==p["id"]):
+                fresh=resume_gate(last_pause_open,t,b)
             active[side],changes=lifecycle(current,x["kind"],p,cut,accepted,pg,fresh)
             states(changes,bid)
     return out

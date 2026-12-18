@@ -293,3 +293,17 @@ Se añadió el contraste de recuperación al checklist y al plan maestro
 existentes. Quedan pendientes la prueba comparativa de reglas, las 84
 fichas, los controles simétricos, la paridad completa y el dictamen
 independiente. Sin cambios en la clave, la reserva ni producción.
+
+### 2026-12-18 · Contraste causal de origen posterior a la reapertura
+
+Base `c4d7e10`. Se reusó el auditor SLA-10/11, el linaje, el diario y
+la proyección MSG V2. El modo explícito `--compare-recovery` no cambia
+la ruta por defecto. Al retener en pausa un objetivo del BOS anterior a
+la última reapertura, la única reanudación fija queda excluida y tres
+cierres cambian de elegibilidad externa. En desplazamiento no cambia
+ningún cierre. Los cinco candidatos internos y las 84 fichas por método
+no cambian. 518 prefijos del contraste y 226 pruebas PASS. No se ajustan
+umbrales ni se usa el dictamen exploratorio como objetivo. El filtro
+se conserva solo para comparar; falta evidencia afirmativa de recuperación,
+revisión de invalidaciones y validación independiente.
+Recibo agregado SHA-256: 6d260b2e1e3be8a320f43405521cb29b923c68d0465cc1bbf1464fc10bd4c83e.

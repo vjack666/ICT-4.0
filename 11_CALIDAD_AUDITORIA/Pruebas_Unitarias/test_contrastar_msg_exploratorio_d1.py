@@ -3,7 +3,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos"))
-from contrastar_msg_exploratorio_d1 import ABSTAIN, case_observation, decision, geom
+from contrastar_msg_exploratorio_d1 import ABSTAIN, case_observation, decision, geom, origin_after_pause
+from grafo_estructural_msg import lifecycle
 from evidencia_cruce_hsi import CONTINUOUS, O, T
 
 
@@ -13,6 +14,28 @@ def state(lane,validity,side,price=100,origin=432000):
 
 
 class CompareD1DevelopmentTests(unittest.TestCase):
+    def test_reopening_origin_is_not_confirmation(self):
+        for side in ("UP","DOWN"):
+            with self.subTest(side=side):
+                bar={O:40,T:50}
+                self.assertFalse(origin_after_pause(20,{"origin":10,"known":30,"side":side},bar))
+                self.assertTrue(origin_after_pause(20,{"origin":20,"known":30,"side":side},bar))
+                self.assertFalse(origin_after_pause(20,{"origin":30,"known":45,"side":side},bar))
+                self.assertFalse(origin_after_pause(None,{"origin":20,"known":30,"side":side},bar))
+
+    def test_lifecycle_without_bos_and_after_invalidation(self):
+        for side in ("UP","DOWN"):
+            with self.subTest(side=side):
+                point={"id":side}
+                active,_=lifecycle(None,"BOS",point,10,"EXTERNAL_CANDIDATE")
+                suspended,_=lifecycle(active,"GAP",None,20,"UNKNOWN")
+                self.assertEqual(lifecycle(suspended,"BOS",point,30,"EXTERNAL_CANDIDATE"),(suspended,[]))
+                restored,acts=lifecycle(suspended,"BOS",point,40,"EXTERNAL_CANDIDATE",evidence_fresh=True)
+                self.assertEqual([a[0] for a in acts],["RESUMED"])
+                invalid,_=lifecycle(restored,"CHOCH",point,50,"EXTERNAL_CANDIDATE")
+                _,acts=lifecycle(invalid,"BOS",point,60,"EXTERNAL_CANDIDATE",evidence_fresh=True)
+                self.assertEqual([a[0] for a in acts],["ACQUIRED"])
+
     def test_observer_abstains_on_suspended_wrong_side_and_gap(self):
         st={"outer":{1:"BULLISH"},"inner":{1:"BEARISH"}}
         ctx={"outer":state("outer","SUSPENDED","DOWN"),"inner":state("inner","ACTIVE","DOWN")}

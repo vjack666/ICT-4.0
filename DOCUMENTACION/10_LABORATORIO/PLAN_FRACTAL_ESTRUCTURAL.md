@@ -834,3 +834,9 @@ fichas con controles simétricos. SLA-13 exige paridad de transiciones y
 regresiones sobre MSG V2; SLA-14 exige dictamen independiente. La
 confirmación posterior de un pivote anterior a la pausa no prueba
 continuidad. No abrir reserva, alterar el candidato ni promover a producción.
+
+El primer contraste de recuperación ya elimina una reanudación
+dudosa en ventanas fijas sin cambiar el diario vigente. No acredita
+recuperación afirmativa ni desbloquea los cinco BOS internos. El paso
+siguiente es verificar trayectos completamente observados y pruebas
+de falsas invalidaciones antes de integrar estados al visor.
