@@ -21,10 +21,10 @@ def event_side(point, value):
     return value > point["level"] if point["side"]=="UP" else value < point["level"]
 
 
-def replay(rows, method, scale, c2):
+def replay(rows, method, scale, c2, *, tolerate_96h=False):
     pools={}
     for role in ("inner","outer"):
-        ps, segments, labels=extract(rows,method,role=="inner",scale)
+        ps, segments, labels=extract(rows,method,role=="inner",scale,tolerate_96h=tolerate_96h)
         pools[role]=(ps,lane(rows,ps,segments,labels))
     indices={b[O]:i for i,b in enumerate(rows)}
     events={}

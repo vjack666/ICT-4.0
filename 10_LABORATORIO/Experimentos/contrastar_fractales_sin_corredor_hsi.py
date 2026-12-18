@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from ensayar_fractal_estructural import SPLIT,END
-from evidencia_cruce_hsi import classify,CONTINUOUS,UNRESOLVED,O,T
+from evidencia_cruce_hsi import classify,CONTINUOUS,TOLERATED,UNRESOLVED,O,T
 from fractal_estructural import mapping,displacement,PO,PT
 from memoria_jerarquica_hsi import records,corridor,identify,as_of
 from preparar_revision_c2 import digest,encode,freeze
@@ -18,8 +18,8 @@ OPPOSITE={"UP":"DOWN","DOWN":"UP"}
 DIRECTION={"UP":"BULLISH","DOWN":"BEARISH"}
 
 
-def extract(rows,method,narrow,scale):
-    norm,oo,tt,segments,labels=mapping(rows,STEP,True)
+def extract(rows,method,narrow,scale,*,tolerate_96h=False):
+    norm,oo,tt,segments,labels=mapping(rows,STEP,True,tolerate_96h=tolerate_96h)
     if method=="displacement":
         raw=displacement(norm,STEP,scale*(.5 if narrow else 1))
     elif method=="fixed":
@@ -44,6 +44,13 @@ def extract(rows,method,narrow,scale):
     return out,segments,labels
 
 
+def compromised_at_reopening(bar, point):
+    """Open or close beyond protection compromises it; a wick alone is not a break."""
+    level=point["level"]
+    return (max(bar["open"],bar["close"])>level if point["side"]=="UP"
+            else min(bar["open"],bar["close"])<level)
+
+
 def lane(rows, pivots, segments, labels):
     """A lane receives only its own pivots and candles; it cannot read the other."""
     recent={k:deque(maxlen=2) for k in SIDES}
@@ -66,7 +73,8 @@ def lane(rows, pivots, segments, labels):
             prev=rows[i-1]
             def cross(p):
                 return p is not None and classify(prev,b,p,labels[t],STEP)["classification"]=="CLOSE_CROSS"
-            if anchor and (b["close"]<anchor["level"] if trend=="UP" else b["close"]>anchor["level"]):
+            compromised=anchor and labels[t]==TOLERATED and compromised_at_reopening(b,anchor)
+            if anchor and (compromised or (b["close"]<anchor["level"] if trend=="UP" else b["close"]>anchor["level"])):
                 if cross(anchor):
                     hit={"kind":"CHOCH","target":anchor,"protection":anchor}
                 warning=(OPPOSITE[trend],t)

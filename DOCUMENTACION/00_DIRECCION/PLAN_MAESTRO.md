@@ -26,3 +26,8 @@ La ingesta principal quedó verificada: 20/20 series y 1.104.908 velas.
 El extremo antiguo de EURUSD H1 y la causa histórica de los huecos no
 se acreditaron. D1 ya corre aislado en los cinco pares con MSG V2;
 queda en desarrollo, sin promover calendario ni autoridad a otros marcos.
+
+El laboratorio compara continuidad hasta 96 h inclusive en D1;
+los huecos menores ya no se investigan exhaustivamente. Causa no
+verificada por defecto, discontinuidad mayor para reevaluar. El criterio
+conservador queda como comparador y la reserva sigue sellada.

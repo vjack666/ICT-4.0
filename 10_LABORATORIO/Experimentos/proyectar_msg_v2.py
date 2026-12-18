@@ -102,10 +102,10 @@ class Resolver:
         return node,edges,unresolved,unknown,candle
 
 
-def structural_states(rows,method,scale):
+def structural_states(rows,method,scale,*,tolerate_96h=False):
     result={}
     for side in ("outer","inner"):
-        ps,segments,labels=extract(rows,method,side=="inner",scale)
+        ps,segments,labels=extract(rows,method,side=="inner",scale,tolerate_96h=tolerate_96h)
         result[side]={s["cut"]:s["bias"] for s in lane(rows,ps,segments,labels)}
     return result,labels
 
@@ -130,7 +130,7 @@ def dashboard(cut, states, labels, current, integrity):
             "Momento interno (estructura)":names.get(ib,ib),"Fase de mercado":phase,
             "Protección externa":protect("outer"),"Protección interna":protect("inner"),
             "Autoridad estructural":"Candidata activa" if active("outer") or active("inner") else "Sin autoridad activa",
-            "Evidencia disponible":"Cierre continuo" if continuous else "Continuidad sin acreditar",
+            "Evidencia disponible":"Cierre continuo" if continuous else "Interrupción tolerada; causa no verificada" if labels[cut]=="TOLERATED_INTERRUPTION_UNVERIFIED" else "Continuidad sin acreditar",
             "Incertidumbre":"Referencias sin resolver" if integrity else "Experimental; no certificada"}
 
 

@@ -21,10 +21,22 @@ PO, PT = "pivot_open_broker_epoch", "confirmed_closed_by_broker_epoch"
 VARIANTS = "ABCD"
 
 
-def boundary(left, right, step):
+TOLERATED = "TOLERATED_INTERRUPTION_UNVERIFIED"
+LIMIT_96H = 96*3600
+
+
+def missing_duration(left, right, step):
+    if type(step) is not int or step <= 0 or right[O] <= left[O]:
+        raise ValueError("Invalid cadence or order.")
+    return max(0, right[O]-left[O]-step)
+
+
+def boundary(left, right, step, *, tolerate_96h=False):
     a, b = left[O], right[O]
     if b-a == step:
         return "CONTINUOUS"
+    if tolerate_96h:
+        return TOLERATED if 0 < missing_duration(left,right,step) <= LIMIT_96H else "UNRESOLVED_GAP"
     local_a = datetime.fromtimestamp(a, timezone.utc)
     local_b = datetime.fromtimestamp(b, timezone.utc)
     if (step <= DAY and local_a.weekday() == 4 and local_b.weekday() in (6, 0)
@@ -33,14 +45,14 @@ def boundary(left, right, step):
     return "UNRESOLVED_GAP"
 
 
-def mapping(rows, step, alternative):
+def mapping(rows, step, alternative, *, tolerate_96h=False):
     """Ordinal clock for analysis only; never recast output timestamps."""
     norm, inv_o, inv_t, segment, labels = [], {}, {}, {}, {}
     ax = seg = 0
     for i, bar in enumerate(rows):
-        label = boundary(rows[i-1], bar, step) if i else "START"
+        label = boundary(rows[i-1], bar, step, tolerate_96h=tolerate_96h) if i else "START"
         broken = label not in ("CONTINUOUS", "START") and not (
-            alternative and label == "EXPECTED_WEEKEND_UNVERIFIED")
+            (alternative and label == "EXPECTED_WEEKEND_UNVERIFIED") or label == TOLERATED)
         if i:
             ax += step * (2 if broken else 1)
         seg += broken

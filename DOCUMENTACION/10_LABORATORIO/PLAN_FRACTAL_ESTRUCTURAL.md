@@ -925,3 +925,12 @@ ampliado de ForexClub no reemplaza la fuente de desarrollo ya sellada.
 - Un archivo MSG V2 por símbolo, con IDs de eventos propios y referencia al
   manifiesto de origen; conservar los IDs y recibos históricos del EURUSD sellado.
   Ninguna autoridad se extiende a H4/H1/M15 durante esta etapa.
+
+### Continuidad D1 de hasta 96 horas
+
+Candidato de laboratorio sobre el mismo replay prerregistrado. El límite
+se mide como apertura siguiente menos fin nominal anterior. Mantener
+autoridad al reabrir si el nivel resiste; suspender si la apertura o el
+cierre lo comprometen. Mecha aislada no basta. No promover señales sobre
+el borde, no inventar velas y separar lo que supere 96 h. Comparar
+contra el conservador congelado antes de validar o extender autoridad.

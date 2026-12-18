@@ -73,3 +73,24 @@ class MarketGraphTests(unittest.TestCase):
         self.assertTrue({e["id"] for e in named}.isdisjoint(e["id"] for e in other))
         validate(named)
         validate(other)
+
+    def test_96h_policy_uses_missing_interval_and_never_confirms_at_reopen(self):
+        from fractal_estructural import boundary, mapping, missing_duration, O, T
+        from evidencia_cruce_hsi import classify, TOLERATED, UNRESOLVED
+        from contrastar_fractales_sin_corredor_hsi import compromised_at_reopening
+        step=86400; limit=96*3600; stamp=1451606400
+        for gap,label in ((limit-1,TOLERATED),(limit,TOLERATED),(limit+1,UNRESOLVED)):
+            opened=stamp+step+gap
+            prev={O:stamp,T:opened,"open":2,"high":2.1,"low":1.9,"close":2}
+            for side,other in (("UP",3),("DOWN",1)):
+                point={"origin":stamp-step*2,"known":stamp-step,"side":side,"level":2.5 if side=="UP" else 1.5,"id":side}
+                bar={O:opened,T:opened+step,"open":other,"close":other,"high":max(other,other+.1),"low":other-.1}
+                self.assertEqual(missing_duration(prev,bar,step),gap)
+                self.assertEqual(boundary(prev,bar,step,tolerate_96h=True),label)
+                self.assertTrue(compromised_at_reopening(bar,point))
+                outcome=classify(prev,bar,point,label,step)["classification"]
+                self.assertEqual(outcome,"OPEN_JUMP" if label==TOLERATED else "INSUFFICIENT")
+                self.assertEqual(mapping([prev,bar],step,True,tolerate_96h=True)[3][opened],int(gap>limit))
+                wick={**bar,"open":2,"close":2,"high":3.1,"low":.9}
+                self.assertFalse(compromised_at_reopening(wick,point))
+                self.assertNotEqual(classify(prev,wick,point,label,step)["classification"],"CLOSE_CROSS")

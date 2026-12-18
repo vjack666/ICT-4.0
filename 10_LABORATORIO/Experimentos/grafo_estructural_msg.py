@@ -9,7 +9,9 @@ import time
 
 from auditar_linaje_sla_d1 import METHODS
 from contrastar_fractales_sin_corredor_hsi import END, O, SPLIT, T, digest, encode, extract, freeze, records
-from evidencia_cruce_hsi import CONTINUOUS
+from evidencia_cruce_hsi import CONTINUOUS, TOLERATED
+from fractal_estructural import missing_duration
+from contrastar_fractales_sin_corredor_hsi import compromised_at_reopening
 from memoria_jerarquica_hsi import identify
 from reconstruir_autoridad_sla_d1 import replay
 
@@ -68,14 +70,14 @@ def lifecycle(prior, kind, point, cut, scope, parent_id=None, evidence_fresh=Fal
     return new,actions
 
 
-def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None, preserve_on_pause=None, calendar_fact=None, symbol=None):
-    observed,labels=replay(rows,method,scale,snaps) if source is None else source
+def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None, preserve_on_pause=None, calendar_fact=None, symbol=None, tolerate_96h=False):
+    observed,labels=replay(rows,method,scale,snaps,tolerate_96h=tolerate_96h) if source is None else source
     by_cut={(x["lane"],x["cut"]):x for x in observed}
     levels={}
     contexts={}
     book=defaultdict(list)
     for side in ("outer","inner"):
-        points,segments,_=extract(rows,method,side=="inner",scale)
+        points,segments,_=extract(rows,method,side=="inner",scale,tolerate_96h=tolerate_96h)
         contexts[side]=(points,segments)
         for p in points:
             book[p["known"]].append((side,p))
@@ -110,11 +112,20 @@ def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume
             if i and labels[cut]!=CONTINUOUS:
                 keep=(preserve_on_pause is not None and previous and previous["validity"]=="ACTIVE"
                       and preserve_on_pause(side,previous,rows[i-1],b,labels[cut]))
-                if side=="outer" and calendar_fact is not None:
-                    detail=calendar_fact(rows[i-1],b,labels[cut])
+                if tolerate_96h:
+                    if preserve_on_pause is not None:
+                        raise ValueError("Do not mix continuity policies.")
+                    keep=bool(labels[cut]==TOLERATED and previous and previous["validity"]=="ACTIVE"
+                              and not compromised_at_reopening(b,previous["point"]))
+                if side=="outer" and (calendar_fact is not None or tolerate_96h):
+                    detail=(calendar_fact(rows[i-1],b,labels[cut]) if calendar_fact else {
+                        "boundary":labels[cut],"missing_interval_seconds":missing_duration(rows[i-1],b,86400),
+                        "actual_cause":"UNVERIFIED","possible_causes":["WEEKEND","HOLIDAY","MAINTENANCE","DATA_GAP"],
+                        "first_candle_open_jump_is_not_a_break":True})
                     point=previous["point"] if previous else None
-                    decision=("PRESERVED_EXPERIMENTALLY" if keep else
-                              "SUSPENDED_IF_ACTIVE" if previous and previous["validity"]=="ACTIVE" else "NO_ACTIVE_LEVEL")
+                    decision=(("PRESERVED_TOLERATED_96H" if tolerate_96h else "PRESERVED_EXPERIMENTALLY") if keep else
+                              ("SUSPENDED_REOPENING_COMPROMISED" if tolerate_96h and labels[cut]==TOLERATED else "SUSPENDED_IF_ACTIVE")
+                              if previous and previous["validity"]=="ACTIVE" else "NO_ACTIVE_LEVEL")
                     emit("CALENDAR_EVIDENCE",side,cut,str(cut),opened,b["close"],
                          {"close":candle,"prior_calendar_candle":prior_candle,
                           "level":levels[point["id"]] if point else None},
@@ -269,7 +280,7 @@ if __name__=="__main__":
     print(json.dumps({"receipt":result,"elapsed_seconds":seconds,"db_bytes":size},sort_keys=True,indent=2))
 
 # Extensión D1 aislada: usa el diario y la geometría ya existentes.
-def replay_five_development(manifest_path, output):
+def replay_five_development(manifest_path, output, *, compare_96h=False):
     """Run the preregistered development cut only; no validation or holdout rows enter the engine."""
     import csv
     import gzip
@@ -279,6 +290,7 @@ def replay_five_development(manifest_path, output):
     from fractal_estructural import run_frame
     from contrastar_msg_exploratorio_d1 import proof_gate, reciprocal_rows
     from proyectar_msg_v2 import LIFECYCLE, project, structural_states
+    from itertools import groupby
     symbols=("EURUSD","GBPUSD","USDJPY","AUDUSD","EURGBP")
     def epoch(y): return int(datetime(y,1,1,tzinfo=timezone.utc).timestamp())
     lower,split,stop=map(epoch,(2011,2012,2019))
@@ -378,6 +390,42 @@ def replay_five_development(manifest_path, output):
             report[method]["baseline_reciprocal_symmetry"]={"original_events":len(a),"mirror_events":len(b),
                                                              "original_unmatched":len(a-b),"mirror_unmatched":len(b-a)}
             report[method]["baseline_promotion_candidates"]=promotion_candidates(prior)
+            if compare_96h:
+                shadow=journal(rows,base,method,scale,symbol=symbol,tolerate_96h=True)
+                validate(shadow)
+                states96,labels96=structural_states(rows,method,scale,tolerate_96h=True)
+                significant={e["at"] for e in shadow if e["kind"]=="CALENDAR_EVIDENCE"}
+                if any(e["kind"] in {"BOS","CHOCH"} and e["at"] in significant for e in shadow):
+                    raise ValueError("Break asserted on discontinuous reopening candle")
+                project(shadow,[cuts[0],cuts[-1]],states96,labels96)
+                for n in sorted(set(probes)):
+                    part=rows[:n]; verify=journal(part,c2_context(part),method,scale,symbol=symbol,tolerate_96h=True)
+                    if verify!=[e for e in shadow if e["at"]<=part[-1][T]]:
+                        raise ValueError("96h candidate prefix mismatch")
+                mirror96=journal(mirror_rows,mirror_base,method,scale,symbol=symbol,tolerate_96h=True)
+                c,d=markers(shadow),markers(mirror96,True)
+                def authority_days(events):
+                    groups={k:list(v) for k,v in groupby(events,key=lambda e:e["at"])}
+                    current={}; totals=Counter()
+                    for cut,es in groups.items():
+                        for e in es:
+                            if e["kind"] in LIFECYCLE:
+                                current[e["lane"]]=e["payload"]["validity"]
+                        if cut>=split:
+                            for side in ("outer","inner"):
+                                totals[side+":"+current.get(side,"ABSENT")]+=1
+                    return dict(totals)
+                report[method]["continuity_96h"]={
+                    "events":dict(selected(shadow)), "candidate_bias":dict(Counter(states96["outer"][k] for k in cuts)),
+                    "baseline_bias":dict(Counter(states["outer"][k] for k in cuts)),
+                    "baseline_authority":authority_days(prior),"candidate_authority":authority_days(shadow),
+                    "reopening_outcomes":dict(Counter(e["payload"]["decision"] for e in shadow
+                        if e["kind"]=="CALENDAR_EVIDENCE" and e["at"]>=split)),
+                    "significant_interruptions":sum(labels96[k]=="UNRESOLVED_GAP" for k in cuts),
+                    "tolerated_interruptions":sum(labels96[k]==TOLERATED for k in cuts),
+                    "causal_prefix_checks":len(set(probes)),"reopening_breaks":0,
+                    "reciprocal_symmetry":{"events":len(c),"mirror_events":len(d),
+                                           "original_unmatched":len(c-d),"mirror_unmatched":len(d-c)}}
             baselines[method]=prior
         dest=output/(symbol+"_MSG_D1.sqlite3")
         persist(dest,baselines)
@@ -386,5 +434,5 @@ def replay_five_development(manifest_path, output):
         print(json.dumps({symbol:results[symbol]},sort_keys=True),flush=True)
     receipt={"mode":MODE,"entry_authorized":False,"applied_scope":"D1_DEVELOPMENT_ONLY","validation_opened":False,
              "holdout_opened":False,"manifest_sha256":digest(manifest_path),"symbols":results}
-    freeze(output/"D1_DESARROLLO_5_PARES_AUTORIDAD.json",encode(receipt)+b"\n")
+    freeze(output/("D1_DESARROLLO_5_PARES_CONTINUIDAD96.json" if compare_96h else "D1_DESARROLLO_5_PARES_AUTORIDAD.json"),encode(receipt)+b"\n")
     return receipt

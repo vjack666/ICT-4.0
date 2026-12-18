@@ -519,3 +519,51 @@ privado. Regresión de repositorio: 236 pruebas aprobadas. Control de
 reapertura: `journal(..., preserve_on_pause=gate_filter)` sobre los
 prefijos D1 sellados y evidencia M15 truncada al mismo corte; comparar
 con conservadora y `resume_evidence=proof_gate(rows)`.
+
+### 2026-12-18 | Continuidad de hasta 96 horas (solo laboratorio)
+
+Se mide el tiempo ausente desde el fin nominal de la vela anterior
+hasta la siguiente apertura observada. El límite de 96 h es inclusivo;
+una separación irregular inferior a una vela no se da por tolerada.
+El diario conserva el contexto, los niveles y su autoridad si la apertura
+y el cierre siguiente no cruzan la protección. Si la comprometen,
+suspende la autoridad para reevaluarla, sin inventar BOS/CHoCH. Una
+mecha sola no basta. Si faltan más de 96 h se separa el segmento. La
+causa se registra como no verificada; no se generan velas ni se modifica
+el histórico de eventos FVG o liquidez. Esta comparación solo actúa en D1.
+
+Los 134 huecos cortos reconsultados devolvieron ambas velas vecinas y
+ninguna interior. En las 20 series del manifiesto, 1.104.908 velas,
+no se hallaron intervalos ausentes superiores a 96 h bajo esta fórmula.
+No certifica calendario ni máximo archivístico; EURUSD H1 sin cota
+antigua sigue siendo una limitación distinta.
+
+| Detector | Sesgo direccional | Autoridad externa activa | BOS interno+externo | CHoCH interno+externo |
+| --- | ---: | ---: | ---: | ---: |
+| Ventanas fijas | 3.088 → 3.275 | 253 → 2.943 | 307 → 303 | 101 → 94 |
+| Desplazamiento | 3.401 → 3.190 | 335 → 3.064 | 381 → 378 | 121 → 117 |
+
+Denominador: 9.085 cortes por detector en 2012–2018, contexto 2011.
+Hubo 1.850 interrupciones toleradas contadas por instrumentos (las
+mismas para ambos detectores). Se conservaron 593/618 autoridades
+(fijo/desplazamiento); 8/12 se suspendieron por protección comprometida.
+No se emitió ninguna ruptura en velas de reapertura; simetría:
+974/1.227 eventos recíprocos respectivamente, cero sin contraparte.
+40 prefijos independientes del candidato coinciden con su historial
+truncado; 237 pruebas aprobadas.
+
+Fichas EURUSD D1 6-jun y 9-oct 2025: los 12 contrastes por prefijo
+de los dos métodos y tres políticas coincidieron. El calendario de
+fines de semana activaba ambas autoridades fijas; la regla de 96 h
+no reprodujo esa activación: externo invalidado por CHoCH propio
+anterior ya en el tramo de contexto (7-oct-2024, corte continuo),
+interno indeterminado. Desplazamiento mantuvo el externo activo
+y el interno indeterminado/invalidado respectivamente. El incremento
+de autoridad se compara, no se interpreta como precisión.
+
+Recibos privados de desarrollo/fichas+intervalos:
+`72c71aa5197bc315a176efbc1640464577eb0bfc9565deadf083ec504e5e458e` /
+`87a4aff34fd3a57ed3c34900a2629f1936fd821066a8c23cc476e63a2de1aad6`.
+Reproducción: `replay_five_development(..., compare_96h=True)` y
+`journal(..., tolerate_96h=True)`, frente a los mismos datos y opciones
+sin la regla. Validación 2019–2023 y reserva 2026 cerradas. No despliegue.

@@ -15,6 +15,7 @@ O,T="open_broker_epoch","closed_by_broker_epoch"
 CONTINUOUS="CONTINUOUS"
 REOPEN="EXPECTED_WEEKEND_UNVERIFIED"
 UNRESOLVED="UNRESOLVED_GAP"
+TOLERATED="TOLERATED_INTERRUPTION_UNVERIFIED"
 
 
 def classify(previous, bar, pivot, boundary, seconds):
@@ -48,7 +49,7 @@ def classify(previous, bar, pivot, boundary, seconds):
     if pivot["known"]>bar[O]:
         return {**outcome("INSUFFICIENT","LEVEL_UNKNOWN_AT_OPEN"),
                 "level_id":None,"pivot_known_at":None,"pivot_side":None}
-    if boundary not in (CONTINUOUS,REOPEN,UNRESOLVED):
+    if boundary not in (CONTINUOUS,REOPEN,UNRESOLVED,TOLERATED):
         return outcome("INSUFFICIENT","BOUNDARY_UNKNOWN")
     if boundary==UNRESOLVED or (boundary==CONTINUOUS and
             (bar[O]-previous[O]!=seconds or previous[T]!=bar[O])):
@@ -62,8 +63,8 @@ def classify(previous, bar, pivot, boundary, seconds):
         # The bar cannot reveal a tick path or classify what preceded the open.
         return outcome("OPEN_JUMP","OPEN_ALREADY_BEYOND",
                        sign*(opposite-level)<0)
-    if boundary==REOPEN:
-        return outcome("INSUFFICIENT","REOPENING_NOT_CERTIFIED")
+    if boundary in (REOPEN,TOLERATED):
+        return outcome("INSUFFICIENT","REOPENING_NOT_CERTIFIED" if boundary==REOPEN else "TOLERATED_NOT_A_CONTINUOUS_CROSS")
     if pv>0:
         return outcome("NO_NEW_CROSS","PREVIOUS_CLOSE_ALREADY_BEYOND")
     if c>0:

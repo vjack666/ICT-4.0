@@ -1078,3 +1078,8 @@ exploratorias sin usar las etiquetas para formar su criterio.
 - [ ] Validar en partición 2019–2023 una vez fijado el criterio de aceptación
   e incluir revisión independiente. Sin ejemplo histórico acreditado de
   ascenso activo ni calendario demo confirmado. No extender a otros marcos.
+
+- [x] Evaluar política D1 de 96 h contra el conservador en 9.085 cortes
+  y las dos fichas; probar umbral, simetría y reaperturas sin ruptura falsa.
+- [ ] Revisión independiente de preservaciones e invalidaciones antes
+  de certificar la política o extenderla a H4/H1/M15.
