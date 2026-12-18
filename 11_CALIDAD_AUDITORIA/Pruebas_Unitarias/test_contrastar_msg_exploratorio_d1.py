@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos"))
 from contrastar_msg_exploratorio_d1 import ABSTAIN, case_observation, decision, geom, origin_after_pause, resumption_proof, suspended_observations, SPLIT
-from contrastar_msg_exploratorio_d1 import calendar_boundary, calendar_gate
+from contrastar_msg_exploratorio_d1 import calendar_boundary, calendar_gate, matched_controls, reciprocal_rows
 from grafo_estructural_msg import lifecycle
 from evidencia_cruce_hsi import CONTINUOUS, REOPEN, UNRESOLVED, O, T
 
@@ -103,6 +103,25 @@ class CompareD1DevelopmentTests(unittest.TestCase):
         self.assertFalse(gate("outer",bear,a,b,UNRESOLVED))
         self.assertFalse(gate("inner",bear,a,b,REOPEN))
         self.assertFalse(calendar_gate(([d-900,3*d+900],[3*d,3*d+1800]))("outer",bear,a,b,REOPEN))
+
+    def test_matched_negative_controls_reject_both_sides_with_no_verdict(self):
+        d=86400
+        cards=[{"review_id":str(i),"ohlc":[{O:0,T:3*d},{O:3*d,T:4*d}]} for i in range(5)]
+        controls=matched_controls(cards)
+        self.assertEqual({s:sum(x["reference_level"]["side"]==s for x in controls) for s in ("UP","DOWN")},
+                         {"UP":5,"DOWN":5})
+        gate=calendar_gate(([d-900,3*d],[3*d,3*d+900]))
+        for c in controls:
+            a,b=c["ohlc"]; point=c["reference_level"]
+            self.assertEqual(set(c),{"review_id","cut","source","reference_level","ohlc"})
+            self.assertFalse(gate("outer",{"point":{**point,"level":point["price"]}},a,b,REOPEN))
+            self.assertEqual(c["cut"],b[T])
+
+    def test_reciprocal_price_mirror_swaps_high_and_low(self):
+        b={O:1,T:2,"open":4.0,"high":8.0,"low":2.0,"close":4.0}
+        inv=reciprocal_rows([b])[0]
+        self.assertEqual((inv["high"],inv["low"]),(0.5,0.125))
+        self.assertEqual(reciprocal_rows([inv]),[b])
 
     def test_observer_abstains_on_suspended_wrong_side_and_gap(self):
         st={"outer":{1:"BULLISH"},"inner":{1:"BEARISH"}}

@@ -346,3 +346,17 @@ de reloj, no un calendario del servidor demo. El auditor archivó los
 estados y cinco casos y construyó el diario MSG V2 de contraste privado.
 Controles simétricos incluyen toque exacto, mecha y salto. No se tocó
 la política oficial, el candidato, la clave ni los datos reservados.
+
+### 2026-12-18 · Simetría y controles negativos, base 57061fa
+
+La lectura fija tenía 190 alcistas brutos y ninguna bajista; sus
+142 nuevas elegibilidades se concentran en tres pivotes. Treinta
+cortes de dos máximos y mínimos descendentes no muestran un solo
+cierre de ruptura bajista admisible. La inversión recíproca conserva
+todas las identidades geométricas evaluadas al intercambiar dirección.
+Se reexaminaron 38/24 conservaciones condicionales sin exceso del
+nivel en las velas observadas. Se prepararon cinco controles sintéticos
+por dirección para las cinco fichas, sin dictamen ni clave. Horario
+histórico demo y revisión independiente pendientes; no se tocó reserva,
+candidato, producción ni la política vigente.
+231 pruebas, 518 prefijos por política y 518 lecturas tras reabrir SQLite. SHA-256 recibo privado: de40dfd50c1f7634bf77b65f7b0d7ea1e1875d003c031525c76512e40cdf2a77.

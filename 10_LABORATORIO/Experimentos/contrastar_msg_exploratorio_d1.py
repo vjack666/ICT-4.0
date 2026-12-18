@@ -1,7 +1,7 @@
 """SLA-10/11 shadow comparison: reuse MSG V2, HSI-02 and the exploratory D1 transfer."""
 import argparse
 from bisect import bisect_left
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from contextlib import closing
 from datetime import date, datetime, timezone
 from decimal import Decimal
@@ -12,8 +12,8 @@ import re
 import sqlite3
 
 from auditar_linaje_sla_d1 import METHODS
-from contrastar_fractales_sin_corredor_hsi import END, O, SPLIT, T, digest, encode, freeze, records
-from evidencia_cruce_hsi import CONTINUOUS, REOPEN, STEP, classify
+from contrastar_fractales_sin_corredor_hsi import END, O, SPLIT, T, digest, encode, extract, freeze, lane, records
+from evidencia_cruce_hsi import CONTINUOUS, REOPEN, STEP, UNRESOLVED, classify
 from grafo_estructural_msg import MODE, as_of, journal, persist, validate
 from proyectar_msg_v2 import LIFECYCLE, project, structural_states
 from revision_ciega_hsi04 import CUE, DAILY, FAMILIES, REGIME, private_root
@@ -406,6 +406,115 @@ def calendar_state_trace(history,cuts,labels):
     return result
 
 
+OPPOSED={"UP":"DOWN","DOWN":"UP","BULLISH":"BEARISH","BEARISH":"BULLISH"}
+
+
+def outer_geometry_audit(rows,method,scale):
+    """Observe both lower/lower and higher/higher geometry, independent of the armed lane."""
+    pivots,segments,labels=extract(rows,method,False,scale)
+    states=lane(rows,pivots,segments,labels)
+    recent={side:deque(maxlen=2) for side in ("UP","DOWN")}
+    counts=Counter()
+    cursor=0
+    for i,b in enumerate(rows):
+        if labels[b[T]]==UNRESOLVED:
+            for values in recent.values():
+                values.clear()
+        while cursor<len(pivots) and pivots[cursor]["known"]<=b[O]:
+            p=pivots[cursor]; cursor+=1
+            if segments[p["origin"]]==segments[b[O]]:
+                recent[p["side"]].append(p)
+        if not i or not SPLIT<=b[T]<END or min(map(len,recent.values()))<2:
+            continue
+        lo,hi=recent["DOWN"],recent["UP"]
+        lower=lo[0]["level"]>lo[1]["level"] and hi[0]["level"]>hi[1]["level"]
+        higher=lo[0]["level"]<lo[1]["level"] and hi[0]["level"]<hi[1]["level"]
+        if lower or higher:
+            side="DOWN" if lower else "UP"
+            evidence=classify(rows[i-1],b,recent[side][-1],labels[b[T]],STEP["D1"])
+            mark=states[i]["mark"]
+            counts[(side,evidence["classification"],states[i-1]["bias"],
+                    bool(mark and mark["kind"]=="BOS" and mark["target"]["side"]==side))]+=1
+    return table(counts)
+
+
+def reciprocal_rows(rows):
+    """Positive-price inversion reverses both slope and high/low, preserving log displacement."""
+    fields=(("open","open"),("close","close"),("high","low"),("low","high"))
+    return [{**b,**{x:1/b[y] for x,y in fields}} for b in rows]
+
+
+def mirrored_authority(rows,snaps,method,scale,cuts,history,alternative,intraday):
+    mirrored=reciprocal_rows(rows)
+    states,labels=structural_states(rows,method,scale)
+    inv_states,_=structural_states(mirrored,method,scale)
+    def normalized(items,inverse):
+        key=lambda side: OPPOSED[side] if inverse else side
+        registry={e["id"]:e for e in items}
+        def side(e):
+            if e["kind"] in LIFECYCLE:
+                return key(e["payload"]["point"]["side"])
+            target=registry[e["references"]["target"]]
+            return key(target["payload"]["side"])
+        return {(e["at"],e["lane"],e["kind"],e["origin"],side(e),
+                 e["payload"].get("scope"),e["payload"].get("validity"))
+                for e in items if e["kind"] in LIFECYCLE|{"BOS","CHOCH"} and SPLIT<=e["at"]<END}
+    out={}
+    for name,old,gate in (("conservative",history,None),("calendar_shadow",alternative,calendar_gate(intraday))):
+        inv=journal(mirrored,snaps,method,scale,preserve_on_pause=gate)
+        oldset,newset=normalized(old,False),normalized(inv,True)
+        out[name]={"events":len(oldset),"mirrored_events":len(newset),
+                   "unpaired_original":len(oldset-newset),"unpaired_mirror":len(newset-oldset)}
+    out["raw_direction_disagreements"]={lane:sum(states[lane][k]!=OPPOSED.get(inv_states[lane][k],inv_states[lane][k])
+                                                for k in cuts) for lane in ("outer","inner")}
+    return out
+
+
+def preserved_geometry(history,cuts):
+    """Independent remeasurement of a preserved boundary from the linked OHLC and pivot."""
+    cuts=set(cuts)
+    registry={e["id"]:e for e in history}
+    tally=Counter()
+    for e in history:
+        if e["kind"]!="CALENDAR_EVIDENCE" or e["at"] not in cuts or e["payload"]["decision"]!="PRESERVED_EXPERIMENTALLY":
+            continue
+        refs=e["references"]
+        point=registry[refs["level"]]
+        previous=registry[refs["prior_calendar_candle"]]["payload"]
+        bar=registry[refs["close"]]["payload"]
+        sign=1 if point["payload"]["side"]=="UP" else -1
+        level=Decimal(str(point["price"]))
+        extreme=bar["high"] if sign==1 else bar["low"]
+        pressure=max(sign*(Decimal(str(v))-level) for v in (previous["close"],bar["open"],extreme))
+        tally["OBSERVED_BREACH" if pressure>0 else "EXACT_TOUCH" if pressure==0 else "WITHIN_LEVEL"]+=1
+    return table(tally)
+
+
+def matched_controls(cards):
+    """Same elapsed opening pattern as the five cases, synthetic prices, judgments withheld."""
+    out=[]
+    for i,card in enumerate(cards):
+        if len(card["ohlc"])<2:
+            raise ValueError("Chronology too short for a matched negative control")
+        earlier,reopen=card["ohlc"][:2]
+        for side,sign in (("UP",1),("DOWN",-1)):
+            level=100.0
+            def synth(b,o,c,extra=0):
+                p=level+sign*o; q=level+sign*c; far=level+sign*extra
+                high=max(p,q,far); low=min(p,q,far)
+                return {O:b[O],T:b[T],"open":p,"high":high,"low":low,"close":q}
+            # Vary the obstacle: opening beyond, wick only, or prior close already beyond.
+            edge=((1,-1,2) if i%3==0 else (-1,-1,2) if i%3==1 else (-1,-1,0))
+            prior=synth(earlier,-1,1 if i%3==2 else -1)
+            bar=synth(reopen,*edge)
+            ident=sha256((card["review_id"]+side+"control").encode()).hexdigest()[:16]
+            out.append({"review_id":ident,"cut":bar[T],"source":"SYNTHETIC",
+                        "reference_level":{"origin":prior[O]-2*STEP["D1"],"known":prior[O]-STEP["D1"],
+                                           "price":level,"side":side},
+                        "ohlc":[prior,bar]})
+    return out
+
+
 def calendar_candidates(history,alternative,rows,cuts,blind):
     """Trace each nominated internal break to the actual prior external authorization."""
     cuts=set(cuts)
@@ -484,7 +593,12 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
         before={v["cut"]:v["dashboard"] for v in benchmark}
         dashboard_changes={name:sum(before[k][name]!=views[k]["dashboard"][name] for k in cuts)
                            for name in before[cuts[0]]}
+        spans=Counter(shadow[k]["outer"]["protection"] for k in cuts
+                      if base[k]["outer"]["eligible"]!=shadow[k]["outer"]["eligible"]
+                      and shadow[k]["outer"]["protection"] is not None)
         detail={"graph_restart_checks":len(cuts),"graph_sha256":digest(archive),
+                "geometric_preservation":preserved_geometry(alternative,cuts),
+                "newly_credited_outer_pivot_spans":sorted(spans.values()),
                 "boundary_graph_nodes":sum(e["kind"]=="CALENDAR_EVIDENCE" and e["at"] in cuts for e in alternative),
                 "dashboard_changes":dashboard_changes,
                 "state_changes":{lane:table(Counter((base[k][lane]["validity"],shadow[k][lane]["validity"])
@@ -495,7 +609,9 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
                                                for k in cuts)) for lane in ("outer","inner")},
                 "invalidation_base":audit_protection_transitions(history,rows,labels),
                 "invalidation_shadow":audit_protection_transitions(alternative,rows,labels),
-                "five_case_audit":candidates}
+                "five_case_audit":candidates,
+                "outer_geometric_opportunities":outer_geometry_audit(rows,method,scale),
+                "directional_symmetry":mirrored_authority(rows,snaps,method,scale,cuts,history,alternative,intraday)}
     def resumes(items):
         return sum(e["kind"]=="RESUMED" and SPLIT<=e["at"]<END for e in items)
     def parents(counts):
@@ -628,11 +744,12 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
             raise ValueError("Expected five cases from the sealed development benchmark")
         freeze(output.with_name(output.stem+"-fichas-sin-dictamen.json"),encode({
             "mode":MODE,"entry_authorized":False,"holdout_opened":False,"clock":"BROKER_AXIS_NOT_UTC",
-            "scope":"Targeted five cases; blinded to policy judgments, not a representative sample.",
+            "scope":"Five targeted development cases and ten matched synthetic observations; no policy judgments; not a representative sample.",
             "questions":["Is the calendar evidenced for this exact server?",
                          "Does the available window show a jump, wick crossing, touch or closed cross?",
                          "Can existing authority be retained, must it be suspended, or does the evidence remain insufficient?"],
-            "cases":sorted(blind,key=lambda x:x["review_id"])}))
+            "cases":sorted([{**c,"source":"HISTORICAL_DEVELOPMENT"} for c in blind]+matched_controls(blind),
+                           key=lambda x:x["review_id"])}))
     freeze(output,encode(result))
     return result
 

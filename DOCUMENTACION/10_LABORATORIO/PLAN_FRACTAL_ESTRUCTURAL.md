@@ -862,3 +862,10 @@ registran en el checklist SLA-10/11. El calendario sigue sin acreditar
 a nivel de servidor; MSG V2 conserva la política de comparación en
 diarios privados separados. Las fichas sin dictamen están preparadas,
 no se reveló su clave ni se asume que han sido adjudicadas.
+
+**Simetría.** Los 142 cierres fijos acreditados condicionalmente
+provienen de tres pivotes; en la muestra original ya faltaban
+rupturas externas bajistas en ventanas fijas. La prueba recíproca
+confirma simetría del cálculo sobre esta muestra, no exactitud
+de mercado. Paquete privado de cinco casos históricos y diez
+controles emparejados sin dictamen, pendiente de revisión independiente.

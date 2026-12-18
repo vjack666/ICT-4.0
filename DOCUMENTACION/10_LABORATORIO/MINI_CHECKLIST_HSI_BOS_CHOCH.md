@@ -602,6 +602,54 @@ versionado de conocimiento actualizado; no se ejecutó Graphify CLI
 (no instalado en este entorno). SHA-256 del recibo privado:
 `5729b60b9d58321f18948a3a25125c961291b62e459faa341cb4b4fbc23da393`.
 
+**Simetría y controles emparejados (base `57061fa`).**
+Los 142 cierres fijos que pasan de indeterminados a alcistas reutilizan
+**tres** pivotes (10, 38 y 94 cierres), no 142 rupturas ni 142 pruebas
+independientes. Ventanas fijas ya tenía 190 lecturas alcistas brutas y
+cero bajistas antes de aplicar el calendario, con cuatro BOS externos
+alcistas y ningún bajista. Hubo 30 cortes con dos máximos y dos mínimos
+descendentes: 24 sin contacto con el nivel, seis con evidencia
+insuficiente de continuidad y ninguno con cierre bajista de ruptura.
+Desplazamiento sí encuentra rupturas en ambas direcciones; sus 77
+cambios reutilizan siete pivotes. Ni esas diferencias ni la cobertura
+determinan qué método es correcto.
+
+En la inversión recíproca de la misma secuencia, se invierten altos y
+bajos y se mantiene el umbral logarítmico. No hubo discrepancias de
+dirección bruta (externa o interna) ni eventos sin pareja de tipo,
+ámbito, dirección, corte u origen. Se emparejaron 43 eventos de ventanas
+fijas por política y 59/53 de desplazamiento (conservadora/experimental).
+Es una prueba de simetría de la implementación en esta muestra, no de
+exactitud para episodios bajistas reales.
+
+Se volvieron a medir por separado las 38/24 decisiones de conservación
+condicional enlazadas en MSG V2: ningún extremo observado cruzó su nivel.
+Los controles emparejados incluyen salto de apertura, exceso de mecha
+y nivel ya cruzado antes de la reapertura, cinco por dirección, todos
+rechazados para conservación en las pruebas. El paquete privado incluye
+las cinco fichas originales y los diez controles sintéticos; no contiene
+dictámenes ni datos posteriores. Una pausa esperada no demuestra el
+horario del demo. Por ello cero cruces observados no equivale a cero
+conservaciones incorrectas reales, ni a que las suspensiones evitadas
+fueran innecesarias. Las invalidaciones que se observan siguen
+justificadas por cruces al cierre; su corrección estructural requiere
+dictamen independiente.
+
+Comparación entre métodos, mismos 259 cierres: en la política vigente
+coinciden cinco cortes con protección externa elegible y **ninguno**
+con el mismo pivote; en la política experimental coinciden 95 cortes
+con protección externa elegible y tampoco comparten pivote. En el
+alcance interno experimental hay cuatro coincidencias exactas y nueve
+solo de ventanas fijas. El impulso interno bruto difiere entre métodos
+en 73 cierres con ambas políticas; la fase de mercado difiere en 46
+con la política oficial y 52 con la experimental. Más elegibilidad
+no implica más acuerdo ni aporta una validación independiente.
+
+Nueva búsqueda del [directorio oficial de servidores Forex Club](https://www.fxclub.org/faq/kakie-ip-adresa-u-serverov-obespechivayushchikh-rabotu-mt4)
+confirma el nombre del demo, pero no documenta sus sesiones ni su
+historial de huso horario. La falta de ese registro no impidió la prueba
+geométrica. No se promueve ninguna política alternativa.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide
