@@ -1,0 +1,313 @@
+{
+  "schema": "ict4.research.graph/1",
+  "entry_authorized": false,
+  "nodes": [
+    {
+      "id": "audit-a0918a3",
+      "type": "evidence",
+      "summary": "Cadence and fixed five-bar count audit"
+    },
+    {
+      "id": "lab-7217e81",
+      "type": "evidence",
+      "summary": "C/D displacement controls, 2024 calibration and 2025 replay"
+    },
+    {
+      "id": "c2-5a20a8b",
+      "type": "evidence",
+      "summary": "Reopening distinction; daily directional coverage unchanged"
+    },
+    {
+      "id": "cluster-apr7",
+      "type": "evidence",
+      "summary": "Three discrepant marks isolated to one reopening, c5f7ded"
+    },
+    {
+      "id": "checks-2025",
+      "type": "evidence",
+      "summary": "52 distinct weekly reopenings; controls grouped across scales"
+    },
+    {
+      "id": "lineage-2025",
+      "type": "evidence",
+      "summary": "Protected-level checks for 3,018 observed BOS across C and C2"
+    },
+    {
+      "id": "d1-overlay",
+      "type": "method",
+      "summary": "Causal movement classification separated from bias"
+    },
+    {
+      "id": "blind-panel",
+      "type": "pending",
+      "summary": "17 distinct reopening cases: geometric reading sealed; structural adjudication still pending"
+    },
+    {
+      "id": "historical-clock",
+      "type": "limit",
+      "summary": "Demo broker clock/calendar unverified"
+    },
+    {
+      "id": "allow-promotion",
+      "type": "gate",
+      "summary": "Independent adjudication, pre-registered reserved validation; laboratory only"
+    },
+    {
+      "id": "active-protected-2025",
+      "type": "evidence",
+      "summary": "40,064 directional closes; no accepted close beyond the protected level"
+    },
+    {
+      "id": "d1-unclassified-trace",
+      "type": "evidence",
+      "summary": "Seven unknown closes explained and 96 pending transitions traced to causal gates"
+    },
+    {
+      "id": "c3-d1-retest-consumption",
+      "type": "negative_result",
+      "summary": "C3 changes level consumption and passes synthetic recross; same 259 daily bias states"
+    },
+    {
+      "id": "blind-null-controls",
+      "type": "pending",
+      "summary": "Ten additional marked-negative reopenings; no observed close beyond their protected level"
+    },
+    {
+      "id": "objective-01",
+      "type": "goal",
+      "summary": "Causal and reproducible structural reading, dynamic fractals, no mandatory daily-bias coverage"
+    },
+    {
+      "id": "recross-evidence",
+      "type": "evidence",
+      "summary": "Three reopening bars recrossed visibly and remained unconfirmed in C2; candidate, not certified BOS"
+    },
+    {
+      "id": "c4-observable-recross",
+      "type": "method",
+      "summary": "At the closed candle, preserve a strict observable recross as a graph fact without promoting it to BOS or changing bias"
+    },
+    {
+      "id": "same-anchor-replication",
+      "type": "evidence",
+      "summary": "Two exploratory same-anchor continuation candidates across development symbols/weeks, one H4 and one M15, insufficient for promotion"
+    },
+    {
+      "id": "separate-denominators",
+      "type": "evidence",
+      "summary": "C2 structural marks and legacy setup admission use distinct rules and denominators"
+    },
+    {
+      "id": "d1-ablation",
+      "type": "evidence",
+      "summary": "Removing D1 from 2025 legacy setup changed no transition; requiring aligned bias would retain 3 of 7 confirmations"
+    },
+    {
+      "id": "sensitivity-e04",
+      "type": "evidence",
+      "summary": "D1 bias days strongly change with threshold; no sensitivity variant selected"
+    },
+    {
+      "id": "internal-vs-external-e02",
+      "type": "pending",
+      "summary": "Blindly test internal continuation versus external-level breach at same known historical cut"
+    },
+    {
+      "id": "contrast-blind-e07",
+      "type": "evidence",
+      "summary": "12 sealed 2025 multi-timeframe cards; all four contraparte CSV SHA-256 match; independent labels pending"
+    },
+    {
+      "id": "development-feed-parity",
+      "type": "evidence",
+      "summary": "4/4 counterpart EURUSD CSV byte-identical; 7862 comparable 2025 OHLC rollups match; historical calendar not certified"
+    },
+    {
+      "id": "d1-consumption-f02a",
+      "type": "evidence",
+      "summary": "Frozen C2 ledger attributes 24 non-BOS level consumptions; suppressing unresolved-gap consumption changes zero development cuts; independent validity not established"
+    },
+    {
+      "id": "d1-blind-f02b",
+      "type": "evidence",
+      "summary": "64 level cases and 20 regime cuts; 85 causal prefixes; six spent-level streaks; independent verdict pending"
+    },
+    {
+      "id": "bos-ict2-control",
+      "type": "evidence",
+      "summary": "ICT2 geometry benchmark on 2025; 6 exact matches among 24 non-BOS D1 levels. Shadow hierarchy is not independent validation."
+    },
+    {
+      "id": "hsi01-source-audit",
+      "type": "evidence",
+      "summary": "ICT3 delegates to ICT2; deny Enterprise historical bonus, origin-dated swings and length placeholders; preserve immutable known-at guards."
+    }
+  ],
+  "edges": [
+    {
+      "from": "lab-7217e81",
+      "to": "audit-a0918a3",
+      "relation": "addresses"
+    },
+    {
+      "from": "c2-5a20a8b",
+      "to": "lab-7217e81",
+      "relation": "refines"
+    },
+    {
+      "from": "cluster-apr7",
+      "to": "c2-5a20a8b",
+      "relation": "tests"
+    },
+    {
+      "from": "checks-2025",
+      "to": "cluster-apr7",
+      "relation": "broadens"
+    },
+    {
+      "from": "lineage-2025",
+      "to": "checks-2025",
+      "relation": "same_frozen_input"
+    },
+    {
+      "from": "d1-overlay",
+      "to": "c2-5a20a8b",
+      "relation": "extends_without_mutating"
+    },
+    {
+      "from": "blind-panel",
+      "to": "checks-2025",
+      "relation": "sampled_from"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "blind-panel",
+      "relation": "requires"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "historical-clock",
+      "relation": "limits"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "lineage-2025",
+      "relation": "technical_evidence_only"
+    },
+    {
+      "from": "active-protected-2025",
+      "to": "lineage-2025",
+      "relation": "checks_through_every_directional_close"
+    },
+    {
+      "from": "d1-unclassified-trace",
+      "to": "d1-overlay",
+      "relation": "explains_unclassified_states"
+    },
+    {
+      "from": "c3-d1-retest-consumption",
+      "to": "d1-unclassified-trace",
+      "relation": "tests_one_mechanism"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "blind-null-controls",
+      "relation": "requires"
+    },
+    {
+      "from": "blind-null-controls",
+      "to": "blind-panel",
+      "relation": "broadens"
+    },
+    {
+      "from": "objective-01",
+      "to": "allow-promotion",
+      "relation": "requires_evidence_gate"
+    },
+    {
+      "from": "recross-evidence",
+      "to": "blind-panel",
+      "relation": "sealed_price_observation"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "recross-evidence",
+      "relation": "requires_structural_adjudication"
+    },
+    {
+      "from": "c4-observable-recross",
+      "to": "recross-evidence",
+      "relation": "separates_from_raw_jump"
+    },
+    {
+      "from": "c4-observable-recross",
+      "to": "c2-5a20a8b",
+      "relation": "read_only_overlay"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "c4-observable-recross",
+      "relation": "requires_separate_protection_validation"
+    },
+    {
+      "from": "same-anchor-replication",
+      "to": "c4-observable-recross",
+      "relation": "tests_prior_protection"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "same-anchor-replication",
+      "relation": "development_only_not_a_gate_pass"
+    },
+    {
+      "from": "d1-ablation",
+      "to": "separate-denominators",
+      "relation": "tests_independent_frames"
+    },
+    {
+      "from": "sensitivity-e04",
+      "to": "c2-5a20a8b",
+      "relation": "varies_scale_for_research_only"
+    },
+    {
+      "from": "internal-vs-external-e02",
+      "to": "separate-denominators",
+      "relation": "requires_structural_labeling"
+    },
+    {
+      "from": "objective-01",
+      "to": "internal-vs-external-e02",
+      "relation": "tracks_open_question"
+    },
+    {
+      "from": "internal-vs-external-e02",
+      "to": "contrast-blind-e07",
+      "relation": "has_blind_review_packet"
+    },
+    {
+      "from": "contrast-blind-e07",
+      "to": "development-feed-parity",
+      "relation": "shares_verified_input"
+    },
+    {
+      "from": "internal-vs-external-e02",
+      "to": "d1-consumption-f02a",
+      "relation": "separates_detector_reason_from_external_authority"
+    },
+    {
+      "from": "d1-consumption-f02a",
+      "to": "d1-blind-f02b",
+      "relation": "provides_frozen_comparison_key"
+    },
+    {
+      "from": "d1-blind-f02b",
+      "to": "bos-ict2-control",
+      "relation": "compares_historical_reference_without_promotion"
+    },
+    {
+      "from": "bos-ict2-control",
+      "to": "hsi01-source-audit",
+      "relation": "distinguishes_reuse_from_independent_evidence"
+    }
+  ]
+}

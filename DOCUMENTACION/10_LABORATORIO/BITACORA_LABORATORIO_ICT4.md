@@ -1,0 +1,165 @@
+# Bitácora de laboratorio ICT 4.0
+
+## 18 de diciembre de 2026 · Piloto EUR/USD
+
+**Propósito.** El laboratorio construye la estrategia: medir qué añade cada herramienta a la estructura y a la secuencia de un setup. Comparar una herramienta a la vez con los mismos cortes; dejar rentabilidad para cuando la receta esté definida.
+
+| Trabajo | Evidencia de laboratorio | Pendiente |
+| --- | --- | --- |
+| F3.01–F3.03 | Borrador de acta e inventario de selección sin consultar precios reservados. El ensayo sintético separó nacimientos fuera del período, resultados al final o posteriores y casos pendientes. | Firmar el acta solo con evidencia del tramo elegible, registrar las fechas y sellar sin mirar resultados. Plan: 9/23. |
+| Auditoría técnica de 12 meses conocidos | Desde diciembre de 2025 hasta noviembre de 2026: 24.853 cierres M15; dos corridas idénticas. 29 escenarios: 10 confirmados, 7 invalidados, 12 sin evidencia. | 57 bordes sin causa acreditada. No confundir un hueco compartido con un cierre documentado. |
+| Aporte por herramienta | H4 vinculó 29 BOS a 29 FVG; H1 tocó 17 zonas; M15 confirmó 10. D1 no dio rango vigente en los 29 casos. La adaptación local recuperó las 29 referencias como no verificadas y no alteró los desenlaces. 152 pruebas Python y visor local en Chromium. | Mantener D1 como contexto compartido de H4/H1/M15, no como filtro. Revisar continuidad antes de declarar un rango vigente. |
+| Foto 2024 y replay 2025 | Umbral de movimiento fijado con 259 cierres D1 de 2024, sin recalibrarlo en 2025. D1 actual: 1 BOS, 0 CHoCH. Variante estricta: 6 BOS, 1 CHoCH. Variante por orden de velas: 14 BOS y 7 CHoCH, 20 de los 21 con bordes sin verificar. Se probaron 260 prefijos por variante. | Revisar individualmente los siete eventos estrictos antes de cambiar el detector. No confundir más marcas con mejor calidad. |
+| Evidencia de reloj de desarrollo | En la apertura de la prueba del 18 se observó UTC+2 en la demo. | No extrapolar al histórico. El segundo corte de la prueba está pendiente al redactar esta entrada. |
+
+Los resultados nuevos son referencias de la rama local de laboratorio; **esta publicación actualiza documentación, no incorpora el código nuevo ni los datos originales**. No se abrió la muestra ciega, no se desplegó nada ni se enviaron órdenes.
+
+**Reproducción con el script entregado:** [informe de foto 2024 y replay 2025](INFORME_REPLAY_CONTEXTO_2024_2025.md). Se preservaron la foto, el diario por fecha y cuatro verificaciones de corte en el laboratorio privado.
+
+## 18 de diciembre de 2026 · Rastreo causal de C2
+
+[Informe de auditoría de C2](INFORME_AUDITORIA_C2.md). Los tres cruces
+discrepantes (dos H1, uno M15) comparten la reapertura del 7 de abril.
+El filtro cambia el nivel protegido que sigue defendiendo cada detector;
+el cruce de precio fue visible y no equivale automáticamente a un BOS.
+Cuatro comparaciones por caso, 171 pruebas locales. C2 sigue en laboratorio:
+no se abrió OOS ni se desplegó. Solo se publica documentación.
+
+## 18 de diciembre de 2026 | Respuestas sobre fractales y sesgo D1
+
+[Informe y checklist de seguimiento](RESPUESTAS_AUDITORIA_FRACTAL_D1.md) y [259 dictámenes por cierre](Evidencias/dictamen_d1_259_cierres.csv), resultados derivados. Revisión independiente pendiente. No incluye velas originales ni datos reservados.
+
+## 18 de diciembre de 2026 | HSI-01 disponible para revisión
+
+[Auditoría de fuentes, checklist y pruebas sintéticas](MINI_CHECKLIST_HSI_BOS_CHOCH.md).
+ICT3 se apoya en ICT2; Enterprise no se conectó al replay. HSI-01
+cierra la auditoría, no valida el clasificador. Sin datos de mercado
+brutos en esta entrega; la siguiente casilla es HSI-02.
+
+## 18 de diciembre de 2026 · ICT4-D1-FRACTAL-01
+
+[Comparación de fractales A–D](PLAN_FRACTAL_ESTRUCTURAL.md): foto 2024 y replay
+EUR/USD 2025 en cuatro escalas. En D1: A 0, B 96, C 89, D 76 cierres con sesgo
+direccional experimental de 259. C y D: 1 vela de latencia mediana; A y B: 2.
+Comprobados 1.148 prefijos, 159 pruebas y causalidad del grafo en SQLite.
+Hallazgo: 32 de 47 BOS de reapertura ya habían abierto más allá del nivel.
+Calendario histórico del demo no acreditado; sin revisión ciega u OOS,
+sin promoción, publicación de datos crudos ni cambios en producción.
+
+## 18 de diciembre de 2026 · Continuación de variante C
+
+[Iteración C2](PLAN_FRACTAL_ESTRUCTURAL.md) en el mismo replay 2025: una
+reapertura que ya empieza al otro lado del nivel no confirma un BOS o CHoCH.
+D1 quedó idéntico. BOS H4 67→66, H1 290→282 y M15 1.152→1.145.
+163 pruebas y 574 prefijos. Pendiente revisión ciega de 30 casos y OOS;
+sin producción, órdenes ni publicación de datos crudos.
+
+## 18 de diciembre de 2026 · Revisión inicial del plan C2
+
+Control local sellado de 30 casos: C2 separa 5 saltos, dos métodos aciertan
+en 14, quedan 8 indeterminados y 3 cruces posteriores no reproducidos por C2
+(vinculados a la misma reapertura). No se confunde cruce OHLC con BOS completo.
+Restauración de SQLite y observador aislado verificados. 170 pruebas.
+C2 sigue en laboratorio; el OOS, observación operativa y producción, intactos.
+
+## 18 de diciembre de 2026 · Metodología causal, ciclo multisesión
+
+[Plan y recibo del ciclo](PLAN_FRACTAL_ESTRUCTURAL.md). 52 grupos de reapertura;
+C2 quitó 15 BOS de apertura adelantada y conservó 6 cruces al cierre.
+Se explicaron 7 casos D1 inciertos y 96 transiciones pendientes. C3 no alteró
+el sesgo diario en ninguno de los 259 cierres; no se promueve. 178 pruebas.
+Pendiente etiquetado ciego independiente y validación reservada. Rama aislada,
+sin promoción ni cambios al motor de producción.
+
+## 18 de diciembre de 2026 · Objetivo 01 y revisión ciega ampliada
+
+[Plan de lectura estructural](PLAN_FRACTAL_ESTRUCTURAL.md). Anotados 27 casos
+sin ver las marcas del detector: 17 reaperturas del panel y 10 controles
+negativos. C2 conserva los 4 cruces intravela que abrieron del lado previo
+y no etiqueta los 10 saltos sin recruce; quedan 3 recruces de reapertura
+que deben estudiarse aparte. No se exige una cuota de sesgo. Sin OOS,
+despliegue ni modificación de main.
+
+## 18 de diciembre de 2026 · C4: recruce de reapertura
+
+Ajuste en el [Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md): 3 recruces observados
+frente a 20 saltos sin regreso. Los tres coinciden con la hoja ciega y
+no se añade ninguna ruptura estructural. 88 cortes causales y 185 pruebas.
+Solo rama de laboratorio; OOS, main y producción intactos.
+
+## 18 de diciembre de 2026 · Protección en los tres recruces
+
+[Plan del Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md): H4 conserva el nivel
+protegido; la continuación H1 de C ampliaría el rango protegido; el tercer
+caso arranca en transición. Dos protecciones anteriores intactas incluso
+para la mecha, 188 pruebas; ninguna ruptura nueva habilitada.
+
+## 18 de diciembre de 2026 · Replicación del ancla intacta
+
+[Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md). En 68 observaciones de tres pares
+de desarrollo, dos conservaron la protección: el H4 bajista conocido de
+EUR/USD y uno M15 alcista nuevo de GBP/USD, en semanas diferentes.
+No se replicó H4 en otra semana; no promover la señal. 191 pruebas.
+
+## 18 de diciembre de 2026 · E04/E05/E06
+
+El [Plan del Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md) separa marcas
+estructurales y admisión. Replay Fase 8: 32 escenarios, 22 toques, 7
+confirmados, 19 invalidados y 6 sin evidencia. Retirar D1 no cambia
+los 24.855 cortes; exigir sesgo alineado al nacimiento retendría solo
+3 de 7 confirmaciones. El umbral C2 sigue congelado tras medir sensibilidad.
+192 pruebas; sin publicar velas ni cambiar producción.
+
+## 18 de diciembre de 2026 | E02: inventario cruzado M15/H4
+
+La [lectura preliminar E02](PLAN_FRACTAL_ESTRUCTURAL.md#e02-inventario-de-contexto-entre-m15-y-h4-lectura-preliminar)
+confirma 304 BOS M15 contra un H4 con proteccion intacta, y 29 avisos H4
+tras un cierre propio al otro lado del ancla. Son recuentos del grafo C2
+sellado, no etiquetas independientes ni oportunidades. Pendiente E07.
+
+## 18 de diciembre de 2026 | Contraste independiente E02/E07
+
+Preparadas 12 láminas ciegas EUR/USD, cuatro marcos al mismo corte,
+plantilla de dictamen y clave separada. Los cuatro recuentos del otro
+laboratorio coinciden con nuestro manifiesto; falta cotejar sus huellas y
+recibir su lectura independiente. Sin acceso al tramo reservado.
+
+## 18 de diciembre de 2026 | Datos del contraste verificados
+
+Los cuatro CSV adjuntos coinciden byte a byte con los EUR/USD del ZIP de
+Eva y su manifiesto. En 2025, las 7862 reconstrucciones OHLC comparables
+coinciden; 162 no se juzgan por duración o cuadrícula. No se reetiquetó
+ningún hueco ni se leyó el precio reservado. Dictamen independiente pendiente.
+
+## 18 de diciembre de 2026 | Respuestas de auditoría fractal D1
+
+Contestadas las dos listas de GPT, con ficha local de 259 cierres.
+C2 marcó 89 con dirección y separó los 170 restantes: 67 rangos, 96
+transiciones y siete incertidumbres. En el clasificador se observaron
+32 niveles consumidos, 24 sin BOS en ese cierre. Agregados F-01 a F-05
+al plan existente; ninguno se da por validado por este recuento.
+
+## 18 de diciembre de 2026 | Revisión externa incorporada
+
+Siete subchecks en el plan existente cruzan INV-01 a INV-10 con F-01 a F-05. Prioridad: conciliar la causa de los 24 niveles D1 consumidos sin BOS. Las dos memorias por marco y la separación entre sesgo, momentum, fase y protección son hipótesis de laboratorio.
+
+## 18 de diciembre de 2026 | F-02a conciliado
+
+Trazados 32 niveles consumidos D1: 8 BOS y 24 sin BOS, seis causas, 29 cortes reproducibles. Se aisló un consumo en hueco no verificado; impedirlo no cambió el grafo ni los 259 sesgos del desarrollo. Pendiente dictamen ciego F-02b.
+
+## 18 de diciembre de 2026 | F-02b: contraste ciego listo
+
+Conciliadas seis rachas de espera D1 (21 cierres, seis pivotes
+distintos), un tramo de etiqueta RANGO (67 cierres) y cuatro de
+TRANSITION (96 cierres). Las dos esperas de cinco cierres volvieron a
+esperar una ruptura al confirmarse un pivote sustituto. Preparadas 84
+fichas privadas, 85 comprobaciones por prefijo. Pendiente dictamen
+independiente; ninguna etiqueta de mercado se declara validada.
+
+## 18 de diciembre de 2026 | Rescate BOS anterior
+
+ICT2 .ref reproducido como control causal en D1/H4/H1/M15, no como reemplazo. En D1 recupera 6 de 24 cruces con el mismo nivel. Clasificación sombra separa 3 internos candidatos, 4 avisos sobre protección, 3 cruces por otro pivote y 14 sin base suficiente. Pendientes dictamen independiente y grafo de doble alcance.
+
+## 18 de diciembre de 2026 | HSI-01 auditado
+
+ICT3 reutiliza ICT2; adaptar corte y ciclo POI. Enterprise no se activa: el pivote marca la fecha de origen, el detector indicado usa longitud en vez de ruptura y la memoria ve desenlaces posteriores. Dos controles causales y sus negativos verificados sobre la memoria ICT4. Sin datos reservados. Sigue HSI-02.

@@ -147,6 +147,12 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 ## 10 LABORATORIO
 
+- [Bitácora del laboratorio ICT 4.0](10_LABORATORIO/BITACORA_LABORATORIO_ICT4.md)
+- [Informe del replay 2024–2025](10_LABORATORIO/INFORME_REPLAY_CONTEXTO_2024_2025.md)
+- [Auditoría de las rupturas discrepantes de C2](10_LABORATORIO/INFORME_AUDITORIA_C2.md)
+- [Respuestas de auditoría fractal D1](10_LABORATORIO/RESPUESTAS_AUDITORIA_FRACTAL_D1.md)
+- [Mini-checklist HSI: auditoría BOS y CHoCH](10_LABORATORIO/MINI_CHECKLIST_HSI_BOS_CHOCH.md)
+
 - [Auditoría de bases históricas para ICT 4.0](10_LABORATORIO/Migracion_ICT3/AUDITORIA_BASE_HISTORICA_ICT4.md)
 - [Catálogo de fuentes migradas](10_LABORATORIO/Migracion_ICT3/CATALOGO_FUENTES_MIGRADAS.md)
 
@@ -170,6 +176,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [PANEL CONTROL](14_PANEL_CONTROL/README.md)
 
 ## 15 MANTENIMIENTO
+
 
 - [Contrato del Versionador](15_MANTENIMIENTO/Actualizaciones/CONTRATO_VERSIONADOR.md)
 - [Cambios](15_MANTENIMIENTO/CHANGELOG.md)
@@ -198,6 +205,18 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Verificación de la construcción del setup](10_LABORATORIO/VERIFICACION_SECUENCIA_SETUP.md)
 
 - [Plan y avances de la memoria estructural](10_LABORATORIO/PLAN_MEMORIA_ESTRUCTURAL.md)
+- [Estado de ejecución del piloto EUR/USD](10_LABORATORIO/ESTADO_PILOTO_INTRADIA_EURUSD.md)
+- [Checklist de cierre del Módulo 0 de EUR/USD](10_LABORATORIO/CHECKLIST_MODULO_0_EURUSD.md)
+- [Plan de trabajo del piloto intradía de EUR/USD](10_LABORATORIO/PLAN_PILOTO_INTRADIA_EURUSD.md)
+- [Piloto intradía de EUR/USD: referencias y solicitud de plan](10_LABORATORIO/PILOTO_INTRADIA_REFERENCIAS.md)
+- [Plan y evidencias del replay determinista](10_LABORATORIO/PLAN_REPLAY_DETERMINISTA.md)
+- [Checklist operativo de la fase 8](10_LABORATORIO/CHECKLIST_OPERATIVO_FASE8.md)
+- [Reproducir el backtest público](10_LABORATORIO/REPRODUCIR_BACKTEST_PUBLICO.md)
+- [Definiciones de la fase 8](10_LABORATORIO/DEFINICIONES_FASE8.md)
 
-- [Primer piloto intradía de EUR/USD · plan y checklist](10_LABORATORIO/PLAN_PILOTO_INTRADIA_EURUSD.md)
 - [Criterios de cierre del histórico y prueba futura](10_LABORATORIO/CIERRE_HISTORICO_Y_PRUEBA_FUTURA.md)
+
+## Investigación estructural incorporada
+
+- [Auditoría del sesgo D1, fractales y grafo](10_LABORATORIO/AUDITORIA_CONTEO_FRACTAL_D1.md)
+- [Investigación estructural A–D](10_LABORATORIO/PLAN_FRACTAL_ESTRUCTURAL.md)

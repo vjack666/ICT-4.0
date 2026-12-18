@@ -1,0 +1,51 @@
+{
+  "dataset": "SYNTHETIC_ICT4_F8_V1",
+  "expected": {
+    "EURUSD": {
+      "closed_m15": 20352,
+      "outcomes": {
+        "INVALIDADO": 4,
+        "SIN_EVIDENCIA": 1
+      },
+      "replay_sha256": "a8d9f27bb71d153f61c9ef3251eea9e1b3204c69b0abc824d077023500dd73b9",
+      "row_sha256": {
+        "D1": "39175ab89ead60d9dcf7ea2ccc2c50eb72b6bb76b3b465d658f756390929c1dc",
+        "H1": "a9796431a3e1de2a345cfd398193078dcafd31e65c6a2d16aa679006aeaa5f8d",
+        "H4": "9d8670a8790e1772046ae30f32d0de97778a2b1a06cd73adf7be4a5277f73c1b",
+        "M15": "3d263d986276cd182bf8464f7740db79ab0b463241cfc56283fb32c2bdee333f"
+      },
+      "state_sha256": "dec6f57714c1e7b79e17389375c027c08b8036ddbcdbb7fe4d089eef340ab7cf"
+    },
+    "GBPUSD": {
+      "closed_m15": 20352,
+      "outcomes": {
+        "INVALIDADO": 6,
+        "SIN_EVIDENCIA": 2
+      },
+      "replay_sha256": "3fa4a272ad61ba527b66351dcbd856ad8606f1b11d68b51db86c20cb6a539798",
+      "row_sha256": {
+        "D1": "0fe93d85f16b2ae95aaa5b55f098ecc2c1aedc20d423fb767d1bee7deee036af",
+        "H1": "d4bd6b12afc7f9988f3d499feb09cec3aefdfcaa4defa175967c8b466018c3e3",
+        "H4": "a20c5d07262050cf08414705dfba134aae09208b13e06abd728f73e9b3fedeca",
+        "M15": "19686f2d4fd3112621147ab833d3e883b60bc6735448989db49b287fc8b1597c"
+      },
+      "state_sha256": "f0a47644d514d8d1427975782d4ef6169f016c959a01085975c9540aa2947ae2"
+    },
+    "USDJPY": {
+      "closed_m15": 20352,
+      "outcomes": {
+        "INVALIDADO": 5,
+        "SIN_EVIDENCIA": 1
+      },
+      "replay_sha256": "953602809ccf4691de73d1f89f3666bd5b860c1852ef9107b034361d620145ee",
+      "row_sha256": {
+        "D1": "c85b52316bf68bedc0c5c06822b4bc5f044c8f68d65d85048252d5ea0ded13e5",
+        "H1": "5138b99034f4c58e51578e150f6070ac9c8a147697f5ea87a0673b72a67c0477",
+        "H4": "60812312f1dbdf02bec3ce3ad26c477f7a09c720232602d08038889387f433fd",
+        "M15": "8010a71001664231817600b139313b42c7f528a35dbddf3437f462d650a83fb7"
+      },
+      "state_sha256": "27e77b50946f46f630f047c6801308c62947395c0cc52fa21e8258ef5e377d45"
+    }
+  },
+  "notice": "Artificial deterministic fixture; no broker candles."
+}

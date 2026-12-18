@@ -1,0 +1,124 @@
+# Mini-checklist HSI: clasificador jerárquico BOS / CHoCH
+
+**Fecha:** 18-dic-2026 · **Responsable:** Dot, laboratorio ICT 4.0
+**Plan padre:** [Plan fractal estructural](PLAN_FRACTAL_ESTRUCTURAL.md), F-02b a F-05a.
+**Objetivo:** saber qué nivel cruzó el precio, si era interno o principal y qué
+cambia por ello. Un quiebre interno no borra la tendencia principal. Perder
+el nivel protegido principal abre una transición; no confirma un giro.
+
+**Alcance:** EUR/USD y D1 → H4 → H1 → M15. Contexto de 2024 y desarrollo
+vela por vela en 2025. Datos reservados cerrados hasta fijar su ventana,
+versión y criterios; no considerar no visto ningún tramo ya inspeccionado.
+Solo laboratorio, `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`.
+Sin cambios a `main`, producción, MT5, órdenes ni publicación de velas.
+
+## En orden de ejecución
+
+- [x] **HSI-00 · Fijar el punto de partida.** Congelados C2, el paquete
+  ciego de 84 fichas y los 259 cierres D1. El control geométrico de
+  `bos.py.ref` de ICT2 se probó en cuatro marcos: coincidió en 6 de 24
+  descartes D1 por cierre, lado y nivel. Commit local `30343cf`,
+  194 pruebas. Esto acredita el control, no la jerarquía.
+- [x] **HSI-01 · Auditar qué se puede reutilizar.** Comparar ICT2
+  `bos.py.ref` y `02_MSS_CHOCH.md.ref`, SMC3 `ict.py` y
+  `poi_history.py`, Enterprise `fractal_analyzer_enterprise.py`,
+  `pattern_detector.py` y documentación de CHoCH Memory, y los módulos
+  ICT4 `estado_mercado.py` y `estructura_mitigacion.py`. Por candidato:
+  ruta y commit, regla matemática, dependencias, licencia, instante en que
+  se conoce el resultado, y decisión «reusar / adaptar / descartar».
+  LuxAlgo, SMC Toolkit, SMC MCP y Smart Money Concepts quedan como
+  referencias comparativas, no como instalaciones aprobadas. Sin copiar
+  material de licencia incompatible, ni importar ventanas fijas como
+  requisito; usar desplazamiento causal como hipótesis principal.
+  **Cierre:** matriz de rescate y pruebas mínimas que detecten escrituras
+  retrospectivas y resultados que dependan de velas futuras.
+- [ ] **HSI-02 · Separar evidencia de decisión.** Registrar primero
+  mecha/barrido, cruce al cierre, salto de reapertura o evidencia
+  insuficiente. Después decidir si fue BOS o CHoCH interno/externo, cruce
+  sin confirmar o reversión confirmada. El cruce debe referenciar un
+  pivote conocido antes de la vela; si no hay autoridad o continuidad
+  acreditable, abstenerse. **Cierre:** pruebas de mecha, cierre, salto,
+  empate, pivote futuro y cruce de varios niveles en la misma vela.
+- [ ] **HSI-03 · Construir las dos memorias por temporalidad.** Mantener
+  estados interno y principal simultáneos, con vínculo al movimiento padre,
+  máximos y mínimos protegidos, y referencia al último CHoCH de cada alcance.
+  Guardar por separado autoridad, interacción y vigencia de cada nivel:
+  tocar o cruzar no equivale a invalidar ni a «gastar» todos sus usos.
+  **Cierre:** reconstrucción exacta al corte desde el grafo; el quiebre
+  interno no mueve el ancla principal, el externo la pone en transición
+  y un giro exige una nueva estructura confirmada. Probar ambos sentidos.
+- [ ] **HSI-04 · Resolver el contraste ciego sin ajustar a sus etiquetas.**
+  Congelar rúbrica y dictámenes antes de abrir la clave: 24 descartes sin
+  BOS, 8 BOS, 32 controles y 20 cortes de régimen. Después cotejar los
+  259 cierres D1 contra C2. Revisar expresamente los 24 descartes, las
+  seis rachas de espera y la racha de 67 cierres etiquetados como rango.
+  Si hay desacuerdo, guardar evidencia e «indeterminado» cuando proceda;
+  no usar la salida de C2 como verdad. **Cierre:** matriz con aciertos,
+  falsos giros externos, continuaciones omitidas, abstenciones y
+  demora entre conocimiento y confirmación. Sin cuota de días con sesgo.
+- [ ] **HSI-05 · Reproducir y comprobar motor, gráfica y replay.**
+  Corridas D1, H4, H1 y M15 con las mismas velas cerradas. Recomputar
+  cortes por prefijo; exigir cero lecturas futuras o reescrituras y
+  resultados idénticos al reiniciar. La gráfica consume el resultado
+  del candidato: BOS/CHoCH como líneas, FVG como zona; no recalcula
+  señales. **Cierre:** mismo ID, instante, nivel, etiqueta y vigencia en
+  los tres consumidores; sesgo, momentum, fase y protección por separado.
+- [ ] **HSI-06 · Congelar para validación, sin promover.** Registrar SHA,
+  hashes de datos y salidas, parámetros, rúbrica, criterios de mejora y
+  ventana realmente reservada antes de abrirla. La revisión es
+  independiente; una prueba técnica verde no certifica que el
+  clasificador interpreta bien el mercado. **Cierre:** recibo de
+  congelación y comparación independiente reproducible. Sin despliegue.
+
+## Qué guardar al marcar cada casilla
+
+Añadir a la bitácora y al plan padre: ID, fecha, versión o SHA, comando
+reproducible, fuente y hash, período, marco, conteo con denominador, fallos
+y siguiente paso. El grafo de mercado guarda hechos al corte; Engram y
+Graphify documentan decisiones y dependencias, no sustituyen ese grafo.
+**Siguiente casilla:** HSI-02. HSI-04 puede preparar la revisión en
+paralelo sin enseñar la clave ni publicar datos.
+
+## HSI-01: dictamen de rescate (18-dic-2026)
+
+**Resultado:** reutilizar la memoria causal de ICT4; adaptar la separación
+entre toque, mecha y cierre de ICT3. Ningún detector externo o Enterprise
+se importa al camino de decisión. La casilla cierra la auditoría, no valida
+el futuro clasificador ni confirma los 84 casos.
+
+| Fuente fijada | Regla, dependencias y momento en que se conoce | Decisión |
+| --- | --- | --- |
+| ICT2 `f453bf2`: `detectors/bos.py`, `docs/ict/02_MSS_CHOCH.md` | Pandas/NumPy. Pivote confirmado tras la ventana derecha y cruce por cierre contra el pivote anterior. El documento separa continuación, aviso y giro confirmado. | **Reusar** vocabulario y control ya probado en 2025. No trasladar conteos fijos, ATR ni ventanas de barridos. |
+| [SMC3 `ict.py`](https://github.com/vjack666/SMC3.0/blob/e170b53f3cdef8b172b8459d78844b4636304152/ict.py) | Pandas, MT5 y motor ICT2 fijado a `f453bf2`. Corte común D1/H4/H1/M15. El sucesor puede ser la primera prueba de que una vela ya cerró, incluso si su cierre nominal es anterior. | **Adaptar** el corte común conservando ambas horas. No importar MT5 ni contar ICT3 como un detector independiente de ICT2. |
+| [SMC3 `poi_history.py`](https://github.com/vjack666/SMC3.0/blob/e170b53f3cdef8b172b8459d78844b4636304152/poi_history.py) | MT5, `ict` y `diario`. Distingue contacto, mecha y cierre, y busca el BOS de la pierna sin pasar la confirmación de la zona. El historial completo contiene interacciones posteriores al nacimiento. | **Adaptar** solo reglas de interacción y vínculo; emitir cada interacción al cierre que la prueba. No usar el resumen final como estado histórico. |
+| [Enterprise fractales](https://github.com/vjack666/ict-engine-v6.0-enterprise-sic/blob/e3b6555bc643bc25f8fe85fc9375fb66e7853c3c/01-CORE/ict_engine/fractal_analyzer_enterprise.py) | Datos tabulares y módulos Enterprise. Evalúa izquierda/derecha y guarda el pivote como confirmado con la hora de origen. Algunos caminos usan reloj del equipo. | **Descartar** como detector directo. Solo geometría de control si el adaptador separa origen y cierre de confirmación, excluye clasificación no auditada y elimina reloj del equipo. |
+| [Enterprise `pattern_detector.py`](https://github.com/vjack666/ict-engine-v6.0-enterprise-sic/blob/e3b6555bc643bc25f8fe85fc9375fb66e7853c3c/01-CORE/ict_engine/pattern_detector.py) (también inspeccionado el homónimo `01-CORE/analysis/`) | Integración, logger y memoria Enterprise. En `01-CORE/ict_engine/` el BOS/CHoCH básico usa longitud de la tabla, último cierre y reloj del host, sin probar ruptura de un nivel. El homónimo de analysis sí busca máximos y mínimos con ventana centrada de cinco velas y guarda la hora de origen; también conecta estadísticas históricas con la confianza. No atribuir la fórmula por longitud a ambos módulos. | **Descartar** ese punto de entrada y sus bonos como clasificadores de evidencia causal. |
+| [Enterprise memoria CHoCH](https://github.com/vjack666/ict-engine-v6.0-enterprise-sic/blob/e3b6555bc643bc25f8fe85fc9375fb66e7853c3c/01-CORE/memory/choch_historical_memory.py) y [guía](https://github.com/vjack666/ict-engine-v6.0-enterprise-sic/blob/e3b6555bc643bc25f8fe85fc9375fb66e7853c3c/DOCS/GUIA_TECNICA_CHOCH_INTEGRACION_FVG_BOS_MSS.md) | Archivo de memoria y módulos Enterprise. Encuentra casos por símbolo, marco y nivel sin corte temporal; el éxito aprendido después puede sobrescribir un registro anterior. | **Descartar** buscador, caché y bono para el replay. Conservar la idea de identidad y contexto, con altas y resultados como registros distintos. |
+| ICT4 `30343cf`: `04_MOTOR_TECNICO/Memoria/estado_mercado.py` | Biblioteca estándar y contrato de velas. Eventos con ID estable, `origin_time`, `available_at` y padre; un reductor conserva una sola estructura activa por marco. | **Reusar** cronología y restauración al corte. **Adaptar** estados por alcance; conservar D1 como contexto, no veto. |
+| ICT4 `30343cf`: `10_LABORATORIO/Experimentos/estructura_mitigacion.py` | Python sin dependencias externas directas. Cierre sobre nivel conocido, CHoCH como aviso, par de pivotes fresco para giro. Un único registro `spent` puede afectar usos posteriores. | **Adaptar** la regla causal y separar interacción de vigencia; sin usar `spent` como baja global. |
+| [SMC Toolkit `812de85`](https://github.com/Louisjzhao/smc-toolkit/tree/812de852f0e0a6bf454720d0ea11ad5c7c64b4ef) | MIT, NumPy/Pandas. Dos escalas 40/5 pero `core.py` usa `shift(-size)` y propaga el pivote desde origen. | **Concepto**, sin instalar: dos escalas no bastan para demostrar jerarquía ni causalidad. |
+| [SMC MCP `719862b`](https://github.com/AkhileshSelvan/smc-mcp/tree/719862b404ec4bd4d52b3bfa4c39ef0c034bb654) | MIT. Núcleo estructural usa biblioteca estándar y retrasa pivote a `i + lookback`, pero decide por cierre más allá del nivel, usa una sola tendencia y cambia dirección tras CHoCH. | **Referencia geométrica**, no autoridad interna/externa. No instalar MCP ni activar fuentes externas. |
+| [Smart Money Concepts `1b62fd6`](https://github.com/joshyattridge/smart-money-concepts/tree/1b62fd6c41e1f508e7ed76831a039fa4c82d42f6) | MIT, NumPy/Pandas. Pivotes con ventana hacia delante y asignación retrospectiva; relaciones entre extremos útiles como contraste conceptual. | **Descartar** la salida nativa en replay causal; no importar ni ajustar con su salida. |
+| [LuxAlgo, indicador público](https://www.luxalgo.com/library/indicator/smart-money-concepts-smc/) | Pine Script; documentación distingue BOS/CHoCH de swing e internos. No se incorporó código ni se verificó paridad causal por prefijos de una versión fijada. | **Concepto visual solamente**; sin asumir licencia para redistribución o reuso. |
+
+Repositorios históricos propios: no se halló licencia raíz en los árboles
+fijados de ICT2, SMC3 ni Enterprise. La auditoría local no autoriza
+redistribución. Para ICT4 se reutiliza código ya presente en el laboratorio.
+Se conservaron 41 archivos consultados como referencias no ejecutables,
+con commit y SHA-256 por archivo en
+`10_LABORATORIO/Backtesting/Local/Metodologia_Causal_C2/hsi01-fuentes-v1/manifest.json`.
+
+**Trampas reproducidas sobre el reloj y la memoria reales de ICT4:** pivote
+con origen en vela 5 no visible al cierre 6 y visible al cierre 7; un objeto
+resuelto en vela 12 permanece vigente al corte 10 aun cargando todo el
+historial. Ambos fallan deliberadamente si se usa la hora de origen como
+hora de conocimiento. El ensayo inicial del segundo control miraba el
+campo equivocado del resumen; se corrigió para consultar `objects_total`,
+sin cambios de motor. Las pruebas son sintéticas, no una certificación
+de los legados. Los 85 prefijos históricos de F-02b son evidencia
+separada de C2 y no se vuelven a contar aquí.
+
+Prueba dirigida:
+`python -B -m unittest discover -s 11_CALIDAD_AUDITORIA/Pruebas_Unitarias -p test_hsi01_causalidad_legados.py -v`.
+Siguiente: **HSI-02**, registrar primero la evidencia de la vela sin
+convertir automáticamente un cruce en BOS.
