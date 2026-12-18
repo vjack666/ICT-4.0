@@ -43,3 +43,21 @@ Fuente recuperada sin cambios: [narrative.py de ICT2](https://github.com/vjack66
 Regla: tomar los swings ya confirmados y el BOS/CHoCH conocido en el corte, no el color de la última vela. Un BOS da dirección solo si el rango vigente está acreditado por el replay; un CHoCH advierte de un giro, no confirma dirección por sí solo. Tras un salto, los extremos se pueden mostrar como referencia no verificada, pero no como rango vigente. Si no hay evidencia suficiente, no adjudicar una dirección. H4, H1 y M15 reciben la misma ficha D1 en el corte actual; ninguna condición D1 excluye un setup.
 
 Evidencia: 152 pruebas aprobadas. En 12 meses de desarrollo, 29/29 casos pasaron de contexto insuficiente a referencia no verificada; 0 rangos vigentes nuevos. Se conservaron identificación, toques y desenlaces (10 confirmados, 7 invalidados y 12 sin evidencia) y la huella del estado. También pasó la prueba de Chromium sobre el visor de EUR/USD, con la ficha compartida al avanzar y retroceder. Recibo privado: ensayo-sesgo-d1-e03671996c5a.json. Sin cambios al detector, producción, órdenes, rentabilidad ni muestra ciega.
+
+## Ensayo 2024 como foto inicial y replay 2025
+
+- [x] Calibrar la distancia de giro solo con los cierres disponibles de 2024 y guardar foto al corte.
+- [x] Reproducir 2025 hasta el corte exclusivo de 2026 y comparar D1 estricto con una variante por orden de velas disponibles, sin certificar los saltos.
+- [x] Comprobar los prefijos causales y verificar que los conteos originales H4/H1/M15 se mantienen.
+
+Se mantuvieron las marcas originales del bróker. Con las 259 velas D1 cerradas de 2024 se fijó una distancia de giro de 0,520003 %: mediana del logaritmo alto/bajo, convertida a porcentaje. No se recalibró con 2025 ni se usó una cantidad fija de velas para decidir un giro. La foto de 2024 quedó congelada antes de contar resultados de 2025. El replay canónico conserva su precalentamiento previo; la comparación de fórmulas usa únicamente velas de 2024 y 2025.
+
+| Lectura D1 | BOS en 2025 | CHoCH en 2025 |
+| --- | ---: | ---: |
+| Replay vigente | 1 | 0 |
+| Giro por movimiento con continuidad estricta | 6 | 1 |
+| Giro por movimiento usando el orden de velas disponibles | 14 | 7 |
+
+La tercera fila es solo sensibilidad: 20 de 21 eventos cruzan al menos un borde sin acreditar entre el pivote roto y el cierre de ruptura. No son estructuras vigentes certificadas. En D1 hubo 54 saltos de cadencia. La variante estricta conserva la comprobación de continuidad para confirmar cada cruce. Más eventos no prueban mejor calidad; el siguiente paso es comparar uno por uno los siete eventos estrictos con sus velas, pivotes y contexto.
+
+Se verificaron 260 prefijos en cada variante: no cambió un resultado anterior al añadir velas futuras. El replay base recorrió 259 D1, 1.554 H4, 6.214 H1 y 24.855 M15 en 2025: 32 casos (7 confirmados, 19 invalidados y 6 sin evidencia). Ninguna variante intervino en los escenarios de H4/H1/M15. Recibo privado: foto-2024-replay-2025-5e2972ca1a98.json. Sin cambios en producción, certificación, rentabilidad ni muestra ciega.
