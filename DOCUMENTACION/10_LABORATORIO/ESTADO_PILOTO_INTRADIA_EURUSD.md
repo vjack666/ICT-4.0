@@ -189,10 +189,15 @@ El cotejo de costos se repite, solo si la demo autorizada ya está abierta, con 
 ### Protocolo prospectivo preparado (no activado)
 
 1. Sistemas registra un tramo **de desarrollo**, marcado de antemano, en EUR/USD de la misma demo. Separa proveedor, servidor, seudónimo de la cuenta y los cuatro marcos cerrados. Se excluyen fechas reservadas.
+
 2. Registrar el mismo evento en hora original y en un reloj UTC independiente, con identificador y margen de medición, antes de apertura, al cierre y tras la pausa. Repetir a ambos lados de cualquier cambio horario; si cambia el reloj, partir el tramo. Guardar horario, excepción fechada y origen, sin asumir cierres de fin de semana.
+
 3. Conservar ticks bid/ask en secuencia para el mismo tramo y su comprobante de tarifa vigente, con hash y vigencia. Si no hay tarifa, guardar la explicación; no generar órdenes para obtener un recibo.
+
 4. `protocolo_prospectivo.py` verifica estructura, hashes, identidad y coherencia de anclas contra el expediente. Devuelve revisión requerida: no declara auténtico el comprobante y no abre ningún bloque reservado.
+
 5. **Siguiente acción automática al recibir un adjunto válido:** ejecutar validación offline del expediente y confrontarlo por una vía independiente. Si el expediente cubre UTC, calendario y costo de un tramo de desarrollo, auditoría puede reconsiderar únicamente ese tramo. Solo después, con todos los insumos y la regla firmada, se podrá reservar el bloque futuro. No se activaron capturas, tareas ni horarios.
+
 ### Reloj propio de ICT 4.0 · captura de prueba
 
 `reloj_propio.py` registra nuestro UTC y las marcas originales de dos ticks nuevos del mismo EUR/USD. Antes y después compara el reloj de Eva con referencias públicas de hora mediante `w32tm /stripchart` (solo lectura). Si los ticks no son nuevos, cambia el desfase, hay un salto del reloj o las referencias no concuerdan, no entrega un comprobante de hora. Admite identificar marcas que ya estén en UTC sin restarles horas por defecto.
