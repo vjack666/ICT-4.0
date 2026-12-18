@@ -8,19 +8,19 @@
 
 ## Propósito
 
-Identificar exactamente qué cambió, qué se probó, qué está en GitLab, qué está instalado y cómo volver a una revisión sana. El Versionador es una función local, no un agente ni un servicio que deba quedar abierto. Trabaja sin créditos de IA, sin órdenes y sin modificar cuentas. No promueve componentes de ICT 3.0 ni usa sus recibos como si fueran de ICT 4.0.
+Identificar exactamente qué cambió, qué se probó, qué se publicó en GitHub, qué quedó respaldado en GitLab, qué está instalado y cómo volver a una revisión sana. El Versionador es una función local, no un agente ni un servicio que deba quedar abierto. Trabaja sin créditos de IA, sin órdenes y sin modificar cuentas. No promueve componentes de ICT 3.0 ni usa sus recibos como si fueran de ICT 4.0.
 
 ## Fuentes de verdad
 
 | Elemento | Fuente |
 | --- | --- |
-| Código y documentación | Git local; rama de trabajo `main`. GitLab privado solo acredita lo que se haya verificado en el remoto. |
+| Código y documentación | Git local para el trabajo; GitHub para publicaciones autorizadas de código y documentación, verificadas en la rama y el SHA exactos. |
 | Versión de la aplicación | Archivo `VERSION` en la raíz. La revisión exacta es el SHA completo, no el nombre de la versión por sí solo. |
 | Historial de cambios | [CHANGELOG.md](../CHANGELOG.md), con fecha, impacto y compatibilidad. |
 | Documentación y evidencia | [Índice](../../INDICE.md) y [contrato de documentación](../../CONTRATO_DOCUMENTACION.md). Los datos restringidos quedan fuera de Git; el recibo enlaza solo evidencias permitidas. |
 | Versión instalada | Recibo de despliegue y verificación de la revisión en el entorno objetivo. Un respaldo, un commit o un push no prueban instalación. |
 
-`respaldo/pc` es una copia de seguridad: no reemplaza `main`, ni certifica una versión, ni se usa para sobrescribirla. Se restaura y compara en una copia aislada.
+`respaldo/pc` en GitLab privado es una copia de seguridad, no una publicación en GitHub: no reemplaza `main`, ni certifica una versión, ni se usa para sobrescribirla. Se restaura y compara en una copia aislada.
 
 ## Cuándo cambia el número
 
@@ -31,13 +31,15 @@ Identificar exactamente qué cambió, qué se probó, qué está en GitLab, qué
 
 ## Flujo obligatorio
 
+Antes de ejecutar cambios, guarda la ficha de [plan y traspaso de IA](../PLAN_Y_TRASPASO_IA.md). Si se acaba el saldo o no puedes publicar, conserva la autoría, el estado local y el siguiente paso en esa ficha.
+
 0. **Buscar antes de programar.** Revisar primero el PC, GitHub y fuentes oficiales en Internet. Si existe una pieza útil y gratuita, revisar licencia y procedencia, guardar una copia identificada en su carpeta o subcarpeta, adaptar sin tocar el original y probar con el flujo real. Escribir desde cero solo lo que falte. Avanzar sin pedir permiso para esos pasos locales y reversibles; informar al final qué se reutilizó, qué mejoró y qué se comprobó. Esto no autoriza compras, publicación ni órdenes.
 
 1. **Identificar la base.** Verificar el repositorio, la rama, el SHA actual y el estado del árbol. Inventariar cambios propios, ajenos y archivos fuera de Git. Un responsable escribe por componente. Si hay cambios ajenos, preservarlos y dejar constancia; no incluirlos ni mover la rama para acomodarlos.
 2. **Preparar y revisar.** Seleccionar explícitamente los archivos de la entrega, revisar la diferencia y comprobar que no se incluyan claves, cuentas, bases, registros privados ni históricos de mercado restringidos. Si cambia un componente compartido, inventariar todos los flujos activos que lo usan y actualizar sus salidas, documentación y pruebas en el mismo bloque; regenerar vistas cuando corresponda sin alterar evidencias selladas. Si cambia un contrato o ruta, actualizar también el índice y los enlaces afectados.
 3. **Probar.** Ejecutar la [suite de ICT 4.0](../../11_CALIDAD_AUDITORIA/README.md) sobre la revisión exacta candidata. Adjuntar pruebas, fallos y omisiones con su motivo. Si afecta código operativo, incluir prueba del flujo modificado y procedimiento de vuelta. Si se cambia la forma de almacenar datos, probar respaldo, restauración y compatibilidad antes de operar. No dar por operativa una versión con pruebas solo de laboratorio.
 4. **Registrar.** Hacer un commit local de lo propio cuando esté terminado, probado y separado del trabajo en curso. Verificar que contiene solo los archivos previstos y registrar el SHA. Un cambio documental puede cerrarse aquí.
-5. **Publicar solo si está autorizado.** Comparar `main` local con GitLab, avanzar sin sobrescribir historia y comprobar el SHA remoto. Si el remoto diverge, hay permisos insuficientes o el resultado es incierto, marcar el bloqueo sin forzar el envío. No crear ni publicar etiquetas automáticamente.
+5. **Publicar solo si está autorizado.** Revisar la diferencia de la rama autorizada frente a la base de GitHub, publicar solo los archivos aptos para el destino y confirmar repositorio, rama y SHA remoto. La documentación se propone por PR, no directamente en `main`. Un respaldo en GitLab privado se verifica y registra por separado. Antes de subir, revisar la lista de archivos preparados para el commit; que un archivo esté ignorado no lo excluye si ya está rastreado. Si el remoto diverge, hay permisos insuficientes o el resultado es incierto, marcar el bloqueo sin forzar el envío. No crear ni publicar etiquetas automáticamente.
 6. **Desplegar solo con autorización aplicable.** Usar el entorno y la ventana aprobados, conservar el último estado sano y verificar la revisión exacta tras arrancar. Las capturas automáticas, el cambio de cuenta y las órdenes quedan fuera de este contrato. Si falla una verificación, no promover la versión; aplicar únicamente el procedimiento de vuelta previamente probado y autorizado.
 
 ## Búsqueda de impacto y cierre de punta a punta
@@ -55,6 +57,7 @@ Para cualquier reparación, actualización o cambio de archivo, buscar el tema e
 | Identidad | Proyecto, versión, SHA base y SHA de entrega, fecha UTC y responsable. |
 | Alcance | Archivos o componentes, cambio visible, compatibilidad y pendientes excluidos. |
 | Evidencia | Comandos o pruebas reproducibles, resultado y omisiones; hash del paquete si se construyó. |
+| Remotos | GitHub: repositorio, rama, SHA y PR si aplica. GitLab privado: referencia y SHA del respaldo, en un registro privado separado. |
 | Estado | `LOCAL_PROBADO`, `PUBLICADO`, `OPERATIVO` o `BLOQUEADO`, con soporte del estado que corresponda. |
 | Vuelta | Último SHA sano, evidencia de respaldo/restauración y comprobación posterior, cuando aplique. |
 
@@ -65,5 +68,5 @@ Para revertir código en una rama compartida se conserva la historia mediante un
 - El SHA, el estado declarado y la evidencia coinciden. No hay archivos ajenos o sensibles en la entrega.
 - Todas las coincidencias del cambio están atendidas según la búsqueda de impacto; las rutas activas afectadas se probaron de punta a punta.
 - El índice y los enlaces de documentación pasan la validación. La versión solo cambia si corresponde.
-- Sin confirmación de GitLab no se marca `PUBLICADO`; sin prueba en el entorno objetivo no se marca `OPERATIVO`.
+- Sin comprobar el SHA en GitHub no se marca `PUBLICADO`. Un PR abierto acredita la publicación de su rama, no su incorporación a `main`. Un respaldo verificado en GitLab no acredita publicación; sin prueba en el entorno objetivo no se marca `OPERATIVO`.
 - Si se afecta la operación, existe un procedimiento de vuelta probado. Un bloqueo conserva el último estado sano e indica quién puede resolverlo y cuál es el siguiente paso.
