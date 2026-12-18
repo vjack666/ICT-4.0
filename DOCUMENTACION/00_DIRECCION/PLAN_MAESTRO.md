@@ -10,3 +10,14 @@ La coincidencia entre motor, OHLC y gráfico continúa pendiente. Un esquema de 
 ## Base histórica seleccionada
 
 La [auditoría de migración](../10_LABORATORIO/Migracion_ICT3/AUDITORIA_BASE_HISTORICA_ICT4.md) documenta origen, calidad y ubicación de las referencias descargadas. Primera integración: EUR/USD y prueba de paridad motor–OHLC–gráficos, sin órdenes.
+
+
+### Ampliación privada ForexClub demo
+
+El laboratorio ya tiene una primera cobertura anterior a la reserva en
+las 20 combinaciones de cinco pares y cuatro temporalidades. Esto no
+equivale al máximo recuperable: buscar hacia atrás desde cada punto de
+control, registrar primer y último timestamp del bróker, conservar los
+archivos previos, y auditar hashes, OHLC, huecos y consistencia entre
+marcos. Registrar cada bloqueo sin detener las demás series. No incorporar
+velas nuevas a la muestra de desarrollo sellada ni abrir la reserva.

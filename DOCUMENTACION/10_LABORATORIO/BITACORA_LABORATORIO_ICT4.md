@@ -413,3 +413,23 @@ volumen, límite por fecha, validación OHLC, deduplicación estricta
 y recibo verificable. Los cinco símbolos exactos se confirmaron sin
 activar visibilidad ni alterar la cuenta. La ampliación es un archivo
 de laboratorio separado de la fuente D1 sellada y de la reserva 2026.
+
+
+### 2026-12-18 | Recuperación del histórico por fechas y dependencias D1
+
+La consulta por cantidad para USDJPY D1 excedió el tiempo de espera.
+La consulta por fechas recuperó 21 velas en 1,5 s desde el 2 hasta el 31
+de diciembre de 2025. Los 12 tramos faltantes arrancaron sin volver a
+descargar las ocho series iniciales. Se guardan puntos de control por
+símbolo y marco, límites exclusivos antes de 2026, tiempos de cada
+intento y reintentos acotados en procesos separados del terminal.
+No se atribuye la causa interna de la demora al proveedor. La verificación
+inicial de desarrollo pasó 235 pruebas. Los archivos y recibos de
+ForexClub se mantienen privados.
+
+En paralelo, la ablación causal de reaperturas retiró un permiso a la vez
+entre el otorgamiento del padre fijo y el corte de cada BOS coincidente.
+En los dos casos prioritarios retiradas de 9/9 y 16/17 fronteras,
+respectivamente, dejaron el padre suspendido y el pivote interno en
+UNKNOWN sin cambiar su geometría. Esto acota el problema de calendario,
+no acredita la política alternativa. No se tocó la reserva ni la clave.

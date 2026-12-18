@@ -892,3 +892,14 @@ otorgó autoridad externa tras el cruce de un objetivo mayor, pero
 el nivel no estaba activo como interno inmediatamente antes. No
 se trata como promoción automática: falta evidencia repetida e
 independiente antes de cambiar la regla.
+
+
+### Puerta de decisión D1: evidencia del corredor y continuidad
+
+Para validar autoridad anidada no basta con que el movimiento entre en
+el rango del padre: exigir identidad de pivote, objetivo y corte, y que
+el padre estuviera vigente antes y después de la ruptura. En los dos
+casos D1 prioritarios, quitar fronteras de calendario cambia la autoridad,
+no la geometría. Conservar la política estricta hasta demostrar la cadena
+o validar una reactivación nueva frente a controles negativos; el archivo
+ampliado de ForexClub no reemplaza la fuente de desarrollo ya sellada.

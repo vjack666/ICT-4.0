@@ -1062,3 +1062,10 @@ velas, IDs de casos, niveles, claves ni datos de reserva. El auditor
 `10_LABORATORIO/Experimentos/contrastar_msg_exploratorio_d1.py`
 reutiliza los diarios y valida los 518 prefijos y 168 evaluaciones
 exploratorias sin usar las etiquetas para formar su criterio.
+
+
+### Seguimiento SLA-10/11: recuperación de autoridad D1
+
+- [x] Contrastar los 7 otorgamientos externos de desplazamiento, sin repetir los cierres que conservan el mismo estado. Cuatro están completamente dentro del corredor fijo; solo dos comparten pivote, objetivo y corte de ruptura con un BOS interno fijo. La mera contención no acredita parentesco.
+- [x] Retirar individualmente, en prefijos del desarrollo sellado, las excepciones de calendario entre el otorgamiento del padre y cada BOS coincidente. Junio: 9/9 retiradas suspenden el padre y dejan el pivote interno en UNKNOWN; octubre: 16/17. Conservar solo la reapertura más reciente no recuperó ninguno.
+- [ ] Acreditar las 25 fronteras determinantes con evidencia histórica del servidor demo, o validar por separado una reactivación por evidencia nueva que no presuponga continuidad. Usar los dos casos contenidos sin la misma ruptura como controles negativos. Sin acreditar SLA-14 ni promover la regla experimental.
