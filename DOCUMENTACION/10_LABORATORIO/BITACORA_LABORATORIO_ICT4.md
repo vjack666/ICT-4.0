@@ -66,3 +66,10 @@ negativos. C2 conserva los 4 cruces intravela que abrieron del lado previo
 y no etiqueta los 10 saltos sin recruce; quedan 3 recruces de reapertura
 que deben estudiarse aparte. No se exige una cuota de sesgo. Sin OOS,
 despliegue ni modificación de main.
+
+## 18 de diciembre de 2026 · C4: recruce de reapertura
+
+Ajuste en el [Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md): 3 recruces observados
+frente a 20 saltos sin regreso. Los tres coinciden con la hoja ciega y
+no se añade ninguna ruptura estructural. 88 cortes causales y 185 pruebas.
+Solo rama de laboratorio; OOS, main y producción intactos.

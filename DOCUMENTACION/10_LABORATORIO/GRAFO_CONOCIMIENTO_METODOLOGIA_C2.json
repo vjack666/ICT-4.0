@@ -81,6 +81,11 @@
       "id": "recross-evidence",
       "type": "evidence",
       "summary": "Three reopening bars recrossed visibly and remained unconfirmed in C2; candidate, not certified BOS"
+    },
+    {
+      "id": "c4-observable-recross",
+      "type": "method",
+      "summary": "At the closed candle, preserve a strict observable recross as a graph fact without promoting it to BOS or changing bias"
     }
   ],
   "edges": [
@@ -173,6 +178,21 @@
       "from": "allow-promotion",
       "to": "recross-evidence",
       "relation": "requires_structural_adjudication"
+    },
+    {
+      "from": "c4-observable-recross",
+      "to": "recross-evidence",
+      "relation": "separates_from_raw_jump"
+    },
+    {
+      "from": "c4-observable-recross",
+      "to": "c2-5a20a8b",
+      "relation": "read_only_overlay"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "c4-observable-recross",
+      "relation": "requires_separate_protection_validation"
     }
   ]
 }

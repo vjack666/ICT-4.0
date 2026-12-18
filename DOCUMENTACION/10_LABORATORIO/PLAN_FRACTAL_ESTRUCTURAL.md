@@ -383,3 +383,26 @@ antes de permitir que un recruce confirme un giro. No se aplicó el cambio.
 
 Resultados sellados reproducidos: 181 pruebas y recibo privado
 revision-ciega-17/recibo_geometria_ciega.json. Ni main ni OOS cambiaron.
+
+### Ajuste C4 del Objetivo 01
+Hipótesis: guardar el recruce visible al cierre como observación causal
+separada, sin cambiar el detector, el sesgo ni el significado de BOS.
+- [x] Recomprobar casos sellados y bordes negativos (igualdad, falta de retorno).
+- [x] Comparar todos los saltos registrados por C2 y verificar cortes de visibilidad.
+- [x] Vincular el nuevo diagnóstico a vela, nivel, estado previo y supuesto de continuidad.
+
+Resultado C4: 23 saltos de reapertura de C2 en el replay 2025 (EUR/USD):
+20 sin recruce, 3 con recruce observable (2 H1, 1 H4, tres semanas).
+El ajuste deja una arista al cierre, nivel conocido, estado anterior y
+calendario provisional. Reprodujo los 3 casos ciegos por nivel exacto
+y no etiquetó erróneamente los otros 24. Hubo 88 cortes antes/después
+del evento sin exposición prematura y 185 pruebas aprobadas.
+No se añadió ningún BOS ni se cambió el sesgo: es un observador sobre el
+grafo C2 inmutable. Se requiere adjudicar qué protección estaba vigente
+antes de usarlo como confirmación estructural. Sigue sin certificar el
+calendario, simular fills, tocar main, desplegar o abrir OOS.
+
+Evidencia local: ciclo-recruce-c4-sellado/recibo_c4.json y control ciego;
+grafo fuente sellado y recibo verificados. Nota: los dos estados bajistas
+previos y el estado en transición no se usan para decidir el recruce,
+sino para revisarlo posteriormente.
