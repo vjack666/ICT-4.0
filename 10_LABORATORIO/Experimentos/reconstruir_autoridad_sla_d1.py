@@ -111,6 +111,80 @@ def replay(rows, method, scale, c2, *, tolerate_96h=False):
     return output, labels
 
 
+def hierarchy_liquidity_case(rows, snaps, method, scale):
+    """Read one causal prefix; compare authority separately from wick evidence."""
+    from grafo_estructural_msg import journal,validate
+    from proyectar_msg_v2 import LIFECYCLE
+    cut=rows[-1][T]; last_open=rows[-1][O]
+    outer,seg,labels=extract(rows,method,False,scale,tolerate_96h=True)
+    stream=lane(rows,outer,seg,labels)
+    history=journal(rows,snaps,method,scale,tolerate_96h=True)
+    validate(history)
+    lookup={e["id"]:e for e in history}
+    prior={}
+    for e in history:
+        if e["at"]<=last_open and e["kind"] in LIFECYCLE:
+            prior[e["lane"]]=e
+    fresh=[e for e in history if e["at"]==cut and e["lane"]=="outer" and e["kind"]=="ACQUIRED"]
+    if len(fresh)!=1:
+        raise ValueError("Expected one external allocation in selected case")
+    grant=fresh[0]
+    bos=lookup[grant["references"]["evidence"]]
+    inner=prior.get("inner"); parent=prior.get("outer")
+    is_active=lambda e: bool(e and e["payload"]["validity"]=="ACTIVE")
+    piv=lambda e:{"id":e["object_id"],"known":e["at"],"origin":e["origin"],"side":e["payload"]["side"],"level":e["price"]}
+    pt=piv(lookup[bos["references"]["protection"]])
+    target=piv(lookup[bos["references"]["target"]])
+    if max(pt["known"],target["known"])>last_open:
+        raise ValueError("Future pivot")
+    key=lambda q:(q["origin"],q["side"],q["level"])
+    inner_bos=lookup.get(inner["references"]["evidence"]) if inner else None
+    # Recover the actual grant, not a later suspension's evidence pointer.
+    if inner and (not inner_bos or inner_bos["kind"]!="BOS"):
+        old=[e for e in history if e["at"]<=last_open and e["lane"]=="inner" and
+             e["object_id"]==inner["object_id"] and e["kind"] in {"ACQUIRED","AUTHORITY_UNKNOWN","RESUMED"}]
+        inner_bos=lookup.get(old[-1]["references"]["evidence"]) if old else None
+    inner_target=piv(lookup[inner_bos["references"]["target"]]) if inner_bos and inner_bos["kind"]=="BOS" else None
+    actual_parent=lookup.get(inner_bos["references"].get("parent")) if inner_target else None
+    parent_ok=bool(is_active(parent) and actual_parent and
+                   lookup[actual_parent["references"]["protection"]]["object_id"]==parent["object_id"])
+    sign=1 if target["side"]=="UP" else -1
+    farther=bool(inner_target and inner_target["side"]==target["side"] and sign*(target["level"]-inner_target["level"])>0)
+    over_original=None; target_reaches_original=None; original_cap=None
+    if inner_target:
+        inner_open=next(r[O] for r in rows if r[T]==inner_bos["at"])
+        idx=max((i for i,r in enumerate(rows) if r[T]<=inner_open),default=-1)
+        original_cap=stream[idx]["cap"] if idx>=0 else None
+        if original_cap and original_cap["side"]==target["side"] and original_cap["known"]<=inner_open:
+            over_original=sign*(rows[-1]["close"]-original_cap["level"])>0
+            target_reaches_original=sign*(target["level"]-original_cap["level"])>=0
+    outcome=classify(rows[-2],rows[-1],target,labels[cut],STEP)
+    eligible=bool(is_active(inner) and parent_ok and key(inner["payload"]["point"])==key(pt)
+                 and farther and outcome["classification"]=="CLOSE_CROSS")
+    since=inner_bos["at"] if inner_bos and inner_bos["kind"]=="BOS" else (parent["at"] if parent else last_open)
+    observed={}
+    for name,level in (("higher_target",target),("original_parent_cap",original_cap),("inner_target",inner_target),("candidate_protection",pt)):
+        if level is None:
+            continue
+        findings=Counter(); last_day=[]
+        for a,b in zip(rows,rows[1:]):
+            if b[T]<since or b[O]<level["known"]:
+                continue
+            info=classify(a,b,level,labels[b[T]],STEP)
+            findings[info["classification"]]+=1
+            if b[T]==cut:
+                last_day=[info["classification"],info["reason"]]
+        observed[name]={"known_at":level["known"],"observations":dict(findings),"case_candle":last_day}
+    return {"cut":cut,"eligible_live_parent_and_higher_bos":eligible,
+            "closes_beyond_original_cap":over_original,
+            "higher_target_at_or_beyond_original_cap":target_reaches_original,
+            "inner_authority":inner["payload"]["validity"] if inner else "ABSENT",
+            "promotion_id":grant["id"],"prior_inner_id":inner["id"] if inner else None,
+            "actual_parent_id":actual_parent["id"] if actual_parent else None,
+            "observed_level_interactions":observed,
+            "entry_authorized":False}
+
+
 def parent_context(role, bar, event, at_open, at_close, allocation, interior_breach, unresolved, outer_allocation):
     protection,target=event["protection"],event["target"]
     kind=event["kind"]

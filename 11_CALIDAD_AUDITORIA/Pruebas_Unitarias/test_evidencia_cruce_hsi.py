@@ -63,3 +63,17 @@ class HsiCandleEvidence(unittest.TestCase):
             self.assertNotIn(k,f)
         with self.assertRaises(ValueError):
             self.get(up(99,105))
+
+    def test_same_candle_can_break_nearer_target_and_only_sweep_parent_cap(self):
+        def invert(c):
+            return {**c,"open":200-c["open"],"close":200-c["close"],
+                    "high":200-c["low"],"low":200-c["high"]}
+        for previous,bar,near,cap in ((self.old,up(104,101),100,103),
+                                      (invert(self.old),invert(up(104,101)),100,97)):
+            side="UP" if cap>near else "DOWN"
+            levels=[{**self.p,"id":"target","side":side,"level":near},
+                    {**self.p,"id":"cap","side":side,"level":cap}]
+            seen={r["level_id"]:r for r in observe(previous,bar,levels,CONTINUOUS,900)}
+            self.assertEqual(seen["target"]["classification"],"CLOSE_CROSS")
+            self.assertEqual(seen["cap"]["classification"],"WICK_CROSS")
+            self.assertFalse(seen["cap"]["entry_authorized"])

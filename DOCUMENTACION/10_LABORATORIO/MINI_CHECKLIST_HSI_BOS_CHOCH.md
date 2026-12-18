@@ -1097,3 +1097,7 @@ exploratorias sin usar las etiquetas para formar su criterio.
   el objetivo vigente con el original. Anexo ciego de ocho fichas listo.
 - [ ] Dictamen independiente sobre los candidatos de ascenso y sus controles
   antes de congelar reglas o abrir validación.
+
+- [x] Contrastar desde Eva las ocho fichas, separando el objetivo vigente
+  y el límite original del padre. Barrido por mecha no cuenta como ascenso.
+- [ ] Dictamen independiente del caso fronterizo y controles de autoridad.

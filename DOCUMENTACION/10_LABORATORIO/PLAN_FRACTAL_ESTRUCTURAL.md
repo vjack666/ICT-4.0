@@ -970,3 +970,12 @@ de un impulso particular bajo el contrato actual. En ascensos comparar
 identidad, estado activo, padre y objetivos al abrir; guardar además
 el objetivo original para la revisión. No aplicar la prueba de
 reactivación pospausa a un nivel interno que nunca perdió autoridad.
+
+### Evidencia de barrido en una revisión de ascenso
+
+Clasificar cada nivel al corte por separado: mecha que cruza y cierra
+de vuelta, cruce confirmado al cierre o salto de apertura. Si solo
+barre el límite original del padre, no usarlo como ruptura de ese nivel.
+Mantener barridos como contexto descriptivo, sin exigirlos en la regla
+de ascenso ni inferir órdenes o ejecución. Esperar revisión independiente
+antes de elegir entre el límite vigente y el original.

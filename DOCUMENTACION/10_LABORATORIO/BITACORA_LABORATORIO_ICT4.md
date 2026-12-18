@@ -683,3 +683,35 @@ velas posteriores al corte de cada ficha. SHA-256:
 `a068c1ab2f045c979ce65840686760ad61527ef527cafefedaba78a293240874`.
 Usar junto al paquete previo de 27, no como sustituto de la revisión
 independiente. Validación 2019–2023 y reserva 2026 siguen cerradas.
+
+### 2026-12-18 | Revisión local de ascenso fractal y barridos
+
+Ocho prefijos verificados desde las velas de Eva y el grafo MSG V2,
+sin abrir el ZIP de revisión. Se compararon por separado el objetivo
+superior, el objetivo interno, la protección y el límite original
+del padre, conocidos antes de abrir la vela que se está juzgando.
+
+Cuatro casos cumplen la regla de mismo pivote interno activo, mismo
+padre vigente y BOS continuo propio que supera el objetivo interno.
+Tres también cierran más allá del límite original del padre y su
+objetivo superior alcanza ese límite. En el caso fronterizo la misma
+vela rompe al cierre el objetivo superior vigente, pero en el límite
+original deja una mecha y vuelve: barrido en ese nivel, no confirmación
+de ascenso bajo el criterio estricto. Los otros cuatro son asignaciones
+externas sin ascenso con esta rúbrica; uno tiene mechas en niveles
+relacionados pero no cumple el estado de autoridad anterior.
+
+Solo uno de los cuatro candidatos tuvo un barrido previo del mismo
+objetivo superior. No exigirlo como condición ni usar un barrido
+aislado como confirmación: muestra seleccionada, no estimación de
+frecuencia. `WICK_CROSS` es evidencia OHLC descriptiva, no certifica
+posiciones, órdenes o liquidez ejecutada. Los saltos de apertura
+se mantuvieron fuera de confirmación.
+
+Reproducción con `hierarchy_liquidity_case(rows, snaps, method, scale)`
+sobre prefijos locales, sin modificar el comparador ni el detector.
+Recibo privado SHA-256
+`c51ae3d3b07a6f76d9db8bb142242efd36a6067949eedf908815b69406859a90`.
+240 pruebas aprobadas; añadido el espejo alcista/bajista de la misma
+vela que rompe un objetivo y solo barre el otro. No es revisión
+independiente y no modifica los paquetes ciegos ni la validación.
