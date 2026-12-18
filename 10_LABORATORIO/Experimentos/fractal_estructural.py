@@ -11,6 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"04_MOTOR_TECNICO/FVG"
 from bias_d1_grafo import canonical
 from bos_observacion import structure
 from estructura_activa import confirmed_structure
+from estructura_reapertura_lab import confirmed_structure_reopen
 from lectura_fvg import fvg_events
 
 DAY = 86400
@@ -94,7 +95,11 @@ def detect(rows, step, scale, method):
     work = norm if alternative else rows
     pivots = structure(work,step)["pivots"] if method in "AB" else displacement(
         work,step,scale,method=="D")
-    breaks = confirmed_structure(work,step,pivots)
+    if method == "C2":
+        reopenings = {b[O] for b in norm if labels[tt[b[T]]] == "EXPECTED_WEEKEND_UNVERIFIED"}
+        breaks = confirmed_structure_reopen(work,step,pivots,reopenings)
+    else:
+        breaks = confirmed_structure(work,step,pivots)
     def remap(p):
         return {**p, PO:oo[p[PO]], PT:tt[p[PT]]} if alternative and p else p
     events = [(tt[t] if alternative else t, typ, remap(p), stage, remap(prot))
@@ -184,6 +189,11 @@ def run_frame(rows, step, scale, method, frame, start, emit=None):
             if evaluate:
                 metrics[kind+"_candidate"]+=1
                 metrics[kind+("_local" if accepted else "_not_local")]+=1
+            if kind=="REOPEN_JUMP":
+                if evaluate:
+                    metrics["protected_reopen"]+=stage=="PROTECTED_REOPEN"
+                if active and stage=="PROTECTED_REOPEN" and active[1]==p["level"]:
+                    active,state=None,"TRANSITION"
             if accepted and kind=="CHoCH":
                 last_choch,active,state=ref,None,"TRANSITION"
             if accepted and kind=="BOS":

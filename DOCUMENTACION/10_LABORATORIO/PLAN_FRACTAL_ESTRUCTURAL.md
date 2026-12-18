@@ -140,3 +140,51 @@ ruptura respaldada por el movimiento de la vela: separar salto de reapertura
 y cruce durante una sesión, y medir cuánto cambia la estructura en los mismos
 cortes. Los números originales quedan como evidencia exploratoria, no se
 reescriben. El control SQL no sustituye revisión ciega de las marcas ni OOS.
+
+## Iteración C2: salto de reapertura versus ruptura
+
+Responsable: Dot. Control: C original en 7217e81, misma captura, períodos,
+desplazamiento y regla de calendario. Solo laboratorio; no consultar OOS.
+- [x] Distinguir un salto ya al abrir de un cruce confirmado por cierre.
+- [x] Comparar el efecto sobre BOS, CHoCH y sesgo en los 4 marcos.
+- [x] Verificar causalidad, no mutación del control y abrir la revisión ciega.
+- [x] Registrar el resultado en bitácora y Engram.
+
+C2 no confirma BOS/CHoCH cuando la primera vela tras un fin de semana
+provisional abre estrictamente más allá del nivel y cierra del mismo lado.
+El salto se registra por separado. Si cruza un nivel protegido, la estructura
+pasa a transición, nunca a reversión confirmada. No se declara que un
+intervalo provisional sea un cierre histórico certificado.
+
+Cómo reproducir: usar ensayar_fractal_estructural.py --methods C C2, verificar
+el SQLite con verificar_grafo_fractal.py, comparar contra el recibo original con
+comparar_reapertura.py y preparar la hoja con revision_ciega_reapertura.py.
+Las cuatro herramientas quedan en 10_LABORATORIO/Experimentos. La hoja ciega
+es local (contiene precios del proveedor): revisar primero revision_ciega.csv
+sin abrir la clave. Clasificar cruces continuos, saltos ya fuera al abrir y
+casos insuficientes. No inferir que el fin de semana explica un hueco real
+sin evidencia del servidor. Los pivotes siguen congelados; esta iteración
+solo separa qué clase de movimiento puede confirmar la estructura.
+
+### Resultado C frente a C2 (año 2025, mismos cortes)
+
+| Escala | BOS C → C2 | CHoCH C → C2 | Estados de sesgo distintos |
+|---|---:|---:|---:|
+| D1 | 8 → 8 | 4 → 4 | 0/259 |
+| H4 | 67 → 66 | 29 → 29 | 0/1.554 |
+| H1 | 290 → 282 | 100 → 97 | 155/6.214 |
+| M15 | 1.152 → 1.145 | 409 → 406 | 22/24.855 |
+
+Se conservaron los extremos detectados y los FVG de cada escala. D1 conserva
+sus 89 cierres con sesgo en ambos métodos. No se entrenó de nuevo el umbral.
+Se registraron 23 saltos por nivel en C2 (2 niveles protegidos), no 23
+rupturas falsas: varios eran observaciones no aceptadas como BOS previamente.
+Un nivel no se da por consumido solo por saltar sobre él y puede confirmarse
+después si el precio vuelve y lo cruza al cierre. C original coincide por
+hash con los cuatro flujos congelados del ensayo anterior.
+
+Recibo local fractal-C-reapertura-dbcd92b5cd05. 574 prefijos, 163 pruebas,
+411.294 nodos y 1.422.641 aristas sin referencias futuras ni ausentes.
+Se prepararon 30 casos privados de revisión ciega (controles continuos,
+primeros cierres tras pausa, saltos y efectos posteriores). Falta el
+etiquetado independiente; no se abrió el OOS ni se promovió C2.

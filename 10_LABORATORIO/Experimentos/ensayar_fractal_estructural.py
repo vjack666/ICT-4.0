@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import median
 from math import log
 from time import perf_counter
-import json, sqlite3, sys, tempfile
+import argparse, json, sqlite3, sys, tempfile
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"10_LABORATORIO/Experimentos/Intradia"))
@@ -45,11 +45,11 @@ def read_at(con, method, frame, cut):
 
 
 def render(summary, d1):
-    html=['<!doctype html><meta charset=utf-8><title>ICT4 · Fractal A–D</title>',
+    html=['<!doctype html><meta charset=utf-8><title>ICT4 · Comparación de fractales</title>',
           '<style>body{background:#151c29;color:#eef4ff;font:16px system-ui;margin:5vw} svg{max-width:100%;height:auto} th,td{padding:.45rem;text-align:right} small{color:#bcc8de}</style>',
-          '<h1>ICT 4.0 · Fractales A–D</h1><p>EUR/USD, enero–diciembre de 2025. Eje horario del archivo. Solo laboratorio.</p>',
+          '<h1>ICT 4.0 · Comparación de fractales</h1><p>EUR/USD, enero–diciembre de 2025. Eje horario del archivo. Solo laboratorio.</p>',
           '<p>'+ ' &nbsp; '.join(f'<span style="color:{v}">{k}</span>' for k,v in COLORS.items())+'</p>']
-    for m in VARIANTS:
+    for m in summary:
         pixels=[]
         for t,state,_ in d1[m]:
             if t<SPLIT: continue
@@ -58,14 +58,14 @@ def render(summary, d1):
         html.append(f'<h3>{m}</h3><svg viewBox="0 0 365 17" width="900" role="img" aria-label="Estado D1 variante {m}">'+''.join(pixels)+'</svg>')
     html.append('<p><small>Espacio negro: día sin cierre D1 observado, no imputado.</small></p>')
     html.append('<table><tr><th>Var.</th><th>Escala</th><th>Extremos</th><th>Mediana de latencia (velas)</th><th>BOS local</th><th>Sesgo direccional / cortes</th></tr>')
-    for m in VARIANTS:
+    for m in summary:
         for f in FRAMES:
             s=summary[m][f]; c=Counter(s["counts"])
             html.append(f'<tr><td>{m}</td><td>{f}</td><td>{c["extremes"]}</td><td>{s["latency_bars_median"]}</td><td>{c["BOS_local"]}</td><td>{c["BULLISH"]+c["BEARISH"]}/{sum(c[state] for state in COLORS)}</td></tr>')
     return ''.join(html)+"</table>"
 
 
-def main():
+def main(methods=VARIANTS):
     p=ROOT/"03_DATOS_MERCADO/Snapshots/Local"/FROZEN_DEVELOPMENT_CAPTURE/"velas.json"
     raw=p.read_bytes()
     cap=sealed.validate(json.loads(raw))
@@ -86,7 +86,7 @@ def main():
             def emit(ref,m,f,k,t,data,links):
                 con.execute("INSERT INTO nodes VALUES (?,?,?,?,?,?)",(ref,m,f,k,t,canonical(data).decode()))
                 con.executemany("INSERT INTO edges VALUES (?,?,?)",((ref,rel,dst) for rel,dst in links))
-            for m in VARIANTS:
+            for m in methods:
                 summary[m],series[m],hashes[m],cost[m]={},{},{},{}
                 for f,step in FRAMES.items():
                     stamp=perf_counter()
@@ -145,7 +145,7 @@ def main():
                 "future_or_missing_edges":totals[1],"capture_sha256":sha256(raw).hexdigest(),
                 "stream_sha256":hashes,"asof_summary_bytes_last_cut":costs,"entry_authorized":False}
         code=sha256(canonical(result)).hexdigest()[:12]
-        dest=BASE/f"fractal-A-D-{code}"
+        dest=BASE/(("fractal-C-reapertura-" if "C2" in methods else "fractal-A-D-")+code)
         dest.mkdir(exist_ok=True)
         target=dest/"estructura.sqlite3"
         if target.exists():
@@ -160,4 +160,9 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--methods",nargs="+",choices=(*VARIANTS,"C2"),default=tuple(VARIANTS))
+    args=parser.parse_args()
+    if len(set(args.methods))!=len(args.methods):
+        parser.error("Choose each method only once.")
+    main(args.methods)

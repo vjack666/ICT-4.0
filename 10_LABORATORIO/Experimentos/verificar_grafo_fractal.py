@@ -20,6 +20,15 @@ QUERIES = {
          OR b.kind<>'BIAS' OR d.kind<>'BIAS' OR d.t>b.t OR EXISTS (
            SELECT 1 FROM nodes later WHERE later.method=d.method AND later.frame=d.frame
            AND later.kind='BIAS' AND later.t>d.t AND later.t<=b.t))""",
+    "c2_structural_break_already_beyond_at_reopen": """SELECT count(*) FROM nodes b
+       JOIN edges e ON e.src=b.id AND e.relation='current_boundary' JOIN nodes q ON q.id=e.dst
+       JOIN edges x ON x.src=b.id AND x.relation='break_close' JOIN nodes c ON c.id=x.dst
+       JOIN edges y ON y.src=b.id AND y.relation='broken' JOIN nodes p ON p.id=y.dst
+       WHERE b.method='C2' AND b.kind IN ('BOS','CHoCH') AND json_extract(b.data,'$.accepted')=1
+       AND json_extract(q.data,'$.label')='EXPECTED_WEEKEND_UNVERIFIED' AND
+       CASE WHEN json_extract(b.data,'$.direction')='UP'
+            THEN json_extract(c.data,'$.open')>json_extract(p.data,'$.level')
+            ELSE json_extract(c.data,'$.open')<json_extract(p.data,'$.level') END""",
     "orders_enabled": """SELECT count(*) FROM nodes WHERE kind='BIAS'
         AND json_extract(data,'$.entry_authorized') IS NOT 0""",
 }
@@ -60,7 +69,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("run",type=Path)
     p.add_argument("--cut",type=int,help="Cut on the sealed broker-close epoch axis")
-    p.add_argument("--method",choices="ABCD",default="C")
+    p.add_argument("--method",choices=("A","B","C","D","C2"),default="C")
     p.add_argument("--frame",choices=("D1","H4","H1","M15"),default="D1")
     a=p.parse_args()
     if a.cut is None:

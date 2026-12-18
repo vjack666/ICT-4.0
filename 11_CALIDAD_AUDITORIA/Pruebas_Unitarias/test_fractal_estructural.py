@@ -9,7 +9,8 @@ sys.path.insert(0,str(LAB))
 import pivote_por_movimiento
 from bos_observacion import structure
 from estructura_activa import confirmed_structure
-from fractal_estructural import O,T,DAY,boundary,detect,displacement,run_frame
+from fractal_estructural import O,T,PO,PT,DAY,boundary,detect,displacement,run_frame
+from estructura_reapertura_lab import confirmed_structure_reopen
 
 
 def fixture(skip=()):
@@ -45,7 +46,7 @@ class FractalStructuralTests(unittest.TestCase):
 
     def test_every_synthetic_prefix_including_edges_and_states(self):
         rows=fixture((5,6,12))
-        for m in "ABCD":
+        for m in ("A","B","C","D","C2"):
             nodes=[]
             def emitter(ref,method,frame,kind,t,data,links):
                 for rel,parent in links:
@@ -58,3 +59,39 @@ class FractalStructuralTests(unittest.TestCase):
                 run_frame(rows[:i+1],DAY,.01,m,"D1",rows[0][T],emitter)
                 self.assertEqual(nodes,[x for x in total if x[1]<=row[T]])
                 self.assertTrue(all(not n[3]["entry_authorized"] for n in nodes if n[2]=="BIAS"))
+
+def reopen_fixture(opened, close=None):
+    prices = [(1,1),(1,1),(1,1),(1,1),(1.15,1.19),
+              (opened,opened if close is None else close),(1.24,1.17),(1.17,1.22)]
+    rows = [{O:i, T:i+1, "open":o, "close":c} for i,(o,c) in enumerate(prices)]
+    pivots = [{"direction":side,"level":level,PO:i,PT:i+1}
+              for i,(side,level) in enumerate((("UP",1.1),("DOWN",0.9),("UP",1.2),("DOWN",1.0)))]
+    return rows,pivots
+
+
+class ReopeningTests(unittest.TestCase):
+    def test_opening_beyond_is_gap_but_level_can_break_later(self):
+        rows,pivots=reopen_fixture(1.23,1.24)
+        old=confirmed_structure(rows,1,pivots)
+        self.assertEqual([(e[0],e[1]) for e in old],[(6,"BOS")])
+        events=confirmed_structure_reopen(rows,1,pivots,{5})
+        self.assertEqual([(e[0],e[1]) for e in events],[(6,"REOPEN_JUMP"),(8,"BOS")])
+
+    def test_cross_after_open_keeps_closed_bos(self):
+        for opened in (1.18,1.2):
+            rows,pivots=reopen_fixture(opened,1.23)
+            self.assertEqual(confirmed_structure_reopen(rows,1,pivots,{5}),
+                             confirmed_structure(rows,1,pivots))
+
+    def test_gap_break_of_protected_level_does_not_become_choch(self):
+        rows,pivots=reopen_fixture(1.18,1.23)
+        rows[6].update(open=0.99,close=0.98)
+        self.assertEqual(confirmed_structure(rows,1,pivots)[1][1],"CHoCH")
+        events=confirmed_structure_reopen(rows,1,pivots,{6})
+        self.assertEqual([(e[0],e[1],e[3]) for e in events],
+                         [(6,"BOS","CONTINUACION"),(7,"REOPEN_JUMP","PROTECTED_REOPEN")])
+
+    def test_no_reopen_is_exactly_the_original_state_machine(self):
+        rows,pivots=reopen_fixture(1.23,1.24)
+        self.assertEqual(confirmed_structure_reopen(rows,1,pivots,set()),
+                         confirmed_structure(rows,1,pivots))

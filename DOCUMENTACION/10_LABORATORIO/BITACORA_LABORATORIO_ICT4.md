@@ -23,3 +23,11 @@ Comprobados 1.148 prefijos, 159 pruebas y causalidad del grafo en SQLite.
 Hallazgo: 32 de 47 BOS de reapertura ya habían abierto más allá del nivel.
 Calendario histórico del demo no acreditado; sin revisión ciega u OOS,
 sin promoción, publicación de datos crudos ni cambios en producción.
+
+## 18 de diciembre de 2026 · Continuación de variante C
+
+[Iteración C2](PLAN_FRACTAL_ESTRUCTURAL.md) en el mismo replay 2025: una
+reapertura que ya empieza al otro lado del nivel no confirma un BOS o CHoCH.
+D1 quedó idéntico. BOS H4 67→66, H1 290→282 y M15 1.152→1.145.
+163 pruebas y 574 prefijos. Pendiente revisión ciega de 30 casos y OOS;
+sin producción, órdenes ni publicación de datos crudos.
