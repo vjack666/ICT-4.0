@@ -103,3 +103,11 @@ La [lectura preliminar E02](PLAN_FRACTAL_ESTRUCTURAL.md#e02-inventario-de-contex
 confirma 304 BOS M15 contra un H4 con proteccion intacta, y 29 avisos H4
 tras un cierre propio al otro lado del ancla. Son recuentos del grafo C2
 sellado, no etiquetas independientes ni oportunidades. Pendiente E07.
+
+
+## 18 de diciembre de 2026 | Contraste independiente E02/E07
+
+Preparadas 12 láminas ciegas EUR/USD, cuatro marcos al mismo corte,
+plantilla de dictamen y clave separada. Los cuatro recuentos del otro
+laboratorio coinciden con nuestro manifiesto; falta cotejar sus huellas y
+recibir su lectura independiente. Sin acceso al tramo reservado.

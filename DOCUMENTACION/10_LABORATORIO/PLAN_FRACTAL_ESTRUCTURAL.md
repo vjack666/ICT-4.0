@@ -517,7 +517,7 @@ no se publicó ni se trasladó. main, producción y OOS intactos.
 ### E02: inventario de contexto entre M15 y H4 (lectura preliminar)
 
 - [x] Confirmar el alcance en el codigo local y contar casos candidatos sin tocar el motor.
-- [ ] Preparar laminas anonimas con controles de no-evento, mecha, hueco y cierre propio.
+- [x] Preparar 12 láminas ciegas con controles de no-evento, mecha, hueco y cierre propio.
 - [ ] Contrastar con revision visual independiente antes de etiquetar pivotes internos o externos.
 
 El motor activo ejecuta cada marco por separado, pero mantiene una sola
@@ -546,3 +546,33 @@ Intervalo: [2025-01-01, 2026-01-01), reloj del replay, no UTC certificado.
 Los 304 son ejemplos de coexistencia entre marcos, no oportunidades
 ni validacion de dos estructuras simultaneas dentro del mismo marco.
 No se abrio la reserva ni se modificaron detector, admision o produccion.
+
+### Contraste independiente de la lectura estructural (E02/E07)
+
+- [x] Cotejar los cuatro recuentos declarados con el manifiesto EUR/USD local.
+- [ ] Comparar huellas del otro laboratorio (o filas normalizadas si cambió el formato).
+- [x] Sellar las fichas ciegas, la plantilla común y la clave por separado.
+- [ ] Intercambiar solo respuestas independientes ya congeladas; juzgar diferencias de pivote y protección.
+- [ ] Congelar la regla aceptada y auditar qué tramos de 2026 permanecen realmente intactos antes de abrirlos.
+
+Recuentos coincidentes, no identidad confirmada del material externo:
+
+| Marco | Filas | SHA-256 del CSV declarado por el manifiesto local |
+| --- | ---: | --- |
+| D1 | 777 | `22e8e7977033c173f3d1faf16b65fdd41be247ae6893eb6e9da63ef6c0e62e67` |
+| H4 | 4665 | `3acec85ac68fd9476fbeaacebd043e12a1abcbf33d3926550d676d95a8faaed6` |
+| H1 | 18650 | `b9cdc1dc6e3c7fb4658665aebfc778d8880c899a558b4894d1d36ec06d575a08` |
+| M15 | 74593 | `8f97bc26ed0c3ecbe0a6c85e090bd38b8e56f1081ae3d00c9525cbf03b5f427c` |
+
+2024 es contexto/calibración y 2025 desarrollo en orden cronológico. El
+paquete local `e07-contraste-ciego-v1` se regenera con
+`10_LABORATORIO/Experimentos/preparar_contraste_e07.py <carpeta-grafo-C2> <salida-local>`.
+Son 12 cortes de desarrollo en seis grupos de control, visibles en
+`laminas_ciegas.html`, sin dictamen del motor; cada eje usa tiempo
+del bróker y solo muestra velas cerradas hasta el corte. La plantilla JSON,
+equivalente al registro YAML propuesto, recoge sesgo previo/actual, estructuras,
+fase, nivel protegido, marco y hora en que se conoció, origen, invalidación
+y motivo. No confundir el muestreo por controles con una estimación de
+frecuencias. La clave analítica queda local; no equivale a una revisión
+independiente. Las series se conservan privadas. No se ha abierto la reserva,
+cambiado la admisión del setup ni promovido reglas.

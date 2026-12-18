@@ -111,6 +111,11 @@
       "id": "internal-vs-external-e02",
       "type": "pending",
       "summary": "Blindly test internal continuation versus external-level breach at same known historical cut"
+    },
+    {
+      "id": "contrast-blind-e07",
+      "type": "evidence",
+      "summary": "12 sealed 2025 multiclock-frame cards; four EURUSD counts match reported intake, counterpart digests and blind labels pending"
     }
   ],
   "edges": [
@@ -248,6 +253,11 @@
       "from": "objective-01",
       "to": "internal-vs-external-e02",
       "relation": "tracks_open_question"
+    },
+    {
+      "from": "internal-vs-external-e02",
+      "to": "contrast-blind-e07",
+      "relation": "has_blind_review_packet"
     }
   ]
 }
