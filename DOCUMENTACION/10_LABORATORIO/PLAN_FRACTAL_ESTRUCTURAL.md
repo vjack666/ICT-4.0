@@ -847,3 +847,12 @@ de desarrollo. Dos cruces continuos en desplazamiento invalidaron el
 mismo pivote suspendido que cruzaron. Conservar la regla vigente; buscar
 validación independiente de evidencia positiva y negativa sin usar reserva
 ni extrapolar a otras temporalidades.
+
+**Resultado de calendario.** Las 52 pausas semanales muestran el
+mismo hueco M15 de 48 horas; los dos cortes restantes tienen respaldo
+público por fecha como festivos, no por hora de servidor. La comparación
+condicional demuestra que el tratamiento de fines de semana cambia la
+elegibilidad D1 y el estado de los cinco padres candidatos. No prueba
+que se deban conservar de verdad. Mantener la regla actual y exigir
+evidencia fechada del servidor demo y revisión independiente antes
+de sumar autoridad o abrir otras temporalidades.

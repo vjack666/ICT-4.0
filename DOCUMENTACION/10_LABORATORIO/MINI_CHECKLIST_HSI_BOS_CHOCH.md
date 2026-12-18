@@ -495,6 +495,53 @@ validar falta evidencia independiente sobre un caso real positivo,
 controles negativos y el sentido de las dos invalidaciones, sin
 usar reserva antes de sus condiciones.
 
+**Calendario y continuidad de 2025 (SLA-10/11; base `38dee4f`).**
+El auditor existente, con `--compare-calendar`, cotejó 259 cortes D1
+de desarrollo de EUR/USD, individualizando 54 fronteras con M15 del
+mismo SQLite sellado. El recibo privado retiene la identidad y el
+estado de ambos alcances antes y después de cada frontera en los dos
+métodos. Se mide la ausencia de aperturas M15 entre el fin **nominal**
+del último tramo y la siguiente apertura, no con `closed_by`, que
+puede saltar al siguiente corte. El eje empleado es de bróker, no UTC.
+
+- **52** bordes viernes→lunes muestran exactamente 48 horas sin
+  aperturas M15. Son compatibles con la pausa semanal, no certificados.
+  La [FAQ de Forex Club](https://www.fxclub.org/faq/kak-rabotaet-forex-club)
+  publica en GMT una pausa general de 48 horas en verano y 49 en invierno:
+  no cabe convertir automáticamente la serie al horario de esa página.
+- Los otros dos bordes coinciden por fecha con **Año Nuevo**
+  (26 horas sin aperturas) y **Navidad** (24 horas) en el eje de origen.
+  Los avisos fechados de [diciembre 2024](https://libertex.org/news/trading-hours-change-due-upcoming-holidays-46)
+  y [diciembre 2025](https://libertex.org/news/trading-hours-change-19)
+  anuncian cierres de Forex en esos festivos. Son corroboración de la
+  explicación, no prueba de horas exactas de EUR/USD en el servidor demo.
+  Las dos fronteras siguen sin acreditación y fuera de la excepción.
+- [MetaQuotes](https://www.mql5.com/en/docs/marketinformation/symbolinfosessiontrade)
+  documenta sesiones por día semanal; no equivale a un calendario histórico
+  de las excepciones de este servidor. Tampoco se generalizó el test de
+  reloj del 18-dic-2026. Fuentes públicas consultadas 18-dic-2026.
+
+**Sensibilidad, no propuesta de activación.** Si se supone que las
+52 pausas semanales fueron programadas, la alternativa conserva solo
+protecciones externas ya activas cuando el extremo observado en la
+primera D1 cerrada no sobrepasa el nivel. No transforma el salto en BOS,
+no devuelve autoridad ya suspendida, no presupone continuidad durante
+la pausa y no cambia el clasificador base.
+
+| Método | Suspensiones externas base → simulación | Cortes que cambian elegibilidad externa / interna | Padres de los cinco BOS |
+|---|---:|---:|---|
+| Ventanas fijas | 4 → 1 | 142 / 13 | 4 pasan de suspendidos a activos solo en simulación |
+| Desplazamiento | 7 → 0 | 77 / 4 | 1 pasa de suspendido a activo solo en simulación |
+
+Cambian 2 fichas del contraste fijo y 4 del de desplazamiento, entre
+las 84 por método. Eso mide sensibilidad a la política, no exactitud.
+Mirar cobertura no permite elegir política. El paso de suspensión a
+conservación elimina un motivo de bloqueo condicional; no certifica
+los cinco BOS ni acredita que hayan ocurrido cinco reactivaciones.
+Sin datos de reserva, cambios al visor o al candidato operativo. Antes
+de promover, falta el horario histórico fechado del mismo servidor
+MT5 demo y la revisión independiente.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

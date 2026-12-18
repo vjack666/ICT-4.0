@@ -11,7 +11,7 @@ import sqlite3
 
 from auditar_linaje_sla_d1 import METHODS
 from contrastar_fractales_sin_corredor_hsi import END, O, SPLIT, T, digest, encode, freeze, records
-from evidencia_cruce_hsi import CONTINUOUS, STEP, classify
+from evidencia_cruce_hsi import CONTINUOUS, REOPEN, STEP, classify
 from grafo_estructural_msg import MODE, as_of, journal, validate
 from proyectar_msg_v2 import LIFECYCLE, project, structural_states
 from revision_ciega_hsi04 import CUE, DAILY, FAMILIES, REGIME, private_root
@@ -300,10 +300,76 @@ def suspended_observations(history,rows,labels):
     return table(counts)
 
 
-def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,base,base_cases,base_counts,*,proof=False):
+def calendar_boundary(previous,bar,label,intraday):
+    """Observed broker-axis slots only. closed_by may equal the next open over a gap."""
+    openings,intraday_cuts=intraday
+    a=bisect_left(openings,previous[O]+STEP["D1"])
+    b=bisect_left(openings,bar[O])
+    # The first quote bar must already be closed at the D1 decision.
+    if not a or b==len(openings) or intraday_cuts[b]>bar[T]:
+        return {"label":label,"evidence":"EDGE_NOT_YET_OBSERVED"}
+    left,right=openings[a-1]+STEP["M15"],openings[b]
+    weekly=(label==REOPEN and left==previous[O]+STEP["D1"] and right==bar[O]
+            and right-left==2*STEP["D1"] and a==b)
+    return {"label":label,"evidence":"WEEKLY_SLOT_PATTERN" if weekly else "OTHER_SLOT_PATTERN",
+            "last_nominal_m15_end":left,"first_m15_open":right,
+            "m15_slots_without_opens":(right-left)//STEP["M15"],"m15_bars_inside_daily_gap":b-a}
+
+
+def calendar_gate(intraday,counts=None):
+    def gate(lane,prior,previous,bar,label):
+        if lane!="outer" or label!=REOPEN:
+            return False
+        point=prior["point"]
+        fact=calendar_boundary(previous,bar,label,intraday)
+        sign=1 if point["side"]=="UP" else -1
+        level=Decimal(str(point["level"]))
+        edge=bar["high"] if sign==1 else bar["low"]
+        safe=all(sign*(Decimal(str(v))-level)<=0 for v in (previous["close"],bar["open"],edge))
+        keep=(point["known"]<=bar[O] and fact["evidence"]=="WEEKLY_SLOT_PATTERN" and safe)
+        if counts is not None and SPLIT<=bar[T]<END:
+            counts["PRESERVED_ASSUMING_WEEKLY_SCHEDULE" if keep else "NOT_PRESERVED"]+=1
+        return keep
+    return gate
+
+
+def calendar_state_trace(history,cuts,labels):
+    """Private receipt of both lane states immediately before and after each boundary."""
+    def summarize(state):
+        return {lane:{"level_id":e["object_id"],"validity":e["payload"]["validity"],
+                      "effective_at":e["at"],"transition":e["kind"]}
+                for lane,e in sorted(state.items())}
+    state={}
+    i=0
+    result=[]
+    for cut in cuts:
+        while i<len(history) and history[i]["at"]<cut:
+            e=history[i]
+            if e["kind"] in LIFECYCLE:
+                state[e["lane"]]=e
+            i+=1
+        if labels[cut]==CONTINUOUS:
+            continue
+        before=summarize(state)
+        while i<len(history) and history[i]["at"]==cut:
+            e=history[i]
+            if e["kind"] in LIFECYCLE:
+                state[e["lane"]]=e
+            i+=1
+        result.append({"daily_cut":cut,"before":before,"after":summarize(state)})
+    return result
+
+
+def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,base,base_cases,base_counts,
+                    *,proof=False,intraday=None):
     # No alternative journal is persisted or offered to the regular viewer.
     reasons=Counter()
     def run(sequence, include_reasons=False):
+        if intraday is not None:
+            end=bisect_left(intraday[1],sequence[-1][T]+1)
+            observed=tuple(values[:end] for values in intraday)
+            return journal(sequence,snaps,method,scale,
+                           preserve_on_pause=calendar_gate(observed,reasons if include_reasons else None))
         return (journal(sequence,snaps,method,scale,resume_evidence=proof_gate(sequence,reasons if include_reasons else None))
                 if proof else journal(sequence,snaps,method,scale,resume_gate=origin_after_pause))
     alternative=run(rows,True)
@@ -328,6 +394,12 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
                 "invalidation_shadow":audit_protection_transitions(alternative,rows,labels),
                 "suspended_observations_base":suspended_observations(history,rows,labels),
                 "suspended_observations_shadow":suspended_observations(alternative,rows,labels)} if proof else {}),
+            **({"preservation_decisions":table(reasons),
+                "boundary_states_base":calendar_state_trace(history,cuts,labels),
+                "boundary_states_shadow":calendar_state_trace(alternative,cuts,labels),
+                "suspensions_base":sum(e["kind"]=="SUSPENDED" and e["lane"]=="outer" and SPLIT<=e["at"]<END for e in history),
+                "suspensions_shadow":sum(e["kind"]=="SUSPENDED" and e["lane"]=="outer" and SPLIT<=e["at"]<END for e in alternative)}
+               if intraday is not None else {}),
             "resumed_base":resumes(history),"resumed_shadow":resumes(alternative),
             "changed_eligible_bias_cuts":{lane:sum(base[k][lane]["eligible"]!=shadow[k][lane]["eligible"]
                                                   for k in cuts) for lane in ("outer","inner")},
@@ -336,7 +408,7 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
             "inner_candidate_parents_shadow":parents(shadow_counts)}
 
 
-def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,compare_authority_proof=False):
+def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,compare_authority_proof=False,compare_calendar=False):
     output=private_root(output)
     if output.is_dir() or output.suffix!=".json":
         raise ValueError("Write only an aggregate JSON output path")
@@ -350,12 +422,19 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
         raise ValueError("Unexpected evidence source or modified projection")
     with closing(sqlite3.connect(source.resolve().as_uri()+"?mode=ro",uri=True)) as cx:
         rows,snaps=records(cx,"D1")
+        intraday=None
+        if compare_calendar:
+            m15=[json.loads(x) for x, in cx.execute(
+                "SELECT data FROM nodes WHERE method='C2' AND frame='M15' AND kind='CANDLE' AND t<? ORDER BY t",(END,))]
+            intraday=([b[O] for b in m15],[b[T] for b in m15])
+            if any(v!=sorted(set(v)) for v in intraday) or any(x>=y or y>=END for x,y in zip(*intraday)):
+                raise ValueError("Unexpected sealed M15 slot sequence")
     cuts=[b[T] for b in rows if SPLIT<=b[T]<END]
     if len(cuts)!=FAMILIES["daily"] or cuts!=sorted(set(cuts)) or any(b[T]>=END for b in rows):
         raise ValueError("Not development-only D1")
     cases,review=read_transfer(review_root,{b[T]:b for b in rows},cuts)
     replay=load(msg_replay)
-    outcomes={}; by_method={}; contrasts={}; proofs={}
+    outcomes={}; by_method={}; contrasts={}; proofs={}; calendar={}; boundaries=[]
     for method in METHODS:
         scale=seal["scales"]["D1"]
         states,labels=structural_states(rows,method,scale)
@@ -395,6 +474,12 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
         if compare_authority_proof:
             proofs[method]=recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,
                                              cases,eligible,pred,counts,proof=True)
+        if compare_calendar:
+            calendar[method]=recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,
+                                               cases,eligible,pred,counts,intraday=intraday)
+            if not boundaries:
+                boundaries=[{"daily_cut":b[T],**calendar_boundary(rows[i-1],b,labels[b[T]],intraday)}
+                            for i,b in enumerate(rows) if i and b[T] in views and labels[b[T]]!=CONTINUOUS]
         by_method[method]=eligible
         by_bias=Counter((s["outer"]["eligible"],review["daily"][str(c)]["bias"]) for c,s in eligible.items())
         outcomes[method]={"diagnostics":{k:table(v) for k,v in counts.items()},
@@ -421,6 +506,9 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
     if compare_authority_proof:
         result["authority_proof_shadow"]={"rule":"POST_REOPEN_OBSERVED_PATH_FRESH_SUPPORT_AND_OWN_BOS",
                                           "methods":proofs}
+    if compare_calendar:
+        result["calendar_shadow"]={"historical_schedule_verified":False,"clock":"BROKER_AXIS_NOT_UTC",
+                                   "boundary_observations":boundaries,"methods":calendar}
     output.parent.mkdir(parents=True,exist_ok=True)
     freeze(output,encode(result))
     return result
@@ -432,7 +520,8 @@ if __name__=="__main__":
         p.add_argument(name,type=Path)
     p.add_argument("--compare-recovery",action="store_true")
     p.add_argument("--compare-authority-proof",action="store_true")
+    p.add_argument("--compare-calendar",action="store_true")
     a=p.parse_args()
     result=audit(a.bundle,a.archive,a.review_root,a.msg_replay,a.output,
-                 compare_recovery=a.compare_recovery,compare_authority_proof=a.compare_authority_proof)
+                 compare_recovery=a.compare_recovery,compare_authority_proof=a.compare_authority_proof,compare_calendar=a.compare_calendar)
     print(json.dumps(result,indent=2))

@@ -4,8 +4,9 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos"))
 from contrastar_msg_exploratorio_d1 import ABSTAIN, case_observation, decision, geom, origin_after_pause, resumption_proof, suspended_observations, SPLIT
+from contrastar_msg_exploratorio_d1 import calendar_boundary, calendar_gate
 from grafo_estructural_msg import lifecycle
-from evidencia_cruce_hsi import CONTINUOUS, REOPEN, O, T
+from evidencia_cruce_hsi import CONTINUOUS, REOPEN, UNRESOLVED, O, T
 
 
 def state(lane,validity,side,price=100,origin=432000):
@@ -77,6 +78,27 @@ class CompareD1DevelopmentTests(unittest.TestCase):
                 self.assertEqual(result[(REOPEN,"OPEN_JUMP","NOT_INVALIDATED")],1)
                 self.assertEqual(result[(CONTINUOUS,"CLOSE_CROSS","INVALIDATED")],1)
                 self.assertNotIn((REOPEN,"OPEN_JUMP","INVALIDATED"),result)
+
+    def test_calendar_sensitivity_needs_causal_edges_and_intact_level(self):
+        d=86400
+        a={O:0,T:3*d,"close":98}
+        b={O:3*d,T:4*d,"open":97,"high":99,"low":96}
+        m=([d-900,3*d],[3*d,3*d+900])
+        fact=calendar_boundary(a,b,REOPEN,m)
+        self.assertEqual(fact["m15_slots_without_opens"],192)
+        self.assertEqual(fact["evidence"],"WEEKLY_SLOT_PATTERN")
+        self.assertEqual(calendar_boundary(a,b,REOPEN,(m[0],[3*d,5*d]))["evidence"],
+                         "EDGE_NOT_YET_OBSERVED")
+        bull={"point":{"side":"DOWN","level":95,"known":0}}
+        bear={"point":{"side":"UP","level":100,"known":0}}
+        gate=calendar_gate(m)
+        self.assertTrue(gate("outer",bull,a,b,REOPEN))
+        self.assertTrue(gate("outer",bear,a,b,REOPEN))
+        self.assertFalse(gate("outer",bull,a,{**b,"open":94,"low":94},REOPEN))
+        self.assertFalse(gate("outer",bear,a,{**b,"open":101,"high":101},REOPEN))
+        self.assertFalse(gate("outer",bear,a,b,UNRESOLVED))
+        self.assertFalse(gate("inner",bear,a,b,REOPEN))
+        self.assertFalse(calendar_gate(([d-900,3*d+900],[3*d,3*d+1800]))("outer",bear,a,b,REOPEN))
 
     def test_observer_abstains_on_suspended_wrong_side_and_gap(self):
         st={"outer":{1:"BULLISH"},"inner":{1:"BEARISH"}}

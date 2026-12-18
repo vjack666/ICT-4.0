@@ -68,7 +68,7 @@ def lifecycle(prior, kind, point, cut, scope, parent_id=None, evidence_fresh=Fal
     return new,actions
 
 
-def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None):
+def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None, preserve_on_pause=None):
     observed,labels=replay(rows,method,scale,snaps) if source is None else source
     by_cut={(x["lane"],x["cut"]):x for x in observed}
     levels={}
@@ -108,8 +108,11 @@ def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume
                          {"level":levels[p["id"]],"evidence":supporting,"parent":state["parent_id"]},
                          {**state,"reason":reason})
             if i and labels[cut]!=CONTINUOUS:
-                active[side],changes=lifecycle(previous,"GAP",None,cut,"UNKNOWN")
-                states(changes,candle)
+                keep=(preserve_on_pause is not None and previous and previous["validity"]=="ACTIVE"
+                      and preserve_on_pause(side,previous,rows[i-1],b,labels[cut]))
+                if not keep:
+                    active[side],changes=lifecycle(previous,"GAP",None,cut,"UNKNOWN")
+                    states(changes,candle)
             current=active.get(side)
             outer_state=active.get("outer")
             if side=="inner" and current and current["parent_id"]:

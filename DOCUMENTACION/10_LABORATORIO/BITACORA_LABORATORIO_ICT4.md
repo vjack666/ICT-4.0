@@ -323,3 +323,16 @@ Los cinco BOS internos y las 84 observaciones se mantienen. Controles
 sintéticos simétricos, 228 pruebas y 518 prefijos PASS. Sin cambio de
 la proyección vigente, el candidato, la clave o la reserva.
 Recibo agregado SHA-256: 0042582b8e9e9189df6398327d535ab40e51f3521e3692a75dc518cf4ebef900.
+
+### 2026-12-18 · Calendario y continuidad, base 38dee4f
+
+54 bordes verificados en el eje del bróker contra aperturas M15
+selladas; 52 semanales de 48 horas, Año Nuevo 26 horas y Navidad 24.
+El horario general y los avisos públicos están enlazados en el
+checklist, sin dar por certificado el servidor histórico. El contraste
+`--compare-calendar` reutiliza MSG V2: 4→1 y 7→0 suspensiones en la
+suposición semanal, respectivamente; los cinco padres quedarían activos
+en ese escenario, no en el vigente. Se preservan la evidencia, las
+abstenciones, el congelado, la clave y la reserva. La ejecución base
+conserva su diario y su proyección sellada; el detalle queda privado.
+229 pruebas aprobadas, 518 prefijos causales. Sin logs locales de MT5 de 2025 en la ubicación estándar consultada. Recibo privado SHA-256: b28823af86dacb77b9200221846e60da0ea6d28c9409d0e3149e7a51ae833238.
