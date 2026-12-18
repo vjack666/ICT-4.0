@@ -88,6 +88,12 @@ Cada casilla exige evidencia. Un fallo devuelve a la fase afectada. Un bloqueo s
 
 **Ruta histórica sin esperar un año.** Antes de abrir precios, inventariar solo rangos, identidad del servidor, historial de acceso y comprobantes. Excluir todo rango conocido o de exposición incierta. Si hay varios bloques elegibles, reservar los 12 meses completos más recientes dentro de un solo tramo elegible, por fecha y no por rendimiento. Acreditar procedencia, UTC y calendario fechados, bid/ask y costos aplicables, y definir por separado el contexto previo y las fronteras. Un archivo nuevo no demuestra que sus fechas sean nuevas.
 
+**Avance de laboratorio del 18 de diciembre.** Consulta la [bitácora de ICT 4.0](BITACORA_LABORATORIO_ICT4.md). Las casillas principales F3.01–F3.03 siguen abiertas.
+
+- Preparado: borrador del acta, lista de evidencias y selección por metadatos sin acceder a precios reservados.
+- Comprobado con casos sintéticos: el nacimiento previo no cuenta, el resultado al corte final o después queda fuera y ninguna posición pendiente aporta ganancias ni pérdidas.
+- Pendiente: acreditar el tramo, firmar, registrar cortes y sellar los archivos sin revisar sus resultados. Los ensayos conocidos de 2024–2026 pertenecen a desarrollo, no al bloque ciego.
+
 **Pasa** con acta firmada antes de abrir o evaluar la muestra, hashes y cero solapamiento de casos; en la ruta prospectiva, el acta también antecede al arranque del bloque. **Falla** si se recicla el replay, se ajusta la receta tras mirar o se cambia el histórico sin explicación. **Bloqueo** sin registro de fechas vistas, versión firmada o acceso a una muestra nueva no existe OOS. **Guardar** acta, hashes, inventario de exclusiones y fecha de apertura. Todo cambio de reglas posterior requiere una versión y unas fechas nuevas. No se reducen los mínimos de F5.01.
 
 ### Fase 4 · Ejecutar una evaluación ciega y reconciliar
