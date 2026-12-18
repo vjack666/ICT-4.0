@@ -13,3 +13,5 @@
 | Evidencia de reloj de desarrollo | En la apertura de la prueba del 18 se observó UTC+2 en la demo. | No extrapolar al histórico. El segundo corte de la prueba está pendiente al redactar esta entrada. |
 
 Los resultados nuevos son referencias de la rama local de laboratorio; **esta publicación actualiza documentación, no incorpora el código nuevo ni los datos originales**. No se abrió la muestra ciega, no se desplegó nada ni se enviaron órdenes.
+
+**Reproducción con el script entregado:** [informe de foto 2024 y replay 2025](INFORME_REPLAY_CONTEXTO_2024_2025.md). Se preservaron la foto, el diario por fecha y cuatro verificaciones de corte en el laboratorio privado.
