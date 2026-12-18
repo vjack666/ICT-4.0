@@ -625,7 +625,7 @@ Sus hipótesis no son todavía un replay independiente. Los siguientes
 subchecks se añaden a F-01…F-05 para evitar repetir planes o experimentos.
 
 - [ ] **F-01a · INV-01/02/03.** Comparar en el mismo prefijo cinco velas estrictas, continuidad por sesiones compatibles y desplazamiento. Etiquetar por separado cierre acreditado, pausa compatible y hueco sin explicar; no inferir que toda pausa es normal. No reiniciar ni conservar autoridad por costumbre: probarlo con controles.
-- [ ] **F-02a · INV-05.** Conciliar 32 niveles consumidos D1: 8 con BOS y 24 sin BOS. Para cada uno registrar nivel, hora desde la que se conoce, dirección, cierre, hueco, estado/ancla antes y después y condición exacta que lo admitió o no. Registrar mecha, salto y cierre como fenómenos distintos, sin asumir que las tres geometrías consumen niveles.
+- [x] **F-02a · INV-05.** Conciliar 32 niveles consumidos D1: 8 con BOS y 24 sin BOS. Para cada uno registrar nivel, hora desde la que se conoce, dirección, cierre, hueco, estado/ancla antes y después y condición exacta que lo admitió o no. Registrar mecha, salto y cierre como fenómenos distintos, sin asumir que las tres geometrías consumen niveles.
 - [ ] **F-02b · INV-05/06.** Separar la causa mecánica de la decisión correcta. Contrastar los 24 sin BOS con ocho BOS y controles de no consumo; en las 96 transiciones, probar si una ancla externa previa seguía justificadamente vigente y medir omisiones, avisos válidos y casos indeterminados.
 - [ ] **F-03a · INV-04/09.** Probar en D1, H4, H1 y M15 memoria interna y externa simultánea, con IDs, relación padre-hijo, niveles ancla y ciclo de vida. Un quiebre interno no cambia la protección externa; una infracción solo cambia el alcance que la pudo conocer. Auditar cierres, mechas y huecos con láminas y sin reescribir el pasado.
 - [ ] **F-04a · INV-06/07/08.** Cotejar dictámenes independientes congelados contra los 259 registros; medir desacuerdos por régimen, incluyendo los 67 rangos y las 96 transiciones. Reportar por separado acuerdo, falso cambio de sesgo, estructura omitida y falta de evidencia; los recuentos del propio motor no son referencia independiente.
@@ -635,3 +635,24 @@ subchecks se añaden a F-01…F-05 para evitar repetir planes o experimentos.
 **Orden aprobado para el laboratorio:** F-02a primero; los 12 casos de
 F-03 se pueden revisar en paralelo. Ninguna variante cambia el motor antes
 de conocer los resultados del control. Órdenes y producción quedan fuera.
+
+
+#### Resultado F-02a: causas mecánicas conciliadas
+
+De los 24 niveles D1 consumidos sin BOS: 12 no eran el objetivo de la
+dirección vigente/propuesta; 4 emitieron CHoCH de aviso; 3 se consumieron
+en el mismo cierre que un aviso sobre otro nivel; 3 no tenían dirección
+clasificable; 1 pertenecía a un par anterior al aviso y 1 se consumió
+al cruzarse en un hueco sin verificar. Los otros ocho sí originaron BOS.
+Son causas del código, no el juicio de que las 24 decisiones sean correctas.
+
+El 3 de enero de 2025, en el eje del bróker, el clasificador marcó un
+nivel como consumido al atravesarlo entre cierres con discontinuidad.
+No produjo BOS y ambos estados diarios quedaron UNKNOWN. Se ensayó
+prohibir *solo* ese consumo por hueco: cero cambios en 259 sesgos y
+misma huella del grafo emitido en 2025. No promover esa variante por
+este caso. El ledger privado guarda la protección y la dirección antes
+y después, tiempo de conocimiento de cada nivel y razón exacta.
+C2 congelado reproducido en 29 cortes del ledger; contrafactual en 259
+prefijos. Siguiente: F-02b, controlar si el descarte fue correcto y no
+solo explicar por qué ocurrió. No se abrió la reserva.

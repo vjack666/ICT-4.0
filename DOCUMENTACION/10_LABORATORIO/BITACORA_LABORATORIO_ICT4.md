@@ -132,3 +132,7 @@ al plan existente; ninguno se da por validado por este recuento.
 ## 18 de diciembre de 2026 | Revisión externa incorporada
 
 Siete subchecks en el plan existente cruzan INV-01 a INV-10 con F-01 a F-05. Prioridad: conciliar la causa de los 24 niveles D1 consumidos sin BOS. Las dos memorias por marco y la separación entre sesgo, momentum, fase y protección son hipótesis de laboratorio.
+
+## 18 de diciembre de 2026 | F-02a conciliado
+
+Trazados 32 niveles consumidos D1: 8 BOS y 24 sin BOS, seis causas, 29 cortes reproducibles. Se aisló un consumo en hueco no verificado; impedirlo no cambió el grafo ni los 259 sesgos del desarrollo. Pendiente dictamen ciego F-02b.

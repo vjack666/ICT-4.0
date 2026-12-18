@@ -121,6 +121,11 @@
       "id": "development-feed-parity",
       "type": "evidence",
       "summary": "4/4 counterpart EURUSD CSV byte-identical; 7862 comparable 2025 OHLC rollups match; historical calendar not certified"
+    },
+    {
+      "id": "d1-consumption-f02a",
+      "type": "evidence",
+      "summary": "Frozen C2 ledger attributes 24 non-BOS level consumptions; suppressing unresolved-gap consumption changes zero development cuts; independent validity not established"
     }
   ],
   "edges": [
@@ -268,6 +273,11 @@
       "from": "contrast-blind-e07",
       "to": "development-feed-parity",
       "relation": "shares_verified_input"
+    },
+    {
+      "from": "internal-vs-external-e02",
+      "to": "d1-consumption-f02a",
+      "relation": "separates_detector_reason_from_external_authority"
     }
   ]
 }
