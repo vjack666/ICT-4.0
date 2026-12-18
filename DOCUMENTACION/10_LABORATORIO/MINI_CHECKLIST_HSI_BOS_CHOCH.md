@@ -254,6 +254,8 @@ Se publica código y evidencia agregada, no el HTML con las velas.
 
 ### HSI-06 — bloqueo de reserva
 
+[Manifiesto fijo del candidato de desarrollo](Evidencias/CONGELACION_HSI06_DESARROLLO.json): código de07f1f.
+
 El manifiesto del candidato de desarrollo fija la fuente C2, el código,
 la escala 2024, el contraste 2025, los hashes del replay y las pruebas.
 `allow_holdout=false` y la ventana se deja vacía: aún faltan el dictamen
