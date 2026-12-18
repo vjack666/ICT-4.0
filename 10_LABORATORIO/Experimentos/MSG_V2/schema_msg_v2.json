@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proyección incremental MSG V2 D1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "MSG_V2"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "frames": {
+      "type": "object",
+      "properties": {
+        "fixed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          }
+        },
+        "displacement": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          }
+        }
+      },
+      "required": [
+        "fixed",
+        "displacement"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "synthetic",
+    "frames"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "frame": {
+      "type": "object",
+      "properties": {
+        "cut": {
+          "type": "integer"
+        },
+        "dashboard": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "delta": {
+          "type": "object",
+          "properties": {
+            "candles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/candle"
+              }
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/edge"
+              }
+            },
+            "unresolved": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/missing"
+              }
+            },
+            "unknown": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/unknown"
+              }
+            }
+          },
+          "required": [
+            "candles",
+            "nodes",
+            "edges",
+            "unresolved",
+            "unknown"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cut",
+        "dashboard",
+        "delta"
+      ],
+      "additionalProperties": false
+    },
+    "candle": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "integer"
+        },
+        "open": {
+          "type": "number"
+        },
+        "high": {
+          "type": "number"
+        },
+        "low": {
+          "type": "number"
+        },
+        "close": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "CANDLE",
+            "FRACTAL_CONFIRMED",
+            "MOVEMENT",
+            "BOS",
+            "CHOCH",
+            "ACQUIRED",
+            "AUTHORITY_UNKNOWN",
+            "SUSPENDED",
+            "RESUMED",
+            "REPLACED",
+            "INVALIDATED"
+          ]
+        },
+        "lane": {
+          "enum": [
+            "data",
+            "inner",
+            "outer"
+          ]
+        },
+        "origin": {
+          "type": "integer"
+        },
+        "at": {
+          "type": "integer"
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "label": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "integer"
+        },
+        "end_time": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "lane",
+        "origin",
+        "at",
+        "object_id",
+        "price",
+        "payload",
+        "label",
+        "start_time",
+        "end_time"
+      ],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "event",
+            "candle_event",
+            "candle_timestamp",
+            "structural_object",
+            "parent_structure",
+            "previous_authority_allocation",
+            "untyped"
+          ]
+        },
+        "relation": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "to": {
+          "type": "string"
+        },
+        "target_object_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "type",
+        "relation",
+        "value",
+        "to",
+        "target_object_id"
+      ],
+      "additionalProperties": false
+    },
+    "missing": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "event",
+            "candle_event",
+            "candle_timestamp",
+            "structural_object",
+            "parent_structure",
+            "previous_authority_allocation",
+            "untyped"
+          ]
+        },
+        "relation": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "ABSENT_AT_CUTOFF",
+            "INVALID_VALUE_TYPE",
+            "WRONG_TARGET_KIND_OR_SCOPE",
+            "ALLOCATION_NOT_KNOWN_AT_OPEN",
+            "RELATION_TYPE_NOT_REGISTERED"
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "type",
+        "relation",
+        "value",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "unknown": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "event",
+            "candle_event",
+            "candle_timestamp",
+            "structural_object",
+            "parent_structure",
+            "previous_authority_allocation",
+            "untyped"
+          ]
+        },
+        "relation": {
+          "type": "string"
+        },
+        "value": {
+          "type": "null"
+        },
+        "reason": {
+          "const": "EXPLICIT_NULL"
+        }
+      },
+      "required": [
+        "from",
+        "type",
+        "relation",
+        "value",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

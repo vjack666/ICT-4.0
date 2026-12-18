@@ -238,3 +238,12 @@ reconstrucciones causales verificadas. Primer visor D1 sin red,
 inspector por corte, líneas BOS/CHoCH y navegación por cierre.
 Demo sintética y caso privado comprobados en Chromium. No se
 seleccionó ganador ni se abrió reserva, clave o producción.
+
+### 2026-12-18 · MSG V2 D1, base 029656d
+
+Reconstrucción tipada: 812/950 registros, 1.982 enlaces resueltos,
+411 nulos explícitos, cero no nulos sin resolver. Se cotejaron 518
+prefijos independientes y 518 lecturas tras reiniciar SQLite.
+El archivo histórico permanece separado de las proyecciones que
+consume el visor. Dashboard calculado en laboratorio; momento interno
+significa dirección estructural, no un oscilador ni consejo de entrada.

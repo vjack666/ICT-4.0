@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+<title>ICT 4.0 | Grafo estructural MSG V2</title>
+<style>
+:root{color-scheme:dark;--bg:#0c151d;--panel:#152331;--ink:#eff6ff;--muted:#a9bace;--border:#34495c;--blue:#88b9fa;--green:#75dfbc;--yellow:#ffd184;--lav:#c0aafa}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px system-ui;margin:0}
+main{width:min(1660px,100%);margin:auto;padding:24px}h1{font-size:clamp(1.75rem,3vw,2.55rem);letter-spacing:-.035em;margin:.12em 0}
+h2{margin:0 0 10px;font-size:1.02rem}p{margin:.45em 0;color:var(--muted)}small,.muted{color:var(--muted)}
+header{margin-bottom:18px}.tag{border:1px solid var(--border);border-radius:999px;padding:5px 9px;display:inline-block;font-size:.8rem}
+.panel{background:var(--panel);border:1px solid var(--border);padding:12px;border-radius:12px;min-width:0}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:9px 0}
+button,select,input{color:var(--ink);background:#203244;border:1px solid var(--border);border-radius:7px;font:inherit;padding:6px 8px}
+button{cursor:pointer}input[type=file]{max-width:100%}button:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--blue);background:#24465e}
+#dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin:12px 0}
+.metric{padding:8px;border-radius:7px;border:1px solid var(--border);background:#111e2b;overflow-wrap:anywhere}
+.metric span{display:block;color:var(--muted);font-size:.75rem}.metric strong{font-size:.91rem}
+.layout{display:grid;grid-template-columns:minmax(350px,1fr) minmax(350px,1fr);gap:12px}
+#graph{width:100%;height:420px;border-radius:7px;background:#101b27;border:1px solid var(--border);touch-action:none;user-select:none}
+#chart{height:420px;min-width:0}#graphMsg{min-height:1.2em;display:block}
+.edge{stroke:#91acc5;stroke-width:1.3;opacity:.4}.edge.focus{stroke:#b8d9f5;stroke-width:1.65;opacity:.94}.edgeHit{stroke:transparent;stroke-width:12;fill:none;pointer-events:stroke}.edgeText{fill:#c5d1df;paint-order:stroke;stroke:#101b27;stroke-width:4;stroke-linejoin:round;font-size:10px}
+.graphNode{cursor:pointer}.graphNode rect{fill:#1a2d3e;stroke:#5c7c9a;stroke-width:1.15}.graphNode[data-kind=BOS] rect{stroke:var(--green)}
+.graphNode[data-kind=CHOCH] rect{stroke:var(--yellow);stroke-dasharray:5 2}
+.graphNode[data-kind=FRACTAL_CONFIRMED] rect{stroke:var(--lav)}.graphNode[data-selected=true] rect{stroke:var(--blue);stroke-width:3;fill:#29455d}
+.laneTitle{fill:#acc0d9;font-size:12px;letter-spacing:1px}.nodeText{fill:var(--ink);font-size:13px;pointer-events:none}
+.lower{display:grid;grid-template-columns:minmax(310px,1.3fr) minmax(240px,1fr);gap:12px;margin-top:12px}
+#inspector,#events,#problems{max-height:340px;overflow:auto;scrollbar-color:#55738c #152331}
+#events button,#inspector button{display:block;text-align:left;margin:5px 0;width:100%;overflow-wrap:anywhere}
+#events .group{border-bottom:1px solid var(--border);padding:7px 0}#jump-search{max-width:100%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}dt{font-size:.8rem;color:var(--muted)}dd{margin:2px 0 7px;overflow-wrap:anywhere}
+.actions{margin:8px 0 0}#data-status[data-error=true]{color:#ffb9a7}
+@media(max-width:850px){main{padding:12px}.layout,.lower{grid-template-columns:1fr}#graph,#chart{height:350px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="tag">ICT 4.0 · Laboratorio</div><div class="tag">D1 · Solo observación</div>
+<h1>Grafo de estructura del mercado</h1>
+<p>Reproducción causal: solo se aplican las velas, los nodos y las relaciones disponibles en el corte elegido. Hora del bróker.</p>
+<div class="toolbar"><label for="replay-file">Abrir datos del replay:</label><input type="file" id="replay-file" accept=".json,application/json"><output id="data-status" aria-live="polite">Selecciona el JSON de reproducción, no el archivo histórico.</output></div>
+</header>
+<section id="workspace" hidden>
+<div class="panel">
+<div class="toolbar">
+<label>Método <select id="method"><option value="fixed">Ventanas fijas</option><option value="displacement">Desplazamiento</option></select></label>
+<label>Vista <select id="mode"><option value="history">Histórica</option><option value="active">Protecciones activas</option></select></label>
+<button id="first" type="button">Inicio</button><button id="prev" type="button">− 1 vela</button><button id="play" type="button">Reproducir</button><button id="next" type="button">+ 1 vela</button>
+<label>Velocidad <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<label>Corte <select id="cut"></select></label>
+<output id="cut-label" aria-live="polite"></output>
+</div>
+<div id="dashboard" aria-label="Tablero estructural al corte"></div>
+</div>
+<div class="layout actions">
+<section class="panel">
+<h2>Relaciones estructurales</h2>
+<div class="toolbar"><button id="outer" aria-pressed="true">Externa</button><button id="inner" aria-pressed="true">Interna</button><button id="data" aria-pressed="true">Velas de evidencia</button>
+<button id="plus" aria-label="Acercar">+</button><button id="minus" aria-label="Alejar">−</button><button id="center">Centrar</button><button id="expand">Ampliar vecindad</button></div>
+<svg id="graph" viewBox="0 0 960 400" role="group" aria-label="Grafo navegable"></svg>
+<small id="graphMsg" aria-live="polite"></small></section>
+<section class="panel"><h2>Gráfica al corte</h2><div id="chart" aria-label="Velas y niveles del corte"></div>
+<small>Segmentos: <b style="color:var(--green)">BOS</b> y <b style="color:var(--yellow)">CHoCH</b> de pivote a confirmación. Azul: protección activa. Puntos: fractales confirmados.</small>
+</section></div>
+<div class="lower">
+<section class="panel"><h2>Inspector de evidencia</h2><div id="inspector"></div></section>
+<section class="panel"><h2>Bitácora del corte</h2><input id="jump-search" placeholder="Buscar ID, evento, fecha o precio" aria-label="Buscar eventos"><div id="events"></div>
+<details><summary id="problem-label">Referencias sin resolver y nulas</summary><div id="problems"></div></details>
+</section>
+</div></section></main>
+<script>__VENDOR__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const svgNS="http://www.w3.org/2000/svg";
+const labels={BOS:"BOS",CHOCH:"CHoCH",ACQUIRED:"Adquirida",RESUMED:"Reanudada",SUSPENDED:"Suspendida",REPLACED:"Reemplazada",INVALIDATED:"Invalidada",AUTHORITY_UNKNOWN:"Autoridad indeterminada",FRACTAL_CONFIRMED:"Fractal confirmado",MOVEMENT:"Movimiento",CANDLE:"Vela",outer:"Externa",inner:"Interna",data:"Evidencia",ACTIVE:"Activa",UNKNOWN:"Indeterminada"};
+const relations={level:"Nivel",evidence:"Evidencia",parent:"Padre estructural",movement:"Movimiento",close:"Vela de cierre",target:"Nivel cruzado",protection:"Protección",previous_allocation:"Asignación anterior",confirmation_candle:"Vela de confirmación",origin_candle_cut:"Vela de origen",start:"Origen",structure_object:"Objeto estructural","lifecycle.point":"Nivel registrado","lifecycle.parent":"Padre de la protección","lifecycle.suspended_at":"Cierre de suspensión","hypothesis.swing_origin":"Origen del swing","hypothesis.displacement_origin":"Origen del desplazamiento","hypothesis.break_confirmed":"Protección respaldada",post_obstacle_confirmed_pivots:"Pivote posterior",prior_wick_breach:"Mecha previa"};
+const lifecycle=new Set(["ACQUIRED","RESUMED","SUSPENDED","REPLACED","INVALIDATED","AUTHORITY_UNKNOWN"]);
+const colors={BOS:"#75dfbc",CHOCH:"#ffd184",selected:"#9bc7ff",fractal:"#c0aafa",protection:"#78b0fc"};
+const date=x=>Number.isFinite(x)?new Date(x*1000).toISOString().slice(0,10):"—";
+const price=x=>Number.isFinite(x)?x.toFixed(5):"—";
+const lanes=["outer","inner","data"];
+const lane=n=>n.lane==="outer"||n.lane==="inner"?n.lane:"data";
+const asText=x=>typeof x==="string"?x:(x==null?"—":JSON.stringify(x));
+const validity=n=>n?.payload?.validity||n?.payload?.status||"";
+const short=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
+let packet=null,currentMethod="fixed",currentIndex=0,selected=null,cache=null,active=new Map();
+let expanded=16, controls={outer:true,inner:true,data:true}, cam={x:0,y:0,k:1}, timer=null, drag=null;
+let chart=null,series=null,markers=null,graphicLines=[],chartHits=[],lastChartCut=null;
+
+function textEl(tag,s){const e=document.createElement(tag);e.textContent=s;return e;}
+function vector(tag,a={},s=null){const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);if(s!==null)e.textContent=s;return e;}
+function validate(p){
+ if(p?.schema!=="MSG_V2"||!p.frames||!Array.isArray(p.frames.fixed)||!Array.isArray(p.frames.displacement))throw Error("Formato de replay no reconocido.");
+ for(const m of ["fixed","displacement"]){
+  let cut=-Infinity;const known=new Set();
+  for(const f of p.frames[m]){
+   if(!Number.isSafeInteger(f.cut)||f.cut<=cut||!f.delta||!["candles","nodes","edges","unresolved"].every(k=>Array.isArray(f.delta[k]))||
+      f.delta.unknown!=null&&!Array.isArray(f.delta.unknown))throw Error("Secuencia de cortes o cambios inválida.");
+   cut=f.cut;
+   for(const c of f.delta.candles)if(!Number.isSafeInteger(c.time)||c.time>cut||
+      !["open","high","low","close"].every(k=>Number.isFinite(c[k])))throw Error("Vela inválida o posterior al corte.");
+   for(const n of f.delta.nodes){if(typeof n.id!=="string"||known.has(n.id)||!Number.isSafeInteger(n.at)||n.at>cut)throw Error("Nodo inválido, duplicado o futuro.");known.add(n.id);}
+   for(const e of f.delta.edges)if(!known.has(e.from)||!known.has(e.to))throw Error("Una relación marcada como resuelta no está disponible en el corte.");
+  }
+ }
+ if(!p.frames.fixed.length&&!p.frames.displacement.length)throw Error("Sin cortes para reproducir.");
+}
+function fresh(){return {method:currentMethod,index:-1,nodes:new Map(),edges:[],problems:[],unknown:[],candles:new Map(),states:new Map()};}
+function nodeName(n){return n.label||((labels[n.kind]||n.kind)+" · "+(labels[n.lane]||n.lane||""));}
+function title(n){return nodeName(n)+" · "+date(n.at)+(Number.isFinite(n.price)?" · "+price(n.price):"");}
+function materialize(){
+ if(!cache||cache.method!==currentMethod||cache.index>currentIndex)cache=fresh();
+ const frames=packet.frames[currentMethod];
+ for(let i=cache.index+1;i<=currentIndex;i++){
+  const d=frames[i].delta;
+  for(const c of d.candles)cache.candles.set(c.time,c);
+  for(const n of d.nodes){
+   cache.nodes.set(n.id,n);
+   if(n.object_id!=null&&lifecycle.has(n.kind))cache.states.set(lane(n)+":"+String(n.object_id),n);
+  }
+  cache.edges.push(...d.edges);cache.problems.push(...d.unresolved);cache.unknown.push(...(d.unknown||[]));cache.index=i;
+ }
+ active=new Map([...cache.states].filter(([,n])=>validity(n)==="ACTIVE"||["ACQUIRED","RESUMED"].includes(n.kind)&&!validity(n)));
+ if(!cache.nodes.has(selected))selected=null;
+}
+function dateOptions(){
+ $("cut").replaceChildren();
+ for(const [i,f] of packet.frames[currentMethod].entries()){
+  const o=textEl("option",date(f.cut));o.value=i;$("cut").append(o);
+ }
+ for(const o of $("method").options)o.disabled=!packet.frames[o.value].length;
+}
+function applyCut(i,force=false){
+ if(!packet)return;
+ currentIndex=Math.max(0,Math.min(packet.frames[currentMethod].length-1,i));
+ materialize();const frame=packet.frames[currentMethod][currentIndex];
+ $("cut").value=String(currentIndex);
+ $("cut-label").textContent=date(frame.cut)+" · corte "+(currentIndex+1)+"/"+packet.frames[currentMethod].length;
+ document.body.dataset.cut=String(frame.cut);
+ dashboard(frame.dashboard);graphRender();drawChart(force);renderAudit();renderInspector();
+}
+function dashboard(values){
+ const entries=values&&typeof values==="object"?Object.entries(values):[["Estado al corte",values||"No consta en los datos de reproducción."]];
+ const el=$("dashboard");el.replaceChildren();
+ for(const [k,v] of entries){const row=textEl("div","");row.className="metric";row.append(textEl("span",k),textEl("strong",asText(v)));el.append(row);}
+}
+function choose(id,bring=false){
+ if(!cache.nodes.has(id))return;
+ selected=id;
+ if(bring){controls[lane(cache.nodes.get(id))]=true;syncToggles();}
+ graphRender();drawChart(false,true);renderInspector();
+}
+function syncToggles(){for(const k of lanes)$(k).setAttribute("aria-pressed",String(controls[k]));}
+function graphSubset(){
+ const visible=n=>controls[lane(n)], all=[...cache.nodes.values()];
+ const mode=$("mode").value;
+ let seeds=mode==="active"?[...active.values()].filter(visible):[];
+ if(mode==="history"){
+  if(selected&&visible(cache.nodes.get(selected)))seeds.push(cache.nodes.get(selected));
+  else for(const l of ["outer","inner"]){
+   const n=all.findLast(n=>lane(n)===l&&["BOS","CHOCH","ACQUIRED","SUSPENDED","RESUMED","INVALIDATED","REPLACED"].includes(n.kind));
+   if(n&&visible(n))seeds.push(n);
+  }
+  if(!seeds.length)seeds=all.filter(visible).slice(-3);
+ }
+ const ids=new Set(seeds.slice(-expanded).map(n=>n.id));
+ const historicOnly=new Set(["REPLACED","INVALIDATED","SUSPENDED","AUTHORITY_UNKNOWN"]);
+ for(let degree=0;degree<2&&ids.size<expanded;degree++){
+  const source=new Set(ids);
+  for(const e of [...cache.edges].reverse()){
+   if(!source.has(e.from)&&!(mode==="history"&&source.has(e.to)))continue;
+   for(const id of [e.from,e.to]){
+    const n=cache.nodes.get(id);
+    if(n&&visible(n)&&(mode!=="active"||!historicOnly.has(n.kind))&&ids.size<expanded)ids.add(id);
+   }
+  }
+ }
+ return {nodes:all.filter(n=>ids.has(n.id)),edges:cache.edges.filter(e=>ids.has(e.from)&&ids.has(e.to))};
+}
+function camera(){const g=$("viewport");if(g)g.setAttribute("transform","translate("+cam.x+","+cam.y+") scale("+cam.k+")");}
+function graphRender(){
+ const svg=$("graph");svg.replaceChildren();
+ const defs=vector("defs"), arrow=vector("marker",{id:"arrow",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"});
+ arrow.append(vector("path",{d:"M 0 0 L 10 5 L 0 10 z",fill:"#91acc5"}));defs.append(arrow);svg.append(defs);
+ const viewport=vector("g",{id:"viewport"}), coords=new Map(), subset=graphSubset();
+ const xBy={outer:12,inner:332,data:652}, size={w:285,h:39};
+ for(const k of lanes){
+  if(!controls[k])continue;
+  viewport.append(vector("text",{x:xBy[k],y:20,class:"laneTitle"},labels[k].toUpperCase()));
+  const items=subset.nodes.filter(n=>lane(n)===k).sort((a,b)=>(b.at-a.at)||a.id.localeCompare(b.id));
+  for(const [i,n] of items.entries())coords.set(n.id,{x:xBy[k],y:32+i*50,n});
+ }
+ const rows=Math.max(7,...lanes.map(k=>subset.nodes.filter(n=>lane(n)===k).length));
+ svg.setAttribute("viewBox","0 0 960 "+Math.max(400,rows*50+42));
+ const focus=selected&&coords.has(selected)?selected:subset.nodes.findLast(n=>["BOS","CHOCH","ACQUIRED","SUSPENDED","RESUMED","REPLACED","INVALIDATED"].includes(n.kind))?.id;
+ for(const edge of subset.edges){
+  const a=coords.get(edge.from),b=coords.get(edge.to);if(!a||!b||a===b)continue;
+  let sx,sy,ex,ey,path,labelX,labelY;
+  if(a.x===b.x){
+   sx=a.x+size.w-1;ex=b.x+size.w-1;sy=a.y+size.h/2;ey=b.y+size.h/2;
+   path="M "+sx+" "+sy+" C "+(sx+21)+" "+sy+" "+(ex+21)+" "+ey+" "+ex+" "+ey;labelX=sx+7;labelY=(sy+ey)/2;
+  }else{
+   const right=b.x>a.x;sx=a.x+(right?size.w:0);ex=b.x+(right?0:size.w);sy=a.y+size.h/2;ey=b.y+size.h/2;
+   const mid=(sx+ex)/2;path="M "+sx+" "+sy+" C "+mid+" "+sy+" "+mid+" "+ey+" "+ex+" "+ey;labelX=mid+2;labelY=(sy+ey)/2-4;
+  }
+  const g=vector("g",{"data-edge-type":edge.type||"","data-edge-relation":edge.relation||""});
+  const caption=relations[edge.relation]||edge.relation||edge.type||"Referencia";
+  const emphasis=edge.from===focus||edge.to===focus;
+  g.append(vector("title",{},caption),vector("path",{d:path,class:emphasis?"edge focus":"edge",fill:"none","marker-end":"url(#arrow)"}),vector("path",{d:path,class:"edgeHit"}));
+  if(emphasis)g.append(vector("text",{x:labelX,y:labelY,class:"edgeText"},short(caption,21)));
+  viewport.append(g);
+ }
+ for(const {x,y,n} of coords.values()){
+  const item=vector("g",{transform:"translate("+x+","+y+")",class:"graphNode",tabindex:0,role:"button",
+   "aria-label":title(n),"data-node-id":n.id,"data-kind":n.kind,"data-selected":String(n.id===selected)});
+  item.append(vector("title",{},title(n)),vector("rect",{width:size.w,height:size.h,rx:6}),
+   vector("text",{x:8,y:16,class:"nodeText"},short(nodeName(n),39)),
+   vector("text",{x:8,y:31,class:"laneTitle"},date(n.at)+(Number.isFinite(n.price)?" · "+price(n.price):"")));
+  item.addEventListener("click",()=>choose(n.id)); item.addEventListener("keydown",ev=>{if(["Enter"," "].includes(ev.key)){ev.preventDefault();choose(n.id);}});
+  viewport.append(item);
+ }
+ svg.append(viewport);camera();
+ $("graphMsg").textContent=subset.nodes.length?subset.nodes.length+" nodos · "+subset.edges.length+" relaciones visibles. Arrastra el fondo para mover el grafo.":"No hay nodos para esta vista y corte.";
+}
+function setZoom(f){cam.k=Math.min(3,Math.max(.5,cam.k*f));camera();}
+$("graph").addEventListener("wheel",e=>{e.preventDefault();setZoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+$("graph").addEventListener("pointerdown",e=>{if(e.target.closest(".graphNode"))return;drag={x:e.clientX,y:e.clientY};try{$("graph").setPointerCapture(e.pointerId);}catch{ /* A synthetic pointer has no native capture. */ }});
+$("graph").addEventListener("pointermove",e=>{
+ if(!drag)return;
+ const factor=960/Math.max(1,$("graph").clientWidth);
+ cam.x+=(e.clientX-drag.x)*factor;cam.y+=(e.clientY-drag.y)*factor;drag={x:e.clientX,y:e.clientY};camera();
+});
+for(const ev of ["pointerup","pointercancel","lostpointercapture"])$("graph").addEventListener(ev,()=>drag=null);
+$("plus").onclick=()=>setZoom(1.22);$("minus").onclick=()=>setZoom(1/1.22);
+$("center").onclick=()=>{cam={x:0,y:0,k:1};camera();};
+$("expand").onclick=()=>{expanded=expanded===16?30:16;$("expand").textContent=expanded===16?"Ampliar vecindad":"Reducir vecindad";graphRender();};
+for(const k of lanes)$(k).onclick=()=>{controls[k]=!controls[k];syncToggles();graphRender();};
+function initChart(){
+ if(chart)return;
+ if(typeof LightweightCharts==="undefined")throw Error("Falta la biblioteca local de la gráfica.");
+ chart=LightweightCharts.createChart($("chart"),{autoSize:true,layout:{background:{color:"#101b27"},textColor:"#e3eef9",
+ attributionLogo:false},grid:{vertLines:{color:"#24364a"},horzLines:{color:"#24364a"}},timeScale:{timeVisible:false},localization:{locale:"es"}});
+ series=chart.addSeries(LightweightCharts.CandlestickSeries,{upColor:"#69d4ad",downColor:"#f29cae",wickUpColor:"#69d4ad",wickDownColor:"#f29cae",
+ borderVisible:false,priceFormat:{type:"price",precision:5,minMove:.00001}});
+ if(typeof LightweightCharts.createSeriesMarkers==="function")markers=LightweightCharts.createSeriesMarkers(series,[],{zOrder:"aboveSeries"});
+ chart.subscribeClick(param=>{
+  if(!param.point)return;
+  const {x,y}=param.point;let best=null;
+  for(const hit of chartHits){
+   const Y=series.priceToCoordinate(hit.price);if(Y==null)continue;
+   const dx=Math.abs(Y-y);
+   if(dx>13)continue;
+   if(hit.start!==null){const x0=chart.timeScale().timeToCoordinate(hit.start),x1=chart.timeScale().timeToCoordinate(hit.end);
+    if(x0==null||x1==null||x<Math.min(x0,x1)-8||x>Math.max(x0,x1)+8)continue;}
+   if(!best||dx<best.dx)best={id:hit.id,dx};
+  }
+  if(best)choose(best.id,true);
+ });
+}
+function drawChart(force=false,bring=false){
+ initChart();
+ const rows=[...cache.candles.values()].sort((a,b)=>a.time-b.time);
+ if(force||lastChartCut!==currentMethod+":"+currentIndex){
+  series.setData(rows);lastChartCut=currentMethod+":"+currentIndex;
+  if(rows.length&&force)chart.timeScale().setVisibleLogicalRange({from:Math.max(0,rows.length-70),to:rows.length-1+2});
+  if(rows.length&&!force)chart.timeScale().scrollToRealTime();
+ }
+ for(const item of graphicLines){if(item.l)series.removePriceLine(item.l);else chart.removeSeries(item.s);}
+ graphicLines=[];chartHits=[];const points=[];
+ const selectedNode=cache.nodes.get(selected),live=new Set([...active.values()].map(n=>n.id));
+ const look=new Set(rows.map(c=>c.time));
+ const allow=n=>controls[lane(n)], shown=[...cache.nodes.values()].filter(allow);
+ let breaks=$("mode").value==="history"?shown.filter(n=>["BOS","CHOCH"].includes(n.kind)).slice(-10):[];
+ if(selectedNode&&["BOS","CHOCH"].includes(selectedNode.kind)&&allow(selectedNode)&&!breaks.includes(selectedNode)&&$("mode").value==="history")breaks.push(selectedNode);
+ for(const e of breaks){
+  const start=e.start_time,end=e.end_time;
+  if(!Number.isFinite(e.price)||!look.has(start)||!look.has(end)||start>=end)continue;
+  const s=chart.addSeries(LightweightCharts.LineSeries,{color:e.id===selected?colors.selected:colors[e.kind],lineWidth:e.id===selected?3:2,
+   lineStyle:e.kind==="CHOCH"?LightweightCharts.LineStyle.Dashed:LightweightCharts.LineStyle.Solid,
+   priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+  s.setData([{time:start,value:e.price},{time:end,value:e.price}]);graphicLines.push({s});chartHits.push({id:e.id,price:e.price,start,end});
+ }
+ for(const n of active.values())if(Number.isFinite(n.price)&&allow(n)){
+  const l=series.createPriceLine({price:n.price,color:colors.protection,lineWidth:n.id===selected?3:1,lineStyle:LightweightCharts.LineStyle.Dotted,
+   axisLabelVisible:true,title:"Protección "+labels[lane(n)]});
+  graphicLines.push({l});chartHits.push({id:n.id,price:n.price,start:null,end:null});
+ }
+ if($("mode").value==="history"){
+  const fs=shown.filter(n=>n.kind==="FRACTAL_CONFIRMED").slice(-30);
+  if(selectedNode?.kind==="FRACTAL_CONFIRMED"&&allow(selectedNode)&&!fs.includes(selectedNode))fs.push(selectedNode);
+  for(const e of fs){
+   const t=e.start_time??e.origin;
+   if(!look.has(t)||!Number.isFinite(e.price))continue;
+   points.push({time:t,position:"atPriceMiddle",price:e.price,shape:"circle",color:e.id===selected?colors.selected:colors.fractal,
+    size:e.id===selected?1.7:.7,id:e.id});
+   chartHits.push({id:e.id,price:e.price,start:t,end:t});
+  }
+ }
+ if(markers)markers.setMarkers(points.sort((a,b)=>a.time-b.time));
+ if(bring&&selectedNode&&rows.length&&(!live.has(selectedNode.id))){
+  const t=selectedNode.end_time??selectedNode.start_time??selectedNode.origin;
+  const i=rows.findIndex(x=>x.time===t);
+  if(i>=0)chart.timeScale().setVisibleLogicalRange({from:Math.max(0,i-47),to:Math.min(rows.length+3,i+23)});
+ }
+ $("chart").dataset.segments=String(breaks.filter(e=>chartHits.some(h=>h.id===e.id&&h.start!==h.end)).length);
+ $("chart").dataset.protections=String([...active.values()].filter(n=>Number.isFinite(n.price)&&allow(n)).length);
+ $("chart").dataset.fractals=String(points.length);
+}
+function jumpButton(n){const b=textEl("button",title(n));b.type="button";b.dataset.targetId=n.id;b.onclick=()=>choose(n.id,true);return b;}
+function renderAudit(){
+ const q=$("jump-search").value.trim().toLowerCase(), events=$("events");events.replaceChildren();
+ const list=[...cache.nodes.values()].filter(n=>(n.kind!=="CANDLE"||q)&&(!q||(title(n)+" "+n.id+" "+(n.object_id??"")).toLowerCase().includes(q)));
+ for(const n of list.slice(-30).reverse())events.append(jumpButton(n));
+ if(!list.length)events.append(textEl("p","No hay eventos para esa búsqueda en este corte."));
+ const p=$("problems");p.replaceChildren();$("problem-label").textContent=cache.problems.length+" referencias sin resolver · "+cache.unknown.length+" relaciones nulas";
+ for(const row of [...cache.problems,...cache.unknown].slice().reverse()){
+  const box=textEl("div",(relations[row.relation]||row.relation||row.type||"Relación")+" · "+asText(row.reason||"Sin valor registrado")+(row.value!=null?" · "+asText(row.value):""));
+  if(cache.nodes.has(row.from))box.append(jumpButton(cache.nodes.get(row.from)));p.append(box);
+ }
+}
+function renderInspector(){
+ const e=$("inspector");e.replaceChildren();const n=cache.nodes.get(selected);
+ if(!n){e.append(textEl("p","Selecciona un nodo, una línea de precio o un evento al corte."));return;}
+ e.append(textEl("h3",title(n)));
+ const dl=textEl("dl","");
+ function pair(k,v){dl.append(textEl("dt",k),textEl("dd",asText(v)));}
+ pair("Identificador",n.id);pair("Objeto",n.object_id);pair("Origen",date(n.origin));pair("Disponible al cierre",date(n.at));pair("Precio",price(n.price));
+ pair("Ámbito",labels[lane(n)]);if(validity(n))pair("Estado de este evento",labels[validity(n)]||validity(n));
+ const state=cache.states.get(lane(n)+":"+String(n.object_id));
+ if(state&&state.id!==n.id)pair("Estado al corte",labels[validity(state)]||validity(state)||nodeName(state));
+ e.append(dl);
+ for(const edge of cache.edges.filter(x=>x.from===n.id||x.to===n.id)){
+  const other=cache.nodes.get(edge.from===n.id?edge.to:edge.from);
+  if(!other)continue;
+  e.append(textEl("small",(edge.from===n.id?"→ ":"← ")+(relations[edge.relation]||edge.relation||edge.type)),jumpButton(other));
+ }
+ for(const x of [...cache.problems,...cache.unknown].filter(x=>x.from===n.id))
+  e.append(textEl("p",(relations[x.relation]||x.relation||x.type)+": "+asText(x.reason||"Relación nula")));
+ if(n.payload&&Object.keys(n.payload).length){
+  const d=textEl("details","");d.append(textEl("summary","Evidencia registrada"),textEl("pre",JSON.stringify(n.payload,null,2)));e.append(d);
+ }
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="Reproducir";}
+$("play").onclick=()=>{if(timer){stop();return;}if(currentIndex===packet.frames[currentMethod].length-1)applyCut(0);
+ $("play").textContent="Pausa";timer=setInterval(()=>{if(currentIndex+1>=packet.frames[currentMethod].length){stop();return;}applyCut(currentIndex+1);},1200/Number($("speed").value));};
+$("speed").onchange=()=>{if(timer){stop();$("play").click();}};
+for(const [id,add] of [["next",1],["prev",-1],["first",-Infinity]])$(id).onclick=()=>{stop();applyCut(add===-Infinity?0:currentIndex+add);};
+$("cut").onchange=()=>{stop();applyCut(Number($("cut").value));};
+$("mode").onchange=()=>{graphRender();drawChart(false);renderInspector();};
+$("jump-search").oninput=renderAudit;
+$("method").onchange=()=>{
+ stop();const prevCut=packet.frames[currentMethod][currentIndex].cut;
+ currentMethod=$("method").value;cache=null;selected=null;dateOptions();
+ const idx=packet.frames[currentMethod].findLastIndex(f=>f.cut<=prevCut);applyCut(Math.max(0,idx),true);
+};
+window.loadMSG=function loadMSG(p){
+ validate(p);stop();packet=p;cache=null;selected=null;lastChartCut=null;controls={outer:true,inner:true,data:true};cam={x:0,y:0,k:1};syncToggles();
+ currentMethod=packet.frames.fixed.length?"fixed":"displacement";
+ $("method").value=currentMethod;$("mode").value="history";$("jump-search").value="";
+ $("workspace").hidden=false;dateOptions();applyCut(0,true);
+ $("data-status").textContent=p.synthetic?"Demostración sintética cargada.":"Reproducción privada cargada.";
+ $("data-status").dataset.error="false";
+};
+$("replay-file").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>50_000_000)throw Error("El archivo excede 50 MB.");window.loadMSG(JSON.parse(await f.text()));}
+ catch(err){$("data-status").textContent=err?.message||"No se pudo abrir el replay.";$("data-status").dataset.error="true";}
+});
+</script>
+</body>
+</html>

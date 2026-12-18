@@ -518,3 +518,75 @@ python 10_LABORATORIO/Experimentos/grafo_estructural_msg.py RUTA_C2 RUTA_PRIVADA
 python 10_LABORATORIO/Experimentos/visor_msg_d1.py RUTA_PRIVADA/visor.html --events RUTA_PRIVADA/MSG_EVENTOS_D1_PRIVADO.json
 python 10_LABORATORIO/Experimentos/visor_msg_d1.py RUTA_PRIVADA/demo.html
 ```
+
+### MSG V2 · Referencias tipadas y replay D1
+
+- [x] V2-01 · Resolver referencias tipadas y exponer nulos y fallos.
+- [x] V2-02 · Grafo SVG navegable con evidencia y modos histórico/activo.
+- [x] V2-03 · Segmentos acotados BOS/CHoCH, fractales y protecciones separadas.
+- [x] V2-04 · Tablero al corte calculado por el laboratorio.
+- [x] V2-05 · Persistencia, reinicio, regresión causal y navegador en D1.
+- [x] V2-06 · Comparar acciones de autoridad sin ascender un método.
+
+**Integridad (desarrollo 2025, contexto de 2024):** se reprodujeron
+812 registros de ventanas y 950 de desplazamiento, con 1.982 relaciones
+no nulas resueltas y 411 nulos explícitos (padre ausente, asignación
+previa no aplicable u otra evidencia no disponible). No quedó ninguna
+relación no nula sin resolver. El resolutor conserva en cada arista
+el tipo, relación, valor original e ID resuelto. Distingue evento,
+objeto estructural, vela por timestamp, vela por evento, padre externo
+y asignación anterior. Las referencias defectuosas se devuelven con
+motivo; nunca se confunden con nulos explícitos.
+
+**Persistencia y causalidad:** el archivo histórico completo y la base
+de proyecciones quedan privados en una carpeta separada. El visor
+lee un JSON de incrementos ya proyectados, no el archivo completo de
+eventos ni SQLite. Al retroceder, reaplica solo los incrementos hasta
+el nuevo corte. Los archivos de replay de escritorio contienen toda
+la trayectoria de desarrollo para permitir la navegación sin conexión;
+el límite se garantiza en la proyección del visor, no por cifrado.
+Se cotejaron 518 prefijos regenerados desde las velas truncadas y 518
+reconstrucciones tras reabrir el almacén. La primera comprobación
+detectó distinto orden de referencias en memoria y SQLite; se ordenaron
+las claves, sin modificar ningún evento o decisión del motor.
+
+**SLA-08/09, sin promoción:** por ventanas hubo 3 adquisiciones con
+alcance acreditado en laboratorio, 9 reemplazos por otra protección en
+un BOS propio, 4 suspensiones por continuidad sin acreditar y 1
+reanudación con evidencia nueva. Por desplazamiento fueron 7, 13, 7
+y 0. En ambos métodos la suspensión no equivale a invalidación; estas
+últimas fueron 2 y 3 y requirieron un cruce propio confirmado al cierre.
+Un BOS común puede tener distintos pivotes protegidos porque el
+método geométrico conserva niveles originados antes del obstáculo y
+el desplazamiento puede elegir un pivote posterior. No se elige un
+ganador por frecuencia: ningún conteo equivale a precisión estructural.
+
+**Reproducción privada** desde la raíz (los destinos de entrega y
+archivo deben ser distintos):
+```text
+python 10_LABORATORIO/Experimentos/proyectar_msg_v2.py audit C2_SELLADO ENTREGA_PRIVADA ARCHIVO_PRIVADO
+python 10_LABORATORIO/Experimentos/proyectar_msg_v2.py viewer ENTREGA_PRIVADA/MSG_V2_D1.html
+python 10_LABORATORIO/Experimentos/proyectar_msg_v2.py demo ENTREGA_PRIVADA/MSG_V2_DEMO_SINTETICA.json
+python 10_LABORATORIO/Experimentos/MSG_V2/capturar_chromium_cdp.py ENTREGA_PRIVADA/MSG_V2_D1.html ENTREGA_PRIVADA/MSG_V2_REPLAY_D1_PRIVADO.json ENTREGA_PRIVADA/MSG_V2_DEMO_SINTETICA.json RESULTADO_PRIVADO
+```
+El [esquema](../../10_LABORATORIO/Experimentos/MSG_V2/schema_msg_v2.json)
+y el [recibo agregado](Evidencias/MSG_V2_INTEGRIDAD_AGREGADA.json)
+no contienen velas privadas. D1 solamente: no se certifica una regla
+de autoridad, no se altera HSI congelado y sigue cerrada la reserva.
+
+**Interfaz V2:** grafo SVG local (sin CDN ni instalación) con aristas
+dirigidas, etiqueta, arrastre, zoom, filtros y ramas expandibles.
+Hay modos histórico y de protección activa; la lista de eventos es
+secundaria. Los BOS/CHoCH son segmentos horizontales entre la vela
+del pivote y la vela que confirmó el cruce; las protecciones activas
+van separadas. El marcador de fractal usa su precio y tiempo de origen,
+pero se revela solo al confirmarse. Sin integración FVG en V2; el
+contrato rectangular se mantiene para cuando se incorpore.
+El tablero de sesgo, momento estructural, fase, protección y
+evidencia llega en cada incremento; el HTML no lo recalcula.
+Chromium: 25 comprobaciones en cada paquete, privado y sintético;
+se verificaron selección SVG, arrastre, zoom, geometría de ruptura,
+visibilidad al confirmar, navegación hacia atrás, cambio de método,
+búsqueda sin futuro e invalidación fuera del modo activo. La regresión
+Python pasó 219 pruebas. No cambia el estado de validación de H4/H1/M15
+ni se marcan completadas las pruebas reservadas.

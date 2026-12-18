@@ -799,3 +799,8 @@ posteriores por separado. Ver la evidencia y los límites en el
 las 18 tareas y los comandos reproducibles. El historial y el visor
 D1 no cambian el candidato de HSI. No se expanden temporalidades
 ni se certifica una regla de autoridad sin validación independiente.
+
+**MSG V2:** se añade una proyección causal tipada sin sustituir el
+diario D1 ni el linaje SLA. El [checklist HSI](MINI_CHECKLIST_HSI_BOS_CHOCH.md)
+registra diferencias de protección, límites de autoridad y pruebas
+de reconstrucción. La evidencia sigue siendo de desarrollo, no reserva.
