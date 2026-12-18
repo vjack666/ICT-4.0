@@ -628,3 +628,15 @@ La regla de 96 h no vuelve equivalentes las direcciones de ambas
 políticas. Para la revisión ciega, muestrear esos cambios, ganancias
 sin autoridad acreditada y casos negativos, de forma separada de
 los ejemplos diagnósticos. Sin tocar la validación ni 2026.
+
+### Paquete privado para revisión independiente D1
+
+Se prepararon 27 fichas causales de desarrollo en los cinco pares:
+4 cambios directos de dirección, 3 ganancias sin autoridad, 5 pérdidas
+hacia transición, 5 retrocesos compatibles y 10 controles. Se eligió
+un corte mediano por estrato y símbolo donde existían casos distintos;
+la mezcla no representa frecuencias de mercado. Se anonimizaron las
+fichas, se limitó cada prefijo a su corte y se verificó el ZIP. No
+contiene dictámenes del motor, tabla de selección ni datos reservados.
+SHA-256 del paquete: `c4cb53a866a372c576aa4bcb939bbd6a4940c75429d6cf5bf4f321aa21f5493e`.
+La entrega al dueño no sustituye el dictamen independiente firmado.
