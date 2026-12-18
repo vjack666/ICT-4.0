@@ -656,3 +656,46 @@ y después, tiempo de conocimiento de cada nivel y razón exacta.
 C2 congelado reproducido en 29 cortes del ledger; contrafactual en 259
 prefijos. Siguiente: F-02b, controlar si el descarte fue correcto y no
 solo explicar por qué ocurrió. No se abrió la reserva.
+
+#### F-02b y F-04a: contraste preparado, dictamen pendiente
+
+- [x] Congelar paquete ciego F-02b: 24 descartes sin BOS, 8 BOS y 32
+  controles con nivel aún disponible. El salto o continuidad coincide
+  en 32/32 comparaciones; el sesgo previo coincide en 31/32; 16
+  controles muestran mecha y cierre de vuelta. No se ocultó el
+  desacuerdo de emparejamiento.
+- [x] Localizar los episodios para F-04a, sin confundirlos con dictámenes:
+  67 cierres RANGO forman una sola racha de etiqueta (8 ene–10 abr);
+  96 cierres TRANSITION forman cuatro (28/35/17/16). Separamos inicio,
+  punto medio, último cierre y primer cierre fuera: 20 fichas.
+- [ ] Congelar dictámenes independientes antes de revelar la clave
+  mecánica. Contrastar las 84 fichas; los 20 cortes centinela no
+  sustituyen el cotejo de los 259 cierres requerido por F-04a.
+
+**Hallazgo reproducible:** los 21 cierres de espera por nivel consumido
+forman seis rachas, cada una con un solo pivote culpable distinto.
+En 3–9 jun el máximo con origen 26 may, conocido desde el 28 may, se
+agotó el 3 jun; el 10 jun entró un máximo nuevo en el par de referencia.
+En 30 jul–5 ago ocurrió lo mismo con el mínimo originado el 17 jul,
+conocido desde el 21 jul y agotado el 30 jul; el mínimo se renovó para el
+cierre 6 ago. En ambos casos volvió a **esperar una ruptura al cierre**,
+no a confirmar un sesgo. Los seis pivotes se agotaron por no ser el
+objetivo direccional en ese cierre. Fechas en el eje del bróker.
+Esto no decide si el motor debió conservar esos niveles, ni establece
+que el mercado estuviera realmente en rango durante 67 cierres.
+
+El control OHLC separado vio cruce al cierre en 20 de 24 descartes
+(y en 6 de 8 BOS). De los 32 controles sin consumo, 31 no mostraron
+ruptura y uno quedó sin evidencia suficiente. El control no puede
+decidir si esos 20 cruces eran internos o externos. Queda el detalle
+en `control_geometria.json`, fuera del paquete ciego.
+
+**Evidencia local:** ejecutable
+`10_LABORATORIO/Experimentos/preparar_contraste_f02b.py` sobre
+grafo sellado, recibo F-02a y tabla de 259 cierres. Produce paquete,
+plantilla y clave separada en
+`10_LABORATORIO/Backtesting/Local/Metodologia_Causal_C2/f02b-contraste-v1`.
+84 fichas sin salida del motor; 85 cortes iguales al recomputar solo
+hasta cada cierre. SHA-256 del paquete:
+`5e83985f7d75146368b535ffaac302a5f52fa795179109109e23e0d27003cdaa`.
+Sin 2026 reservado, órdenes, cambios al motor ni publicación.

@@ -136,3 +136,12 @@ Siete subchecks en el plan existente cruzan INV-01 a INV-10 con F-01 a F-05. Pri
 ## 18 de diciembre de 2026 | F-02a conciliado
 
 Trazados 32 niveles consumidos D1: 8 BOS y 24 sin BOS, seis causas, 29 cortes reproducibles. Se aisló un consumo en hueco no verificado; impedirlo no cambió el grafo ni los 259 sesgos del desarrollo. Pendiente dictamen ciego F-02b.
+
+## 18 de diciembre de 2026 | F-02b: contraste ciego listo
+
+Conciliadas seis rachas de espera D1 (21 cierres, seis pivotes
+distintos), un tramo de etiqueta RANGO (67 cierres) y cuatro de
+TRANSITION (96 cierres). Las dos esperas de cinco cierres volvieron a
+esperar una ruptura al confirmarse un pivote sustituto. Preparadas 84
+fichas privadas, 85 comprobaciones por prefijo. Pendiente dictamen
+independiente; ninguna etiqueta de mercado se declara validada.

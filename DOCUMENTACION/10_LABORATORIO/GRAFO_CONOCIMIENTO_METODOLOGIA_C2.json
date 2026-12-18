@@ -126,6 +126,11 @@
       "id": "d1-consumption-f02a",
       "type": "evidence",
       "summary": "Frozen C2 ledger attributes 24 non-BOS level consumptions; suppressing unresolved-gap consumption changes zero development cuts; independent validity not established"
+    },
+    {
+      "id": "d1-blind-f02b",
+      "type": "evidence",
+      "summary": "64 level cases and 20 regime cuts; 85 causal prefixes; six spent-level streaks; independent verdict pending"
     }
   ],
   "edges": [
@@ -278,6 +283,11 @@
       "from": "internal-vs-external-e02",
       "to": "d1-consumption-f02a",
       "relation": "separates_detector_reason_from_external_authority"
+    },
+    {
+      "from": "d1-consumption-f02a",
+      "to": "d1-blind-f02b",
+      "relation": "provides_frozen_comparison_key"
     }
   ]
 }
