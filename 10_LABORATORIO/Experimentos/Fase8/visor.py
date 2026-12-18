@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "04_MOTOR_TECNICO/Graficos"))
 from visor_interactivo import LIB_HASH, VENDOR
 
 
-def document(report_path):
+def document(report_path, *, cursor_store=None, start_index=None, closes=96):
     report_path = Path(report_path).resolve(strict=True)
     dest = (LOCAL/"Fase8").resolve()
     if not report_path.is_relative_to(dest):
@@ -24,10 +24,22 @@ def document(report_path):
         raise ValueError("Report does not match the sealed source.")
     deterministic = report.get("replay_kind") == "M15_DETERMINISTA"
     result = {}
-    for name, case in report["examples"].items():
-        birth = case["scenario"]["born"]
-        end = case["trace"][-1].get("observed_at", case["trace"][-1]["evidence"]["known_at"])
-        first = birth - 4 * 3600
+    examples = report["examples"]
+    if start_index is not None:
+        total = len(capture["frames"]["M15"]["rows"])
+        if not cursor_store or not 0 <= start_index < total or not 1 <= closes <= 256:
+            raise ValueError("Use a sealed store and an observed index; at most 256 closes per visual page.")
+        rows = capture["frames"]["M15"]["rows"]
+        first = rows[start_index]["closed_by_broker_epoch"]
+        end = rows[min(total, start_index + closes)-1]["closed_by_broker_epoch"]
+        examples = {"VENTANA": {"scenario": None, "trace": [], "gap": None, "from": first, "to": end}}
+    for name, case in examples.items():
+        if case["scenario"] is None:
+            first, end = case["from"], case["to"]
+        else:
+            birth = case["scenario"]["born"]
+            end = case["trace"][-1].get("observed_at", case["trace"][-1]["evidence"]["known_at"])
+            first = birth - 4 * 3600
         result[name] = {**case, "frames":{}, "from":first, "to":end}
         for frame in FRAMES:
             rows = capture["frames"][frame]["rows"]
@@ -41,6 +53,20 @@ def document(report_path):
     if deterministic:
         packet.update(replay_kind=report["replay_kind"], state_sha256=report["state_sha256"],
                       closed_m15=report["closed_m15"])
+    if cursor_store is not None:
+        from proyeccion_visual import snapshots
+        from replay import open_replay
+        if not deterministic:
+            raise ValueError("A deterministic report is required for cursor parity.")
+        with open_replay(Path(cursor_store)) as (engine, _):
+            if engine.source["capture_id"] != report["capture_id"] or engine.source["row_sha256"] != report["row_sha256"]:
+                raise ValueError("Viewer and cursor use different sealed captures.")
+            cuts = {x["cut"]: x for x in snapshots(engine, [(c["from"], c["to"]) for c in result.values()])}
+        for case in result.values():
+            case["cursor"] = [cuts[r["closed"]] for r in case["frames"]["M15"] if case["from"] <= r["closed"] <= case["to"]]
+            if not case["cursor"]:
+                raise ValueError("No observed closes in the chapter.")
+        packet["visual_contract"] = "ict4.cursor_visual/1"
     payload = canonical(packet).decode().replace("<","\\u003c")
     lib = (ROOT / VENDOR / "lightweight-charts.standalone.production.js").read_bytes()
     if sha256(lib).hexdigest()!=LIB_HASH:
@@ -80,4 +106,11 @@ h2{font-size:16px;margin:0 0 5px} .chart{height:178px} code{overflow-wrap:anywhe
 
 
 if __name__=="__main__":
-    print(document(sys.argv[1]))
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("report")
+    ap.add_argument("--cursor-store", type=Path)
+    ap.add_argument("--desde-indice", type=int, help="Primer índice M15 observado, desde cero.")
+    ap.add_argument("--cierres", type=int, default=96, help="Tamaño de página visual, no profundidad del motor.")
+    args = ap.parse_args()
+    print(document(args.report, cursor_store=args.cursor_store, start_index=args.desde_indice, closes=args.cierres))

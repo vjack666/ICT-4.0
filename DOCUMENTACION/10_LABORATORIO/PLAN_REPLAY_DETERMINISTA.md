@@ -179,3 +179,23 @@ Prueba de CLI con procesos separados: pausa EURUSD en 10000, avance a 10001 y re
 Los tres informes y la comprobación de reanudaciones quedan en la carpeta privada indicada arriba. No se publicaron datos.
 
 El visor consume este cursor. Para abrir casos auditados y compartir resultados sin distribuir las velas, ver la [guía pública del replay](REPRODUCIR_BACKTEST_PUBLICO.md).
+
+## Proyección visual del cursor · módulos L1–L6
+
+El visor local recibe `ict4.cursor_visual/1`: captura, huellas, corte, contextos D1/H4/H1/M15, objetos y razones observadas. Los objetos proceden de lotes ya aceptados por el motor y pasan por el reductor de memoria existente. La página limita el número de velas **que dibuja**, no la historia que usa el cursor. Los cortes se expresan en la hora original del bróker; los huecos de causa no acreditada no se rellenan ni certifican.
+
+En PowerShell, desde la raíz del proyecto, sobre el intervalo de desarrollo ya conocido:
+
+```powershell
+$lab = '10_LABORATORIO/Backtesting/Local/Memoria'
+.\.venv\Scripts\python.exe -B -X utf8 10_LABORATORIO/Experimentos/Fase8/visor.py `
+  "$lab/Fase8/EURUSD-43cab5677e950026-informe-visor-determinista.json" `
+  --cursor-store "$lab/EURUSD-d445bf975bbf.sqlite3" --desde-indice 21000 --cierres 96
+```
+
+Sin `--desde-indice` se muestran los tres casos auditados. El HTML se crea en la carpeta privada `Memoria/Fase8`; incluye datos del tramo, por lo que no se publica. La película hospedada no se cambia con ese comando.
+
+- **L1/L4:** hash del cursor, corte común y cuatro marcos; prefijo idéntico al abrir una ventana aislada, hueco y retroceso probados.
+- **L2:** rótulo de reloj original y clasificación de hueco en el visor; UTC y calendario histórico siguen sin acreditar.
+- **L3–L6:** geometría y narrativa del corte conectadas; comprobaron Chromium en EUR/USD, GBP/USD y USD/JPY con confirmado, invalidado y sin evidencia, y ventana por índice en EUR/USD. Las comprobaciones visuales son de laboratorio, no certificación del Site.
+- **L7–L9:** se reprodujeron los recibos de ejecución exploratoria y métricas sintéticas. No se autorizan operaciones ni se abre OOS; la evidencia económica real y la revisión independiente final siguen pendientes.

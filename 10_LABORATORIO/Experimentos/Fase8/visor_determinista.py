@@ -61,9 +61,9 @@ def main():
         filename, packet = report(store)
         if args.browser:
             from probar_visor import check
-            viewer = check(filename, args.browser)
+            viewer = check(filename, args.browser, cursor_store=store)
         else:
-            viewer = visor.document(filename).name
+            viewer = visor.document(filename, cursor_store=store).name
         print(json.dumps({"symbol":packet["card"]["symbol"], "viewer":viewer,
           "report":filename.name, "outcomes":packet["summary"], "closed_m15":packet["closed_m15"],
           "state_sha256":packet["state_sha256"], "edge":bool(args.browser)}), flush=True)

@@ -63,7 +63,7 @@ class Replay:
         self._groups = groupby(self._rows, lambda row: row[0])
         self._next = next(self._groups, None)
 
-    def step(self, observe=None):
+    def step(self, observe=None, *, observe_batch=None):
         """Return a compact delta for one closed M15, or None at end."""
         if self.position + 1 == len(self.ticks):
             return None
@@ -77,7 +77,10 @@ class Replay:
                 raise ValueError("Indexed close does not match sealed event.")
             bars = {e["frame"]: self.bars[e["frame"]][t] for e in events if e["kind"] == "CANDLE"}
             prior = dict(self.state["pending"])
-            tick = advance(self.state, m15_gap(events, self.state["frames"]["M15"]), bars)
+            batch = m15_gap(events, self.state["frames"]["M15"])
+            tick = advance(self.state, batch, bars)
+            if observe_batch is not None:
+                observe_batch(batch)
             if tick["m15"]:
                 if t != target:
                     raise ValueError("M15 event does not match cursor.")
