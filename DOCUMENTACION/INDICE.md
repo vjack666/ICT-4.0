@@ -171,6 +171,8 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 ## 15 MANTENIMIENTO
 
+- [Plan y traspaso de trabajo de las IA](15_MANTENIMIENTO/PLAN_Y_TRASPASO_IA.md)
+
 - [Contrato del Versionador](15_MANTENIMIENTO/Actualizaciones/CONTRATO_VERSIONADOR.md)
 - [Cambios](15_MANTENIMIENTO/CHANGELOG.md)
 - [MANTENIMIENTO](15_MANTENIMIENTO/README.md)
@@ -198,6 +200,9 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Verificación de la construcción del setup](10_LABORATORIO/VERIFICACION_SECUENCIA_SETUP.md)
 
 - [Plan y avances de la memoria estructural](10_LABORATORIO/PLAN_MEMORIA_ESTRUCTURAL.md)
+- [Checklist operativo de la fase 8](10_LABORATORIO/CHECKLIST_OPERATIVO_FASE8.md)
+- [Reproducir el backtest público](10_LABORATORIO/REPRODUCIR_BACKTEST_PUBLICO.md)
+- [Definiciones de la fase 8](10_LABORATORIO/DEFINICIONES_FASE8.md)
 
 - [Primer piloto intradía de EUR/USD · plan y checklist](10_LABORATORIO/PLAN_PILOTO_INTRADIA_EURUSD.md)
 - [Criterios de cierre del histórico y prueba futura](10_LABORATORIO/CIERRE_HISTORICO_Y_PRUEBA_FUTURA.md)

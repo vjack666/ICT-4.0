@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ICT4 Fase 8: observacion V1",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame": {
+      "enum": [
+        "D1",
+        "H4",
+        "H1",
+        "M15"
+      ]
+    },
+    "state": {
+      "enum": [
+        "EN_ESPERA",
+        "TOCADO_H1",
+        "CONFIRMADO",
+        "INVALIDADO",
+        "SIN_EVIDENCIA"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "frame",
+        "known_at",
+        "source_open",
+        "origin",
+        "object_id"
+      ],
+      "properties": {
+        "frame": {
+          "$ref": "#/$defs/frame"
+        },
+        "known_at": {
+          "type": "integer"
+        },
+        "source_open": {
+          "type": "integer"
+        },
+        "origin": {
+          "type": "integer"
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "required": [
+        "id",
+        "frame",
+        "low",
+        "high",
+        "direction",
+        "known_at",
+        "origin",
+        "source_open",
+        "stage"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "frame": {
+          "const": "H4"
+        },
+        "low": {
+          "type": "number"
+        },
+        "high": {
+          "type": "number"
+        },
+        "direction": {
+          "enum": [
+            "UP",
+            "DOWN"
+          ]
+        },
+        "known_at": {
+          "type": "integer"
+        },
+        "origin": {
+          "type": "integer"
+        },
+        "source_open": {
+          "type": "integer"
+        },
+        "stage": {
+          "const": "ACTIVE"
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "id",
+        "zone",
+        "parent",
+        "state",
+        "invalidates_beyond",
+        "born",
+        "daily_at_birth",
+        "touch",
+        "entry_authorized"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "zone": {
+          "$ref": "#/$defs/zone"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "born": {
+          "type": "integer"
+        },
+        "invalidates_beyond": {
+          "type": "number"
+        },
+        "entry_authorized": {
+          "const": false
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "zone_id",
+        "state",
+        "reason",
+        "evidence",
+        "entry_authorized",
+        "symbol"
+      ],
+      "properties": {
+        "case_id": {
+          "$ref": "#/$defs/id"
+        },
+        "zone_id": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "entry_authorized": {
+          "const": false
+        },
+        "symbol": {
+          "enum": [
+            "EURUSD",
+            "GBPUSD",
+            "USDJPY"
+          ]
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/zone"
+    },
+    {
+      "$ref": "#/$defs/scenario"
+    },
+    {
+      "$ref": "#/$defs/event"
+    }
+  ]
+}
