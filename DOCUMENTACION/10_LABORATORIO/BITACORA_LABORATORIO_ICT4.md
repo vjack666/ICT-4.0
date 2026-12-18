@@ -373,3 +373,15 @@ acreditado por el método fijo. Esto acota el contraste de jerarquía,
 pero no certifica la lectura de ninguno. Sin cambios de motor,
 políticas, visor, candidato, clave o reserva.
 Las cinco coincidencias interna/externa corresponden a dos pares de adquisiciones. 232 pruebas, 518 prefijos por politica y 518 reaperturas SQLite. Recibo privado SHA-256: 1ecf1cbc3a1b0f05f0bc606327a22340ebE3a910ec39cb6a0a5abBCf7d8b433a.
+
+### 2026-12-18 · Contraste de parentesco causal, base 253d613
+
+A la apertura y cierre del BOS se cotejaron los siete pares: dos
+conflictos del mismo BOS por alcance (17 cierres agrupados), dos
+encajes sin dictamen interno coincidente (29), dos trayectos que
+no encajan (42) y un padre aún no disponible (7). En los dos
+primeros, los dos detectores coinciden en origen, objetivo y tiempo;
+no se introdujo adaptación de motor ni cambio de política. Las dos
+fichas prioritarias siguen separadas del resultado de laboratorio.
+Pendientes dictamen independiente y evaluación de una regla en D1.
+233 pruebas y 518 prefijos por politica. Recibo privado SHA-256: 54f9a45c4fcd8e4825c595eed574232c16e74ab3dc989a85f8117fb48dae0a43.

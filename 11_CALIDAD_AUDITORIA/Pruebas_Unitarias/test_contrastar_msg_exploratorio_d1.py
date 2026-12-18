@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos"))
 from contrastar_msg_exploratorio_d1 import ABSTAIN, case_observation, decision, geom, origin_after_pause, resumption_proof, suspended_observations, SPLIT
-from contrastar_msg_exploratorio_d1 import calendar_boundary, calendar_gate, matched_controls, reciprocal_rows, compare_structural_episodes
+from contrastar_msg_exploratorio_d1 import calendar_boundary, calendar_gate, matched_controls, reciprocal_rows, compare_structural_episodes, causal_hierarchy_contrast
 from grafo_estructural_msg import lifecycle
 from evidencia_cruce_hsi import CONTINUOUS, REOPEN, UNRESOLVED, O, T
 
@@ -139,6 +139,32 @@ class CompareD1DevelopmentTests(unittest.TestCase):
         self.assertEqual(report["pivot_pair_closes"],[1,3])
         self.assertIn({"key":["fixed","True"],"count":3},report["counts"]["other_matches_credited_inner"])
         self.assertIn({"key":["fixed","True"],"count":4},report["counts"]["other_inside_grant_price_span"])
+
+    def test_only_same_break_same_level_and_time_mark_scope_conflict(self):
+        bars=[{O:90,T:100,"close":110},{O:100,T:110,"close":120}]
+        a={"grant_id":"a","grant_at":80,"protection":{"object_id":"p"}}
+        b={"grant_id":"b","grant_at":110,"protection":{"origin":94,"side":"DOWN","price":100},
+           "broken_target":{"origin":96,"side":"UP","price":115}}
+        compared={"private_cuts":[{"cut":110,"fixed":a,"displacement":b}]}
+        stream=[{"cap":{"known":100,"level":130},"anchor":{"known":79,"level":90}},{}]
+        parent={"id":"parent","at":80,"lane":"outer","kind":"BOS","references":{"protection":"p_id"}}
+        acquire={"id":"a","at":80,"lane":"outer","kind":"ACQUIRED","object_id":"p","payload":{"validity":"ACTIVE"}}
+        p={"id":"p_id","object_id":"p","lane":"outer","kind":"FRACTAL_CONFIRMED","at":79}
+        child_level={"id":"cl","lane":"inner","origin":94,"at":99,"price":100,"payload":{"side":"DOWN"}}
+        child_target={"id":"ct","lane":"inner","origin":96,"at":100,"price":115,"payload":{"side":"UP"}}
+        child={"id":"cb","at":110,"lane":"inner","kind":"BOS","payload":{"scope":"INTERNAL_CANDIDATE"},
+               "references":{"protection":"cl","target":"ct","parent":"parent"}}
+        grant={"id":"ci","at":110,"lane":"inner","kind":"ACQUIRED","references":{"evidence":"cb"}}
+        h={"fixed":[p,parent,acquire,child_level,child_target,child,grant]}
+        def categorize():
+            return causal_hierarchy_contrast(compared,h,stream,bars)["private_pair_evidence"][0]["comparison"]
+        self.assertEqual(categorize(),"SAME_BOS_DIFFERENT_SCOPE")
+        child_target["origin"]=95  # Same price is not the same break.
+        self.assertEqual(categorize(),"CONTAINMENT_ONLY")
+        stream[0]["cap"]["known"]=101  # Ignore a cap not known by the opening.
+        self.assertEqual(categorize(),"PATH_NOT_STRICTLY_NESTED")
+        acquire["at"]=101
+        self.assertEqual(categorize(),"PARENT_NOT_AVAILABLE_AT_CHILD_OPEN")
 
     def test_observer_abstains_on_suspended_wrong_side_and_gap(self):
         st={"outer":{1:"BULLISH"},"inner":{1:"BEARISH"}}

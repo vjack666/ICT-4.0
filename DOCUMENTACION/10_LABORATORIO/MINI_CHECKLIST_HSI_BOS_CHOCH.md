@@ -682,6 +682,37 @@ inferir qué método acierta ni invalidar sombras de manera retrospectiva.
 La prueba usa el calendario experimental solo para definir la cohorte;
 no altera el calendario conservador ni la adjudicación ciega.
 
+**Parentesco al momento de romper (base `253d613`).** Se repitió la
+comparación al cierre que otorgó autoridad a desplazamiento, sin
+prestarle la estructura que el otro método solo reconocería después.
+Se exige un padre activo y conocido antes de abrir la vela, todavía
+intacto al cierre, con ambos pivotes nacidos durante su vigencia y
+origen, objetivo y cierre dentro de sus límites disponibles al abrir.
+
+| Resultado observacional | Pares de adquisiciones | Cierres agrupados |
+|---|---:|---:|
+| Mismo BOS, distinto alcance | 2 | 17 |
+| Encaje geométrico causal sin otorgamiento interno coincidente | 2 | 29 |
+| El recorrido no cumple el encaje estricto | 2 | 42 |
+| Ese padre aún no estaba disponible al abrir la vela | 1 | 7 |
+
+En los dos primeros pares de interés, ambos métodos confirmaron
+**el mismo pivote de origen, el mismo pivote roto y el mismo cierre**.
+Ventanas fijas enlazó el BOS interno a un padre que ya era conocido
+y permaneció intacto; desplazamiento concedió al mismo movimiento
+autoridad externa. Es un contraste de **alcance**, no evidencia de
+detección tardía. Los 17 cierres son el total acumulado de los dos
+pares; solamente cinco mostraron la coincidencia exacta de niveles
+interno/externo vigente de manera simultánea en el corte posterior.
+
+En los otros cinco pares no hay ese mismo conflicto completo.
+La contención se mantiene como hipótesis y no convierte un pivote
+en autoridad por sí sola. Los predicados se auditan con el mismo
+`--audit-episodes` de SLA/MSG V2. Las dos fichas ya se entregaron
+sin este resultado, sin clave y sin velas posteriores; se conserva
+la rúbrica y falta el dictamen independiente antes de probar una
+adaptación de autoridad o promover una política.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

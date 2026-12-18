@@ -877,3 +877,11 @@ hasta en la dirección. Cinco cierres ofrecen la coincidencia exacta
 externa/interna entre métodos y se mantienen para revisión, no para
 ajustar el motor. Auditar autoridad y elegir geometría requieren
 evidencia independiente; no se trata el acuerdo como criterio de verdad.
+
+Revisión causal de los siete pares: los dos prioritarios coinciden
+en origen, objetivo y corte del BOS, pero difieren en el alcance
+que le otorgan. El padre fijo estaba activo antes de abrir y no fue
+invalidado al cierre. Los otros cinco son dos encajes geométricos
+sin coincidencia completa, dos trayectos que no encajan y un padre
+no disponible a tiempo. Esto no justifica reclasificar automáticamente;
+se mantiene pendiente el dictamen independiente.

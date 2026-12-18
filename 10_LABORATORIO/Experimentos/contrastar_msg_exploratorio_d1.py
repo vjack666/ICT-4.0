@@ -633,6 +633,67 @@ def compare_structural_episodes(traces,cuts):
             "counts":{k:table(v) for k,v in tally.items()},"private_cuts":details,"private_episodes":episodes}
 
 
+def causal_hierarchy_contrast(compared,journals,fixed_stream,rows):
+    """Separate an actual same-break scope conflict from price containment alone."""
+    by_cut={b[T]:i for i,b in enumerate(rows)}
+    registry={m:{e["id"]:e for e in h} for m,h in journals.items()}
+    pairs=defaultdict(list)
+    for item in compared["private_cuts"]:
+        pairs[item["fixed"]["grant_id"],item["displacement"]["grant_id"]].append(item)
+    def key(p):
+        return geom(p["origin"],p.get("side",(p.get("payload") or {}).get("side")),
+                    p.get("price",p.get("level")))
+    fixed=registry["fixed"]
+    audit=[]
+    for cohort in pairs.values():
+        a,b=cohort[0]["fixed"],cohort[0]["displacement"]
+        cut=b["grant_at"]
+        i=by_cut[cut]
+        bar=rows[i]; start=bar[O]
+        before=fixed_stream[i-1]
+        parent=next((e for e in reversed(journals["fixed"]) if e["lane"]=="outer"
+                     and e["at"]<=start and e["kind"] in LIFECYCLE),None)
+        at_close=next((e for e in reversed(journals["fixed"]) if e["lane"]=="outer"
+                       and e["at"]<=cut and e["kind"] in LIFECYCLE),None)
+        parent_matches=bool(parent and parent["payload"]["validity"]=="ACTIVE" and
+                            parent["object_id"]==a["protection"]["object_id"])
+        parent_intact=bool(parent_matches and at_close and at_close["payload"]["validity"]=="ACTIVE" and
+                           at_close["object_id"]==parent["object_id"])
+        available_cap=bool(before["cap"] and before["anchor"] and
+                           max(before["cap"]["known"],before["anchor"]["known"])<=start)
+        bounds=sorted((Decimal(str(before["cap"]["level"])),Decimal(str(before["anchor"]["level"])))) if available_cap else ()
+        values=[Decimal(str(x)) for x in (b["protection"]["price"],b["broken_target"]["price"],bar["close"])]
+        contained=[bool(bounds and bounds[0]<v<bounds[1]) for v in values]
+        origins_supported=min(b["protection"]["origin"],b["broken_target"]["origin"])>=a["grant_at"]
+        matching=0
+        for e in journals["fixed"]:
+            if e["at"]!=cut or e["kind"]!="ACQUIRED" or e["lane"]!="inner":
+                continue
+            bos=fixed[e["references"]["evidence"]]
+            if bos["kind"]!="BOS" or bos["payload"]["scope"]!="INTERNAL_CANDIDATE":
+                continue
+            own=fixed[bos["references"]["protection"]]
+            broken=fixed[bos["references"]["target"]]
+            linked=fixed[bos["references"]["parent"]]
+            if (max(own["at"],broken["at"],linked["at"])<=start and
+                    key(own)==key(b["protection"]) and key(broken)==key(b["broken_target"]) and
+                    fixed[linked["references"]["protection"]]["object_id"]==a["protection"]["object_id"]):
+                matching+=1
+        complete_path=parent_intact and all(contained) and origins_supported
+        if matching>1 or matching and not complete_path:
+            raise ValueError("Matched scope conflict lacks intact causal parent")
+        category=("SAME_BOS_DIFFERENT_SCOPE" if matching else "CONTAINMENT_ONLY" if complete_path else
+                  "PARENT_NOT_AVAILABLE_AT_CHILD_OPEN" if not parent_matches else "PATH_NOT_STRICTLY_NESTED")
+        audit.append({"closes":len(cohort),"grant_pair":[a["grant_id"],b["grant_id"]],
+                      "tested_at_displacement_grant":cut,"comparison":category,
+                      "fixed_parent_active_at_open":parent_matches,"fixed_parent_intact_at_close":parent_intact,
+                      "target_protection_and_close_inside":contained,"candidate_origins_after_parent_grant":origins_supported})
+    return {"comparisons_by_pair":table(Counter(a["comparison"] for a in audit)),
+            "comparisons_by_close":table(Counter({k:sum(a["closes"] for a in audit if a["comparison"]==k)
+                                                 for k in {a["comparison"] for a in audit}})),
+            "private_pair_evidence":audit}
+
+
 def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,base,base_cases,base_counts,
                     *,proof=False,intraday=None,calendar_graph=None,blind=None,episode_traces=None):
     # No alternative journal is persisted or offered to the regular viewer.
@@ -652,7 +713,8 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
     views={f["cut"]:f for f in projections}
     shadow,shadow_cases,shadow_counts=evaluate(alternative,rows,states,labels,views,cases,cuts)
     if episode_traces is not None:
-        episode_traces[method]=structural_episode_trace(alternative,cuts,shadow,views)
+        episode_traces[method]={"trace":structural_episode_trace(alternative,cuts,shadow,views),
+                                 "journal":alternative,"scale":scale}
     prefix_checks=0
     for i,b in enumerate(rows):
         cut=b[T]
@@ -822,7 +884,10 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
                                    **({"clock_hypotheses":clock_hypotheses_2025(boundaries)} if calendar_detail else {})}
     output.parent.mkdir(parents=True,exist_ok=True)
     if audit_episodes:
-        compared=compare_structural_episodes(episodes,cuts)
+        compared=compare_structural_episodes({m:o["trace"] for m,o in episodes.items()},cuts)
+        points,segments,labels=extract(rows,"fixed",False,episodes["fixed"]["scale"])
+        compared["causal_parentage"]=causal_hierarchy_contrast(compared,{m:o["journal"] for m,o in episodes.items()},
+                                                               lane(rows,points,segments,labels),rows)
         if compared["closes"]!=95:
             raise ValueError("Cohort differs from the sealed 95-cut benchmark")
         result["structural_episode_audit"]=compared
