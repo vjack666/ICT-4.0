@@ -772,3 +772,9 @@ HSI-02 cerrado como capa observacional. F-03a, F-04a y F-05a siguen
 pendientes; la clasificación de un cruce no determina su autoridad.
 
 **HSI-03 (prototipo de F-03a):** dos memorias causales probadas. 175 cortes internos a contramano no alteraron la memoria principal. D1 no formó un par de estructura suficiente en el corredor; no se da la jerarquía por validada sin el contraste ciego.
+
+**HSI-04/05/06:** HSI-04 preparado, sin dictamen blindado. HSI-05
+acredita la paridad de 101 cortes en Chromium local sin activar el
+motor. F-05a se limita al visor experimental; no se da por hecha
+la integración de todos los visores. El candidato de desarrollo se
+puede congelar, pero la reserva sigue cerrada. Ver mini-checklist.

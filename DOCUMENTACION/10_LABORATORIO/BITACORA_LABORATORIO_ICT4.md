@@ -175,3 +175,11 @@ Sigue HSI-03, memorias interna y principal.
 ## 18 de diciembre de 2026 | HSI-03: doble memoria experimental
 
 Restaurados 32882 cierres y 78 prefijos; 52 BOS internos y 15 avisos. Principal C2 intacta por construcción. D1 no formó un par suficiente; no se modifica el umbral. Sigue revisión ciega.
+
+## 18 de diciembre de 2026 | Contraste ciego y paridad HSI
+
+HSI-04: 84 fichas sin clave; 259 cierres preparados, sin dictamen.
+HSI-05: 101 cortes y 20 clips verificados contra la ficha del candidato,
+incluyendo nacimiento e invalidación de FVG en cuatro marcos y
+lectura de DOM en Chromium. HSI-06: código para congelar el candidato
+de desarrollo y mantener bloqueada la apertura de la reserva.

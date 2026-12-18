@@ -1,0 +1,177 @@
+"""HSI-04: prepare a private blind review and lock judgments before reveal."""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import csv
+from html import escape
+import json
+from pathlib import Path
+
+from preparar_revision_c2 import digest, encode, freeze, START, END
+
+O,T="open_broker_epoch","closed_by_broker_epoch"
+DAILY={"BULLISH","BEARISH","NEUTRAL","TRANSITION","UNKNOWN"}
+CUE={"RUPTURA_EXTERNA","AVISO_INTERNO","RETEST_SIN_RUPTURA","INDETERMINADO"}
+REGIME={"CONTINUACION","RETROCESO","GIRO","RANGO","INDETERMINADO"}
+FAMILIES={"cases":84,"daily":259}
+
+
+def private_root(p):
+    p=p.resolve()
+    if not {"Backtesting","Local"}.issubset(p.parts):
+        raise ValueError("Blind output must stay in the ignored local lab.")
+    return p
+
+
+def daily_rows(path):
+    with path.open(encoding="utf-8-sig",newline="") as fp:
+        rows=list(csv.DictReader(fp))
+    cuts=[int(x["cierre_eje_broker"]) for x in rows]
+    if len(cuts)!=259 or cuts!=sorted(set(cuts)) or not all(START<=t<END for t in cuts):
+        raise ValueError("Expected 259 ordered, unique development closes.")
+    if any(x["sesgo_vigente"] not in DAILY for x in rows):
+        raise ValueError("Invalid frozen C2 labels.")
+    return rows
+
+
+def axis(t):
+    return datetime.fromtimestamp(t,timezone.utc).strftime("%Y-%m-%d %H:%M")
+
+
+def svg(case):
+    bars=case["candles"]; cut=case["cut"]; pivot=case["focus_level"]
+    if not bars or bars[-1][T]!=cut or not all(b[O]<b[T]<=cut for b in bars):
+        raise ValueError("Invalid blind prefix.")
+    if pivot and pivot["known"]>bars[-1][O]:
+        raise ValueError("A level was not known at opening.")
+    yvals=[b[k] for b in bars for k in ("low","high")]+([pivot["level"]] if pivot else [])
+    lo,hi=min(yvals),max(yvals)
+    h=lambda v:204-(v-lo)/max(hi-lo,1e-9)*180
+    dx=860/len(bars)
+    body=["<svg viewBox='0 0 900 218' role='img' aria-label='Velas observadas hasta el cierre'>"]
+    for i,b in enumerate(bars):
+        cx=20+dx*(i+.5); col="#65d8a4" if b["close"]>=b["open"] else "#ed8394"
+        body.append(f"<path d='M{cx:.3f} {h(b['high']):.3f}V{h(b['low']):.3f}' stroke='{col}'/>")
+        top=min(h(b["open"]),h(b["close"]))
+        height=max(1,abs(h(b["open"])-h(b["close"])))
+        body.append(f"<rect x='{cx-dx*.32:.3f}' y='{top:.3f}' width='{dx*.64:.3f}' height='{height:.3f}' fill='{col}'/>")
+    if pivot:
+        py=h(pivot["level"])
+        start=next((i for i,b in enumerate(bars) if b[O]>=pivot["known"]),len(bars)-1)
+        xf=20+dx*(start+.5)
+        body.append(f"<line x1='{xf:.3f}' x2='880' y1='{py:.3f}' y2='{py:.3f}' stroke='#ffd480' stroke-dasharray='5 3'/>")
+    body.append(f"<text x='20' y='216' fill='#e8eef9' font-size='10'>{axis(bars[0][T])}</text>")
+    body.append(f"<text x='760' y='216' fill='#e8eef9' font-size='10'>{axis(cut)}</text>")
+    body.append(f"<text x='20' y='15' fill='#e8eef9' font-size='10'>Max {hi:.6f} / Min {lo:.6f}</text>")
+    if pivot:
+        body.append(f"<text x='745' y='15' fill='#ffd480' font-size='10'>Nivel {pivot['level']:.6f}</text>")
+    body.append("</svg>")
+    return "".join(body)
+
+
+def prepare(bundle,daily,dest):
+    dest=private_root(dest)
+    packed=bundle/"paquete_ciego_PRIVADO.json"
+    receipt=json.loads((bundle/"recibo_f02b.json").read_bytes())
+    if digest(packed)!=receipt["packet_sha256"] or receipt["opened_oos"]:
+        raise ValueError("Blind inputs altered.")
+    cases=json.loads(packed.read_bytes())["cases"]
+    rows=daily_rows(daily)
+    if len(cases)!=FAMILIES["cases"]:
+        raise ValueError("Invalid review population.")
+    meta={"case_ids":{i:("LEVEL" if c["focus_level"] else "REGIME") for i,c in cases.items()},
+          "daily_ids":[x["cierre_eje_broker"] for x in rows],
+          "pack_sha256":digest(packed),"daily_source_sha256":digest(daily),"scope":"EURUSD development 2025",
+          "review_status":"AWAITING_INDEPENDENT_LABELS"}
+    html=["<!doctype html><meta charset=utf-8><title>HSI-04 | revision privada</title>",
+          "<style>body{background:#101929;color:#eef4fb;font:16px system-ui;margin:2rem}svg{width:100%;max-width:960px;background:#182539}details{margin:1rem 0}summary{cursor:pointer}</style>",
+          "<h1>HSI-04 | fichas de EUR/USD, D1</h1>",
+          "<p>Vela verde: cierre en alza; roja: cierre en baja; linea amarilla: nivel bajo examen desde que pudo conocerse. "
+          "No se muestra el dictamen del motor. Confirma solo con evidencia disponible hasta el cierre indicado.</p>",
+          "<p>Nivel: ruptura externa, aviso interno, retest sin ruptura o indeterminado. "
+          "Regimen: continuacion, retroceso, giro, rango o indeterminado. "
+          "Anota el motivo y el pivote que protege tu lectura. Si no se puede saber, usa indeterminado.</p>"]
+    for i,c in sorted(cases.items()):
+        html.extend((f"<details><summary>{escape(i)} | {meta['case_ids'][i]} | cierre {axis(c['cut'])} (eje del broker)</summary>",
+                     svg(c),"</details>"))
+    html="".join(html).encode("utf-8")
+    dest.mkdir(parents=True,exist_ok=True)
+    meta["html_sha256"]=freeze(dest/"FICHAS_CIEGAS_PRIVADO.html",html)
+    manifest=freeze(dest/"MANIFIESTO_REVISION.json",encode(meta))
+    tpl={"manifest_sha256":manifest,"author":"","independent_attestation":False,
+         "cases":{k:{"label":"","reason":""} for k in sorted(meta["case_ids"])},
+         "daily":{k:{"bias":"","reason":""} for k in meta["daily_ids"]}}
+    freeze(dest/"PLANTILLA_ENTREGA_PRIVADA.json",encode(tpl))
+    freeze(dest/"CONTROL_CLAVE_PRIVADO.json",encode({"sha256":digest(bundle/"CLAVE_LOCAL_NO_COMPARTIR.json")}))
+    return {"cases":len(cases),"daily":len(rows),"manifest_sha256":manifest,
+            "independent_review":False,"pending":"independent judgments"}
+
+
+def lock_review(folder, submission):
+    manifest=folder/"MANIFIESTO_REVISION.json"
+    m=json.loads(manifest.read_bytes()); text=json.loads(submission.read_bytes())
+    if text["manifest_sha256"]!=digest(manifest) or text["independent_attestation"] is not True:
+        raise ValueError("Require manifest match and explicit independent attestation.")
+    if not isinstance(text["author"],str) or len(text["author"].strip())<2 or text["author"].strip().lower()=="dot":
+        raise ValueError("Missing or conflicted reviewer identity.")
+    for bucket,expected,field in (("cases",m["case_ids"],"label"),("daily",m["daily_ids"],"bias")):
+        items=text[bucket]
+        if set(items)!=set(expected):
+            raise ValueError("Incomplete or mismatched submission.")
+        for k,x in items.items():
+            domain=DAILY if bucket=="daily" else CUE if expected[k]=="LEVEL" else REGIME
+            if x[field] not in domain or not isinstance(x.get("reason"),str) or not x["reason"].strip():
+                raise ValueError("Missing label or reason.")
+    proof=freeze(folder/"JUICIO_CONGELADO_PRIVADO.json",encode(text))
+    freeze(folder/"SELLADO_PRIVADO.json",encode({"review_sha256":proof,"manifest_sha256":digest(manifest)}))
+    return proof
+
+
+def compare(folder,bundle,daily):
+    m=folder/"MANIFIESTO_REVISION.json"
+    frozen=folder/"JUICIO_CONGELADO_PRIVADO.json"
+    lock=json.loads((folder/"SELLADO_PRIVADO.json").read_bytes())
+    if lock["review_sha256"]!=digest(frozen) or lock["manifest_sha256"]!=digest(m):
+        raise ValueError("Require unchanged judgments, sealed before opening key.")
+    meta=json.loads(m.read_bytes())
+    if digest(daily)!=meta["daily_source_sha256"] or digest(bundle/"paquete_ciego_PRIVADO.json")!=meta["pack_sha256"]:
+        raise ValueError("Source differs from the blinded work.")
+    key_path=bundle/"CLAVE_LOCAL_NO_COMPARTIR.json"
+    if digest(key_path)!=json.loads((folder/"CONTROL_CLAVE_PRIVADO.json").read_bytes())["sha256"]:
+        raise ValueError("Comparison key changed.")
+    key=json.loads(key_path.read_bytes())
+    answers=json.loads(frozen.read_bytes())
+    pair=Counter()
+    for k,x in answers["cases"].items():
+        label=key[k].get("mechanical_reason") or key[k]["mechanical_bias"]
+        pair[(meta["case_ids"][k],label,x["label"])]+=1
+    by_bias=Counter()
+    metric=Counter()
+    for x in daily_rows(daily):
+        expected=answers["daily"][x["cierre_eje_broker"]]["bias"]
+        got=x["sesgo_vigente"]
+        by_bias[(got,expected)]+=1
+        metric["abstention_either"]+= "UNKNOWN" in (got,expected)
+        metric["exact"]+=got==expected
+        metric["opposite_direction"]+={got,expected}=={"BULLISH","BEARISH"}
+        metric["missed_direction"]+=got in {"NEUTRAL","TRANSITION"} and expected in {"BULLISH","BEARISH"}
+        metric["unsupported_direction"]+=expected in {"NEUTRAL","TRANSITION"} and got in {"BULLISH","BEARISH"}
+    summary={"cases":[[*k,n] for k,n in sorted(pair.items())],
+             "daily_matrix":[[*k,n] for k,n in sorted(by_bias.items())],"daily_metrics":dict(metric),
+             "review_sha256":digest(frozen),"review_independence":"attested, not automatically verified",
+             "not_certification":True}
+    freeze(folder/"COMPARACION_PRIVADA.json",encode(summary))
+    return summary
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("action",choices=("prepare","lock","compare"))
+    p.add_argument("folder",type=Path)
+    p.add_argument("--bundle",type=Path); p.add_argument("--daily",type=Path)
+    p.add_argument("--submission",type=Path)
+    a=p.parse_args()
+    f=private_root(a.folder)
+    result=(prepare(a.bundle,a.daily,f) if a.action=="prepare" else
+            lock_review(f,a.submission) if a.action=="lock" else compare(f,a.bundle,a.daily))
+    print(json.dumps(result,indent=2,sort_keys=True))

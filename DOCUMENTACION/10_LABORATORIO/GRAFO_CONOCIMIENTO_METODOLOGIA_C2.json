@@ -151,6 +151,21 @@
       "id": "hsi03-nested-memory",
       "type": "evidence",
       "summary": "Frozen C2 principal plus nested experimental state. 32882 restored cuts, 175 opposed child cuts; independent review pending."
+    },
+    {
+      "id": "hsi04-blind-ready",
+      "type": "evidence",
+      "summary": "84 blind charts and 259-cut worksheet; independent judgments absent."
+    },
+    {
+      "id": "hsi05-replay-parity",
+      "type": "evidence",
+      "summary": "101 development cuts in offline Chromium; candidate/graph/replay match without activating production."
+    },
+    {
+      "id": "hsi06-freeze-gate",
+      "type": "decision",
+      "summary": "Only development candidate can be frozen; independent labels and provably unseen window remain prerequisites."
     }
   ],
   "edges": [
@@ -328,6 +343,26 @@
       "from": "hsi02-candle-evidence",
       "to": "hsi03-nested-memory",
       "relation": "checks_same_frame_scope_without_external_override"
+    },
+    {
+      "from": "hsi03-nested-memory",
+      "to": "hsi04-blind-ready",
+      "relation": "requires_independent_labels"
+    },
+    {
+      "from": "hsi03-nested-memory",
+      "to": "hsi05-replay-parity",
+      "relation": "renders_same_causal_packet"
+    },
+    {
+      "from": "hsi05-replay-parity",
+      "to": "hsi06-freeze-gate",
+      "relation": "technical_evidence_not_holdout_permission"
+    },
+    {
+      "from": "hsi04-blind-ready",
+      "to": "hsi06-freeze-gate",
+      "relation": "blocked_until_independent_review"
     }
   ]
 }

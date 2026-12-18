@@ -56,7 +56,7 @@ Sin cambios a `main`, producción, MT5, órdenes ni publicación de velas.
   no usar la salida de C2 como verdad. **Cierre:** matriz con aciertos,
   falsos giros externos, continuaciones omitidas, abstenciones y
   demora entre conocimiento y confirmación. Sin cuota de días con sesgo.
-- [ ] **HSI-05 · Reproducir y comprobar motor, gráfica y replay.**
+- [x] **HSI-05 · Reproducir y comprobar motor, gráfica y replay.**
   Corridas D1, H4, H1 y M15 con las mismas velas cerradas. Recomputar
   cortes por prefijo; exigir cero lecturas futuras o reescrituras y
   resultados idénticos al reiniciar. La gráfica consume el resultado
@@ -76,8 +76,7 @@ Añadir a la bitácora y al plan padre: ID, fecha, versión o SHA, comando
 reproducible, fuente y hash, período, marco, conteo con denominador, fallos
 y siguiente paso. El grafo de mercado guarda hechos al corte; Engram y
 Graphify documentan decisiones y dependencias, no sustituyen ese grafo.
-**Siguiente casilla:** HSI-04. HSI-04 puede preparar la revisión en
-paralelo sin enseñar la clave ni publicar datos.
+**Siguiente requisito:** recibir el dictamen independiente HSI-04 y acreditar la ventana reservada para HSI-06. El replay técnico HSI-05 ya pasó.
 
 ## HSI-01: dictamen de rescate (18-dic-2026)
 
@@ -205,3 +204,59 @@ El panel dibuja únicamente los estados ya emitidos. Nada se conecta al
 motor activo. HSI-04 mantiene pendiente el dictamen ciego de los 84
 casos, el contraste de los 259 cierres y la evaluación de qué niveles
 merecen autoridad. No se abrió la reserva.
+
+## HSI-04 a HSI-06: contraste ciego, replay y congelación
+
+### HSI-04 — listo para revisar, no cerrado
+
+Preparadas **84 fichas D1 sin etiquetas del motor** (24 descartes sin BOS,
+8 BOS, 32 controles sin consumo y 20 cortes de régimen). Los 259 cierres
+tienen plantilla separada; no se debe entregar la tabla C2 como una
+respuesta de referencia. Las fichas solo muestran velas ya cerradas al
+corte y, cuando corresponde, el nivel que se examina. La clave queda
+separada. La recepción exige etiquetas y razones para todas las filas,
+identidad declarada y manifestación explícita de independencia; el
+programa comprueba integridad, pero no puede acreditar independencia
+por sí solo. No encontré dictámenes independientes entregados. No se
+ajustaron reglas ni se abrieron respuestas por adelantado.
+
+Local en `10_LABORATORIO/Backtesting/Local/Metodologia_Causal_C2/hsi04-revision-v2`:
+`FICHAS_CIEGAS_PRIVADO.html` y `PLANTILLA_ENTREGA_PRIVADA.json`.
+Ejecutable: `revision_ciega_hsi04.py` (`prepare` → `lock` → `compare`).
+La comparación reporta por separado desacuerdo, falta de evidencia y
+sesgos opuestos u omitidos; la tabla mecánica no equivale a precisión
+estructural.
+
+### HSI-05 — paridad técnica del laboratorio
+
+El candidato emite la ficha al cierre con sesgo, momentum, fase y
+protección separados. La gráfica y el replay reciben la misma ficha:
+no recalculan BOS/CHoCH ni zonas. BOS y CHoCH son líneas horizontales;
+FVG es un rectángulo con dos precios, visible desde el cierre que lo
+confirma y retirado al invalidarse o perderse cobertura. Una
+invalidación posterior no se incluye en el paquete previo. El
+reproductor avanza por cierres de un mismo clip, con Play/Pausa y tres
+velocidades. No se cambió el visor público ni se modificó producción.
+
+**101 cortes reales del desarrollo en 20 clips:** 20 D1, 21 H4, 30 H1
+y 30 M15. Cada escena se reprodujo con el archivo completo y con solo
+el prefijo hasta ese cierre; IDs, precios, vigencia, geometría y
+campos de estado coincidieron. Se verificó la navegación en Chromium
+local sin red. La primera ejecución con Edge no entregó un
+veredicto y dejó un bloqueo temporal de perfil; se repitió con el
+Chromium de laboratorio. No son 101 dictámenes de acierto ni toda
+la serie. El resultado solo acredita paridad de este visor aislado.
+
+Ejecutables: `replay_paridad_hsi05.py` y `probar_replay_hsi05.py`.
+Visor local:
+`10_LABORATORIO/Backtesting/Local/Metodologia_Causal_C2/hsi05-paridad-v2/REPLAY_HSI05_PRIVADO.html`.
+Se publica código y evidencia agregada, no el HTML con las velas.
+
+### HSI-06 — bloqueo de reserva
+
+El manifiesto del candidato de desarrollo fija la fuente C2, el código,
+la escala 2024, el contraste 2025, los hashes del replay y las pruebas.
+`allow_holdout=false` y la ventana se deja vacía: aún faltan el dictamen
+ciego y evidencia de qué fechas, fuentes y exportaciones no se
+inspeccionaron. No se usa 2026 entero por defecto. No hay acceso a la
+reserva ni autorización de producción.
