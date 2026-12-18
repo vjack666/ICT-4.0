@@ -406,3 +406,26 @@ Evidencia local: ciclo-recruce-c4-sellado/recibo_c4.json y control ciego;
 grafo fuente sellado y recibo verificados. Nota: los dos estados bajistas
 previos y el estado en transición no se usan para decidir el recruce,
 sino para revisarlo posteriormente.
+
+### Adjudicación causal del nivel protegido
+- [x] Reconstruir la estructura previa de C/C2 en el mismo cierre verificable.
+- [x] Distinguir continuación con mismo nivel, cambio de anclaje y transición.
+- [x] Medir contacto de mecha y temporalidad de la evidencia sin promover señales.
+
+Resultado en los tres recruces. C y C2 coinciden en vela previa y régimen;
+la evidencia del nivel se exigió antes de abrir cada vela.
+
+| Caso | Protección al corte previo | Lectura del recruce |
+| --- | --- | --- |
+| 10-feb, H4 bajista | Mismo máximo protegido en ambas versiones; ni la mecha lo tocó | Continuación candidata sin cambiar el ancla |
+| 16-jun, H1 bajista | Máximo vigente intacto, incluso para la mecha | C elegiría un máximo más alto, ampliando el rango protegido; no darlo por equivalente al caso H4 |
+| 24-feb, H1 alcista | Estado previo en transición, sin nivel protegido activo que permita hablar de continuación | C marcó giro, pero aquí queda pendiente de confirmación estructural |
+
+Fechas del eje del archivo. Los 20 saltos sin recruce quedan excluidos de esta
+adjudicación. Los tres análisis se repitieron con el mismo recibo, junto a 188
+pruebas. Resultado local: ciclo-proteccion-c4/recibo_proteccion.json.
+No se cambió el sesgo ni se adjudicó un BOS nuevo. Próximo ensayo conservador:
+observar la continuación que conserva el ancla (caso H4) en otros episodios
+antes de estudiar ascensos de ancla o giros; no reajustar sobre estos tres.
+La revisión externa y los datos reservados siguen abiertos como requisitos,
+no como permisos para desplegar.

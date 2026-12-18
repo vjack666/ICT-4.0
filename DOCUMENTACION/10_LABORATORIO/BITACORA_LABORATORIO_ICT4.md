@@ -73,3 +73,10 @@ Ajuste en el [Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md): 3 recruces observados
 frente a 20 saltos sin regreso. Los tres coinciden con la hoja ciega y
 no se añade ninguna ruptura estructural. 88 cortes causales y 185 pruebas.
 Solo rama de laboratorio; OOS, main y producción intactos.
+
+## 18 de diciembre de 2026 · Protección en los tres recruces
+
+[Plan del Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md): H4 conserva el nivel
+protegido; la continuación H1 de C ampliaría el rango protegido; el tercer
+caso arranca en transición. Dos protecciones anteriores intactas incluso
+para la mecha, 188 pruebas; ninguna ruptura nueva habilitada.
