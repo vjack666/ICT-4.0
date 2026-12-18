@@ -4,11 +4,13 @@ import json
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos"))
 from congelar_hsi06 import candidate
 from preparar_revision_c2 import digest, START
 from revision_ciega_hsi04 import lock_review, compare, svg as blind_svg
+from revision_ciega_hsi04 import lock_priority_review, validate_priority_submission, PRIORITY_NOTE_FIELDS
 from replay_paridad_hsi05 import projection, prove_packet, AuditDom
 
 
@@ -35,6 +37,33 @@ class ReviewGate(unittest.TestCase):
             incoming.write_text(json.dumps(j),encoding="utf-8")
             with self.assertRaises(ValueError):
                 lock_review(p,incoming)
+
+    def test_priority_review_gate_checks_exact_packet_before_immutable_lock(self):
+        meta={"packet_sha256":"synthetic","cuts":{"D1-01":10,"D1-02":20},
+              "allowed_verdicts":["EXTERNA","INTERNA","INDETERMINADA"]}
+        rows=[{"id":k,"A":"INDETERMINADA","B":"INDETERMINADA",**{f:"synthetic" for f in PRIORITY_NOTE_FIELDS}}
+              for k in meta["cuts"]]
+        valid={"packet_sha256":"synthetic","author":"Synthetic fixture","independent_attestation":True,
+               "submission":rows}
+        for invalid in ({**valid,"packet_sha256":"other"},{**valid,"author":"Dot"},
+                        {**valid,"independent_attestation":False},{**valid,"submission":rows[:1]},
+                        {**valid,"submission":[rows[0],{**rows[1],"id":"D1-01"}]},
+                        {**valid,"submission":[rows[0],{**rows[1],"A":None}]},
+                        {**valid,"submission":[rows[0],{**rows[1],"incertidumbre":" "}] }):
+            with self.assertRaises(ValueError):
+                validate_priority_submission(meta,invalid)
+        with TemporaryDirectory() as tmp:
+            d=Path(tmp)/"Backtesting"/"Local"; d.mkdir(parents=True)
+            submission=d/"ENTREGA_D1_PRIORITARIA.json"
+            submission.write_text(json.dumps(valid),encoding="utf-8")
+            with patch("revision_ciega_hsi04.verify_priority_packet",return_value=meta):
+                a=lock_priority_review(d,d/"synthetic.zip",submission)
+                self.assertEqual(a,lock_priority_review(d,d/"synthetic.zip",submission))
+                self.assertFalse(a["certification_passed"])
+                rows[0]["B"]="EXTERNA"
+                submission.write_text(json.dumps(valid),encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    lock_priority_review(d,d/"synthetic.zip",submission)
 
     def test_blind_card_rejects_future_level_or_candle(self):
         b={"open_broker_epoch":599,"closed_by_broker_epoch":600,"open":1.2,"close":1.19,

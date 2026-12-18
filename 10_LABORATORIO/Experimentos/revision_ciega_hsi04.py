@@ -4,8 +4,10 @@ from collections import Counter
 from datetime import datetime, timezone
 import csv
 from html import escape
+from hashlib import sha256
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 from preparar_revision_c2 import digest, encode, freeze, START, END
 
@@ -127,6 +129,90 @@ def lock_review(folder, submission):
     return proof
 
 
+PRIORITY_REFERENCE="5e12cb99f194a0125e014712b3d792789c993cb1"
+PRIORITY_PACKET_SHA256="3a8e248af05617ddc05676052075e5947e487fd71b87e733368ba60d6b6b13d2"
+PRIORITY_PACKET_NAME="ICT4_D1_DOS_FICHAS_PRIORITARIAS_PRIVADO.zip"
+PRIORITY_MEMBERS={"FICHAS_D1.html","OHLC_HASTA_EL_CORTE.json","RUBRICA_Y_PLANTILLA.json"}
+PRIORITY_NOTE_FIELDS=("movimiento_principal","movimiento_subordinado","evidencia_hasta_el_corte",
+                      "invalidacion_condicional","incertidumbre")
+
+
+def verify_priority_packet(packet):
+    """Check only the redacted review bundle; do not read graph, vault or comparison key."""
+    packet=private_root(packet)
+    if packet.name!=PRIORITY_PACKET_NAME or digest(packet)!=PRIORITY_PACKET_SHA256:
+        raise ValueError("The input is not the already delivered review packet.")
+    with ZipFile(packet) as z:
+        if len(z.namelist())!=4 or set(z.namelist())!=PRIORITY_MEMBERS|{"MANIFIESTO_SHA256.json"}:
+            raise ValueError("Unexpected ZIP members.")
+        manifest=json.loads(z.read("MANIFIESTO_SHA256.json"))
+        if set(manifest)!=PRIORITY_MEMBERS or any(sha256(z.read(k)).hexdigest()!=v for k,v in manifest.items()):
+            raise ValueError("A verified review member changed.")
+        ohlc=json.loads(z.read("OHLC_HASTA_EL_CORTE.json"))
+        template=json.loads(z.read("RUBRICA_Y_PLANTILLA.json"))
+    cuts={}
+    bar_keys={O,T,"open","high","low","close"}
+    case_ids={row["id"] for row in template["submission"]}
+    for case in ohlc["cases"]:
+        cut=case["cut_broker_axis"]
+        candles=case["closed_ohlc"]
+        if (type(cut) is not int or not START<=cut<END or not candles or candles[-1][T]!=cut
+                or any(set(b)!=bar_keys or not b[O]<b[T]<=cut for b in candles)
+                or any(x["origin_broker_axis"]>=cut for x in case["reference_prices"])
+                or case["id"] in cuts):
+            raise ValueError("Invalid redacted causal case.")
+        cuts[case["id"]]=cut
+    if set(cuts)!=case_ids or len(cuts)!=2 or len(template["submission"])!=2:
+        raise ValueError("Review rubric and both cuts do not match.")
+    if set(template["verdict_options"])!={"EXTERNA","INTERNA","INDETERMINADA"}:
+        raise ValueError("Unexpected review rubric.")
+    return {"reference_commit":PRIORITY_REFERENCE,"packet_sha256":PRIORITY_PACKET_SHA256,
+            "review_template_sha256":manifest["RUBRICA_Y_PLANTILLA.json"],"cuts":cuts,
+            "allowed_verdicts":template["verdict_options"],"holdout_opened":False,"answer_key_opened":False}
+
+
+def validate_priority_submission(meta,text):
+    """A statement of independence is required and recorded as self-attestation, never certification."""
+    names={"author","packet_sha256","independent_attestation","submission"}
+    if not isinstance(text,dict) or set(text)!=names or text["packet_sha256"]!=meta["packet_sha256"]:
+        raise ValueError("Submission must identify the exact delivered ZIP.")
+    who=text["author"]
+    if (text["independent_attestation"] is not True or not isinstance(who,str)
+            or len(who.strip())<2 or who.strip().casefold()=="dot"):
+        raise ValueError("Require an identified reviewer and independent attestation.")
+    rows=text["submission"]
+    fields={"id","A","B",*PRIORITY_NOTE_FIELDS}
+    if not isinstance(rows,list) or len(rows)!=2 or any(not isinstance(x,dict) or set(x)!=fields for x in rows):
+        raise ValueError("Use both unchanged template rows.")
+    ids=[x["id"] for x in rows]
+    if any(not isinstance(k,str) for k in ids) or set(ids)!=set(meta["cuts"]):
+        raise ValueError("Submission identifiers do not match both issued cases.")
+    for case in rows:
+        for ref in ("A","B"):
+            if case[ref] not in meta["allowed_verdicts"]:
+                raise ValueError("Do not silently convert an empty verdict to uncertainty.")
+        for field in PRIORITY_NOTE_FIELDS:
+            if not isinstance(case[field],str) or not case[field].strip():
+                raise ValueError("Provide evidence and state uncertainty explicitly.")
+    return text
+
+
+def lock_priority_review(folder,packet,submission):
+    folder=private_root(folder)
+    metadata=verify_priority_packet(packet)
+    # Import only the returned review; never read a sealed answer or holdout path.
+    submission=private_root(submission)
+    if submission.name!="ENTREGA_D1_PRIORITARIA.json":
+        raise ValueError("Use the named priority reviewer return, not any other file.")
+    verdict=validate_priority_submission(metadata,json.loads(submission.read_bytes()))
+    verdict_bytes=encode(verdict)
+    proof=freeze(folder/"DICTAMEN_D1_PRIORITARIO_PRIVADO.json",verdict_bytes)
+    receipt={**metadata,"review_sha256":proof,"identifiers":sorted(metadata["cuts"]),
+             "independence":"SELF_ATTESTED_NOT_CERTIFIED","certification_passed":False}
+    freeze(folder/"RECIBO_D1_PRIORITARIO_PRIVADO.json",encode(receipt))
+    return receipt
+
+
 def compare(folder,bundle,daily):
     m=folder/"MANIFIESTO_REVISION.json"
     frozen=folder/"JUICIO_CONGELADO_PRIVADO.json"
@@ -166,12 +252,18 @@ def compare(folder,bundle,daily):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("prepare","lock","compare"))
+    p.add_argument("action",choices=("prepare","lock","compare","verify-priority","lock-priority"))
     p.add_argument("folder",type=Path)
     p.add_argument("--bundle",type=Path); p.add_argument("--daily",type=Path)
-    p.add_argument("--submission",type=Path)
+    p.add_argument("--submission",type=Path); p.add_argument("--packet",type=Path)
     a=p.parse_args()
     f=private_root(a.folder)
-    result=(prepare(a.bundle,a.daily,f) if a.action=="prepare" else
-            lock_review(f,a.submission) if a.action=="lock" else compare(f,a.bundle,a.daily))
+    if a.action in ("verify-priority","lock-priority"):
+        if a.packet is None or (a.action=="lock-priority" and a.submission is None):
+            p.error("The priority actions require --packet, and lock-priority also requires --submission.")
+        result=(verify_priority_packet(a.packet) if a.action=="verify-priority" else
+                lock_priority_review(f,a.packet,a.submission))
+    else:
+        result=(prepare(a.bundle,a.daily,f) if a.action=="prepare" else
+                lock_review(f,a.submission) if a.action=="lock" else compare(f,a.bundle,a.daily))
     print(json.dumps(result,indent=2,sort_keys=True))

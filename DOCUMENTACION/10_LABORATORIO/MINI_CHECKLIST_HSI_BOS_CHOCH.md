@@ -713,6 +713,29 @@ sin este resultado, sin clave y sin velas posteriores; se conserva
 la rúbrica y falta el dictamen independiente antes de probar una
 adaptación de autoridad o promover una política.
 
+**Recepción del dictamen de las dos fichas prioritarias.** Se reutiliza
+`revision_ciega_hsi04.py` con `verify-priority` y `lock-priority`.
+La referencia de laboratorio sigue fijada a
+`5e12cb99f194a0125e014712b3d792789c993cb1`.
+El ZIP ya entregado tiene SHA-256
+`3a8e248af05617ddc05676052075e5947e487fd71b87e733368ba60d6b6b13d2`.
+No se vuelve a generar ni se sustituye la rúbrica.
+
+- En la carpeta privada ignorada, `verify-priority <carpeta> --packet
+  <ZIP>` comprueba la huella del paquete, los miembros, las huellas
+  internas y que no hay velas posteriores a cada uno de los dos cortes.
+- Quien revisa devuelve las dos filas originales bajo `submission` en
+  `ENTREGA_D1_PRIORITARIA.json`, añadiendo `author`, `packet_sha256` del
+  ZIP e `independent_attestation` como declaración propia. Se conserva
+  `INDETERMINADA` cuando corresponde; un vacío no equivale a incertidumbre.
+- Con un dictamen real, `lock-priority <carpeta> --packet <ZIP>
+  --submission <archivo>` conserva dictamen y recibo inmutables, sin
+  ejecutar la comparación ni abrir la clave o la reserva. La declaración
+  de independencia no certifica por sí sola D1.
+
+Validado con el ZIP real en solo lectura y una entrega sintética.
+Sin dictamen real recibido: no se creó una adjudicación de los dos cortes.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

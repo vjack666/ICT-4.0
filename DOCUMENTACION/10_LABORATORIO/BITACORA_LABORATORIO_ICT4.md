@@ -385,3 +385,12 @@ no se introdujo adaptación de motor ni cambio de política. Las dos
 fichas prioritarias siguen separadas del resultado de laboratorio.
 Pendientes dictamen independiente y evaluación de una regla en D1.
 233 pruebas y 518 prefijos por politica. Recibo privado SHA-256: 54f9a45c4fcd8e4825c595eed574232c16e74ab3dc989a85f8117fb48dae0a43.
+
+### 2026-12-18 · Recepción verificable de las fichas prioritarias D1
+
+ZIP privado de dos casos verificado contra la huella del paquete y el
+manifiesto de miembros. Base analítica conservada en `5e12cb9`.
+Se reutilizó el control de revisión HSI-04 para validar la plantilla
+devuelta y sellarla sin abrir la clave ni comparar dictámenes.
+Las pruebas usan únicamente una entrega sintética; no hay dictamen
+real, cambios del motor ni certificación.
