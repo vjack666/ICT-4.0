@@ -15,3 +15,12 @@
 Los resultados nuevos son referencias de la rama local de laboratorio; **esta publicación actualiza documentación, no incorpora el código nuevo ni los datos originales**. No se abrió la muestra ciega, no se desplegó nada ni se enviaron órdenes.
 
 **Reproducción con el script entregado:** [informe de foto 2024 y replay 2025](INFORME_REPLAY_CONTEXTO_2024_2025.md). Se preservaron la foto, el diario por fecha y cuatro verificaciones de corte en el laboratorio privado.
+
+## 18 de diciembre de 2026 · Rastreo causal de C2
+
+[Informe de auditoría de C2](INFORME_AUDITORIA_C2.md). Los tres cruces
+discrepantes (dos H1, uno M15) comparten la reapertura del 7 de abril.
+El filtro cambia el nivel protegido que sigue defendiendo cada detector;
+el cruce de precio fue visible y no equivale automáticamente a un BOS.
+Cuatro comparaciones por caso, 171 pruebas locales. C2 sigue en laboratorio:
+no se abrió OOS ni se desplegó. Solo se publica documentación.
