@@ -3,9 +3,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos"))
-from contrastar_msg_exploratorio_d1 import ABSTAIN, case_observation, decision, geom, origin_after_pause
+from contrastar_msg_exploratorio_d1 import ABSTAIN, case_observation, decision, geom, origin_after_pause, resumption_proof, suspended_observations, SPLIT
 from grafo_estructural_msg import lifecycle
-from evidencia_cruce_hsi import CONTINUOUS, O, T
+from evidencia_cruce_hsi import CONTINUOUS, REOPEN, O, T
 
 
 def state(lane,validity,side,price=100,origin=432000):
@@ -35,6 +35,48 @@ class CompareD1DevelopmentTests(unittest.TestCase):
                 invalid,_=lifecycle(restored,"CHOCH",point,50,"EXTERNAL_CANDIDATE")
                 _,acts=lifecycle(invalid,"BOS",point,60,"EXTERNAL_CANDIDATE",evidence_fresh=True)
                 self.assertEqual([a[0] for a in acts],["ACQUIRED"])
+
+    def test_affirmative_resumption_controls_are_symmetric(self):
+        d=86400
+        for side in ("UP","DOWN"):
+            with self.subTest(side=side):
+                field="high" if side=="UP" else "low"
+                safe={"high":99,"low":97} if side=="UP" else {"high":103,"low":101}
+                bars=[{O:i*d,T:(i+1)*d,**safe} for i in range(3,8)]
+                support={"side":side,"origin":4*d,"known":6*d}
+                event={"target":{"origin":3*d,"known":5*d},
+                       "protection":{"side":side,"level":100},
+                       "impulse":{"post_obstacle_confirmed_pivots":[support]}}
+                def reason(path):
+                    return resumption_proof(3*d,event,path[-1],path)
+                self.assertEqual(reason(bars),"OBSERVED_PATH_AND_NEW_SUPPORT")
+                self.assertEqual(reason([bars[0],*bars[2:]]),"PATH_NOT_CONTIGUOUS_AFTER_PAUSE")
+                crossed=101 if side=="UP" else 99
+                self.assertEqual(reason([{**bars[0],field:crossed},*bars[1:]]),
+                                 "PROTECTION_BREACHED_ON_OBSERVED_PATH")
+                support["known"]=8*d
+                self.assertEqual(reason(bars),"NO_FRESH_CONFIRMED_SUPPORT")
+                event["target"]["origin"]=2*d
+                self.assertEqual(reason(bars),"TARGET_NOT_NEW_AFTER_PAUSE")
+
+    def test_opening_jump_cannot_invalidate_but_later_own_cross_can(self):
+        d=86400
+        for side,sign in (("UP",1),("DOWN",-1)):
+            with self.subTest(side=side):
+                def bar(i,a,c):
+                    a,c=100+sign*a,100+sign*c
+                    return {O:SPLIT+i*d,T:SPLIT+(i+1)*d,"open":a,"close":c,
+                            "high":max(a,c)+.1,"low":min(a,c)-.1}
+                bars=[bar(0,-1,-1),bar(3,1,1),bar(4,1,-1),bar(5,-1,1)]
+                labels={b[T]:(REOPEN if i==1 else CONTINUOUS) for i,b in enumerate(bars)}
+                p={"origin":SPLIT-3*d,"known":SPLIT-d,"level":100,"side":side,"id":"p"}
+                history=[{"kind":kind,"lane":"outer","at":bars[i][T],"object_id":"p",
+                          "payload":{"point":p,"validity":validity}} for i,kind,validity in
+                         ((0,"ACQUIRED","ACTIVE"),(1,"SUSPENDED","SUSPENDED"),(3,"INVALIDATED","INVALIDATED"))]
+                result={tuple(x["key"]):x["count"] for x in suspended_observations(history,bars,labels)}
+                self.assertEqual(result[(REOPEN,"OPEN_JUMP","NOT_INVALIDATED")],1)
+                self.assertEqual(result[(CONTINUOUS,"CLOSE_CROSS","INVALIDATED")],1)
+                self.assertNotIn((REOPEN,"OPEN_JUMP","INVALIDATED"),result)
 
     def test_observer_abstains_on_suspended_wrong_side_and_gap(self):
         st={"outer":{1:"BULLISH"},"inner":{1:"BEARISH"}}

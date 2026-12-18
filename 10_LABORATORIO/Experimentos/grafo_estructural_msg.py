@@ -68,7 +68,7 @@ def lifecycle(prior, kind, point, cut, scope, parent_id=None, evidence_fresh=Fal
     return new,actions
 
 
-def journal(rows, snaps, method, scale, source=None, *, resume_gate=None):
+def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None):
     observed,labels=replay(rows,method,scale,snaps) if source is None else source
     by_cut={(x["lane"],x["cut"]):x for x in observed}
     levels={}
@@ -144,6 +144,9 @@ def journal(rows, snaps, method, scale, source=None, *, resume_gate=None):
             if (resume_gate is not None and fresh and x["kind"]=="BOS" and
                     current["validity"]=="SUSPENDED" and current["point"]["id"]==p["id"]):
                 fresh=resume_gate(last_pause_open,t,b)
+            if (resume_evidence is not None and fresh and x["kind"]=="BOS" and
+                    current["validity"]=="SUSPENDED" and current["point"]["id"]==p["id"]):
+                fresh=resume_evidence(last_pause_open,x,b)
             active[side],changes=lifecycle(current,x["kind"],p,cut,accepted,pg,fresh)
             states(changes,bid)
     return out

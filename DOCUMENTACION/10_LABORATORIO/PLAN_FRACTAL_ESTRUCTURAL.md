@@ -840,3 +840,10 @@ dudosa en ventanas fijas sin cambiar el diario vigente. No acredita
 recuperación afirmativa ni desbloquea los cinco BOS internos. El paso
 siguiente es verificar trayectos completamente observados y pruebas
 de falsas invalidaciones antes de integrar estados al visor.
+
+La prueba afirmativa posterior a la reapertura ya se ejecutó: controles
+sintéticos en ambas direcciones, sin un caso real positivo en la muestra
+de desarrollo. Dos cruces continuos en desplazamiento invalidaron el
+mismo pivote suspendido que cruzaron. Conservar la regla vigente; buscar
+validación independiente de evidencia positiva y negativa sin usar reserva
+ni extrapolar a otras temporalidades.

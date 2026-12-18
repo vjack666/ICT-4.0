@@ -1,5 +1,6 @@
 """SLA-10/11 shadow comparison: reuse MSG V2, HSI-02 and the exploratory D1 transfer."""
 import argparse
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from contextlib import closing
 from decimal import Decimal
@@ -215,9 +216,97 @@ def origin_after_pause(last_pause_open,target,bar):
     return last_pause_open is not None and last_pause_open<=target["origin"]<=target["known"]<=bar[O]
 
 
-def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,base,base_cases,base_counts):
+def resumption_proof(last_pause_open,event,bar,bars):
+    """Require a fully observed post-reopen path on the safe side and a new supporting pivot."""
+    if not origin_after_pause(last_pause_open,event["target"],bar):
+        return "TARGET_NOT_NEW_AFTER_PAUSE"
+    end=bar[T]
+    if (not bars or bars[0][O]!=last_pause_open or bars[-1][T]!=end
+            or any(b[T]-b[O]!=STEP["D1"] for b in bars)
+            or any(a[T]!=b[O] for a,b in zip(bars,bars[1:]))):
+        return "PATH_NOT_CONTIGUOUS_AFTER_PAUSE"
+    level=Decimal(str(event["protection"]["level"]))
+    side=event["protection"]["side"]
+    field="high" if side=="UP" else "low"
+    breached=any((Decimal(str(b[field]))>level if side=="UP" else Decimal(str(b[field]))<level)
+                 for b in bars)
+    if breached:
+        return "PROTECTION_BREACHED_ON_OBSERVED_PATH"
+    if not any(q["side"]==side and event["target"]["origin"]<q["origin"]<q["known"]<=bar[O]
+               for q in event["impulse"]["post_obstacle_confirmed_pivots"]):
+        return "NO_FRESH_CONFIRMED_SUPPORT"
+    return "OBSERVED_PATH_AND_NEW_SUPPORT"
+
+
+def proof_gate(rows, reasons=None):
+    openings=[b[O] for b in rows]
+    def gate(reopen,event,bar):
+        bars=rows[bisect_left(openings,reopen):bisect_left(openings,bar[O])+1] if reopen is not None else []
+        result=resumption_proof(reopen,event,bar,bars)
+        if reasons is not None and SPLIT<=bar[T]<END:
+            reasons[result]+=1
+        return result=="OBSERVED_PATH_AND_NEW_SUPPORT"
+    return gate
+
+
+def audit_protection_transitions(history,rows,labels):
+    """Check invalidations against the *preceding* authority, not the re-labelled close."""
+    by_cut={b[T]:i for i,b in enumerate(rows)}
+    state={}
+    evidence={}
+    counts=Counter()
+    for e in history:
+        evidence[e["id"]]=e
+        if e["kind"] not in LIFECYCLE:
+            continue
+        side=e["lane"]
+        prev=state.get(side)
+        state[side]=e
+        if e["kind"]!="INVALIDATED" or not SPLIT<=e["at"]<END:
+            continue
+        if not prev or prev["object_id"]!=e["object_id"]:
+            counts[(side,"MISSING_MATCHING_PRIOR","UNCONFIRMED")]+=1
+            continue
+        i=by_cut[e["at"]]
+        p=prev["payload"]["point"]
+        cause=evidence.get(e["references"].get("evidence"))
+        fact=classify(rows[i-1],rows[i],p,labels[e["at"]],STEP["D1"])
+        trace=bool(cause and cause["kind"]=="CHOCH" and cause["lane"]==side
+                   and cause["at"]==e["at"] and evidence[cause["references"]["target"]]["object_id"]==p["id"])
+        counts[(side,prev["payload"]["validity"],fact["classification"] if trace else "BROKEN_CAUSAL_TRACE")]+=1
+    return table(counts)
+
+
+def suspended_observations(history,rows,labels):
+    """Observe the previously assigned level even if the graph did not emit a CHoCH."""
+    counts=Counter()
+    groups=defaultdict(list)
+    for e in history:
+        if e["lane"]=="outer" and e["kind"] in LIFECYCLE:
+            groups[e["at"]].append(e)
+    state=None
+    for i,b in enumerate(rows):
+        cut=b[T]
+        events=groups[cut]
+        if i and SPLIT<=cut<END and state:
+            p=state["payload"]["point"]
+            if (state["payload"]["validity"]=="SUSPENDED" or
+                    any(e["kind"]=="SUSPENDED" and e["object_id"]==state["object_id"] for e in events)):
+                fact=classify(rows[i-1],b,p,labels[cut],STEP["D1"])
+                invalidated=any(e["kind"]=="INVALIDATED" and e["object_id"]==p["id"] for e in events)
+                counts[(labels[cut],fact["classification"],"INVALIDATED" if invalidated else "NOT_INVALIDATED")]+=1
+        if events:
+            state=events[-1]
+    return table(counts)
+
+
+def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,base,base_cases,base_counts,*,proof=False):
     # No alternative journal is persisted or offered to the regular viewer.
-    alternative=journal(rows,snaps,method,scale,resume_gate=origin_after_pause)
+    reasons=Counter()
+    def run(sequence, include_reasons=False):
+        return (journal(sequence,snaps,method,scale,resume_evidence=proof_gate(sequence,reasons if include_reasons else None))
+                if proof else journal(sequence,snaps,method,scale,resume_gate=origin_after_pause))
+    alternative=run(rows,True)
     validate(alternative)
     projections,_=project(alternative,cuts,states,labels)
     views={f["cut"]:f for f in projections}
@@ -226,7 +315,7 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
     for i,b in enumerate(rows):
         cut=b[T]
         if cut in views:
-            prefix=journal(rows[:i+1],snaps,method,scale,resume_gate=origin_after_pause)
+            prefix=run(rows[:i+1])
             if prefix!=[e for e in alternative if e["at"]<=cut]:
                 raise ValueError("Recovery shadow diverges from causal prefix")
             prefix_checks+=1
@@ -235,6 +324,10 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
     def parents(counts):
         return table(counts["inner_bos_candidate_parent_validity"])
     return {"causal_prefix_checks":prefix_checks,
+            **({"proof_reasons":table(reasons),"invalidation_base":audit_protection_transitions(history,rows,labels),
+                "invalidation_shadow":audit_protection_transitions(alternative,rows,labels),
+                "suspended_observations_base":suspended_observations(history,rows,labels),
+                "suspended_observations_shadow":suspended_observations(alternative,rows,labels)} if proof else {}),
             "resumed_base":resumes(history),"resumed_shadow":resumes(alternative),
             "changed_eligible_bias_cuts":{lane:sum(base[k][lane]["eligible"]!=shadow[k][lane]["eligible"]
                                                   for k in cuts) for lane in ("outer","inner")},
@@ -243,7 +336,7 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
             "inner_candidate_parents_shadow":parents(shadow_counts)}
 
 
-def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False):
+def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,compare_authority_proof=False):
     output=private_root(output)
     if output.is_dir() or output.suffix!=".json":
         raise ValueError("Write only an aggregate JSON output path")
@@ -262,7 +355,7 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False)
         raise ValueError("Not development-only D1")
     cases,review=read_transfer(review_root,{b[T]:b for b in rows},cuts)
     replay=load(msg_replay)
-    outcomes={}; by_method={}; contrasts={}
+    outcomes={}; by_method={}; contrasts={}; proofs={}
     for method in METHODS:
         scale=seal["scales"]["D1"]
         states,labels=structural_states(rows,method,scale)
@@ -299,6 +392,9 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False)
         if compare_recovery:
             contrasts[method]=recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,
                                                 cases,eligible,pred,counts)
+        if compare_authority_proof:
+            proofs[method]=recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,
+                                             cases,eligible,pred,counts,proof=True)
         by_method[method]=eligible
         by_bias=Counter((s["outer"]["eligible"],review["daily"][str(c)]["bias"]) for c,s in eligible.items())
         outcomes[method]={"diagnostics":{k:table(v) for k,v in counts.items()},
@@ -322,6 +418,9 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False)
     if compare_recovery:
         result["recovery_shadow"]={"rule":"ORIGIN_OF_BOS_TARGET_NOT_BEFORE_LATEST_REOPENING",
                                    "methods":contrasts}
+    if compare_authority_proof:
+        result["authority_proof_shadow"]={"rule":"POST_REOPEN_OBSERVED_PATH_FRESH_SUPPORT_AND_OWN_BOS",
+                                          "methods":proofs}
     output.parent.mkdir(parents=True,exist_ok=True)
     freeze(output,encode(result))
     return result
@@ -332,6 +431,8 @@ if __name__=="__main__":
     for name in ("bundle","archive","review_root","msg_replay","output"):
         p.add_argument(name,type=Path)
     p.add_argument("--compare-recovery",action="store_true")
+    p.add_argument("--compare-authority-proof",action="store_true")
     a=p.parse_args()
-    result=audit(a.bundle,a.archive,a.review_root,a.msg_replay,a.output,compare_recovery=a.compare_recovery)
+    result=audit(a.bundle,a.archive,a.review_root,a.msg_replay,a.output,
+                 compare_recovery=a.compare_recovery,compare_authority_proof=a.compare_authority_proof)
     print(json.dumps(result,indent=2))

@@ -461,6 +461,40 @@ el filtro no demuestra que su protección se mantuviera durante el hueco.
   de recuperación y falsas invalidaciones usando tramos observados,
   verificar paridad de la futura integración y obtener dictamen independiente.
 
+**Prueba afirmativa e invalidaciones (solo desarrollo).** Ejecutar el
+mismo auditor con `--compare-authority-proof` y salida privada distinta.
+La prueba exige un BOS propio admitido, objetivo nacido tras reabrir,
+un pivote de apoyo confirmado antes de la ruptura y velas D1 consecutivas
+desde que reabre, sin pasar el nivel protegido. Eso solo acredita el
+segmento observado posterior a la pausa; no el trayecto durante el hueco.
+Un retesteo sin BOS no reactiva. Tras invalidación, un BOS posterior
+admitido solo puede otorgar autoridad nueva.
+
+- **Reactivación:** los controles sintéticos alcista y bajista separan
+  evidencia nueva, ruptura del nivel y hueco residual. En 259 cierres
+  por método no se encontró una reactivación que pasara la prueba.
+  No cambian los cinco BOS internos ni las 84 observaciones por método.
+- **Invalidación externa:** desplazamiento emitió dos sobre protecciones
+  suspendidas; ambas tienen cruce propio confirmado al cierre de una
+  vela continua y referencia al mismo pivote. Ventanas fijas no emitió
+  ninguna. Las tres invalidaciones internas son sobre niveles de
+  alcance no acreditado, no pérdida de autoridad interna activa.
+- El auditor también buscó cruces no registrados mientras el nivel
+  estaba suspendido. Ninguno de los cruces de cierre estrictos quedó
+  sin su invalidación en esta muestra; las pausas no verificadas
+  permanecen como evidencia insuficiente. Un salto de apertura no
+  prueba ruptura en el hueco (control simétrico).
+- 228 pruebas de regresión y 518 prefijos independientes del contraste.
+  Se verificó la igualdad del diario y la proyección MSG V2 vigentes
+  contra los artefactos sellados. No se altera el visor ni se acredita
+  paridad de una integración futura.
+
+No hay un positivo histórico para ratificar la regla de reactivación.
+No certificar ni ampliar marcos sobre estos controles sintéticos. Para
+validar falta evidencia independiente sobre un caso real positivo,
+controles negativos y el sentido de las dos invalidaciones, sin
+usar reserva antes de sus condiciones.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

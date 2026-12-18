@@ -307,3 +307,19 @@ umbrales ni se usa el dictamen exploratorio como objetivo. El filtro
 se conserva solo para comparar; falta evidencia afirmativa de recuperación,
 revisión de invalidaciones y validación independiente.
 Recibo agregado SHA-256: 6d260b2e1e3be8a320f43405521cb29b923c68d0465cc1bbf1464fc10bd4c83e.
+
+### 2026-12-18 · Evidencia afirmativa e invalidación observada, base 0d9d50a
+
+El auditor y diario MSG V2 se reutilizan con el modo opcional
+`--compare-authority-proof`. El patrón posterior a la pausa requiere
+objetivo nuevo, apoyo confirmado y velas consecutivas sin atravesar
+la protección; no prueba el hueco. No pasó ninguna reactivación histórica
+en 259 cierres por método. Desplazamiento registró dos invalidaciones
+externas de niveles suspendidos, con cierre continuo y referencia causal
+al pivote correcto. No hubo cruces de cierre contra niveles externos
+suspendidos sin invalidación registrada en la muestra. Las tres
+invalidaciones internas correspondían a alcance no acreditado.
+Los cinco BOS internos y las 84 observaciones se mantienen. Controles
+sintéticos simétricos, 228 pruebas y 518 prefijos PASS. Sin cambio de
+la proyección vigente, el candidato, la clave o la reserva.
+Recibo agregado SHA-256: 0042582b8e9e9189df6398327d535ab40e51f3521e3692a75dc518cf4ebef900.
