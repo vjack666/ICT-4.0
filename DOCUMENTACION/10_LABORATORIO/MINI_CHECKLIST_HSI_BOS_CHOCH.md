@@ -280,3 +280,20 @@ evidencia no decide si ese extremo debería reiniciar la secuencia.
 Corrige la explicación del cero: sí podía haber dos pivotes por
 lado, pero no una ruptura en esos cortes. Contrafactual solo local de
 diagnóstico, sin modificar candidato congelado, fichas ni reserva.
+
+### Revisión independiente preliminar: paquete de trabajo
+
+Rubén confirmó a GPT como revisor independiente y conservará
+el control de la entrega. La versión de trabajo queda fijada en
+`de07f1f`. El paquete privado contiene 84 fichas, 259 cierres D1 con
+cortes causales, contexto 2024, rúbrica fija, plantilla vacía y
+un manifiesto SHA-256. No contiene decisiones ni salidas del candidato,
+respuestas, clave ni velas posteriores al corte de cada ficha.
+
+El encargo es reconstruir la estructura en D1 sin ayuda de las
+decisiones del candidato: explicar el embudo de admisión, detectar
+dependencia circular entre alcances, probar autoridad de niveles,
+reconstruir la estructura interna dentro de sus límites y justificar
+las abstenciones. La clave permanece separada hasta bloquear todos los
+dictámenes. HSI-04 y HSI-06 siguen abiertos. No se modifica el
+candidato congelado ni se abre la reserva.
