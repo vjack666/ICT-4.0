@@ -650,6 +650,38 @@ confirma el nombre del demo, pero no documenta sus sesiones ni su
 historial de huso horario. La falta de ese registro no impidió la prueba
 geométrica. No se promueve ninguna política alternativa.
 
+**Linaje de los 95 desacuerdos (base `ee47e82`).**
+Se agruparon **7 pares únicos de pivotes y de otorgamientos**, que
+aparecen en 30 tramos consecutivos de la muestra. Varios tramos se
+separan por cortes sin elegibilidad; no son 30 movimientos nuevos.
+Los siete pares aportan 4, 7, 10, 13, 19, 20 y 22 cierres.
+
+| Observación por cierre | Cantidad | Alcance |
+|---|---:|---|
+| Ambos alcistas, distinta protección | 63 | Mismo sesgo no implica misma autoridad |
+| Fijo alcista, desplazamiento bajista | 32 | No es un simple desacuerdo de profundidad entre niveles |
+| Pivote de desplazamiento dentro del tramo de precio del BOS fijo | 49 | Compatible geométricamente; no prueba parentesco |
+| Pivote de desplazamiento idéntico a protección interna acreditada por ventanas fijas | 5 | Evidencia de distinto alcance entre métodos, no dictamen |
+| Ambos rompieron exactamente el mismo pivote objetivo al otorgar autoridad | 0 | La divergencia también está en el movimiento que se acredita |
+
+Cada protección se rastreó hasta su adquisición, el BOS que la
+otorgó, su objetivo y el movimiento entre pivotes. Ambos métodos
+usan la misma regla de asignación: pivote opuesto confirmado al
+romper el nivel de su propia escala; si ya hay protección, solo la
+sustituyen por un pivote opuesto de origen más reciente. Lo que
+cambia es la secuencia y el momento de los pivotes confirmados,
+por lo que no están eligiendo entre dos niveles del mismo BOS.
+El recibo preserva origen, confirmación, ID de la adquisición y del
+movimiento, fase e impulso interno por corte.
+
+Ejecutar el auditor existente con
+`--compare-calendar --calendar-detail --audit-episodes`. Los detalles
+se guardan en Eva, no en GitHub. La contención de precio se informa
+separada de la coincidencia exacta con una protección interna, sin
+inferir qué método acierta ni invalidar sombras de manera retrospectiva.
+La prueba usa el calendario experimental solo para definir la cohorte;
+no altera el calendario conservador ni la adjudicación ciega.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos"))
 from contrastar_msg_exploratorio_d1 import ABSTAIN, case_observation, decision, geom, origin_after_pause, resumption_proof, suspended_observations, SPLIT
-from contrastar_msg_exploratorio_d1 import calendar_boundary, calendar_gate, matched_controls, reciprocal_rows
+from contrastar_msg_exploratorio_d1 import calendar_boundary, calendar_gate, matched_controls, reciprocal_rows, compare_structural_episodes
 from grafo_estructural_msg import lifecycle
 from evidencia_cruce_hsi import CONTINUOUS, REOPEN, UNRESOLVED, O, T
 
@@ -122,6 +122,23 @@ class CompareD1DevelopmentTests(unittest.TestCase):
         inv=reciprocal_rows([b])[0]
         self.assertEqual((inv["high"],inv["low"]),(0.5,0.125))
         self.assertEqual(reciprocal_rows([inv]),[b])
+
+    def test_episode_audit_does_not_count_repeated_cuts_as_unique_pivots(self):
+        def row(grant,origin,protection,target,inner=None):
+            return {"grant_id":grant,"protection":{"origin":origin,"side":"DOWN","price":protection},
+                    "broken_target":{"origin":origin+1,"side":"UP","price":target},
+                    "qualification":"TEST_OUTER_BOS","external_bias":"BULLISH","inner_credited":inner}
+        a=row("f",11,100,120,{"origin":22,"side":"DOWN","price":"105"})
+        b=row("d",22,105,130)
+        c=row("d2",23,105,130)
+        report=compare_structural_episodes({"fixed":{1:a,2:a,3:a,4:a,5:a},
+                                            "displacement":{1:b,2:b,4:b,5:c}},[1,2,3,4,5])
+        self.assertEqual(report["closes"],4)
+        self.assertEqual(report["unique_pivot_pairs"],2)
+        self.assertEqual(report["contiguous_grant_episodes"],3)
+        self.assertEqual(report["pivot_pair_closes"],[1,3])
+        self.assertIn({"key":["fixed","True"],"count":3},report["counts"]["other_matches_credited_inner"])
+        self.assertIn({"key":["fixed","True"],"count":4},report["counts"]["other_inside_grant_price_span"])
 
     def test_observer_abstains_on_suspended_wrong_side_and_gap(self):
         st={"outer":{1:"BULLISH"},"inner":{1:"BEARISH"}}

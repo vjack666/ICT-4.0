@@ -360,3 +360,16 @@ por dirección para las cinco fichas, sin dictamen ni clave. Horario
 histórico demo y revisión independiente pendientes; no se tocó reserva,
 candidato, producción ni la política vigente.
 231 pruebas, 518 prefijos por política y 518 lecturas tras reabrir SQLite. SHA-256 recibo privado: de40dfd50c1f7634bf77b65f7b0d7ea1e1875d003c031525c76512e40cdf2a77.
+
+### 2026-12-18 · Linaje de 95 cierres de desacuerdo, base ee47e82
+
+Se reusaron MSG V2, su diario SQLite y el auditor SLA-10/11. Se
+aislaron siete pares únicos de pivotes y adquisiciones en 30 tramos
+consecutivos. Los 95 cortes tienen objetivos de BOS distintos:
+63 comparten sesgo alcista y 32 tienen sesgos opuestos. En 49,
+el pivote de desplazamiento cae dentro del intervalo de precio del
+BOS fijo; en cinco coincide exactamente con un nivel interno
+acreditado por el método fijo. Esto acota el contraste de jerarquía,
+pero no certifica la lectura de ninguno. Sin cambios de motor,
+políticas, visor, candidato, clave o reserva.
+Las cinco coincidencias interna/externa corresponden a dos pares de adquisiciones. 232 pruebas, 518 prefijos por politica y 518 reaperturas SQLite. Recibo privado SHA-256: 1ecf1cbc3a1b0f05f0bc606327a22340ebE3a910ec39cb6a0a5abBCf7d8b433a.

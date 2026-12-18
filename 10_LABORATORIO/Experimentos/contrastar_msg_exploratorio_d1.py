@@ -554,8 +554,87 @@ def calendar_candidates(history,alternative,rows,cuts,blind):
     return result
 
 
+def structural_episode_trace(events,cuts,eligible,views):
+    """Observe the latest effective grant, not merely its most recent state transition."""
+    grants,seen,current,trace={},{},{},{}
+    ix=0
+    for cut in cuts:
+        while ix<len(events) and events[ix]["at"]<=cut:
+            e=events[ix]; ix+=1; seen[e["id"]]=e
+            if e["kind"]=="ACQUIRED":
+                grants[e["lane"],e["object_id"]]=e
+            if e["kind"] in LIFECYCLE:
+                current[e["lane"]]=e
+        if eligible[cut]["outer"]["protection"] is None:
+            continue
+        pg=current["outer"]
+        grant=grants[pg["lane"],pg["object_id"]]
+        bos=seen[grant["references"]["evidence"]]
+        mov=seen[bos["references"]["movement"]]
+        level=seen[bos["references"]["protection"]]
+        target=seen[bos["references"]["target"]]
+        if (bos["kind"]!="BOS" or bos["payload"]["scope"]!="EXTERNAL_CANDIDATE" or
+                not max(level["at"],target["at"])<=bos["at"]==grant["at"]<=cut or
+                level["object_id"]!=pg["object_id"]):
+            raise ValueError("External protection lacks a causal qualifying grant")
+        fields=("origin","at","price","object_id")
+        def point(e):
+            return {**{k:e[k] for k in fields},"side":e["payload"]["side"]}
+        level_side=point(level)
+        inner=eligible[cut]["inner"]["protection"]
+        ph=views[cut]["dashboard"]
+        trace[cut]={"grant_id":grant["id"],"bos_id":bos["id"],"movement_id":mov["id"],
+                    "grant_at":grant["at"],"protection":level_side,"broken_target":point(target),
+                    "qualification":bos["payload"]["reason"],"movement":mov["payload"],
+                    "external_bias":eligible[cut]["outer"]["eligible"],
+                    "structural_phase":ph["Fase de mercado"],"internal_momentum":ph["Momento interno (estructura)"],
+                    "inner_credited":None if inner is None else {"origin":inner[0],"side":inner[1],"price":str(inner[2])}}
+    return trace
+
+
+def compare_structural_episodes(traces,cuts):
+    """Group repeated disagreements by exact pivot pair and contiguous effective grant."""
+    tally=defaultdict(Counter)
+    details=[]; episodes=[]; spans=Counter(); prev_position=-2
+    order=tuple(METHODS)
+    for position,cut in enumerate(cuts):
+        a,b=(traces[m].get(cut) for m in order)
+        if a is None or b is None:
+            continue
+        def key(p):
+            return geom(p["origin"],p["side"],p["price"])
+        pair=tuple(key(x["protection"]) for x in (a,b))
+        if pair[0]==pair[1]:
+            continue
+        g=(a["grant_id"],b["grant_id"])
+        if not episodes or episodes[-1]["grants"]!=list(g) or position!=prev_position+1:
+            episodes.append({"grants":list(g),"first_cut":cut,"last_cut":cut,"closes":0})
+        episodes[-1]["last_cut"]=cut
+        episodes[-1]["closes"]+=1
+        spans[pair]+=1
+        prev_position=position
+        names=tuple(x["external_bias"] for x in (a,b))
+        tally["direction_pair"][names]+=1
+        tally["same_broken_target"][str(key(a["broken_target"])==key(b["broken_target"]))]+=1
+        for method,other_method,focus,other in zip(order,reversed(order),(a,b),(b,a)):
+            # Price containment alone cannot certify internal authority.
+            lo,hi=sorted(Decimal(str(focus[k]["price"])) for k in ("protection","broken_target"))
+            px=Decimal(str(other["protection"]["price"]))
+            inside=lo<px<hi
+            other_seen_as_inner=bool(focus["inner_credited"] and key(focus["inner_credited"])==key(other["protection"]))
+            tally["other_inside_grant_price_span"][(method,str(inside))]+=1
+            tally["price_containment_by_bias"][(method,"SAME" if names[0]==names[1] else "OPPOSITE",str(inside))]+=1
+            tally["other_matches_credited_inner"][(method,str(other_seen_as_inner))]+=1
+            tally["bos_qualification"][(method,focus["qualification"])]+=1
+        details.append({"cut":cut,**dict(zip(order,(a,b)))})
+    return {"closes":len(details),"unique_pivot_pairs":len(spans),"contiguous_grant_episodes":len(episodes),
+            "unique_grant_pairs":len({tuple(e["grants"]) for e in episodes}),
+            "pivot_pair_closes":sorted(spans.values()),
+            "counts":{k:table(v) for k,v in tally.items()},"private_cuts":details,"private_episodes":episodes}
+
+
 def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,base,base_cases,base_counts,
-                    *,proof=False,intraday=None,calendar_graph=None,blind=None):
+                    *,proof=False,intraday=None,calendar_graph=None,blind=None,episode_traces=None):
     # No alternative journal is persisted or offered to the regular viewer.
     reasons=Counter()
     def run(sequence, include_reasons=False):
@@ -572,6 +651,8 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
     projections,_=project(alternative,cuts,states,labels)
     views={f["cut"]:f for f in projections}
     shadow,shadow_cases,shadow_counts=evaluate(alternative,rows,states,labels,views,cases,cuts)
+    if episode_traces is not None:
+        episode_traces[method]=structural_episode_trace(alternative,cuts,shadow,views)
     prefix_checks=0
     for i,b in enumerate(rows):
         cut=b[T]
@@ -635,7 +716,7 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
             "inner_candidate_parents_shadow":parents(shadow_counts)}
 
 
-def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,compare_authority_proof=False,compare_calendar=False,calendar_detail=False):
+def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,compare_authority_proof=False,compare_calendar=False,calendar_detail=False,audit_episodes=False):
     output=private_root(output)
     if output.is_dir() or output.suffix!=".json":
         raise ValueError("Write only an aggregate JSON output path")
@@ -659,8 +740,9 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
     cases,review=read_transfer(review_root,{b[T]:b for b in rows},cuts)
     replay=load(msg_replay)
     outcomes={}; by_method={}; contrasts={}; proofs={}; calendar={}; boundaries=[]; blind=[]
-    if calendar_detail and not compare_calendar:
-        raise ValueError("Calendar detail needs the isolated comparison")
+    if (calendar_detail and not compare_calendar) or (audit_episodes and not calendar_detail):
+        raise ValueError("Episode detail needs the isolated calendar comparison and trace")
+    episodes={} if audit_episodes else None
     for method in METHODS:
         scale=seal["scales"]["D1"]
         states,labels=structural_states(rows,method,scale)
@@ -703,7 +785,7 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
         if compare_calendar:
             calendar[method]=recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,
                                                cases,eligible,pred,counts,intraday=intraday,
-                                               calendar_graph=output if calendar_detail else None,blind=blind)
+                                               calendar_graph=output if calendar_detail else None,blind=blind,episode_traces=episodes)
             if not boundaries:
                 boundaries=[{"daily_cut":b[T],**calendar_boundary(rows[i-1],b,labels[b[T]],intraday),
                              **({"frames":cross_frame_boundary(rows[i-1],b,series)} if calendar_detail else {})}
@@ -739,6 +821,11 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
                                    "boundary_observations":boundaries,"methods":calendar,
                                    **({"clock_hypotheses":clock_hypotheses_2025(boundaries)} if calendar_detail else {})}
     output.parent.mkdir(parents=True,exist_ok=True)
+    if audit_episodes:
+        compared=compare_structural_episodes(episodes,cuts)
+        if compared["closes"]!=95:
+            raise ValueError("Cohort differs from the sealed 95-cut benchmark")
+        result["structural_episode_audit"]=compared
     if calendar_detail:
         if len(blind)!=5:
             raise ValueError("Expected five cases from the sealed development benchmark")
@@ -762,7 +849,8 @@ if __name__=="__main__":
     p.add_argument("--compare-authority-proof",action="store_true")
     p.add_argument("--compare-calendar",action="store_true")
     p.add_argument("--calendar-detail",action="store_true")
+    p.add_argument("--audit-episodes",action="store_true")
     a=p.parse_args()
     result=audit(a.bundle,a.archive,a.review_root,a.msg_replay,a.output,
-                 compare_recovery=a.compare_recovery,compare_authority_proof=a.compare_authority_proof,compare_calendar=a.compare_calendar,calendar_detail=a.calendar_detail)
+                 compare_recovery=a.compare_recovery,compare_authority_proof=a.compare_authority_proof,compare_calendar=a.compare_calendar,calendar_detail=a.calendar_detail,audit_episodes=a.audit_episodes)
     print(json.dumps(result,indent=2))

@@ -869,3 +869,11 @@ rupturas externas bajistas en ventanas fijas. La prueba recíproca
 confirma simetría del cálculo sobre esta muestra, no exactitud
 de mercado. Paquete privado de cinco casos históricos y diez
 controles emparejados sin dictamen, pendiente de revisión independiente.
+
+**Linaje de desacuerdos D1.** Los 95 cierres con protección externa
+distinta se reducen a siete pares de pivotes y adquisiciones. En
+63 cierres los métodos comparten sesgo alcista; en 32 discrepan
+hasta en la dirección. Cinco cierres ofrecen la coincidencia exacta
+externa/interna entre métodos y se mantienen para revisión, no para
+ajustar el motor. Auditar autoridad y elegir geometría requieren
+evidencia independiente; no se trata el acuerdo como criterio de verdad.
