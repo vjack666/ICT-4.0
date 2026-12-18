@@ -86,6 +86,11 @@
       "id": "c4-observable-recross",
       "type": "method",
       "summary": "At the closed candle, preserve a strict observable recross as a graph fact without promoting it to BOS or changing bias"
+    },
+    {
+      "id": "same-anchor-replication",
+      "type": "evidence",
+      "summary": "Two exploratory same-anchor continuation candidates across development symbols/weeks, one H4 and one M15, insufficient for promotion"
     }
   ],
   "edges": [
@@ -193,6 +198,16 @@
       "from": "allow-promotion",
       "to": "c4-observable-recross",
       "relation": "requires_separate_protection_validation"
+    },
+    {
+      "from": "same-anchor-replication",
+      "to": "c4-observable-recross",
+      "relation": "tests_prior_protection"
+    },
+    {
+      "from": "allow-promotion",
+      "to": "same-anchor-replication",
+      "relation": "development_only_not_a_gate_pass"
     }
   ]
 }

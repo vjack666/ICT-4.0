@@ -80,3 +80,10 @@ Solo rama de laboratorio; OOS, main y producción intactos.
 protegido; la continuación H1 de C ampliaría el rango protegido; el tercer
 caso arranca en transición. Dos protecciones anteriores intactas incluso
 para la mecha, 188 pruebas; ninguna ruptura nueva habilitada.
+
+## 18 de diciembre de 2026 · Replicación del ancla intacta
+
+[Objetivo 01](PLAN_FRACTAL_ESTRUCTURAL.md). En 68 observaciones de tres pares
+de desarrollo, dos conservaron la protección: el H4 bajista conocido de
+EUR/USD y uno M15 alcista nuevo de GBP/USD, en semanas diferentes.
+No se replicó H4 en otra semana; no promover la señal. 191 pruebas.

@@ -429,3 +429,38 @@ observar la continuación que conserva el ancla (caso H4) en otros episodios
 antes de estudiar ascensos de ancla o giros; no reajustar sobre estos tres.
 La revisión externa y los datos reservados siguen abiertos como requisitos,
 no como permisos para desplegar.
+
+### Replicación de continuación sin mover la protección
+- [x] Aplicar el mismo criterio a EUR/USD, GBP/USD y USD/JPY ya usados
+  en desarrollo: calibración por símbolo 2024, replay 2025.
+- [x] Separar candidatos con la misma protección de reanclajes,
+  transiciones y controles negativos, sin pasar ninguna marca a BOS.
+- [x] Cotejar prefijos, contar semanas distintas y dejar OOS cerrado.
+
+Criterio previo al ensayo: el recruce del precio solo se clasifica
+como candidato si hubo recruce visible, el precio va con el régimen
+vigente, la mecha ni siquiera toca el nivel protegido conocido al abrir,
+ambos controles ven la misma protección anterior, y la continuación de
+referencia coincide en el nivel roto y conserva exactamente ese mismo
+anclaje. Aun así no se certifica el calendario ni se habilita ruptura.
+
+Resultado (calibración por símbolo 2024, replay de desarrollo de 2025):
+68 observaciones de reapertura en D1/H4/H1/M15. 52 saltos sin recruce,
+7 recruces sin continuación del régimen vigente, 4 exigirían cambiar
+el ancla, 3 venían de una transición y **2** conservaron la protección.
+
+| Símbolo | Candidatos con el mismo nivel | Nota |
+| --- | ---: | --- |
+| EUR/USD | 1 | H4 bajista, semana del 10-feb (caso ya conocido) |
+| GBP/USD | 1 | M15 alcista, semana del 27-oct (caso adicional) |
+| USD/JPY | 0 | Ningún caso satisface las mismas condiciones |
+
+Dos semanas distintas y ambos sentidos, pero **no hay una segunda
+réplica en H4**. Los cruces de divisas comparten mercado y no son una
+estimación de precisión general ni una validación reservada. Se comprobaron
+9 prefijos incluido cada candidato y controles negativos; 191 pruebas.
+Conservar como observación, no como confirmación estructural ni señal.
+Recibo local ciclo-replicacion-ancla/recibo_replicacion.json.
+Próximo control: buscar casos en semanas nuevas, predefinir la etiqueta
+con protección previa y no compensar poca muestra con más marcos del mismo
+episodio. Ninguna ampliación operativa ni acceso al OOS en este ciclo.
