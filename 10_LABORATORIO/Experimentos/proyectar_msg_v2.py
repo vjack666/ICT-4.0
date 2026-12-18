@@ -19,6 +19,7 @@ REFS={
     "confirmation_candle":("candle_event",{"CANDLE"}),
     "origin_candle_cut":("candle_timestamp",{"CANDLE"}),
     "close":("candle_event",{"CANDLE"}),
+    "prior_calendar_candle":("candle_event",{"CANDLE"}),
     "start":("event",{"FRACTAL_CONFIRMED"}),
     "target":("event",{"FRACTAL_CONFIRMED"}),
     "level":("event",{"FRACTAL_CONFIRMED"}),
@@ -28,7 +29,7 @@ REFS={
     "parent":("parent_structure",{"BOS"}),
     "previous_allocation":("previous_authority_allocation",{"BOS"}),
 }
-LABEL={"CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
+LABEL={"CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
        "ACQUIRED":"Autoridad adquirida","AUTHORITY_UNKNOWN":"Autoridad indeterminada","SUSPENDED":"Suspendido",
        "RESUMED":"Reanudado","REPLACED":"Reemplazado","INVALIDATED":"Invalidado"}
 

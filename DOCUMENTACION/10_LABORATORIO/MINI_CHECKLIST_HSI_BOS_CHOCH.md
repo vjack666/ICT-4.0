@@ -542,6 +542,66 @@ Sin datos de reserva, cambios al visor o al candidato operativo. Antes
 de promover, falta el horario histórico fechado del mismo servidor
 MT5 demo y la revisión independiente.
 
+**Cotejo multimarco y revisión puntual (base `409a613`).** Se auditó
+cada límite: D1, H4, H1 y M15 muestran 48 horas nominales en las
+52 pausas semanales y 24 en Navidad. En Año Nuevo, D1/H4 muestran
+24 horas y H1/M15, 26: solo los marcos finos ubican la primera
+apertura a las 02:00 del eje del bróker. El feriado es plausible,
+no se atribuye automáticamente a pérdida de datos ni se acredita
+un horario exacto. No se corrigieron ni rellenaron precios.
+
+Los avisos de Forex Club del [9 de marzo de 2025](https://www.fxclub.org/news/izmenenie-torgovogo-vremeni-po-ryadu-instrumentov-5)
+y [2 de noviembre de 2025](https://www.fxclub.org/news/izmenenie-torgovogo-vremeni-po-ryadu-instrumentov-16)
+indican que tanto el cierre de viernes como la reapertura de domingo
+pasan a 21:00 GMT y luego a 22:00 GMT. Es mejor evidencia fechada que
+la FAQ general, pero no nombra ForexClub-MT5 Demo ni sus cotizaciones de
+EUR/USD. [La ayuda de MetaTrader](https://help.fxclub.org/en/articles/11069985-what-time-is-displayed-in-metatrader-terminals)
+publica GMT+2/+3. Si se combinan ambos avisos como hipótesis,
+los dos fines de semana de cambio duran 47 y 49 horas; una hipótesis
+con fechas de cambio europeas contradice ocho de 104 extremos nominales.
+No se convirtió el histórico a UTC ni se verificó el servidor exacto.
+Fuentes consultadas el 18-dic-2026; no hubo contacto con el proveedor.
+
+El auditor existente admite `--compare-calendar --calendar-detail`.
+Genera dos diarios experimentales privados del mismo MSG V2 con
+referencias tipadas hacia vela anterior, cierre y pivote previamente
+conocido, sin reemplazar el diario ni el visor vigentes. El recibo
+desglosa sesgo, impulso interno, fase, protección y transiciones por
+método; conserva por separado la lectura oficial y la condicional.
+Las cinco fichas privadas para revisión muestran solo evidencia hasta
+su corte y no incluyen los dictámenes de ninguna política ni la clave.
+Son cinco casos seleccionados, no una muestra representativa ni un
+dictamen independiente ya realizado.
+
+**Riesgos en ambas direcciones.** Los controles prueban toque exacto
+(no se trata como cruce), exceso por mecha y salto de apertura
+(no preservan por sí solos, tampoco son invalidación confirmada).
+Persisten dos riesgos opuestos: suspender un nivel intacto cuando el
+cierre sí fue programado o conservarlo sobre datos perdidos.
+Solo un cruce propio confirmado puede acreditar invalidación en el
+marco de la política vigente. No se adoptó una nueva política ni se
+abrió reserva.
+
+**Cambios explicados, no aciertos medidos.** En ventanas fijas, los
+142 cambios de elegibilidad externa son de indeterminado a alcista;
+desplazamiento suma 50 alcistas y 27 bajistas desde indeterminado.
+No se invirtió ningún sesgo ya acreditado. La dirección interna bruta
+no cambia; se habilita elegibilidad en 13/4 cierres y cambia la fase
+mostrada en 13/4. Cambian 142/77 identidades de protección externa
+elegible (incluye pasar de ninguna a una). En las cinco fichas,
+la lectura condicional conserva el mismo padre y admite el hijo;
+la oficial sigue sin acreditar esos cinco. Desplazamiento invalida
+los mismos dos niveles por cruce al cierre, aunque ahora estaban
+activos y no suspendidos. Se registra también el cambio de estado
+previo de las invalidaciones internas; no se agregan cruces.
+
+229 pruebas aprobadas; 518 prefijos de la base y 518 del contraste.
+108 nodos de calendario de desarrollo en los dos diarios de MSG V2,
+con 518 lecturas por corte verificadas tras reabrir SQLite. Índice
+versionado de conocimiento actualizado; no se ejecutó Graphify CLI
+(no instalado en este entorno). SHA-256 del recibo privado:
+`5729b60b9d58321f18948a3a25125c961291b62e459faa341cb4b4fbc23da393`.
+
 ### Primer recibo SLA: qué protege cada lectura
 
 - Los cuatro BOS coinciden en el precio cruzado, pero en ninguno coincide

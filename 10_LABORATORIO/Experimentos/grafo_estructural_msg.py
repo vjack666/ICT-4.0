@@ -68,7 +68,7 @@ def lifecycle(prior, kind, point, cut, scope, parent_id=None, evidence_fresh=Fal
     return new,actions
 
 
-def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None, preserve_on_pause=None):
+def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume_evidence=None, preserve_on_pause=None, calendar_fact=None):
     observed,labels=replay(rows,method,scale,snaps) if source is None else source
     by_cut={(x["lane"],x["cut"]):x for x in observed}
     levels={}
@@ -81,7 +81,7 @@ def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume
             book[p["known"]].append((side,p))
     out=[]; active={}; basis={}; parent_points={}
     origin_cuts={b[O]:b[T] for b in rows}
-    last_pause_open=None
+    last_pause_open=prior_candle=None
     def emit(kind,side,cut,obj,origin,price,refs,payload):
         item={"symbol":"EURUSD","frame":"D1","method":method,"version":VERSION,"kind":kind,
               "lane":side,"object_id":obj,"at":cut,"available_at":cut,"origin":origin,
@@ -110,6 +110,15 @@ def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume
             if i and labels[cut]!=CONTINUOUS:
                 keep=(preserve_on_pause is not None and previous and previous["validity"]=="ACTIVE"
                       and preserve_on_pause(side,previous,rows[i-1],b,labels[cut]))
+                if side=="outer" and calendar_fact is not None:
+                    detail=calendar_fact(rows[i-1],b,labels[cut])
+                    point=previous["point"] if previous else None
+                    decision=("PRESERVED_EXPERIMENTALLY" if keep else
+                              "SUSPENDED_IF_ACTIVE" if previous and previous["validity"]=="ACTIVE" else "NO_ACTIVE_LEVEL")
+                    emit("CALENDAR_EVIDENCE",side,cut,str(cut),opened,b["close"],
+                         {"close":candle,"prior_calendar_candle":prior_candle,
+                          "level":levels[point["id"]] if point else None},
+                         {**detail,"decision":decision,"historical_schedule_verified":False})
                 if not keep:
                     active[side],changes=lifecycle(previous,"GAP",None,cut,"UNKNOWN")
                     states(changes,candle)
@@ -152,6 +161,7 @@ def journal(rows, snaps, method, scale, source=None, *, resume_gate=None, resume
                 fresh=resume_evidence(last_pause_open,x,b)
             active[side],changes=lifecycle(current,x["kind"],p,cut,accepted,pg,fresh)
             states(changes,bid)
+        prior_candle=candle
     return out
 
 def persist(path, histories):

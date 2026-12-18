@@ -3,7 +3,9 @@ import argparse
 from bisect import bisect_left
 from collections import Counter, defaultdict
 from contextlib import closing
+from datetime import date, datetime, timezone
 from decimal import Decimal
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -12,7 +14,7 @@ import sqlite3
 from auditar_linaje_sla_d1 import METHODS
 from contrastar_fractales_sin_corredor_hsi import END, O, SPLIT, T, digest, encode, freeze, records
 from evidencia_cruce_hsi import CONTINUOUS, REOPEN, STEP, classify
-from grafo_estructural_msg import MODE, as_of, journal, validate
+from grafo_estructural_msg import MODE, as_of, journal, persist, validate
 from proyectar_msg_v2 import LIFECYCLE, project, structural_states
 from revision_ciega_hsi04 import CUE, DAILY, FAMILIES, REGIME, private_root
 
@@ -316,6 +318,50 @@ def calendar_boundary(previous,bar,label,intraday):
             "m15_slots_without_opens":(right-left)//STEP["M15"],"m15_bars_inside_daily_gap":b-a}
 
 
+def read_calendar_frames(cx):
+    series={}
+    for frame in ("D1","H4","H1","M15"):
+        values=[json.loads(x) for x, in cx.execute(
+            "SELECT data FROM nodes WHERE method='C2' AND frame=? AND kind='CANDLE' AND t<? ORDER BY t",(frame,END))]
+        series[frame]=([b[O] for b in values],[b[T] for b in values])
+        if any(v!=sorted(set(v)) for v in series[frame]) or any(a>=b or b>=END for a,b in zip(*series[frame])):
+            raise ValueError("Unexpected sealed frame calendar sequence")
+    return series
+
+
+def cross_frame_boundary(previous,bar,series):
+    check={}
+    for frame,(opens,closed) in series.items():
+        a=bisect_left(opens,previous[O]+STEP["D1"])
+        b=bisect_left(opens,bar[O])
+        if not a or b==len(opens) or closed[b]>bar[T]:
+            check[frame]={"evidence":"EDGE_NOT_YET_OBSERVED"}
+            continue
+        left=opens[a-1]+STEP[frame]
+        right=opens[b]
+        check[frame]={"last_nominal_end":left,"first_open":right,
+                      "nominal_gap_seconds":right-left,"internal_opens":b-a}
+    return check
+
+
+def clock_hypotheses_2025(edges):
+    """Arithmetic compatibility with dated public notices; no timestamp conversion is adopted."""
+    def expected_offset(t,start,end):
+        d=datetime.fromtimestamp(t,timezone.utc).date()
+        return 3 if start<=d<end else 2
+    us=(date(2025,3,9),date(2025,11,2))
+    europe=(date(2025,3,30),date(2025,10,26))
+    weekly=[(b["last_nominal_m15_end"],b["first_m15_open"]) for b in edges if b["evidence"]=="WEEKLY_SLOT_PATTERN"]
+    comparison={}
+    for name,period in (("PUBLIC_US_SWITCH",us),("EUROPE_SWITCH_HYPOTHESIS",europe)):
+        tally=Counter((end-start)//3600+expected_offset(start,*period)-expected_offset(end,*period)
+                      for start,end in weekly)
+        comparison[name]={"incompatible_edges_against_us_notices":sum(expected_offset(t,*period)!=expected_offset(t,*us)
+                                                                      for pair in weekly for t in pair),
+                          "conditional_elapsed_hours":table(tally)}
+    return comparison
+
+
 def calendar_gate(intraday,counts=None):
     def gate(lane,prior,previous,bar,label):
         if lane!="outer" or label!=REOPEN:
@@ -360,8 +406,47 @@ def calendar_state_trace(history,cuts,labels):
     return result
 
 
+def calendar_candidates(history,alternative,rows,cuts,blind):
+    """Trace each nominated internal break to the actual prior external authorization."""
+    cuts=set(cuts)
+    base_registry={e["id"]:e for e in history}
+    positions={b[T]:i for i,b in enumerate(rows)}
+    def lifecycle_latest(items,cut,lane):
+        return next((e for e in reversed(items) if e["at"]<=cut and e["lane"]==lane and e["kind"] in LIFECYCLE),None)
+    result=[]
+    for e in history:
+        cut=e["at"]
+        if (cut not in cuts or e["lane"]!="inner" or e["kind"]!="BOS"
+                or e["payload"]["scope"]!="INTERNAL_CANDIDATE" or not e["references"].get("parent")):
+            continue
+        parent=base_registry[e["references"]["parent"]]
+        point=base_registry[parent["references"]["protection"]]
+        current=lifecycle_latest(history,cut,"outer")
+        if not current or current["payload"]["validity"]!="SUSPENDED" or current["object_id"]!=point["object_id"]:
+            continue
+        alt=lifecycle_latest(alternative,cut,"outer")
+        inner=lifecycle_latest(alternative,cut,"inner")
+        if not alt or inner is None:
+            raise ValueError("Candidate lacks shadow lifecycle evidence")
+        begin=current["payload"]["suspended_at"]
+        i=positions[cut]
+        ref=sha256((str(cut)+e["id"]).encode()).hexdigest()[:16]
+        result.append({"review_id":ref,"cut":cut,"event_id":e["id"],"parent_pivot":point["object_id"],
+                       "suspended_at":begin,"base_parent":current["payload"]["validity"],
+                       "shadow_parent":alt["payload"]["validity"],
+                       "shadow_same_parent":alt["object_id"]==point["object_id"],
+                       "shadow_child":inner["payload"]["validity"]})
+        if blind is not None:
+            first=positions[begin]
+            blind.append({"review_id":ref,"cut":cut,
+                          "reference_level":{"origin":point["origin"],"known":point["at"],"price":point["price"],
+                                             "side":point["payload"]["side"]},
+                          "ohlc":[{k:b[k] for k in OHLC} for b in rows[max(0,first-1):i+1]]})
+    return result
+
+
 def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,base,base_cases,base_counts,
-                    *,proof=False,intraday=None):
+                    *,proof=False,intraday=None,calendar_graph=None,blind=None):
     # No alternative journal is persisted or offered to the regular viewer.
     reasons=Counter()
     def run(sequence, include_reasons=False):
@@ -369,7 +454,8 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
             end=bisect_left(intraday[1],sequence[-1][T]+1)
             observed=tuple(values[:end] for values in intraday)
             return journal(sequence,snaps,method,scale,
-                           preserve_on_pause=calendar_gate(observed,reasons if include_reasons else None))
+                           preserve_on_pause=calendar_gate(observed,reasons if include_reasons else None),
+                           calendar_fact=(lambda a,b,k:calendar_boundary(a,b,k,observed)) if calendar_graph is not None else None)
         return (journal(sequence,snaps,method,scale,resume_evidence=proof_gate(sequence,reasons if include_reasons else None))
                 if proof else journal(sequence,snaps,method,scale,resume_gate=origin_after_pause))
     alternative=run(rows,True)
@@ -385,11 +471,36 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
             if prefix!=[e for e in alternative if e["at"]<=cut]:
                 raise ValueError("Recovery shadow diverges from causal prefix")
             prefix_checks+=1
+    detail={}
+    if calendar_graph is not None:
+        archive=calendar_graph.with_name(calendar_graph.stem+"-"+method+".sqlite3")
+        persist(archive,{k:alternative if k==method else [] for k in METHODS})
+        with closing(sqlite3.connect(archive.resolve().as_uri()+"?mode=ro",uri=True)) as cx:
+            for cut in cuts:
+                if as_of(cx,method,cut)!=[e for e in alternative if e["at"]<=cut]:
+                    raise ValueError("Calendar graph did not survive a SQLite restart")
+        candidates=calendar_candidates(history,alternative,rows,cuts,blind)
+        benchmark=project(history,cuts,states,labels)[0]
+        before={v["cut"]:v["dashboard"] for v in benchmark}
+        dashboard_changes={name:sum(before[k][name]!=views[k]["dashboard"][name] for k in cuts)
+                           for name in before[cuts[0]]}
+        detail={"graph_restart_checks":len(cuts),"graph_sha256":digest(archive),
+                "boundary_graph_nodes":sum(e["kind"]=="CALENDAR_EVIDENCE" and e["at"] in cuts for e in alternative),
+                "dashboard_changes":dashboard_changes,
+                "state_changes":{lane:table(Counter((base[k][lane]["validity"],shadow[k][lane]["validity"])
+                                                   for k in cuts)) for lane in ("outer","inner")},
+                "changed_protected_identity":{lane:sum(base[k][lane]["protection"]!=shadow[k][lane]["protection"] for k in cuts)
+                                              for lane in ("outer","inner")},
+                "eligibility_transitions":{lane:table(Counter((base[k][lane]["eligible"],shadow[k][lane]["eligible"])
+                                               for k in cuts)) for lane in ("outer","inner")},
+                "invalidation_base":audit_protection_transitions(history,rows,labels),
+                "invalidation_shadow":audit_protection_transitions(alternative,rows,labels),
+                "five_case_audit":candidates}
     def resumes(items):
         return sum(e["kind"]=="RESUMED" and SPLIT<=e["at"]<END for e in items)
     def parents(counts):
         return table(counts["inner_bos_candidate_parent_validity"])
-    return {"causal_prefix_checks":prefix_checks,
+    return {"causal_prefix_checks":prefix_checks,**detail,
             **({"proof_reasons":table(reasons),"invalidation_base":audit_protection_transitions(history,rows,labels),
                 "invalidation_shadow":audit_protection_transitions(alternative,rows,labels),
                 "suspended_observations_base":suspended_observations(history,rows,labels),
@@ -408,7 +519,7 @@ def recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,cases,bas
             "inner_candidate_parents_shadow":parents(shadow_counts)}
 
 
-def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,compare_authority_proof=False,compare_calendar=False):
+def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,compare_authority_proof=False,compare_calendar=False,calendar_detail=False):
     output=private_root(output)
     if output.is_dir() or output.suffix!=".json":
         raise ValueError("Write only an aggregate JSON output path")
@@ -424,17 +535,16 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
         rows,snaps=records(cx,"D1")
         intraday=None
         if compare_calendar:
-            m15=[json.loads(x) for x, in cx.execute(
-                "SELECT data FROM nodes WHERE method='C2' AND frame='M15' AND kind='CANDLE' AND t<? ORDER BY t",(END,))]
-            intraday=([b[O] for b in m15],[b[T] for b in m15])
-            if any(v!=sorted(set(v)) for v in intraday) or any(x>=y or y>=END for x,y in zip(*intraday)):
-                raise ValueError("Unexpected sealed M15 slot sequence")
+            series=read_calendar_frames(cx)
+            intraday=series["M15"]
     cuts=[b[T] for b in rows if SPLIT<=b[T]<END]
     if len(cuts)!=FAMILIES["daily"] or cuts!=sorted(set(cuts)) or any(b[T]>=END for b in rows):
         raise ValueError("Not development-only D1")
     cases,review=read_transfer(review_root,{b[T]:b for b in rows},cuts)
     replay=load(msg_replay)
-    outcomes={}; by_method={}; contrasts={}; proofs={}; calendar={}; boundaries=[]
+    outcomes={}; by_method={}; contrasts={}; proofs={}; calendar={}; boundaries=[]; blind=[]
+    if calendar_detail and not compare_calendar:
+        raise ValueError("Calendar detail needs the isolated comparison")
     for method in METHODS:
         scale=seal["scales"]["D1"]
         states,labels=structural_states(rows,method,scale)
@@ -476,9 +586,11 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
                                              cases,eligible,pred,counts,proof=True)
         if compare_calendar:
             calendar[method]=recovery_shadow(history,rows,snaps,method,scale,cuts,states,labels,
-                                               cases,eligible,pred,counts,intraday=intraday)
+                                               cases,eligible,pred,counts,intraday=intraday,
+                                               calendar_graph=output if calendar_detail else None,blind=blind)
             if not boundaries:
-                boundaries=[{"daily_cut":b[T],**calendar_boundary(rows[i-1],b,labels[b[T]],intraday)}
+                boundaries=[{"daily_cut":b[T],**calendar_boundary(rows[i-1],b,labels[b[T]],intraday),
+                             **({"frames":cross_frame_boundary(rows[i-1],b,series)} if calendar_detail else {})}
                             for i,b in enumerate(rows) if i and b[T] in views and labels[b[T]]!=CONTINUOUS]
         by_method[method]=eligible
         by_bias=Counter((s["outer"]["eligible"],review["daily"][str(c)]["bias"]) for c,s in eligible.items())
@@ -508,8 +620,19 @@ def audit(bundle,archive,review_root,msg_replay,output,*,compare_recovery=False,
                                           "methods":proofs}
     if compare_calendar:
         result["calendar_shadow"]={"historical_schedule_verified":False,"clock":"BROKER_AXIS_NOT_UTC",
-                                   "boundary_observations":boundaries,"methods":calendar}
+                                   "boundary_observations":boundaries,"methods":calendar,
+                                   **({"clock_hypotheses":clock_hypotheses_2025(boundaries)} if calendar_detail else {})}
     output.parent.mkdir(parents=True,exist_ok=True)
+    if calendar_detail:
+        if len(blind)!=5:
+            raise ValueError("Expected five cases from the sealed development benchmark")
+        freeze(output.with_name(output.stem+"-fichas-sin-dictamen.json"),encode({
+            "mode":MODE,"entry_authorized":False,"holdout_opened":False,"clock":"BROKER_AXIS_NOT_UTC",
+            "scope":"Targeted five cases; blinded to policy judgments, not a representative sample.",
+            "questions":["Is the calendar evidenced for this exact server?",
+                         "Does the available window show a jump, wick crossing, touch or closed cross?",
+                         "Can existing authority be retained, must it be suspended, or does the evidence remain insufficient?"],
+            "cases":sorted(blind,key=lambda x:x["review_id"])}))
     freeze(output,encode(result))
     return result
 
@@ -521,7 +644,8 @@ if __name__=="__main__":
     p.add_argument("--compare-recovery",action="store_true")
     p.add_argument("--compare-authority-proof",action="store_true")
     p.add_argument("--compare-calendar",action="store_true")
+    p.add_argument("--calendar-detail",action="store_true")
     a=p.parse_args()
     result=audit(a.bundle,a.archive,a.review_root,a.msg_replay,a.output,
-                 compare_recovery=a.compare_recovery,compare_authority_proof=a.compare_authority_proof,compare_calendar=a.compare_calendar)
+                 compare_recovery=a.compare_recovery,compare_authority_proof=a.compare_authority_proof,compare_calendar=a.compare_calendar,calendar_detail=a.calendar_detail)
     print(json.dumps(result,indent=2))

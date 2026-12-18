@@ -856,3 +856,9 @@ elegibilidad D1 y el estado de los cinco padres candidatos. No prueba
 que se deban conservar de verdad. Mantener la regla actual y exigir
 evidencia fechada del servidor demo y revisión independiente antes
 de sumar autoridad o abrir otras temporalidades.
+
+El cotejo por D1/H4/H1/M15 y las hipótesis de marzo/noviembre se
+registran en el checklist SLA-10/11. El calendario sigue sin acreditar
+a nivel de servidor; MSG V2 conserva la política de comparación en
+diarios privados separados. Las fichas sin dictamen están preparadas,
+no se reveló su clave ni se asume que han sido adjudicadas.

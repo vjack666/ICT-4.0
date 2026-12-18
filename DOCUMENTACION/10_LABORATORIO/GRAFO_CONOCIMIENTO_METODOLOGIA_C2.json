@@ -191,6 +191,11 @@
       "id": "sla1011-d1-exploratory",
       "kind": "experimental_evidence",
       "description": "259 development cuts per method and 84 nonattested cases. Five geometrically nested BOS observed while the corresponding external protection was suspended."
+    },
+    {
+      "id": "sla1011-calendar-four-frames",
+      "type": "evidence",
+      "summary": "Four-frame calendar boundary and DST compatibility audit; 52 weekly, 2 holiday-related, demo schedule unverified; private MSG V2 policy comparison and five evidence cards"
     }
   ],
   "edges": [
@@ -418,6 +423,11 @@
       "from": "msg-d1-journal",
       "to": "sla1011-d1-exploratory",
       "relation": "checks_current_authority_without_promoting_exploratory_labels"
+    },
+    {
+      "from": "sla1011-d1-exploratory",
+      "to": "sla1011-calendar-four-frames",
+      "relation": "tests_calendar_sensitivity_without_promoting_alternative_or_unsealing_review"
     }
   ]
 }

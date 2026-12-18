@@ -336,3 +336,13 @@ en ese escenario, no en el vigente. Se preservan la evidencia, las
 abstenciones, el congelado, la clave y la reserva. La ejecución base
 conserva su diario y su proyección sellada; el detalle queda privado.
 229 pruebas aprobadas, 518 prefijos causales. Sin logs locales de MT5 de 2025 en la ubicación estándar consultada. Recibo privado SHA-256: b28823af86dacb77b9200221846e60da0ea6d28c9409d0e3149e7a51ae833238.
+
+### 2026-12-18 · Cotejo multimarco y reloj histórico, base 409a613
+
+Se trazaron 54 límites en D1/H4/H1/M15. Año Nuevo diferencia 24 horas
+nominales en D1/H4 de 26 observadas por H1/M15. Los avisos fechados
+de horario estadounidense aportan una hipótesis coherente de cambio
+de reloj, no un calendario del servidor demo. El auditor archivó los
+estados y cinco casos y construyó el diario MSG V2 de contraste privado.
+Controles simétricos incluyen toque exacto, mecha y salto. No se tocó
+la política oficial, el candidato, la clave ni los datos reservados.
