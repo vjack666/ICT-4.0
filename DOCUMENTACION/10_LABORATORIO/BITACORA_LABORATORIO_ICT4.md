@@ -613,3 +613,18 @@ Hipótesis, no promoción ni ajuste sobre resultados reservados.
 Reproducción: `replay_five_development(..., compare_96h=True, audit_episodes=True)`.
 Recibo agregado SHA-256: `b16bbbae979c69586676d971ee647c64a6dcbfc1a090f730ff340e24571db3fe`.
 238 pruebas aprobadas, incluidas las 237 anteriores.
+
+### Verificación adicional del paquete y desacuerdos de dirección
+
+El ZIP privado entregado contiene ambos archivos por par. Para cada
+detector, los cortes y las velas OHLC son idénticos entre políticas,
+y hay diferencias en los estados que muestra el visor. No es un
+paquete ciego y no sustituye el dictamen independiente.
+
+En las filas pareadas, se contabilizaron aparte cambios directos
+alcista↔bajista, que no modifican el total direccional: 59 fijo
+(45 alcista→bajista, 14 inversos) y 11 desplazamiento (2 y 9).
+La regla de 96 h no vuelve equivalentes las direcciones de ambas
+políticas. Para la revisión ciega, muestrear esos cambios, ganancias
+sin autoridad acreditada y casos negativos, de forma separada de
+los ejemplos diagnósticos. Sin tocar la validación ni 2026.
