@@ -903,3 +903,25 @@ casos D1 prioritarios, quitar fronteras de calendario cambia la autoridad,
 no la geometría. Conservar la política estricta hasta demostrar la cadena
 o validar una reactivación nueva frente a controles negativos; el archivo
 ampliado de ForexClub no reemplaza la fuente de desarrollo ya sellada.
+
+### Protocolo prerregistrado: D1 en cinco instrumentos (18-dic-2026)
+
+- Universo fijo: EURUSD, GBPUSD, USDJPY, AUDUSD y EURGBP de ForexClub demo.
+- 2011: año completo de contexto inicial por instrumento. Calibrar escala solo
+  con velas conocidas en ese año. No puntuarlo ni reconstruirlo con datos posteriores.
+- 2012–2018: desarrollo cronológico. 2019–2023: validación cronológica, no abrir
+  para el replay hasta fijar reglas, parámetros y criterios de éxito. No certificar
+  independencia si no se demuestra que los cortes no informaron el diseño previo.
+- 2024–2025: diagnósticos anteriores y control sellado de EURUSD por separado;
+  no tratarlos como validación nueva. 2026 no se abre. Las fechas se aplican en el
+  mismo eje temporal del archivo, sin certificar conversión UTC histórica.
+- Tramos anteriores a 1999 de series con EUR: preservados y excluidos por
+  procedencia no documentada. Resto anterior a 2011 queda fuera de este protocolo.
+- Comparar misma geometría, escalas congeladas y cortes entre políticas. Exigir
+  paridad causal por prefijos, trazabilidad de autoridad, controles simétricos y
+  corroboración independiente de un ascenso interno→externo, sin convertir una
+  coincidencia de precio ni un otorgamiento nuevo en ascenso. No ajustar para
+  forzar direccionalidad. Si la evidencia M15 falta, no autorizar la excepción de calendario.
+- Un archivo MSG V2 por símbolo, con IDs de eventos propios y referencia al
+  manifiesto de origen; conservar los IDs y recibos históricos del EURUSD sellado.
+  Ninguna autoridad se extiende a H4/H1/M15 durante esta etapa.
