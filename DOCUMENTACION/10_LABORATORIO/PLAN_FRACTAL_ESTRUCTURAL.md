@@ -979,3 +979,28 @@ barre el límite original del padre, no usarlo como ruptura de ese nivel.
 Mantener barridos como contexto descriptivo, sin exigirlos en la regla
 de ascenso ni inferir órdenes o ejecución. Esperar revisión independiente
 antes de elegir entre el límite vigente y el original.
+
+### Preparación del congelamiento D1 (no aprobado)
+
+- Referencia candidata de desarrollo: `ac5ac534820abdf2dbd2d0ae58f8c4a8ccae98b0`.
+  Evaluar la variante de 96 h contra la conservadora; no activar en producción.
+  Mantener 2011 como contexto, 2012–2018 para desarrollo, 2019–2023 cerrado
+  hasta aprobar esta puerta y 2026 sellado.
+- Hipótesis que se propone congelar después del dictamen: una promoción
+  requiere el mismo pivote interno activo, padre activo y causal, BOS continuo
+  al cierre, objetivo superior y cierre más allá del límite original del
+  padre. Una mecha, salto o recuperación de precio no bastan. El barrido es
+  descriptivo, no requisito de la señal. Mantener separado sesgo acreditado
+  de dirección recordada y no forzar direccionalidad.
+- Usar los dos paquetes emitidos sin modificar (27 fases y 8 jerarquía);
+  fijar el dictamen antes de comparar. El candado verifica paquete,
+  rúbrica, casos y causalidad de la entrega. Una firma declarada no reemplaza
+  la verificación de independencia; la lectura ciega interna es auxiliar.
+- Para aprobar: resolver toda discrepancia de seguridad causal
+  (pivote futuro, ruptura en reapertura, autoridad sin BOS o resurrección
+  de nivel invalidado), documentar las discrepancias de interpretación
+  y exigir ejemplos independientes de ambos sentidos para cualquier regla
+  que se promueva. Sin evidencia suficiente, conservar el estado pendiente.
+- Al aprobar: anotar versión exacta, hashes de paquetes y dictámenes,
+  hipótesis y controles, tomar un congelamiento inmutable y recién ahí
+  correr la validación fijada, sin reajustar con esos resultados.

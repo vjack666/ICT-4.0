@@ -1101,3 +1101,10 @@ exploratorias sin usar las etiquetas para formar su criterio.
 - [x] Contrastar desde Eva las ocho fichas, separando el objetivo vigente
   y el límite original del padre. Barrido por mecha no cuenta como ascenso.
 - [ ] Dictamen independiente del caso fronterizo y controles de autoridad.
+
+- [x] Preparar puerta de congelamiento y candado de los dos dictámenes
+  D1 emitidos, sin acceder a claves ni reserva.
+- [ ] Recibir y verificar dictámenes independientes de 27 fases y 8
+  jerarquías; resolver discrepancias materiales. Lectura interna no acredita.
+- [ ] Congelar metodología y versión solo con la puerta aprobada;
+  no abrir 2019–2023 ni extender hacia H4 antes.

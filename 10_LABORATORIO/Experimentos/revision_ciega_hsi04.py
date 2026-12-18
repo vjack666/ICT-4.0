@@ -1,5 +1,6 @@
 """HSI-04: prepare a private blind review and lock judgments before reveal."""
 import argparse
+import math
 from collections import Counter
 from datetime import datetime, timezone
 import csv
@@ -213,6 +214,80 @@ def lock_priority_review(folder,packet,submission):
     return receipt
 
 
+D1_EPISODE_PACKETS={
+    "D1_REVISION_CIEGA_DESARROLLO_PRIVADO.zip":("c4cb53a866a372c576aa4bcb939bbd6a4940c75429d6cf5bf4f321aa21f5493e",27),
+    "D1_ANEXO_CIEGO_JERARQUIA_PRIVADO.zip":("a068c1ab2f045c979ce65840686760ad61527ef527cafefedaba78a293240874",8),
+}
+
+
+def validate_episode_submission(template, cuts, reply):
+    """Validate evidence receipts, not the reviewer's independent identity or correctness."""
+    if (not isinstance(reply,dict) or set(reply)!=set(template) or
+        reply.get("manifest_sha256")!=template["manifest_sha256"] or
+        reply.get("unexposed_to_engine_verdicts") is not True):
+        raise ValueError("Require the exact template digest and explicit blind attestation.")
+    who=reply.get("reviewer")
+    if not isinstance(who,str) or len(who.strip())<2 or who.strip().casefold()=="dot":
+        raise ValueError("Require an identified reviewer.")
+    cases=reply.get("cases")
+    if not isinstance(cases,dict) or set(cases)!=set(template["cases"]) or set(cases)!=set(cuts):
+        raise ValueError("Every issued case must be returned exactly once.")
+    for key,case in cases.items():
+        if not isinstance(case,dict) or set(case)!=set(template["cases"][key]):
+            raise ValueError("Use the issued case schema.")
+        for field,value in case.items():
+            if isinstance(template["cases"][key][field],str):
+                if not isinstance(value,str) or not value.strip():
+                    raise ValueError("State your decision or uncertainty, with explicit evidence.")
+            elif field=="decision_cut":
+                if value is not None and (type(value) is not int or value>cuts[key]):
+                    raise ValueError("Decision timestamp is not available at the cutoff.")
+            elif value is not None:
+                if type(value) not in (int,float) or not math.isfinite(value) or value<=0:
+                    raise ValueError("Unknown levels must be null; other levels must be positive prices.")
+    return reply
+
+
+def lock_episode_review(folder, packet, submission, *, reviewer_scope):
+    """Lock development judgments before a later comparison; never open the answer key."""
+    folder,packet,submission=map(private_root,(folder,packet,submission))
+    expected,count=D1_EPISODE_PACKETS[packet.name]
+    if digest(packet)!=expected:
+        raise ValueError("This is not an issued blind packet.")
+    if reviewer_scope not in {"internal_blind","external_attested"}:
+        raise ValueError("Record reviewer scope without inferring independence.")
+    with ZipFile(packet) as z:
+        expected_names={"FICHAS_CIEGAS.html","EVIDENCIA_OHLC.json","MANIFIESTO.json","PLANTILLA.json","RUBRICA.md"}
+        if len(z.namelist())!=5 or set(z.namelist())!=expected_names:
+            raise ValueError("Unexpected review package content.")
+        evidence=z.read("EVIDENCIA_OHLC.json")
+        meta=z.read("MANIFIESTO.json")
+        template=json.loads(z.read("PLANTILLA.json"))
+    seal=json.loads(meta); data=json.loads(evidence)
+    if (sha256(evidence).hexdigest()!=seal["sha256_evidence"] or
+        sha256(meta).hexdigest()!=template["manifest_sha256"] or len(data)!=count or
+        set(data)!=set(template["cases"]) or set(data)!=set(seal["cases"])):
+        raise ValueError("Issued evidence and case template disagree.")
+    cuts={}
+    for key,case in data.items():
+        cut=case["cut"]; bars=case["candles"]
+        if not (1325376000<=cut<1546300800 and bars and bars[-1][T]==cut and
+                all(1293840000<=r[O]<r[T]<=cut for r in bars)):
+            raise ValueError("Evidence contains an out-of-scope candle.")
+        cuts[key]=cut
+    reply=validate_episode_submission(template,cuts,json.loads(submission.read_bytes()))
+    category="JERARQUIA" if count==8 else "FASES"
+    # Keep internal and independent returns distinct. No overwrite, no automatic promotion.
+    folder.mkdir(exist_ok=True)
+    stem=f"D1_{category}_{reviewer_scope.upper()}"
+    checksum=freeze(folder/(stem+"_DICTAMEN.json"),encode(reply))
+    result={"packet_sha256":expected,"review_sha256":checksum,"count":count,
+            "reviewer_scope":reviewer_scope,"independence_verified":False,
+            "verdicts_compared":False,"freeze_authorized":False,"holdout_opened":False}
+    freeze(folder/(stem+"_RECIBO.json"),encode(result))
+    return result
+
+
 def compare(folder,bundle,daily):
     m=folder/"MANIFIESTO_REVISION.json"
     frozen=folder/"JUICIO_CONGELADO_PRIVADO.json"
@@ -252,13 +327,18 @@ def compare(folder,bundle,daily):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("prepare","lock","compare","verify-priority","lock-priority"))
+    p.add_argument("action",choices=("prepare","lock","compare","verify-priority","lock-priority","lock-episodes"))
     p.add_argument("folder",type=Path)
     p.add_argument("--bundle",type=Path); p.add_argument("--daily",type=Path)
     p.add_argument("--submission",type=Path); p.add_argument("--packet",type=Path)
+    p.add_argument("--reviewer-scope",choices=("internal_blind","external_attested"))
     a=p.parse_args()
     f=private_root(a.folder)
-    if a.action in ("verify-priority","lock-priority"):
+    if a.action=="lock-episodes":
+        if None in (a.packet,a.submission,a.reviewer_scope):
+            p.error("lock-episodes requires --packet, --submission and --reviewer-scope.")
+        result=lock_episode_review(f,a.packet,a.submission,reviewer_scope=a.reviewer_scope)
+    elif a.action in ("verify-priority","lock-priority"):
         if a.packet is None or (a.action=="lock-priority" and a.submission is None):
             p.error("The priority actions require --packet, and lock-priority also requires --submission.")
         result=(verify_priority_packet(a.packet) if a.action=="verify-priority" else

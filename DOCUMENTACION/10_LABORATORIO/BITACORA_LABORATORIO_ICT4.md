@@ -715,3 +715,24 @@ Recibo privado SHA-256
 240 pruebas aprobadas; añadido el espejo alcista/bajista de la misma
 vela que rompe un objetivo y solo barre el otro. No es revisión
 independiente y no modifica los paquetes ciegos ni la validación.
+
+### Lectura ciega interna y puerta de congelamiento D1
+
+Una lectura separada, sin acceso a los veredictos del motor, cerró las
+ocho fichas de jerarquía: tres ascensos de escala local, una nueva
+asignación y cuatro abstenciones. No es el dictamen externo exigido.
+Cotejo posterior local: dos de los tres candidatos técnicos estrictos
+recibieron lectura de ascenso, aunque en uno no se identificó el cap
+original. El tercero quedó indeterminado al usar un padre de otra
+escala. Un control que el lector clasificó como ascenso no tenía
+autoridad interna activa; además, el pivote identificado por el
+lector no era el que llevaba el diario. No ajustar el motor para
+resolver diferencias de escala con una sola ficha.
+
+Se incorpora `lock-episodes` en la herramienta existente de revisión.
+Comprueba los paquetes emitidos, las decisiones de todos los casos
+y la ausencia de tiempo futuro; guarda un recibo sin sobreescribir.
+Distingue lectura interna de una entrega externa declarada y no
+concede por sí solo aprobación de independencia, congelamiento ni
+validación. Dos pruebas sintéticas nuevas: 242 aprobadas. Se dejó
+el plan de congelamiento listo, sin elegir ni activar una regla.

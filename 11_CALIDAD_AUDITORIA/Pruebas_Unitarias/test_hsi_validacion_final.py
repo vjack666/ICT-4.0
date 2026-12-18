@@ -116,3 +116,51 @@ class ReplayGate(unittest.TestCase):
             candidate(c2,h,review,parity,{**browser,"rendered_html_sha256":"unrelated"})
         with self.assertRaises(ValueError):
             candidate(c2,{**h,"opened_oos":True},review,parity,browser)
+
+class EpisodeReviewAcceptance(unittest.TestCase):
+    def test_blind_reply_defaults_and_future_timestamps_are_rejected(self):
+        from revision_ciega_hsi04 import validate_episode_submission
+        import copy
+        template={"manifest_sha256":"source","reviewer":"","unexposed_to_engine_verdicts":None,
+                  "cases":{"one":{"phase":"","evidence":"","known_protection":None,"decision_cut":None}}}
+        cuts={"one":1325548800}
+        good=copy.deepcopy(template)
+        good.update(reviewer="Identified reviewer",unexposed_to_engine_verdicts=True)
+        good["cases"]["one"].update(phase="Indeterminado",evidence="No hay cierre con soporte.")
+        self.assertEqual(good,validate_episode_submission(template,cuts,good))
+        for field,val in (("phase"," "),("known_protection",float("nan")),("decision_cut",cuts["one"]+1)):
+            bad=copy.deepcopy(good);bad["cases"]["one"][field]=val
+            with self.assertRaises(ValueError):
+                validate_episode_submission(template,cuts,bad)
+        bad=copy.deepcopy(good);bad["unexposed_to_engine_verdicts"]=False
+        with self.assertRaises(ValueError):
+            validate_episode_submission(template,cuts,bad)
+
+    def test_lock_records_internal_scope_without_passing_freeze_gate(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from zipfile import ZipFile
+        from hashlib import sha256
+        from revision_ciega_hsi04 import lock_episode_review
+        from preparar_revision_c2 import digest,encode
+        import json
+        with TemporaryDirectory() as temp:
+            d=Path(temp)/"Backtesting"/"Local";d.mkdir(parents=True)
+            cut=1325548800
+            rows={"A":{"cut":cut,"candles":[{"open_broker_epoch":cut-86400,"closed_by_broker_epoch":cut}]}}
+            manifest=encode({"sha256_evidence":sha256(encode(rows)).hexdigest(),"cases":["A"]})
+            template={"manifest_sha256":sha256(manifest).hexdigest(),"reviewer":"Internal blind",
+                      "unexposed_to_engine_verdicts":True,"cases":{"A":{"evidence":"Insufficient"}}}
+            packet=d/"synthetic.zip"
+            with ZipFile(packet,"w") as z:
+                for name,data in {"EVIDENCIA_OHLC.json":encode(rows),"MANIFIESTO.json":manifest,
+                                  "PLANTILLA.json":encode(template),"FICHAS_CIEGAS.html":b"html",
+                                  "RUBRICA.md":b"rubric"}.items():
+                    z.writestr(name,data)
+            submission=d/"return.json";submission.write_text(json.dumps(template),encoding="utf-8")
+            with patch("revision_ciega_hsi04.D1_EPISODE_PACKETS",{packet.name:(digest(packet),1)}):
+                receipt=lock_episode_review(d,packet,submission,reviewer_scope="internal_blind")
+                self.assertFalse(receipt["independence_verified"])
+                self.assertFalse(receipt["freeze_authorized"])
+                self.assertFalse(receipt["verdicts_compared"])
+                self.assertEqual(receipt,lock_episode_review(d,packet,submission,reviewer_scope="internal_blind"))
