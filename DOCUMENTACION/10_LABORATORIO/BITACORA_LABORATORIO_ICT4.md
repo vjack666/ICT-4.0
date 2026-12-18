@@ -445,3 +445,14 @@ tamaño del hueco. La primera ampliación D1 recuperó años adicionales
 partiendo del punto de control, con límite antiguo corroborado para el
 terminal; los otros intentos de ampliación siguen abiertos. Las fechas
 están en el eje del bróker, no implican UTC histórico certificado.
+
+### 2026-12-18 | Seguimiento de ampliacion de las 20 series
+
+Corte 17:28 Ecuador: 555.829 velas verificadas; 107.659 agregaciones
+OHLC completas comparadas sin discrepancias. USDJPY corroboró la cota
+del terminal en D1, H4, H1 y M15. AUDUSD D1 conservó su tramo inicial
+tras cuatro timeouts de 22 s; se continuó con los demás marcos sin
+interpretar la demora como ausencia de histórico. Se conserva el
+manifiesto privado con fechas, hashes, cobertura y huecos nominales.
+La ingesta sigue activa; no hay certificación de cobertura máxima
+del bróker ni modificación de la reserva.
