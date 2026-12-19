@@ -887,3 +887,26 @@ confirmadas; no se extrapola esa cobertura.
 Siguiente comprobación: empaquetar recursos públicos del visor existente y
 contrastar en Chromium los nodos, aristas y tiempos visibles con los mismos
 cortes sintéticos almacenados, sin exponer velas privadas ni abrir reservas.
+
+### J6 — Paridad del visor: pase local, ejecución separada bloqueada
+
+En Eva, Chrome ejecutó la prueba reproducible:
+```sh
+python -B 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py DIRECTORIO_LOCAL_NUEVO
+```
+Dos series sintéticas reflejadas, 22 cortes por dirección, construidas con el
+detector H4 real. Los 44 cortes se recuperaron de SQLite y se recorrieron al
+avanzar y retroceder (88 visitas). Coincidieron los nodos y aristas causales,
+600 comprobaciones de marcador por ID, tiempo y precio, y 64 comprobaciones
+de flechas SVG, incluidas 16 de parentesco; son observaciones de ambos
+recorridos, no elementos únicos. También pasó el cambio histórico/activo sin
+atribuir protección a una referencia geométrica. Regresión local: 260 pruebas.
+
+El Espía verificó el paquete `2950a1f88993364fa316d3cf62801fee40c1526810969cc75d06282058dc394d`
+y el guion `a5ef46d67caa55dd00d8a1c6a565718320840d3100aad61f024796c12fc156b2`.
+Su Chromium 144 en Debian abortó al iniciar (zygote, error 2); no abrió el
+visor ni emitió recibo. No encontró otro navegador compatible preinstalado.
+Es un bloqueo del entorno externo, no una discrepancia funcional. **J6
+sigue abierta** hasta reproducir la prueba en un navegador funcional operado
+por el revisor separado. J6-F01 sigue cerrado. No se usaron datos reales ni
+se modificaron el visor, D1 o producción.

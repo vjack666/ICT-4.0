@@ -1280,7 +1280,7 @@ Alcance exclusivo de laboratorio EUR/USD H4: 2024 contexto, 2025 desarrollo; A/B
 - [x] J3. Probar contención causal con extremos confirmados, referencia padre conocida al abrir, inclusión estricta y linaje inmutable. Distinguir contacto, expansión por cierre, retroceso contenido, invalidación y ausencia de evidencia. Sin ascenso por tamaño ni por ruptura interna.
 - [x] J4. Integrar los hechos al MSG V2 existente con referencias tipadas, vista y archivo de replay; conservar BOS/CHoCH como líneas y FVG como áreas.
 - [x] J5. Comparar A/B/C/D: conteos, motivos de abstención, potencial de autoridad, desacuerdos y referencias no resueltas. Verificar que el estado en cada prefijo coincida, no se modifique el pasado y no se exponga información futura. Conservar regresión D1.
-- [ ] J6. Revisión técnica independiente de relaciones y casos límite. J6-F01 verificado por el Espía; queda la paridad del visor en revisión separada.
+- [ ] J6. Revisión técnica independiente de relaciones y casos límite. J6-F01 verificado; el visor coincide en Eva, pero falta reproducirlo en un navegador funcional del revisor.
 
 
 **Límites heredados.** Graphify anterior a este paquete estaba anclado en `7c470c5c`; el índice se refrescó offline con código rastreado de `9df3d4b` antes de implementar (174 fuentes, 2.964 nodos, 7.727 aristas). D5 anterior fue revisión separada de 14 pruebas focales y dos contrapruebas, no reproducción independiente de los 6.216 prefijos históricos. Los 16/16 siguen limitados al ciclo de vida; la jerarquía D1 sigue pendiente y no es una entrada para esta regla H4. El antiguo recibo de Chromium H4 no verificaba el cambio de modo: el script inició ambos casos en histórico. Las nuevas pruebas cambian explícitamente a activo y de vuelta al histórico, con recibos diferenciados; esto corrige cobertura, no un defecto demostrado del motor.
@@ -1349,3 +1349,26 @@ confirmadas; no se extrapola esa cobertura.
 Siguiente comprobación: empaquetar recursos públicos del visor existente y
 contrastar en Chromium los nodos, aristas y tiempos visibles con los mismos
 cortes sintéticos almacenados, sin exponer velas privadas ni abrir reservas.
+
+### J6 — Paridad del visor: pase local, ejecución separada bloqueada
+
+En Eva, Chrome ejecutó la prueba reproducible:
+```sh
+python -B 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py DIRECTORIO_LOCAL_NUEVO
+```
+Dos series sintéticas reflejadas, 22 cortes por dirección, construidas con el
+detector H4 real. Los 44 cortes se recuperaron de SQLite y se recorrieron al
+avanzar y retroceder (88 visitas). Coincidieron los nodos y aristas causales,
+600 comprobaciones de marcador por ID, tiempo y precio, y 64 comprobaciones
+de flechas SVG, incluidas 16 de parentesco; son observaciones de ambos
+recorridos, no elementos únicos. También pasó el cambio histórico/activo sin
+atribuir protección a una referencia geométrica. Regresión local: 260 pruebas.
+
+El Espía verificó el paquete `2950a1f88993364fa316d3cf62801fee40c1526810969cc75d06282058dc394d`
+y el guion `a5ef46d67caa55dd00d8a1c6a565718320840d3100aad61f024796c12fc156b2`.
+Su Chromium 144 en Debian abortó al iniciar (zygote, error 2); no abrió el
+visor ni emitió recibo. No encontró otro navegador compatible preinstalado.
+Es un bloqueo del entorno externo, no una discrepancia funcional. **J6
+sigue abierta** hasta reproducir la prueba en un navegador funcional operado
+por el revisor separado. J6-F01 sigue cerrado. No se usaron datos reales ni
+se modificaron el visor, D1 o producción.
