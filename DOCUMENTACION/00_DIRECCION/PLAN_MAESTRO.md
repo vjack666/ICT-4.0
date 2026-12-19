@@ -60,3 +60,7 @@ Aceptación D1 pendiente de aclaración causal y estructural. No se congela ni s
 
 ## Objetivo 01 · aclaración recibida
 La causalidad del dictamen aclaratorio quedó verificada. La decisión D1 sigue pendiente de probar jerarquía externa, no de corregir fechas. Reservas cerradas.
+
+
+## Objetivo 01 · dos decisiones separadas
+Investigación de ascenso cerrada; capacidad no certificada. Congelamiento D1 bloqueado por aceptación independiente bajo el alcance vigente.

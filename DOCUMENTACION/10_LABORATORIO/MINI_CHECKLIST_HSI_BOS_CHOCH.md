@@ -1171,3 +1171,11 @@ Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion
 ### Resultado de las cuatro fichas adicionales
 - [x] Recibido el contraste ciego acotado: tres ascensos declarados y un caso indeterminado. La auditoría encontró confusión entre el nivel roto, la protección anterior y la nueva; también un caso comparado con un cierre distinto al decisivo. La evidencia no sostiene la aceptación independiente de jerarquía.
 - [ ] Acreditar la identidad del protector en ambos lados del traspaso y el cierre exacto de alcance externo antes de decidir el congelamiento. No se reitera el replay ni se abre ninguna reserva.
+
+
+## Cierre del contraste de ascenso D1 y puerta de aceptación
+
+- **Contraste de investigación: cerrado.** Cuatro reconstrucciones dirigidas con prefijos inmutables y paridad MSG V2. Dos testigos estrictos de laboratorio (F-0FEFBCD4, F-92C84F2D) bajo la rama auditada y dos controles sin ascenso (F-1D812822, ruptura sin BOS externo en la vela; F-48A05379, sustitución externa sin el mismo pivote interno). Los testigos internos no acreditan por sí solos la clasificación externa de Grok: en uno el protector antiguo y el nuevo se confundieron y en otro se compararon dos cierres distintos.
+- **Ascenso estricto: no certificado**, sin activar cambios. No se reprodujo un defecto del motor en las cuatro fichas; queda descartado usar una ruptura interna aislada como evidencia suficiente de ascenso. Los hallazgos positivos de laboratorio permanecen registrados.
+- **Congelamiento D1: bloqueado.** La revisión independiente sobre identidad del protector, alcance y corte decisivo sigue siendo un criterio vigente. No puede quedar cumplido solo cerrando la investigación ni excluyendo informalmente el ascenso; cualquier reducción del alcance exige una decisión metodológica explícita y no sustituye la validación posterior. Sin acceso a 2019–2023 ni 2026.
+- **Reproducción:** `python -B -X utf8 10_LABORATORIO/Experimentos/cerrar_contraste_ascenso_d1.py MANIFIESTO_PRIVADO INFORME_PRIVADO_NUEVO.json`. Sin replay general, órdenes, producción ni una ronda adicional de Grok.

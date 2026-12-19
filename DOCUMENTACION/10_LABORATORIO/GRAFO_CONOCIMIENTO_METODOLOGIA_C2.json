@@ -236,6 +236,11 @@
       "id": "msg-d1-external-clarification",
       "type": "evidence",
       "summary": "Clarified causal dates verified; local break alone does not prove external scope or strict promotion."
+    },
+    {
+      "id": "msg-d1-promotion-research-closed",
+      "type": "evidence",
+      "summary": "Four-case research closed, strict promotion not certified; existing D1 freeze gate remains blocked."
     }
   ],
   "edges": [
@@ -508,6 +513,11 @@
       "from": "msg-d1-external-attested-diagnostic",
       "to": "msg-d1-external-clarification",
       "relation": "resolves_causal_timestamps_without_accepting_external_hierarchy"
+    },
+    {
+      "from": "msg-d1-external-clarification",
+      "to": "msg-d1-promotion-research-closed",
+      "relation": "separates_experimental_closure_from_acceptance"
     }
   ]
 }

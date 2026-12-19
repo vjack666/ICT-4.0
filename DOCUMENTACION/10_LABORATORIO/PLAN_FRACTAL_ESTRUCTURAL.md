@@ -1024,3 +1024,7 @@ Recepción y contraste técnico completados. Las confirmaciones anticipadas y el
 
 ## Aceptación tras aclaración externa
 Resuelta la causalidad de los fechados y normalizada la terminología. Falta adjudicar de modo independiente y específico el vínculo entre pivote interno y autoridad externa; el criterio de cruce aislado no se admite. Contraste de cuatro fichas preparado en el checklist HSI. No se cambia el motor.
+
+
+## Cierre experimental: ascenso D1
+Se cierra el contraste de cuatro fichas como investigación, con testigos de laboratorio y sin certificar el ascenso. D1 no puede congelarse bajo su alcance vigente sin aceptación independiente de la jerarquía. Revisar el checklist existente.

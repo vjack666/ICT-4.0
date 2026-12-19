@@ -778,3 +778,7 @@ Original intacto, hash verificado. 43 fichas y cuatro variantes contrastadas. Se
 
 ## Contraste ciego acotado tras la aclaración
 Cuatro fichas respondidas. No se compartieron salidas del motor. Se registraron diferencias de identidad, escala y fecha del evento. No se abrió la ventana de validación ni se cambió el motor.
+
+
+## 18-dic-2026 | Cierre experimental de ascenso
+Reproducción dirigida de cuatro fichas sin defecto de implementación demostrado. Dos ascensos estrictos de laboratorio y dos controles. No se registra dictamen favorable, no se cambia el candidato y siguen cerradas ambas particiones.
