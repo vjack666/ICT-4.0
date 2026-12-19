@@ -1202,3 +1202,7 @@ Base `2280ba2`, prerregistro `df0874c` y `1e4e6aa`, auditor `ea62441`. Los 1.512
 Base `965c46c`, preregistro `cd20e5f`, auditor `83601be` y guardia de hojas `35362a2`. Los 63 cierres AUD/USD son dos pares de autoridades (15 y 48), cuatro episodios materiales. Cinco piernas comparten extremos pero no clases/vínculos; los dos BOS externos de E01 corresponden a su propia genealogía, no a la reinterpretación de un CHoCH como giro inmediato. Un grupo acaba por suspensión/sustitución; el otro muestra invalidación bajista y sustitución alcista en el mismo cierre, sin backdating. Controles de cinco pares, 290 pruebas, 4 prefijos, 121 comprobaciones espejo y 16 cortes de visor. Se prepararon 19 fichas privadas, con clave separada y sin enviar a revisor. No se cambia el motor ni se certifica H4.
 
 [Detalle y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-la-auditoría-genealógica-h4).
+
+## 2026-12-19 — Conciliacion privada H4: nacimiento y persistencia
+
+Base auditada: `6368e34`. 19 fichas y seis dictamenes preservados; 30 vistas, cero ciclos de parentesco/autoridad previa en los enlaces auditados y 30 nacimientos sin autoridad previa. Tres candidatos geometricos cayeron por cierres posteriores, no al nacer. El desacuerdo no demuestra defecto del motor. No se cambia H4 ni se abren reservas. [Evidencia agregada](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#nacimiento-y-persistencia-de-autoridad-h4-conciliación-de-la-ronda-ciega).

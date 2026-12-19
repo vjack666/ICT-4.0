@@ -1541,3 +1541,34 @@ python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py SA
 Graphify se actualizó en modo offline sobre `35362a2e84c0edcb95c613d71c3931354d2db8e6`: 3.168 nodos, 8.157 aristas, huella `81f04048eb7ae58ecc42920a8f199fe3c2065552b2f06977b24f2aabd16243f5`. Engram registra el dictamen y los límites sin compartir la clave.
 
 Mantener entradas y salidas bajo Backtesting/Local, modo `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`. La auditoría está cerrada en su alcance técnico y **H4 está listo para solicitar revisión metodológica independiente**, no para certificarlo. El siguiente paso, sólo si se autoriza, es entregar el ZIP sin el informe de respuestas, fijar la devolución por huella y recién después abrir la clave privada para conciliar desacuerdos. Hasta entonces se conserva el motor actual sin regla universal, sin H1 y sin abrir las reservas.
+
+## Nacimiento y persistencia de autoridad H4: conciliación de la ronda ciega
+
+**Dictamen: evidencia metodológica insuficiente; se refuta la hipótesis de que el motor necesita una autoridad previa para su primer nacimiento.** No se cambia el motor congelado. Auditoría privada de la ronda 19/19, seis JSON intactos, ocho hashes del entregable y seis manifiestos de evidencias verificados. Se cotejaron los IDs y cortes contra las velas neutrales y, al quedar sellados los dictámenes, se conciliaron los cortes en privado con SQLite. No se publican vela, ID, precio, fecha de caso ni clave.
+
+| Comprobación | Resultado |
+| --- | ---: |
+| Ramas del Espía / cruces de cuerpo con nivel disponible estrictamente antes de abrir | 68 / 61 |
+| Candidatos de ventana 8 / robustos en 4, 8 y 16 | 21 / 10 |
+| Geometría válida al nacer / aún intactos al corte | 10 / 7 |
+| Refutados después de la ruptura, no antes | 3 |
+| Primeras adquisiciones en 5 pares × A/B/C/D y A/B con E01 | 30/30 sin autoridad previa |
+| Ciclos de parentesco / autoridad anterior en los grafos consultados | 0 |
+| Estados del motor en 19 fichas × 6 vistas | 76 activos, 38 invalidados |
+| Concesiones con objetivo y protector exactos en las siete ramas × 6 vistas | 0/42 |
+
+Los 76 estados activos refieren a autoridades del motor en el corte, **no** a confirmaciones del objeto que propuso el Espía. De 264 comparaciones referencia extrema × vista (no independientes, pueden repetirse entre ramas), 164 eran pivotes confirmados sin concesión previa como protector externo, 34 no eran pivotes confirmados en esa vista y 66 habían ejercido esa función alguna vez. Solo en dos comparaciones seguía activa esa protección al abrir la vela. Por tanto, intacto, previamente protegido y actualmente gobernante son tres atributos distintos.
+
+### Condición inicial y límites de la rúbrica
+
+La jerarquía emite primero una referencia **geométrica** (`INITIAL_GEOMETRIC_REFERENCE_ONLY`). El motor puede emitir `ACQUISITION_BY_CLOSED_BREAK` con asignación previa ausente: requiere una pierna elegible, un objetivo preconocido, un cruce válido por cierre y un protector causal no comprometido. Un reemplazo exige otra cadena; en la misma dirección puede ser `FRESH_SAME_DIRECTION_EXTENSION`, sin que el protector anterior tenga que ser roto. Suspender por discontinuidad, invalidar por cierre y reemplazar son transiciones distintas; ninguna borra el historial. No se demostró caducidad por edad ni subordinación por amplitud.
+
+La rúbrica de la ronda aislada pide padre **o registrar su ausencia**; no exige explícitamente una autoridad anterior, pero no dice qué testigo permitiría aceptar un primer nacimiento sin ella. Los archivos no tienen etiquetas de autoridad del motor por diseño. En varios dictámenes el padre exterior fue usado como condición decisiva, y los métodos geométricos no fueron idénticos. La abstención no prueba error del motor ni independencia suficiente. Separar una prueba de nacimiento sin padre de una prueba de transferencia; especificar además si la confirmación exactamente al abrir es admisible. El filtro del Espía se reprodujo con desigualdad estricta y no redefine el contrato congelado del motor.
+
+### Hipótesis y siguiente contraste
+
+- **Nacimiento:** con una pierna geométrica causal y cierre elegible, el estado inicial puede pasar a activo sin apuntar a una autoridad anterior. Refutar si hace falta un nodo futuro, un padre acreditado o un cruce no corroborado.
+- **Persistencia/reemplazo:** un protector previo intacto puede dejar de gobernar únicamente con una causa trazable; comparar reemplazo del mismo sentido e invalidación/suspensión mediante controles espejo. Refutar si un movimiento local promueve autoridad sin un nuevo testigo estructural.
+- **No retroactividad:** comprobar nacimiento con el prefijo al cierre que concede autoridad y supervivencia por separado. Un cierre que invalide después no debe alterar el registro original.
+
+Reproducción en el checkout congelado con los originales custodiados: ejecutar `python -B -X utf8 <carpeta-privada>/AUDITAR_PERSISTENCIA_H4.py <carpeta-privada>` desde la raíz. El auditor abre SQLite en modo lectura inmutable y comprueba que el rango permanece en 2024–2025. Verificación local de la suite unitaria del laboratorio: 266 ejecutadas, una omisión, cero fallos. La integración general no se declara revalidada en este entorno; depende de módulos heredados no disponibles. Se conserva la referencia histórica de 290 pruebas. Sin cambios de código del motor ni apertura de reservas.

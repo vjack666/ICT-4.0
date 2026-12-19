@@ -1738,3 +1738,12 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [ ] Dictamen metodológico independiente: no se elige autoridad universal; H4 sin certificar. Sin H1 ni reservas.
 
 [Auditoría, resultados y comandos](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-la-auditoría-genealógica-h4).
+
+## H4 — Conciliacion de nacimiento y persistencia
+
+- [x] Verificar y reprocesar las 19 fichas y las 68 ramas; separar nacimiento de supervivencia.
+- [x] Confirmar el primer nacimiento sin autoridad previa en 30 vistas y comprobar ausencia de ciclos.
+- [x] Conciliar referencias, protectores y resoluciones en privado con MSG V2.
+- [ ] Contraste metodologico independiente con prueba de primer nacimiento, reemplazo y controles espejo. H4 no certificado.
+
+[Resultados y limites](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#nacimiento-y-persistencia-de-autoridad-h4-conciliación-de-la-ronda-ciega).
