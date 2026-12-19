@@ -315,6 +315,61 @@ def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=Fal
 
 
 
+def handoff_h4(frames, queries, *, symbol, method, source_sha256):
+    """Pass observed H4 facts into a neutral H1 envelope, not an H1 interpretation.
+
+    Queries are ascending (H1 timestamp, OPEN or CLOSE). The timestamp is the
+    actual cut available to the consumer, never a candle's future scheduled close.
+    """
+    from copy import deepcopy
+    from proyectar_msg_v2 import fold_h4_readings
+    if (not isinstance(symbol,str) or not symbol.isascii() or not symbol.isalnum() or
+        method not in ("A","B","C","D") or not isinstance(source_sha256,str) or
+        len(source_sha256)!=64 or any(c not in "0123456789abcdef" for c in source_sha256)):
+        raise ValueError("Invalid H4 provenance for H1 handoff")
+    if not isinstance(frames,(list,tuple)):
+        raise ValueError("Materialized causal H4 frames required")
+    cuts=[f["cut"] for f in frames]
+    if any(type(t) is not int for t in cuts) or any(a>=b for a,b in zip(cuts,cuts[1:])):
+        raise ValueError("H4 frames must be unique and chronological")
+    zipped=iter(zip(frames,fold_h4_readings(frames),strict=True))
+    pending=next(zipped,None); cut=None; current=None; d1=None; poi={}; previous=None
+    for time,edge in queries:
+        if type(time) is not int or edge not in ("OPEN","CLOSE") or (previous is not None and time<previous):
+            raise ValueError("Explicit ordered H1 observation cut required")
+        previous=time
+        while pending and pending[0]["cut"]<=time:
+            frame,(cut,current)=pending
+            if current is None: raise ValueError("No causal H4 reading")
+            for n in frame["delta"]["nodes"]:
+                if n["at"]>cut or not n["id"].startswith(f"{symbol}:H4:{method}:"):
+                    raise ValueError("H4 identity or availability disagrees with handoff")
+                if n["kind"]=="H4_FVG":
+                    if n["payload"]["poi_candidate"]:
+                        poi[n["object_id"]]=n
+                    else:
+                        poi.pop(n["object_id"],None)
+                if n["kind"]=="H4_D1_CONTEXT": d1=n
+            pending=next(zipped,None)
+        upper=None
+        if current is not None:
+            p=current["payload"]
+            upper=dict(frame="H4",cut=cut,status="EXPERIMENTAL",evidence_id=current["id"],phase=p["classification"],
+                       external_bias=p["bias"],internal_direction=p["inner"]["direction"],momentum=p["momentum"],
+                       remembered_external=p["outer"]["remembered"],reason=p["reason"],
+                       protectors={k:p[k]["protection"] for k in ("outer","inner")},
+                       targets={k:p[k]["target"] for k in ("outer","inner")},
+                       authority_refs={k:p[k]["authority"] for k in ("outer","inner")},
+                       zones=[dict(id=z["id"],object_id=z["object_id"],frame="H4",known_at=z["at"],
+                                   low=z["payload"]["low"],high=z["payload"]["high"],scope=z["payload"]["scope"],
+                                   state=z["payload"]["classification"]) for z in poi.values()],
+                       d1_context=(dict(evidence_id=d1["id"],validation="PROVISIONAL",
+                                        **{"context":d1["payload"]["at_close"]}) if d1 else None))
+        yield deepcopy(dict(schema="ict4.h4_to_h1/1",symbol=symbol,method=method,source_sha256=source_sha256,
+                            consumer_frame="H1",query_mode=edge,evaluated_at=time,upper_context=upper,
+                            mode=MODE,entry_authorized=False))
+
+
 def reading_dashboard(state):
     words={"BULLISH":"Alcista","BEARISH":"Bajista","NEUTRAL":"Neutral","UNKNOWN":"Indeterminado",
            "TRANSITION":"Transición","EXPANSION":"Expansión acreditada","RETRACEMENT":"Retroceso confirmado",
@@ -767,6 +822,60 @@ def verify_reading(source, output, phase3, *, zones=False, use_d1=False):
     return report
 
 
+def verify_handoff(source, output, replay_folder):
+    """Check H1 query cut availability against stored H4 evidence; no H1 detector."""
+    import json,sqlite3
+    from contextlib import closing
+    from hashlib import file_digest
+    from bisect import bisect_right
+    from ensayar_fractal_estructural import START,SPLIT,END
+    from proyectar_msg_v2 import reconstruct
+    from revision_ciega_hsi04 import private_root
+    source,output,replay_folder=map(private_root,(source,output,replay_folder))
+    file=source/"estructura.sqlite3"
+    with file.open("rb") as f: digest=file_digest(f,"sha256").hexdigest()
+    if digest!="2b92626724726812481fcf2effcc33eae93e6fe266586bc5671321d7178c3425":
+        raise ValueError("Unexpected private development source")
+    with closing(sqlite3.connect(file.as_uri()+"?mode=ro&immutable=1",uri=True)) as cx:
+        bounds=cx.execute("SELECT min(t),max(t) FROM nodes WHERE method='C2' AND frame='H1' AND kind='CANDLE'").fetchone()
+        if not START<=bounds[0]<=bounds[1]<END: raise ValueError("Unexpected H1 period")
+        requests=sorted((t,k) for op,cl in cx.execute("""SELECT json_extract(data,'$.open_broker_epoch'),t FROM nodes
+                        WHERE method='C2' AND frame='H1' AND kind='CANDLE' AND t>=? AND t<? ORDER BY t""",(SPLIT,END))
+                        for t,k in ((op,"OPEN"),(cl,"CLOSE")))
+    db=replay_folder/"MSG_V2_H4_LECTURA.sqlite3"
+    with db.open("rb") as f: replay_digest=file_digest(f,"sha256").hexdigest()
+    technical=json.loads((replay_folder/"RECIBO_H4_D1_CONTEXT.json").read_bytes())
+    if technical["sqlite_sha256"]!=replay_digest or technical["fuente_sha256"]!=digest:
+        raise ValueError("H4 handoff requires sealed authoritative replay")
+    counts={}
+    with closing(sqlite3.connect(db.as_uri()+"?mode=ro&immutable=1",uri=True)) as cx:
+        for method in "ABCD":
+            frames=reconstruct(cx,method,END-1)
+            cuts=[f["cut"] for f in frames]; delivered=0; exact=0
+            for q, val in zip(requests,handoff_h4(frames,requests,symbol="EURUSD",method=method,source_sha256=replay_digest),strict=True):
+                expected=bisect_right(cuts,q[0])-1
+                upper=val["upper_context"]
+                assert val["entry_authorized"] is False and val["consumer_frame"]=="H1"
+                if expected<0: assert upper is None;continue
+                assert upper["cut"]==cuts[expected]
+                assert all(z["known_at"]<=upper["cut"] for z in upper["zones"])
+                if upper["d1_context"] and upper["d1_context"]["context"]:
+                    assert upper["d1_context"]["context"]["known_at"]<=upper["cut"]
+                delivered+=1;exact+=upper["cut"]==q[0]
+            sample=requests[::601]
+            for q in sample:
+                idx=bisect_right(cuts,q[0])
+                assert list(handoff_h4(frames,[q],symbol="EURUSD",method=method,source_sha256=replay_digest))==list(
+                       handoff_h4(frames[:idx],[q],symbol="EURUSD",method=method,source_sha256=replay_digest))
+            counts[method]=dict(delivered=delivered,same_close=exact,prefix_checks=len(sample))
+    report=dict(entry_authorized=False,mode=MODE,replay_sha256=replay_digest,
+                h1_queries=len(requests),counts=counts,holdout_opened=False)
+    output.mkdir(parents=True,exist_ok=False)
+    (output/"RECIBO_ENTREGA_H4_H1.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf8")
+    print(json.dumps(report,sort_keys=True))
+    return report
+
+
 if __name__=="__main__":
     import argparse
     from pathlib import Path
@@ -779,7 +888,11 @@ if __name__=="__main__":
     group.add_argument("--reading",type=Path,metavar="PHASE3_DIR")
     group.add_argument("--zones",type=Path,metavar="PHASE3_DIR")
     group.add_argument("--context-d1",type=Path,metavar="PHASE3_DIR")
+    group.add_argument("--handoff",type=Path,metavar="VERIFIED_REPLAY_DIR")
     args=parser.parse_args()
+    if args.handoff:
+        verify_handoff(args.source,args.output,args.handoff)
+        raise SystemExit(0)
     if args.context_d1:
         verify_reading(args.source,args.output,args.context_d1,zones=True,use_d1=True)
         raise SystemExit(0)

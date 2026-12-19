@@ -378,3 +378,35 @@ class H4ContextControls(unittest.TestCase):
                     self.assertIn("H4_D1_CONTEXT_INADMISSIBLE",[x["reason"] for x in r.project(bad)[2]])
                     break
                 self.assertEqual(r.project(n)[2],[])
+
+
+
+class H4H1HandoffControls(unittest.TestCase):
+    def test_h1_is_only_consumer_and_never_receives_unclosed_h4(self):
+        from replay_fractal_h4 import packet,handoff_h4,STEP
+        rows,_=H4ZoneControls.source()
+        provenance={"method":"C2","symbol":"SYN","source_sha256":"a"*64}
+        refs={STEP:(f"C2:D1:BIAS:{STEP}:0",{"bias":"BULLISH"})}
+        frames=packet(rows,"C",.02,"SYN",closed_through=rows[-1][T],include_zones=True,d1_context=(refs,provenance))[0]["frames"]["C"]
+        queries=[(STEP-1,"OPEN"),(STEP,"CLOSE"),(STEP+1,"OPEN"),(3*STEP,"CLOSE")]
+        args=dict(symbol="SYN",method="C",source_sha256="a"*64)
+        values=list(handoff_h4(frames,queries,**args))
+        self.assertIsNone(values[0]["upper_context"])
+        self.assertEqual(values[1]["upper_context"]["cut"],STEP)
+        self.assertEqual(values[2]["upper_context"]["cut"],STEP)
+        self.assertEqual(values[1]["upper_context"]["d1_context"]["validation"],"PROVISIONAL")
+        self.assertTrue(all(x["entry_authorized"] is False and x["consumer_frame"]=="H1" for x in values))
+        for q,v in zip(queries,values,strict=True):
+            self.assertEqual(list(handoff_h4([f for f in frames if f["cut"]<=q[0]],[q],**args)),[v])
+        with self.assertRaisesRegex(ValueError,"identity"):
+            next(handoff_h4(frames,[queries[-1]],**{**args,"method":"D"}))
+
+
+
+    def test_handoff_rejects_out_of_order_and_duplicate_frames(self):
+        from replay_fractal_h4 import packet,handoff_h4,STEP
+        rows,_=H4ZoneControls.source()
+        frames=packet(rows,"C",.02,"SYN",closed_through=rows[-1][T],include_zones=True)[0]["frames"]["C"]
+        for broken in (frames[:1]+[frames[2],frames[1]]+frames[3:],frames[:2]+[frames[1]]+frames[2:]):
+            with self.assertRaisesRegex(ValueError,"unique and chronological"):
+                list(handoff_h4(broken,[(STEP,"OPEN"),(3*STEP,"CLOSE")],symbol="SYN",method="C",source_sha256="a"*64))
