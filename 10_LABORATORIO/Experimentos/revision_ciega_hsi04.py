@@ -216,6 +216,7 @@ def lock_priority_review(folder,packet,submission):
 
 
 D1_EPISODE_PACKETS={
+    "ICT4_D1_REVISION_INDEPENDIENTE_CIEGA.zip":("e5a1dbc602b9a1aab8b1b6fff4c4b8949ce63d73373e28441c0844c357f40d55",43),
     "D1_REVISION_CIEGA_DESARROLLO_PRIVADO.zip":("c4cb53a866a372c576aa4bcb939bbd6a4940c75429d6cf5bf4f321aa21f5493e",27),
     "D1_ANEXO_CIEGO_JERARQUIA_PRIVADO.zip":("a068c1ab2f045c979ce65840686760ad61527ef527cafefedaba78a293240874",8),
 }
@@ -262,6 +263,20 @@ def validate_episode_submission(template, cuts, reply):
     return reply
 
 
+def validate_acceptance_fields(reply):
+    """The new combined card records authority separately from market phase."""
+    enums = {
+        "phase": {"TENDENCIA","RETROCESO","CONSOLIDACION","TRANSICION","REVERSION","CONTINUACION","INDETERMINADO"},
+        "direction": {"ALCISTA","BAJISTA","NEUTRA","INDETERMINADA"},
+        "authority_change": {"CONSERVA","SUSPENDE","INVALIDA","REEMPLAZA","PROMUEVE","ASIGNACION_NUEVA","SIN_AUTORIDAD","INDETERMINADO"},
+    }
+    for case in reply["cases"].values():
+        if any(case[k] not in allowed for k,allowed in enums.items()):
+            raise ValueError("Use the standardized categories from the blind rubric.")
+        if case["known_protection"] is not None and not isinstance(case["known_protection"],dict):
+            raise ValueError("Protection requires a price and causal availability timestamp.")
+
+
 def lock_episode_review(folder, packet, submission, *, reviewer_scope):
     """Lock development judgments before a later comparison; never open the answer key."""
     folder,packet,submission=map(private_root,(folder,packet,submission))
@@ -277,7 +292,13 @@ def lock_episode_review(folder, packet, submission, *, reviewer_scope):
         evidence=z.read("EVIDENCIA_OHLC.json")
         meta=z.read("MANIFIESTO.json")
         template=json.loads(z.read("PLANTILLA.json"))
-    seal=json.loads(meta); data=json.loads(evidence)
+        seal=json.loads(meta)
+        if seal.get("schema")=="D1_ACCEPTANCE_BLIND_1":
+            public={"FICHAS_CIEGAS.html","RUBRICA.md","EVIDENCIA_OHLC.json"}
+            inventory=seal.get("sha256_files",{})
+            if set(inventory)!=public or any(sha256(z.read(k)).hexdigest()!=inventory[k] for k in public):
+                raise ValueError("Blind evidence manifest mismatch.")
+    data=json.loads(evidence)
     if (sha256(evidence).hexdigest()!=seal["sha256_evidence"] or
         sha256(meta).hexdigest()!=template["manifest_sha256"] or len(data)!=count or
         set(data)!=set(template["cases"]) or set(data)!=set(seal["cases"])):
@@ -291,6 +312,9 @@ def lock_episode_review(folder, packet, submission, *, reviewer_scope):
         cuts[key]=cut
     reply=validate_episode_submission(template,cuts,json.loads(submission.read_bytes()))
     category="JERARQUIA" if count==8 else "FASES"
+    if seal.get("schema")=="D1_ACCEPTANCE_BLIND_1":
+        validate_acceptance_fields(reply)
+        category="ACEPTACION"
     # Keep internal and independent returns distinct. No overwrite, no automatic promotion.
     folder.mkdir(exist_ok=True)
     stem=f"D1_{category}_{reviewer_scope.upper()}"

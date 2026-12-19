@@ -221,6 +221,11 @@
       "id": "msg-d1-intact-protection-transfer",
       "type": "evidence",
       "summary": "Development-only: replacement of intact external protection observed in same-direction continuation; opposite-direction transfer and unsupported subordination remain unproven."
+    },
+    {
+      "id": "msg-d1-independent-acceptance",
+      "type": "evidence",
+      "summary": "Unified 43-case causal neutral blind packet issued to owner; acceptance requires locked and genuinely unexposed independent review."
     }
   ],
   "edges": [
@@ -478,6 +483,11 @@
       "from": "msg-d1-opposing-adjudication",
       "to": "msg-d1-intact-protection-transfer",
       "relation": "falsifies_unsupported_opposite_transfer_without_changing_lifecycle"
+    },
+    {
+      "from": "msg-d1-intact-protection-transfer",
+      "to": "msg-d1-independent-acceptance",
+      "relation": "requires_blind_adjudication_before_methodology_freeze"
     }
   ]
 }

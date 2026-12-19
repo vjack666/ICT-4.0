@@ -762,3 +762,7 @@ Dos casos revisados con MSG V2 en Eva y datos previos a cada corte; se preservan
 
 ## 18-dic-2026 | Transferencia de autoridad D1
 Base dce418f. Seis sustituciones en el mismo sentido con ancla anterior intacta bajo 96 h; tres ascensos estrictos, uno parcial y dos sustituciones sin ascenso. Las inversiones vistas con invalidación previa o con política conservadora no prueban un giro con autoridad antigua activa. Se mantienen motor, caso ciego y reserva sin cambios.
+
+
+## 18-dic-2026 | Emisión ciega unificada
+Base 02a8e69. 43 fichas con OHLC causal, 35 originales y 8 adicionales no usados en los paquetes originales. Clave externa al ZIP; predicciones excluidas. 248 pruebas, incluidas las 246 anteriores. No se genera dictamen ni se abre la validación.

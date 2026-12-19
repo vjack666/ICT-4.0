@@ -1131,3 +1131,15 @@ Reproducción local desde el checkout verificado: `python -B -X utf8 10_LABORATO
 - [ ] La sustitución en continuidad es reproducible en desarrollo; el traspaso **contrario** con la autoridad antigua aún activa e intacta no queda sustentado. No se activa una regla nueva ni se da por certificada la hipótesis. Pendiente dictamen independiente antes de congelar D1.
 
 Reproducción dirigida en Eva: `python -B -X utf8 10_LABORATORIO/Experimentos/contrastar_transferencia_d1.py MANIFIESTO_PRIVADO INFORME_PRIVADO_NUEVO.json`. El informe contiene precios, fechas, objetivos, autoridad anterior/nueva y eventos del corte; no se versionan las velas ni el informe privado. `OBSERVE_ONLY_NO_ORDER`; `entry_authorized=false`.
+
+
+## Recepción independiente D1 (base `02a8e69`)
+
+- [x] Consolidados integridad histórica, autoridad activa, promoción, reemplazo, subordinación e invalidación. Se conservan los hallazgos, adjudicaciones y controles de desarrollo; sin nueva regla de reversión.
+- [x] Emitido un paquete privado uniforme: 35 casos originales y 8 controles adicionales no usados en los paquetes anteriores. Incluye casos alcistas y bajistas, OHLC causal, gráficas sin guías y plantilla; no incluye paneles diagnósticos, predicciones ni identidades de detectores. Los controles extras incluyen oportunidades de evaluar ascenso, sin darlo por demostrado.
+- [x] Verificados los 43 prefijos, el manifiesto SHA-256 y el formulario. La correspondencia privada con el candidato permanece sellada fuera del ZIP.
+- [ ] Obtener el JSON completo de un revisor externo no expuesto a los veredictos y registrar su procedencia. La declaración de ceguera no constituye por sí sola verificación de identidad ni certificación.
+- [ ] Cerrar y fechar el JSON **antes** de abrir la clave. Comparar con la base fija; registrar desacuerdos, confirmar simetría e inmutabilidad del grafo, repetir paridad y regresión al cierre, sin forzar etiquetas.
+- [ ] Congelar únicamente si se cumplen las puertas existentes. Mantener cerrados 2019–2023 y la reserva 2026. Sin cambios al motor, activación de producción u órdenes.
+
+Recepción local: `python -B -X utf8 10_LABORATORIO/Experimentos/revision_ciega_hsi04.py lock-episodes CARPETA_PRIVADA --packet PAQUETE_EMITIDO --submission DICTAMEN_JSON --reviewer-scope external_attested`. La recepción verifica el paquete y bloquea el dictamen, pero no abre la clave ni autoriza un congelamiento.

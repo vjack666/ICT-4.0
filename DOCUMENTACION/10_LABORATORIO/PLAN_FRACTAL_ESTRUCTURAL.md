@@ -1012,3 +1012,7 @@ La auditoría focalizada de la base 601a9fa separa un cambio de escala por polí
 
 ## Vigencia de la autoridad externa D1
 El contraste dirigido discrimina sustitución en continuidad de un cambio de sentido con protección intacta. El primero aparece en desarrollo; el segundo no queda acreditado. No se introduce expiración ni se modifica el motor. Ver el [checklist HSI/SLA/MSG](MINI_CHECKLIST_HSI_BOS_CHOCH.md#transferencia-de-autoridad-d1-contraste-acotado-base-dce418f).
+
+
+## Aceptación D1 · revisión externa
+Unificado el paquete neutro de desarrollo. La recepción externa requiere un revisor no expuesto; solo tras bloquear su dictamen corresponde comparar la clave, dirimir discrepancias y decidir si procede el congelamiento. No se abren validación ni reserva.

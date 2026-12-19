@@ -48,3 +48,7 @@ Adjudicación técnica focalizada registrada en el [checklist HSI/SLA/MSG](../10
 
 ## Objetivo 01 · vigencia estructural
 Reemplazar protección durante una continuación no equivale a cambiar de sesgo. Se completó el contraste acotado; sigue pendiente la aceptación independiente de D1. No se amplió a H4.
+
+
+## Objetivo 01 · puerta de aceptación
+Paquete ciego privado emitido y validado. Pendiente el dictamen independiente antes de adjudicar, congelar o abrir validación. Sin cambios de producción.
