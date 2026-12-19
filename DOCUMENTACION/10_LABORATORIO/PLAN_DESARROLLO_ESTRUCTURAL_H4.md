@@ -2163,3 +2163,18 @@ Las filas pueden coincidir en un caso. La sensibilidad no aporta más casos con 
 - En cada ruptura o señal cerrada, calcular actividad alta si los ticks llegan al percentil 80 (rango entero superior) de las últimas 30 velas cerradas del mismo par y hora de apertura en el eje del bróker. Usar sólo muestras anteriores, mínimo 20 observaciones. Sin ajuste ni búsqueda de umbrales.
 - Contrastar en los mismos 218 episodios resueltos el filtro de distancia con protector ya publicado, con y sin exigir actividad alta en su vela de señal, sin mover el instante de emisión. Toda señal debe ocurrir estrictamente antes del desenlace. El filtro sólo gana interés si reduce retornos sin perder ninguno de los positivos previos ni degradar un sentido. Reportar también la tasa de extensión/retorno para actividad alta en la ruptura inicial, de forma descriptiva.
 - Desglosar por lado, par, faltantes y censura. Exigir reconstrucción de prefijos en cada evaluación. No cambiar la regla de autoridad ni abrir reservas. Reutilización de desarrollo, no validación independiente.
+
+#### Resultado: más actividad, no un filtro de autoridad
+
+Se unieron **15.560/15.560** velas de cinco pares con el replay por sus dos tiempos y OHLC exactos. Todas con volumen de ticks positivo, sin que el replay ni el motor cambien. El observado se interpreta al cierre y el umbral se reconstruye sólo con cierres anteriores del mismo par y hora (eje del bróker). Sin faltantes en los 224 cortes comparados. Se mantienen 52 indeterminados fuera de las tasas.
+
+| Contraste | Extensiones sostenidas | Regresos |
+| --- | ---: | ---: |
+| Ruptura inicial con actividad alta | 22/69 (31,9 %) | 47 |
+| Ruptura inicial sin actividad alta | 26/149 (17,4 %) | 123 |
+| Distancia con protector, aviso antes del desenlace | 3 | 3 |
+| Misma regla y mismo corte, exigiendo actividad alta | 1 | 0 |
+
+Ruptura inicial: altas frente a no altas dieron 15/40 frente a 15/91 al alza; a la baja, 7/29 frente a 11/58. Cuatro de cinco pares muestran una proporción descriptiva mayor con actividad alta; AUD/USD no. La muestra proviene del mismo desarrollo, no mide probabilidad operativa ni causalidad económica. No se obtiene el volumen real del mercado. **El filtro no pasa el criterio**: quitó tres falsos avisos pero perdió dos de tres extensiones detectadas, ambas alcistas. Se conserva como anotación contextual, no como requisito ni señal de giro. No ajustar el umbral con estos resultados.
+
+**Reproducción:** `python -I -B -X utf8 CONTRASTAR_VOLUMEN_TICKS_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS RAIZ_CSV_FOREXCLUB` desde el checkout de Eva, con los mismos recibos del lote base. Base `f1231a9`, prerregistro `60d76dd`; SHA-256 del recibo `d52facacfc8b889fd522159651d0c4f7702381b897fdcbc809bae847ab5d5281`. El recibo genera huellas sobre las secuencias de ticks reconciliadas, sin publicarlas como datos. 224 comprobaciones causales y tres controles de rango/empate/muestra insuficiente. El lote no requiere pandas, MT5, red ni publicación de velas. D1, H1, reservas y producción intactos.

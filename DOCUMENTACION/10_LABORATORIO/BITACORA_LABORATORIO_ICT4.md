@@ -1273,3 +1273,7 @@ Prerregistro `5f288f9`. 270 prefijos sellados y espejo, cuatro casos con tres ca
 ### 19-dic-2026 — H4: transición después de perder el origen
 
 Base `f716b6a`, protocolo fijado en `52f1f91`. 270 episodios previos inspeccionados por sus sellos, cinco pérdidas elegibles; sólo un avance contrario con apoyo nuevo. La sensibilidad hasta doce H4 desde la pérdida reveló que dos velas después ese caso recobró por cierre el precio del origen anterior. Sin promoción metodológica. 65 prefijos, cinco espejos, siete controles y 290 regresiones protegidas. Se mantiene la arquitectura; no hay cambios de código que indexar y no se afirma haber regenerado Graphify. [Informe reproducible](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-el-%C3%BAnico-avance-con-apoyo-volvi%C3%B3-a-cruzar-el-origen). Reservas selladas y modo de observación sin órdenes.
+
+### 19-dic-2026 — H4: contraste del volumen de ticks
+
+Base `f1231a9`, prerregistro `60d76dd`. Conciliadas 15.560 velas H4 de desarrollo con cinco replays C. En 218 casos, el filtro anterior pasó de 3 extensiones/3 regresos a 1/0 al exigir ticks altos: se rechaza como puerta por pérdida de cobertura. Se conserva como contexto. 224 prefijos. [Resultado y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-m%C3%A1s-actividad-no-un-filtro-de-autoridad). Sin cambios de motor, reservas o producción.
