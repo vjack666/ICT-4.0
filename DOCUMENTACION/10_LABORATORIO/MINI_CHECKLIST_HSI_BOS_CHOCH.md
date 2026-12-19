@@ -1280,7 +1280,7 @@ Alcance exclusivo de laboratorio EUR/USD H4: 2024 contexto, 2025 desarrollo; A/B
 - [x] J3. Probar contención causal con extremos confirmados, referencia padre conocida al abrir, inclusión estricta y linaje inmutable. Distinguir contacto, expansión por cierre, retroceso contenido, invalidación y ausencia de evidencia. Sin ascenso por tamaño ni por ruptura interna.
 - [x] J4. Integrar los hechos al MSG V2 existente con referencias tipadas, vista y archivo de replay; conservar BOS/CHoCH como líneas y FVG como áreas.
 - [x] J5. Comparar A/B/C/D: conteos, motivos de abstención, potencial de autoridad, desacuerdos y referencias no resueltas. Verificar que el estado en cada prefijo coincida, no se modifique el pasado y no se exponga información futura. Conservar regresión D1.
-- [ ] J6. Revisión técnica independiente de relaciones y casos límite. Dictamen recibido con J6-F01; pendiente comprobación separada de la corrección.
+- [ ] J6. Revisión técnica independiente de relaciones y casos límite. J6-F01 verificado por el Espía; queda la paridad del visor en revisión separada.
 
 
 **Límites heredados.** Graphify anterior a este paquete estaba anclado en `7c470c5c`; el índice se refrescó offline con código rastreado de `9df3d4b` antes de implementar (174 fuentes, 2.964 nodos, 7.727 aristas). D5 anterior fue revisión separada de 14 pruebas focales y dos contrapruebas, no reproducción independiente de los 6.216 prefijos históricos. Los 16/16 siguen limitados al ciclo de vida; la jerarquía D1 sigue pendiente y no es una entrada para esta regla H4. El antiguo recibo de Chromium H4 no verificaba el cambio de modo: el script inició ambos casos en histórico. Las nuevas pruebas cambian explícitamente a activo y de vuelta al histórico, con recibos diferenciados; esto corrige cobertura, no un defecto demostrado del motor.
@@ -1327,3 +1327,25 @@ y demostrar allí el flujo detector–grafo–replay con OHLC sintético consist
 reapertura real de SQLite y paridad del visor. El Espía no ejecutó esos controles
 ni los 6.216 prefijos históricos en su entorno. Reservas cerradas; sin órdenes
 ni activación.
+
+### J6 — Segunda ejecución del Espía
+
+Sobre `648fd40442c9114a3a01d2d76df38596669955b2`, verificó el SHA-256
+`c57c09ebce5aaf7d1f0821f8d806a8cba713bcdd78011814b995d9c50218a21c`
+del paquete público, ejecutó 23/23 pruebas focales y reprodujo J6-F01 en
+ambas direcciones: dos aristas legítimas conservadas y cuatro incorrectas
+rechazadas con motivo explícito. **J6-F01 cerrado.**
+
+En dos series de 22 velas OHLC sintéticas, método C, escala 0,015, ejecutó
+el detector y la proyección sin inyectar pivotes. Por dirección: 9 fractales
+confirmados, 2 referencias externas, 1 interno anidado, 1 retroceso,
+3 invalidaciones, 104 nodos, 196 aristas y cero referencias sin resolver.
+Usó `persist_frames` y, tras cerrar y reabrir archivos SQLite reales,
+`reconstruct` coincidió exactamente en 44/44 cortes. No probó un reinicio
+completo de la aplicación. La serie no generó expansiones ni rupturas
+confirmadas; no se extrapola esa cobertura.
+
+**J6 permanece abierta:** el Espía no ejecutó la paridad del visor en Chromium.
+Siguiente comprobación: empaquetar recursos públicos del visor existente y
+contrastar en Chromium los nodos, aristas y tiempos visibles con los mismos
+cortes sintéticos almacenados, sin exponer velas privadas ni abrir reservas.

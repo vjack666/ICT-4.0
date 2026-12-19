@@ -865,3 +865,25 @@ y demostrar allí el flujo detector–grafo–replay con OHLC sintético consist
 reapertura real de SQLite y paridad del visor. El Espía no ejecutó esos controles
 ni los 6.216 prefijos históricos en su entorno. Reservas cerradas; sin órdenes
 ni activación.
+
+### J6 — Segunda ejecución del Espía
+
+Sobre `648fd40442c9114a3a01d2d76df38596669955b2`, verificó el SHA-256
+`c57c09ebce5aaf7d1f0821f8d806a8cba713bcdd78011814b995d9c50218a21c`
+del paquete público, ejecutó 23/23 pruebas focales y reprodujo J6-F01 en
+ambas direcciones: dos aristas legítimas conservadas y cuatro incorrectas
+rechazadas con motivo explícito. **J6-F01 cerrado.**
+
+En dos series de 22 velas OHLC sintéticas, método C, escala 0,015, ejecutó
+el detector y la proyección sin inyectar pivotes. Por dirección: 9 fractales
+confirmados, 2 referencias externas, 1 interno anidado, 1 retroceso,
+3 invalidaciones, 104 nodos, 196 aristas y cero referencias sin resolver.
+Usó `persist_frames` y, tras cerrar y reabrir archivos SQLite reales,
+`reconstruct` coincidió exactamente en 44/44 cortes. No probó un reinicio
+completo de la aplicación. La serie no generó expansiones ni rupturas
+confirmadas; no se extrapola esa cobertura.
+
+**J6 permanece abierta:** el Espía no ejecutó la paridad del visor en Chromium.
+Siguiente comprobación: empaquetar recursos públicos del visor existente y
+contrastar en Chromium los nodos, aristas y tiempos visibles con los mismos
+cortes sintéticos almacenados, sin exponer velas privadas ni abrir reservas.
