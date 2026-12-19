@@ -1348,3 +1348,20 @@ Pruebas y datos: 282 acumuladas; 24 controles FVG internos; 15560 velas físicas
 6. **¿Qué sostiene la recomendación?** Linajes completos, verificación de cruces y de prefijos, el contrafactual que aísla el defecto de orden, la comparación espejo y las divergencias de FVG reducidas a evidencia de contacto y continuidad. El defecto se confirmó; no se corrigió el candidato congelado.
 
 **Hipótesis:** AD1 respaldada dentro de la muestra; AD2 compatible solo con adquisiciones causalmente documentadas (rechazado ascenso automático); AD3 identifica discordancia y dependencia de orden (rechazada simetría plena de A/B y no resuelto desempate); AD4 rechaza la autoridad como causa de las 16 divergencias; AD5 pasa técnicamente con alcance muestral del navegador. Sin Grok, sin producción, sin órdenes, sin GitHub Actions, sin modificar D1 y sin acceder a reservas.
+
+## H4: procesamiento simultáneo y autoridad multiescala (E01–E10)
+
+Base `f3d49be`; candidato congelado `bbb9992`. Laboratorio únicamente. A/B no son votos independientes. Corpus permitido: 2024 contexto, 2025 desarrollo, cinco pares. D1, H1, producción y particiones reservadas quedan fuera.
+
+- [ ] E01. Reproducir los 92 cierres simultáneos documentados; evaluar propuestas sobre la misma geometría previa, registrar conflictos sin prioridad direccional y comparar permutaciones y prefijos exactos en MSG V2.
+- [ ] E02. Persistencia: refutar si un protector activo cambia sin ruptura, suspensión o sustitución respaldada.
+- [ ] E03. Contención: distinguir momentum interno opuesto de pérdida o cambio externo confirmado.
+- [ ] E04. Promoción: exigir ruptura externa causal con objetivo acreditado distinto; refutar si un BOS interno, un salto o el mero tamaño concede autoridad.
+- [ ] E05. Incomparabilidad: conservar evidencia de alternativas compatibles y no elegir entre propuestas materialmente incompatibles sin un testigo causal.
+- [ ] E06. Simetría: comparar identidades de pivote, padre, objetivo y protección bajo OHLC recíproco, incluida frontera 2024→2025; las diferencias de escala no son prueba de exactitud.
+- [ ] E07. MSG V2: comprobar coexistencia de escalas y estados sin grafo paralelo; no forzar dominio entre métodos.
+- [ ] E08. Ablación: congelado frente a propuesta común, separar efecto geométrico, resolución de conflicto y resultado de autoridad; no elegir por cobertura.
+- [ ] E09. Replay: reusar genealogías de los 1.527 cierres opuestos, persistencia SQLite, prefijos, paridad y regresión acumulada.
+- [ ] E10. Controles adversariales: máximos/mínimos simultáneos, tolerancia de huecos, velas exteriores, empates, invalidación y recuperación legítima posterior.
+
+Referencias de diseño, no validación de la regla ICT: [Harel, Statecharts](https://doi.org/10.1016/0167-6423(87)90035-9) para estados concurrentes; [W3C SCXML](https://www.w3.org/TR/scxml/) y [documentación de Sismic](https://sismic.readthedocs.io/en/1.2.2/execution.html) para pasos y conflictos (no se heredan prioridades por orden); [Intrinsic Time](https://www.oreilly.com/library/view/handbook-of-exchange/9781118445778/c20_level1_2.xhtml) y [Multi-scale representation](https://journals.sagepub.com/doi/10.3233/AF-160054) para escala de desplazamiento separada de autoridad; [TradingView](https://www.tradingview.com/pine-script-docs/concepts/strategies/) para distinguir observaciones OHLC de supuestos sobre la secuencia intravela.
