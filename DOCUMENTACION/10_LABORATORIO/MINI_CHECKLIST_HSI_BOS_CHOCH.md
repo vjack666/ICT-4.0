@@ -1189,7 +1189,7 @@ Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion
 
 ## H4 — Fase 1: separar fractales candidatos de confirmados (19-dic-2026)
 
-**Estado: 15/16 casillas verificadas en laboratorio. D5 pendiente de revisión independiente.** Subplan de HSI existente; no constituye otro motor, laboratorio ni plan maestro. Baseline D1 ed5f242; regresión local actual: 257 pruebas aprobadas. Alcance exclusivo H4. D1 permanece intacto, pendiente de aceptación independiente.
+**Estado: 16/16 de este paquete técnico de laboratorio; sin certificación de jerarquía H4 ni autorización para producción.** Subplan de HSI existente; no constituye otro motor, laboratorio ni plan maestro. Baseline D1 ed5f242; regresión local actual: 257 pruebas aprobadas. Alcance exclusivo H4. D1 permanece intacto, pendiente de aceptación independiente.
 
 ### A. Auditoría de reutilización
 - [x] A1. Leer bitácora, Engram, Graphify y código vigente; identificar por ruta, función, SHA y consumidores el detector de ventanas/desplazamiento, `estado_mercado.py`, `memoria_jerarquica_hsi.py`, `contrastar_fractales_sin_corredor_hsi.py`, MSG V2 y replay HSI-05. Verificar qué interfaces ya distinguen origen y disponibilidad.
@@ -1213,7 +1213,7 @@ Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion
 - [x] D2. Probar que un candidato no puede generar BOS/CHoCH, protección ni autoridad; confirmar en una vela no autoriza usarlo retrospectivamente en esa misma vela.
 - [x] D3. Replay causal de todos los cierres H4 disponibles del desarrollo 2025 con contexto 2024; comparar estado incremental con reconstrucción por prefijos en cada cierre (o equivalencia exhaustiva demostrada). Cero diferencias en IDs, precios, estados y tiempos; paridad MSG V2/replay y verificación visual de casos límite.
 - [x] D4. Ejecutar regresión completa local; preservar salidas y configuración D1 byte a byte donde sean deterministas; documentar conteos de candidatos, confirmados, descartados, pendientes, motivos y discrepancias por variante. No optimizar por cantidad de señales.
-- [ ] D5. Revisión técnica independiente de causalidad y casos límite; registrar dictamen, comandos, SHA, hashes y evidencias agregadas en checklist/bitácora/Engram/Graphify. Cerrar únicamente con evidencia; no confundir aceptación técnica de esta tarea con certificación de jerarquía H4.
+- [x] D5. Revisión técnica independiente de causalidad y casos límite; registrar dictamen, comandos, SHA, hashes y evidencias agregadas en checklist/bitácora/Engram/Graphify. Cerrar únicamente con evidencia; no confundir aceptación técnica de esta tarea con certificación de jerarquía H4.
 
 **Dependencias:** A → B → C → D; pruebas sintéticas pueden prepararse desde B. D1 definitivo no es dependencia. **Puerta de salida:** 16/16 con evidencia, cero referencias futuras, cero uso estructural de candidatos, paridad causal, regresión sin cambios D1 y reservas intactas. Si hay discrepancias, mantener abierta la tarea y registrar causa, reparación y nueva prueba. No producción, órdenes, GitHub Actions ni publicación de OHLC privados. No avanzar a otra tarea H4 hasta registrar el resultado de esta.
 
@@ -1237,7 +1237,7 @@ Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion
 
 
 
-**Recibo local final:** 1.558 cierres de contexto 2024 y 1.554 de desarrollo 2025; 6.216 comparaciones exhaustivas de prefijo en las cuatro variantes, cero diferencias. SQLite MSG V2 reabierto y comparado en sus 12.448 cortes; sin referencias sin resolver. 257 pruebas locales; Chromium 9 H4 y 25 D1. Salidas D1 A/B/C/D/C2/C3 idénticas al baseline. Replay privado SHA-256: `064d62daa8dc44dcb339dffd8fb43b165083280f5e13fa3e84f94a0948683b78`. D5 sigue abierta; no se inició otro objetivo H4.
+**Recibo local final:** 1.558 cierres de contexto 2024 y 1.554 de desarrollo 2025; 6.216 comparaciones exhaustivas de prefijo en las cuatro variantes, cero diferencias. SQLite MSG V2 reabierto y comparado en sus 12.448 cortes; sin referencias sin resolver. 257 pruebas locales; Chromium 9 H4 y 25 D1. Salidas D1 A/B/C/D/C2/C3 idénticas al baseline. Replay privado SHA-256: `064d62daa8dc44dcb339dffd8fb43b165083280f5e13fa3e84f94a0948683b78`. Este recibo es anterior al dictamen D5; no se inició otro objetivo H4.
 
 ##### Lectura de los conteos (no son señales ni resultados económicos)
 
@@ -1249,6 +1249,13 @@ Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion
 | D | 1.751 | 386 | 1.365 | 2 | 57 |
 
 Se verificaron las salidas D1 A/B/C/D/C2/C3 contra el código basal y se preservó el motor operativo. Los descartes incluyen nuevos extremos, empates (ventanas), interrupción tolerada sin continuidad acreditada y reinicio del extremo opuesto tras confirmar (desplazamiento). A y B coinciden porque este protocolo no confirma una ventana a través de un hueco sin evidencia. Las cifras no seleccionan una variante ganadora.
+
+
+##### D5 — reproducción técnica separada, 19-dic-2026
+
+Se abrió una sesión temporal de ChatGPT en modo **Sin personalización**, sin memoria ni informes previos. La primera revisión fue estática: el entorno no resolvió GitHub. En la misma sesión se entregó una copia de 101 archivos Python públicos del commit `c0c5fc5d51b711df986b49a7250ce5ab3f08b400`, sin OHLC, claves ni resultados. El revisor calculó el SHA-256 del ZIP `8e10f29af2d37e1251bd744db148b22e7e9d9512942aa6be33b7af0ed4108890`; en Eva se cotejó cada miembro contra el objeto Git de origen. Dio **REPRODUCED — PASS en el alcance ensayado** desde Linux / Python 3.13.5: 14/14 pruebas de la suite focal, dos contrapruebas de diseño propio, 20/20 prefijos propios y cuatro reaperturas de SQLite.
+
+Comando: `python -B -X utf8 -m unittest discover -s 11_CALIDAD_AUDITORIA/Pruebas_Unitarias -p test_fractal_estructural.py -v`. Controles nuevos: huecos de 345599/345600/345601 segundos; y velas sintéticas con cierres 90, 91, 92, 93, 94, 99, 111. Manteniendo el objetivo en 110, conocerlo únicamente al cierre de 100800 produjo cero BOS; conocerlo desde la apertura 86400 produjo uno. Eva reprodujo ese mismo par de resultados. El dictamen no reejecutó los 6.216 prefijos históricos, no diseñó un CHoCH exclusivo ni un empate adicional en A/B, y no simuló un cierre abrupto de SQLite. La revisión separada cubre el paquete sintético de D5, no certifica el mercado, la jerarquía H4 ni D1. Recibo privado SHA-256 `ee89c720639c1d7b32f023fba0c9080af82560730b8a6266d94b9799dfda25ad`. Reservas selladas; sin siguiente objetivo, producción u órdenes.
 
 
 ### 2026-12-19: procedencia del dictamen focal D1
