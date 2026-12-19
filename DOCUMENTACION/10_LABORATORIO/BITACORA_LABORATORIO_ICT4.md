@@ -1043,3 +1043,32 @@ Sin cambios al motor, D1 o producción; reservas cerradas.
 Evidencia original conservada en Eva:
 - `a09_fixture.py` · SHA-256 `7d442109832d1c1b782ac83d25bb6d70922d20b14590f33e2f5cd9d47dd853db`.
 - `a09_results.txt` · SHA-256 `4f033992756b4d89b7d9702f1aea54fde354ec7ef2cbe91f65710c9eb8a73dac`.
+
+### A09 — Cierre de aceptación técnica sintética
+
+Grok, en un chat privado nuevo, reprodujo solo la prueba pendiente del visor
+sobre `36c54f114b82c8e96ab28b4f919e61891f4a99a4`. Verificamos que su
+huella del guion coincide con Git:
+`ab2048cc146f973e530bf90b17d88cbae4fd5b4c4cc51b95d4dc78c772471404`.
+Reportó Chrome 148.0.7778.167 y código de salida 0 al ejecutar:
+
+```sh
+python -B 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py /tmp/ict4-a09-grok --authority --chrome /usr/bin/google-chrome
+```
+
+Todos los campos de su recibo coinciden con Eva, salvo el nombre del
+ejecutable. Fixture C, semilla 3: 22 cortes SQLite por dirección
+(44 distintos, 88 visitas hacia adelante/atrás), 332 marcadores,
+4 comprobaciones de parentesco, 20 de flechas SVG, 34 de protección vigente
+y 52 de segmentos de ruptura por dirección. SHA-256 común del visor:
+`2782582ef1920606e0ca738123414cc69dbe271da264e7f027204c4405d4603d`.
+El JSON transcrito de Grok quedó en Eva, SHA-256 `3dab9be14b6313299fafbf0342768aaa0cf4c17eb8243a42b4ce9fe38a418822`.
+No se le dieron los resultados de Eva. El modo privado se verificó en la
+interfaz, pero la memoria del revisor no se verificó aparte; esto es
+reproducción técnica, no adjudicación ciega histórica.
+
+**A09 cerrada: Fase 3 con 9/9 checks técnicos de laboratorio.** La reproducción
+del visor complementa los 8 casos propios, 16 prefijos y 14 pruebas del Espía,
+no sustituye esas verificaciones ni certifica visualmente A/B/D. No se declara
+aceptación histórica ni se elige variante. No se inicia Fase 4 en este cierre,
+ni se abren reservas, modifica D1, toca producción o ejecutan órdenes.
