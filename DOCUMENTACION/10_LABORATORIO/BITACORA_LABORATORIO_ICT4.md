@@ -1223,3 +1223,6 @@ Base `df6e022`; prerregistro `4096db8`. La respuesta del chat «Plan estructural
 
 ### 2026-12-19 · Puerta de revisión H4 preparada
 Plan estructural H4 orientó M01–M04, sin ejercer de examinador. V2 del ZIP fue recreable junto con su tabla desde el generador público y no se envió. Paquete correctivo con diez series sintéticas nuevas, receta privada y custodia separada. ZIP, manifiesto y rúbrica verificados; reproducción byte por byte local. M01–M03 completas; M04 redactada y bloqueada antes del envío. Sin cambios al motor, reservas ni contacto con revisores.
+
+### 2026-12-19 · Dictamen ciego H4 conciliado
+Espía GPT recibió exclusivamente el ZIP sintético autorizado en chat temporal. Se verificaron los diez IDs y se selló el original antes de abrir la correspondencia; 62 pivotes locales y 103 giros auxiliares del revisor reprocesados. Resultado: dos acuerdos de salvaguarda, un acuerdo parcial, cinco discrepancias metodológicas y dos políticas de salto no resueltas. Se preserva el motor y no se acepta aún la metodología H4 completa. Sólo se publica el agregado; custodia y declaraciones originales quedan en Eva.

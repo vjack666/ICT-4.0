@@ -1,0 +1,25 @@
+{
+  "candidate_replay_checks": {
+    "active_with_preknown_witness": 16,
+    "continuous_closed_cross": 19,
+    "jump_not_choch_and_identity_preserved": 2,
+    "replacement_distinct_identity_same_price": 1
+  },
+  "case_count": 10,
+  "classifications": {
+    "ACUERDO_PARCIAL": 1,
+    "ACUERDO_SALVAGUARDA": 2,
+    "DISCREPANCIA_METODOLOGICA": 5,
+    "POLITICA_NO_RESUELTA": 2
+  },
+  "confirmations_at_open": 6,
+  "declared_closing_turns": 103,
+  "declared_local_OHLC_pivots": 62,
+  "entry_authorized": false,
+  "final_OHLC_verified": 10,
+  "integrity_note_sha256": "9819eb21716edd9deb6bf5c5369d5dc21e79ba5eb1b9b79786072686bf941a90",
+  "private_key_shared": false,
+  "reviewer_isolation_basis": "temporary session without personalization and declared non-exposure",
+  "status": "SYNTHETIC_BLIND_REVIEW_RECONCILED_NOT_H4_CERTIFICATION",
+  "verdict_sha256": "44ef93132b13a00f2ec8e4160270c1a22d179a6f25131a142e6a28f74f5681bc"
+}

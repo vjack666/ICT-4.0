@@ -1773,5 +1773,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 
 ### H4: preparación de revisión metodológica
 - [x] M01–M03: verificadas las huellas, recreada la ceguera tras identificar que V2 era reproducible desde el código publicado, rúbrica y custodia separadas.
-- [ ] M04: instrucciones listas; autorización de envío y destinatario pendientes.
-- [ ] M05–M10: recibir y sellar dictamen, reconciliar evidencia y decidir aceptación sin usar el paquete sintético como certificación histórica.
+- [x] M04: autorización de Rubén y envío verificado a Espía GPT sin la clave.
+- [x] M05–M10: diez dictámenes sellados y conciliados. Salvaguardas parcialmente corroboradas; **no se aprueba H4 completo** ni se abre validación reservada.
