@@ -135,6 +135,42 @@ class H4AuthorityAblationControls(unittest.TestCase):
         self.assertEqual(list(reflect_authority_frames(rev)),frames)
 
 
+class H4AuthorityGenealogyControls(unittest.TestCase):
+    def test_lineage_cannot_include_future_parent(self):
+        from auditar_autoridad_h4 import ancestry_nodes
+        events={"now":{"at":40},"later":{"at":50},"earlier":{"at":20}}
+        refs={"now":{"hierarchy_parent":"earlier","h4_state_previous":"later"}}
+        self.assertEqual(ancestry_nodes((events,refs,{},{}),["now"],40),["earlier","now"])
+        refs["now"]["hierarchy_parent"]="later"
+        with self.assertRaisesRegex(ValueError,"Noncausal genealogy"):
+            ancestry_nodes((events,refs,{},{}),["now"],40)
+
+    def test_blind_archive_prohibits_future_candles_and_semantic_hints(self):
+        from auditar_autoridad_h4 import blind_genealogy_packet, START,STEP
+        from tempfile import TemporaryDirectory
+        from zipfile import ZipFile
+        import json
+        bars={}
+        for i in range(3):
+            start=START+i*STEP; close=start+STEP
+            bars[close]={"payload":{O:start,T:close,"open":2.0,"high":2.5,"low":1.5,
+                                   "close":2.25,"secret_verdict":"DO_NOT_EXPORT"}}
+        k=START+2*STEP
+        with TemporaryDirectory() as tmp, TemporaryDirectory() as tmp2:
+            a=blind_genealogy_packet(Path(tmp),{("HIDDEN_SYMBOL",k):(bars,{"HIDDEN_STRATUM"})})
+            b=blind_genealogy_packet(Path(tmp2),{("HIDDEN_SYMBOL",k):(bars,{"HIDDEN_STRATUM"})})
+            self.assertEqual(a,b)
+            with ZipFile(Path(tmp)/"H4_REVISION_METODOLOGICA_CIEGA_PRIVADA.zip") as z:
+                self.assertNotIn("CLAVE_SELLADA_NO_ENTREGAR_H4.json",z.namelist())
+                for name in z.namelist():
+                    self.assertFalse(any(v in z.read(name) for v in (b"HIDDEN_STRATUM",b"HIDDEN_SYMBOL",b"DO_NOT_EXPORT")))
+                case,=json.loads(z.read("EVIDENCIA_H4.json"))["cases"].values()
+                self.assertEqual(len(case["candles"]),2)
+                self.assertEqual(case["candles"][-1][T],case["cut"])
+                self.assertEqual(case["candles"][0]["open"],100)
+                self.assertNotEqual(case["candles"][0][O],START)
+
+
 class H4HierarchyControls(unittest.TestCase):
     @staticmethod
     def stream(mirror=False, gap=0):

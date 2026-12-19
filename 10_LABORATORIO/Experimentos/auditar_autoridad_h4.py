@@ -958,6 +958,330 @@ def compare_authority_rules(reference,atomic,out):
     demand(sum(r["batches"] for r in report.values())==4,"Unexpected simultaneous conflicts")
     return report
 
+GENEALOGY_EDGES={"h4_target","h4_leg","h4_structural_cause","h4_previous_protection",
+                 "h4_previous_authority","h4_new_protection","h4_reference_protection",
+                 "hierarchy_start","hierarchy_end","hierarchy_parent","hierarchy_proposed_parent",
+                 "hierarchy_witness","hierarchy_transition","candidate_prior",
+                 "candidate_origin","candidate_evidence","candidate_replaces",
+                 "h4_crossing_candle","hierarchy_candle"}
+
+def genealogy_index(frames):
+    nodes,refs,at=extract(frames)
+    bar={n["at"]:n for n in nodes.values() if n["kind"]=="CANDLE"}
+    for uid,n in nodes.items():
+        if not START<=n["at"]<END: raise ValueError("Graph cut outside development source")
+        for rel,dst in refs[uid].items():
+            if rel not in GENEALOGY_EDGES: continue
+            if dst not in nodes or nodes[dst]["at"]>n["at"]:
+                raise ValueError("Genealogy has unavailable evidence")
+    return nodes,refs,at,bar
+
+def ancestry_nodes(ix,seed,cut):
+    nodes,refs,_,_=ix
+    result=set(); waiting=list(seed)
+    while waiting:
+        uid=waiting.pop()
+        if not uid or uid in result: continue
+        if uid not in nodes or nodes[uid]["at"]>cut: raise ValueError("Noncausal genealogy")
+        result.add(uid)
+        waiting.extend(dst for rel,dst in refs[uid].items() if rel in GENEALOGY_EDGES)
+    return sorted(result,key=lambda uid:(nodes[uid]["at"],uid))
+
+def pivot_token(n):
+    return n["origin"],n["at"],n["payload"]["side"],n["price"]
+
+def structural_token(ix,n):
+    nodes,refs,_,_=ix; r=refs[n["id"]]
+    n0=n["payload"]
+    def token(uid):
+        m=nodes[uid]
+        if m["kind"]=="FRACTAL_CONFIRMED": return pivot_token(m)
+        ref=refs[uid]
+        return (m["kind"],m["at"],m["origin"],m["payload"].get("classification"),
+                tuple(pivot_token(nodes[ref[k]]) for k in ("hierarchy_start","hierarchy_end","h4_target",
+                                      "h4_new_protection","h4_previous_protection") if k in ref))
+    return (n["kind"],n["lane"],n["at"],n["origin"],n0.get("classification"),n0.get("reason"),
+            tuple((rel,token(r[rel])) for rel in sorted(r) if rel in GENEALOGY_EDGES
+                  and nodes[r[rel]]["kind"]!="CANDLE" and not rel.startswith("candidate")))
+
+def earliest_hierarchy_difference(lhs,rhs,cut):
+    left,right=(defaultdict(set),defaultdict(set))
+    for ix,m in zip((lhs,rhs),(left,right),strict=True):
+        nodes,_,_,_=ix
+        for n in nodes.values():
+            if n["kind"] in {"HIERARCHY_LEG","HIERARCHY_PHASE"} and n["at"]<=cut:
+                m[n["at"]].add(structural_token(ix,n))
+    return next((t for t in sorted(left.keys()|right.keys()) if left[t]!=right[t]),None)
+
+def first_branch_difference(ix,ids,other,other_ids):
+    k={"FRACTAL_CONFIRMED","HIERARCHY_LEG","HIERARCHY_PHASE","H4_AUTHORITY","BOS","CHOCH"}
+    other_sig={structural_token(other,other[0][uid]) for uid in other_ids if other[0][uid]["kind"] in k}
+    return next((uid for uid in ids if ix[0][uid]["kind"] in k and
+                 structural_token(ix,ix[0][uid]) not in other_sig),None)
+
+def shared_geometry_disagreements(a,b,a_ids,b_ids,cut):
+    def geometry(ix,uid):
+        n=ix[0][uid]; r=ix[1][uid]
+        if n["kind"]!="HIERARCHY_LEG" or not {"hierarchy_start","hierarchy_end"}<=r.keys():
+            return None
+        return tuple(pivot_token(ix[0][r[k]]) for k in ("hierarchy_start","hierarchy_end"))
+    related={g for ix,ids in ((a,a_ids),(b,b_ids)) for uid in ids if (g:=geometry(ix,uid))}
+    def enroll(ix):
+        return {g:uid for uid,n in ix[0].items() if n["at"]<=cut and (g:=geometry(ix,uid)) in related}
+    lhs,rhs=enroll(a),enroll(b); result=[]
+    for g in sorted(lhs.keys()&rhs.keys(),key=lambda g:(max(q[1] for q in g),g)):
+        u,v=lhs[g],rhs[g]
+        x,y=a[0][u],b[0][v]
+        if structural_token(a,x)!=structural_token(b,y):
+            result.append(dict(known=max(x["at"],y["at"]),geometry=g,
+                               reference=dict(id=u,tag=x["payload"]["classification"],why=x["payload"]["reason"]),
+                               e01=dict(id=v,tag=y["payload"]["classification"],why=y["payload"]["reason"])))
+    return result
+
+def lifecycle_until(index,authority,first):
+    from evidencia_cruce_hsi import classify
+    nodes,edges,by_cut,bars=index
+    ref=nodes[authority]; r=edges[authority]
+    protect=nodes[r["h4_new_protection"]]
+    prev=None
+    for t,c in bars.items():
+        if t<=first: prev=c; continue
+        cal=boundary(prev["payload"],c["payload"],STEP,tolerate_96h=True)
+        obs=classify(prev["payload"],c["payload"],
+                     dict(id=protect["id"],level=protect["price"],side=protect["payload"]["side"],
+                          known=protect["at"],origin=protect["origin"]),cal,STEP)
+        actions=[nodes[uid] for uid in by_cut[t] if (n:=nodes[uid])["kind"]=="H4_AUTHORITY"
+                 and n["lane"]=="outer" and edges[n["id"]].get("h4_previous_authority")==authority]
+        if actions:
+            e=actions[0]; validity=e["payload"]["validity"]
+            if validity=="INVALIDATED" and obs["classification"]!="CLOSE_CROSS":
+                raise ValueError("Invalidation is not a continuous confirmed crossing")
+            return dict(cut=t,event=e["id"],type=("REPLACED" if validity=="ACTIVE" else validity),
+                        candle=c["id"],observation=obs["classification"],
+                        ruling=("LOCAL_REFUTATION" if validity=="INVALIDATED" else "NOT_REFUTATION"))
+        if obs["classification"]=="CLOSE_CROSS":
+            return dict(cut=t,event=None,type="CLOSE_CROSS_UNRECORDED",candle=c["id"],ruling="REQUIRES_ADJUDICATION")
+        prev=c
+    return dict(cut=None,type="RIGHT_CENSORED",ruling="NOT_REFUTATION")
+
+def audit_referenced_breaks(ix,ids):
+    from evidencia_cruce_hsi import classify
+    nodes,edges,_,bars=ix; sequence=list(bars)
+    prev={t:bars[sequence[i-1]]["payload"] for i,t in enumerate(sequence) if i}
+    mirror={"UP":"DOWN","DOWN":"UP"}
+    def inv(b):
+        return {**b,"open":1/b["open"],"high":1/b["low"],"low":1/b["high"],"close":1/b["close"]}
+    count=0
+    for uid in ids:
+        e=nodes[uid]
+        if e["kind"] not in {"BOS","CHOCH"}: continue
+        t=e["at"]; c=bars[t]["payload"]; p=nodes[edges[uid]["h4_target"]]
+        demand(causal_level(p,c[O]),"Referenced break uses a level unavailable at opening")
+        pivot=dict(id=p["id"],level=p["price"],side=p["payload"]["side"],known=p["at"],origin=p["origin"])
+        cal=boundary(prev[t],c,STEP,tolerate_96h=True)
+        a=classify(prev[t],c,pivot,cal,STEP)
+        b=classify(inv(prev[t]),inv(c),{**pivot,"level":1/pivot["level"],"side":mirror[pivot["side"]]},cal,STEP)
+        demand(a["classification"]==b["classification"]=="CLOSE_CROSS","Genealogy breaks fail causal mirror")
+        count+=1
+    return count
+
+def blind_genealogy_packet(destination, choices):
+    from revision_ciega_hsi04 import svg
+    from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+    from hashlib import sha256
+    from html import escape
+    cases={}; mapping={}
+    # Opaque case IDs are stable for this private reproduction. No market symbol
+    # or date is exposed; a new context changes IDs. This is blinding, not encryption.
+    for (symbol,cut),(bars,labels) in sorted(choices.items()):
+        case="HG-"+sha256(encode([symbol,cut,"965c46c",digest_identity(bars,cut)])).hexdigest()[:16].upper()
+        prefix=[n["payload"] for t,n in bars.items() if t<=cut]
+        demand(prefix and prefix[-1][T]==cut and prefix[0][O]>=START and prefix[-1][T]<END,"Blind prefix is not authorized")
+        anchor=prefix[0]["open"]; origin=prefix[0][O]; local=946684800
+        rows=[{O:p[O]-origin+local,T:p[T]-origin+local,**{k:p[k]/anchor*100 for k in ("open","high","low","close")}}
+              for p in prefix]
+        cases[case]=dict(cut=rows[-1][T],candles=rows)
+        mapping[case]=dict(symbol=symbol,original_cut=cut,relative_origin=origin,normalization=anchor,strata=sorted(labels))
+    cases=dict(sorted(cases.items())); mapping=dict(sorted(mapping.items()))
+    rubric="""# Rúbrica ciega H4: genealogía y autoridad
+Solo velas H4 normalizadas desde el contexto inicial; el reloj desplazado conserva intervalos, no es fecha/huso del proveedor. El gráfico muestra hasta 144 velas finales; JSON contiene todo el contexto disponible, nunca después del corte.
+
+Sin consultar informes, mercado original u otras fichas por semejanza, documente en cada caso: (1) pivote/origen y primer cierre que lo confirma, (2) parentesco/alcance que puede justificar en ese momento, (3) ruptura por cierre, toque, mecha, salto o evidencia insuficiente, (4) protector y vigencia, (5) si dos estructuras pueden coexistir, (6) argumento alternativo con la misma evidencia, y (7) decisivo, parcialmente justificable o indeterminado. Cite tiempo relativo y precio normalizado. No deduzca trayectoria intravela a partir del OHLC.
+
+Antes de conciliar, sellar la devolución por SHA-256. Criterios técnicos bloqueantes: pivote o testigo futuro, retrodatación, ruptura sin cierre frente a nivel preconocido, o transferencia sin causalidad. No se fija cuota de acuerdo, cobertura ni ganador. Un desacuerdo material no resuelto impide certificar H4; una abstención fundada no es un fallo.
+"""
+    page=["<!doctype html><meta charset=utf-8><title>H4 revisión privada</title>",
+          "<style>body{background:#101929;color:#eef4fb;font:16px system-ui;margin:2rem}svg{width:100%;max-width:960px;background:#182539}</style>",
+          "<h1>Fichas H4: revisión independiente</h1><p>Precio y reloj normalizados. El contexto completo está en EVIDENCIA_H4.json.</p>"]
+    for k,c in cases.items():
+        page.extend((f"<details><summary>{escape(k)}</summary>",
+                     svg(dict(cut=c["cut"],candles=c["candles"][-144:],focus_level=None)),
+                     "</details>"))
+    files={"FICHAS_H4.html":"".join(page).encode("utf8"),
+           "EVIDENCIA_H4.json":encode({"frame":"H4","cases":cases}),
+           "RUBRICA_H4.md":rubric.encode("utf8"),
+           "PLANTILLA_H4.json":encode({"cases":[dict(case_id=k,origin=None,confirmed_at=None,parent=None,
+                event_type=None,protector=None,validity=None,alternative=None,judgment=None,evidence=[]) for k in cases]})}
+    manifest={name:sha256(raw).hexdigest() for name,raw in files.items()}
+    files["MANIFIESTO_H4.json"]=encode(dict(case_ids=list(cases),files=manifest))
+    out=destination/"H4_REVISION_METODOLOGICA_CIEGA_PRIVADA.zip"
+    with ZipFile(out,"x",compression=ZIP_DEFLATED) as z:
+        for name,raw in sorted(files.items()):
+            z.writestr(ZipInfo(name,date_time=(1980,1,1,0,0,0)),raw,compress_type=ZIP_DEFLATED)
+    with ZipFile(out) as z:
+        demand(z.testzip() is None and set(z.namelist())==set(files),"Unexpected material in blind ZIP")
+        demand(all(sha256(z.read(name)).hexdigest()==value for name,value in manifest.items()),"Blind member altered")
+    dump(destination/"CLAVE_SELLADA_NO_ENTREGAR_H4.json",
+         dict(candidate_ref="965c46c98e678f514d244bdaff350fe42e0bb46f",separate=True,cases=mapping,zip_sha256=digest(out)))
+    return dict(cases=len(cases),zip_sha256=digest(out),manifest_sha256=sha256(files["MANIFIESTO_H4.json"]).hexdigest())
+
+def digest_identity(bars,cut):
+    from hashlib import sha256
+    return sha256(encode([n["payload"] for t,n in bars.items() if t<=cut])).hexdigest()
+
+def audit_genealogy(reference, atomic, prior_rules, out):
+    def load_graph(path,m,cut=END-1):
+        with closing(sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+            start,end=db.execute("SELECT min(cut),max(cut) FROM frames WHERE method=?",(m,)).fetchone()
+            demand(start is not None and START<=start<SPLIT<=end<END,"SQLite outside authorized partitions")
+            return reconstruct(db,m,cut)
+    aggregate={}; choices={}; diagnostics={}
+    def choose(sym,bars,t,tag):
+        if (sym,t) not in choices: choices[(sym,t)]=(bars,set())
+        choices[(sym,t)][1].add(tag)
+    for sym in SYMBOLS:
+        ref=reference/sym/"MSG_V2_AUTORIDAD_H4.sqlite3"; opt=atomic/(sym+"_A_E01.sqlite3")
+        fg=load_graph(ref,"A"); ag=load_graph(opt,"A")
+        li,ri=genealogy_index(fg),genealogy_index(ag)
+        old,new=read_states(fg),read_states(ag)
+        ledger=json.loads((prior_rules/(sym+"_E07_E08_PRIVADO.json")).read_bytes())
+        demand(len(old)==len(new) and old.keys()==new.keys(),"Replay cut divergence")
+        for t in old: demand(li[3][t]["payload"]==ri[3][t]["payload"],"Raw candle input differs")
+        exact=[]; pairs=defaultdict(list)
+        for i,t in enumerate(old):
+            if t<SPLIT: continue
+            a,b=(v[t][1] for v in (old,new))
+            if (a["outer"]["status"]==b["outer"]["status"]=="ACTIVE" and {a["bias"],b["bias"]}==DIR):
+                signature=(a["outer"]["authority"],b["outer"]["authority"])
+                pairs[signature].append(t)
+                exact.append(dict(cut=t,op=li[3][t]["origin"],index=i,ids=signature,phase_a=a["classification"],phase_b=b["classification"],
+                                  momentum_a=a["momentum"],momentum_b=b["momentum"]))
+        episodes=fold_episodes(exact,lambda x:(x["ids"],x["phase_a"],x["phase_b"],x["momentum_a"],x["momentum_b"]),step=STEP)
+        pair_ledgers=[]; mirror_matches=0; prefix=0
+        for (aid,bid),cuts in pairs.items():
+            start=cuts[0]; left=ancestry_nodes(li,[aid],start); right=ancestry_nodes(ri,[bid],start)
+            mirror_matches+=audit_referenced_breaks(li,left)+audit_referenced_breaks(ri,right)
+            for path,full,ids,grant in ((ref,li,left,aid),(opt,ri,right,bid)):
+                truncated=genealogy_index(load_graph(path,"A",start))
+                demand(ids==ancestry_nodes(truncated,[grant],start),"Genealogy is not prefix invariant")
+                demand(all(truncated[0][uid]==full[0][uid] and truncated[1][uid]==full[1][uid]
+                           for uid in ids),"Genealogy payload or link altered under truncation")
+                prefix+=1
+            term_a=lifecycle_until(li,aid,start); term_b=lifecycle_until(ri,bid,start)
+            # Pairwise direction is genuinely external in both branches. Nested
+            # momentum alone cannot explain two accredited outer allocations.
+            aq,bq=li[0][aid],ri[0][bid]
+            link_a,link_b=li[1][aid],ri[1][bid]
+            pa,pb=li[0][link_a["h4_new_protection"]],ri[0][link_b["h4_new_protection"]]
+            ta,tb=li[0][link_a["h4_target"]],ri[0][link_b["h4_target"]]
+            xa=sorted((pa["price"],ta["price"])); xb=sorted((pb["price"],tb["price"]))
+            relation=("A_CONTAINS_B" if xa[0]<xb[0]<xb[1]<xa[1] else "B_CONTAINS_A" if xb[0]<xa[0]<xa[1]<xb[1]
+                      else "DISJOINT" if xa[1]<xb[0] or xb[1]<xa[0] else "OVERLAP_OR_TOUCH")
+            choose(sym,ri[3],start,"RIVALIDAD_PRIORITARIA")
+            pair_ledgers.append(dict(first=start,closes=len(cuts),last=cuts[-1],range_relation=relation,
+                prior_global_geometry_divergence=earliest_hierarchy_difference(li,ri,start),state_a=old[start][1],
+                state_b=new[start][1],first_a_only=first_branch_difference(li,left,ri,right),
+                first_b_only=first_branch_difference(ri,right,li,left),terminal_a=term_a,terminal_b=term_b,
+                shared_geometry=shared_geometry_disagreements(li,ri,left,right,start),
+                grant_a=aid,grant_b=bid,graph_a={u:dict(event=li[0][u],refs=li[1][u]) for u in left},
+                graph_b={u:dict(event=ri[0][u],refs=ri[1][u]) for u in right}))
+        # Confirm previously reported contrast cohorts without making them a new
+        # source of market evidence. The ID links still point into their own graph.
+        def comparable(modes, rows, t, opening=False):
+            result={}
+            for m in sorted(rows):
+                graph=modes[m][0]; states=modes[m][1]; ts=list(states)
+                n=ts.index(t)
+                point=states[ts[n-1] if opening else t][1]
+                after=states[t][1]
+                cause=[uid for uid in graph[2][t] if graph[0][uid]["kind"] in {"BOS","CHOCH","H4_AUTHORITY"}]
+                ids=ancestry_nodes(graph,[point["outer"]["authority"],after["outer"]["authority"],*cause],t)
+                result[m]=dict(before=point["outer"],after=after["outer"],
+                            graph={u:dict(event=graph[0][u],refs=graph[1][u]) for u in ids},
+                            checks=audit_referenced_breaks(graph,ids))
+            return result
+        modes={"A":(ri,new)}
+        for m in "CD":
+            frames=load_graph(ref,m)
+            modes[m]=(genealogy_index(frames),read_states(frames))
+            del frames
+        cohorts={}
+        if ledger["opposition"]:
+            ex=ledger["opposition"][0]
+            choose(sym,ri[3],ex["cut"],"OPOSICION_ENTRE_METODOS")
+            cohorts["first_opposition"]=dict(cut=ex["cut"],branches=comparable(modes,set("".join(ex["signature"])),ex["cut"]))
+        example=next((r for r in ledger["opening_opposition_posthoc"] if r["refutations"]),None)
+        if example:
+            t=example["cut"]
+            choose(sym,ri[3],t,"REFUTACION_DE_PROTECCION")
+            rivals=set(m for pair in example["refutations"] for m in pair)
+            refuted=comparable(modes,rivals,t,opening=True)
+            demand(all(refuted[a]["after"]["status"]=="INVALIDATED" and refuted[b]["after"]["status"]=="ACTIVE"
+                       for a,b in example["refutations"]),"Refutation is not in the preserved lifecycle")
+            cohorts["first_opening_refutation"]=dict(cut=t,branches=refuted)
+        mirror_matches+=sum(v["checks"] for item in cohorts.values() for v in item["branches"].values())
+        if ledger["changed"]:
+            x=next((r for r in ledger["changed"] if r["old_status"]=="ACTIVE" and r["new_status"]=="INVALIDATED"),None)
+            if x:
+                choose(sym,ri[3],x["cut"],"INVALIDACION_TRAS_E01")
+                branches=comparable({"old":(li,old),"E01":(ri,new)},{"old","E01"},x["cut"],opening=True)
+                cohorts["first_e01_invalidation"]=dict(cut=x["cut"],branches=branches)
+                mirror_matches+=sum(v["checks"] for v in branches.values())
+        for batch in ledger["batches"]:
+            t=batch["cut"]
+            demand(all(kind not in {"H4_AUTHORITY","BOS","CHOCH"} for kind in
+                       (ri[0][uid]["kind"] for uid in ri[2][t])),"Same-close control has authority allocation")
+            choose(sym,ri[3],t,"ABSTENCION")
+        # Confirm strict prior-active internal and external grants, same protector
+        # identity, distinct target and an independently witnessed outer BOS.
+        active={}; promotions=[]
+        for frame in ag:
+            opened=active.copy(); t=frame["cut"]; op=ri[3][t]["origin"]
+            for n in frame["delta"]["nodes"]:
+                if n["kind"]!="H4_AUTHORITY": continue
+                r=ri[1][n["id"]]; lane=n["lane"]
+                if n["payload"]["validity"]!="ACTIVE":
+                    active.pop(lane,None); continue
+                if lane=="outer" and t>=SPLIT and {"outer","inner"}<=opened.keys():
+                    oldouter,oldinner=opened["outer"],opened["inner"]
+                    x,y=ri[1][oldouter["id"]],ri[1][oldinner["id"]]
+                    if (t>oldinner["at"]<=op and y["h4_new_protection"]==r["h4_new_protection"]
+                        and y["h4_target"]!=r["h4_target"] and r.get("h4_previous_authority")==oldouter["id"]):
+                        seeds=[oldinner["id"],oldouter["id"],n["id"]]
+                        ids=ancestry_nodes(ri,seeds,t)
+                        mirror_matches+=audit_referenced_breaks(ri,ids)
+                        promotions.append(dict(at=t,promoted=n["id"],prior_inner=oldinner["id"],prior_outer=oldouter["id"],
+                                               genealogy=ids))
+                        choose(sym,ri[3],t,"ASCENSO_ESTRICTO")
+                active[lane]=n
+        dump(out/(sym+"_GENEALOGIA_PRIVADA.json"),dict(episode_rows=exact,material_episodes=episodes,
+                  authority_pairs=pair_ledgers,contrast={"external_methods":ledger["opposition"],
+                  "first_opening_refutation":example,"batches":ledger["batches"],"promotions":promotions,"crosschecks":cohorts}))
+        diagnostics[sym]=dict(priority_closes=len(exact),authority_pairs=len(pairs),material_episodes=len(episodes),
+               mirrored_referenced_breaks=mirror_matches,prefix_checks=prefix,promotions=len(promotions),
+               batch_controls=len(ledger["batches"]),external_method_opposition=len(ledger["opposition"]),
+               range_relation=Counter(x["range_relation"] for x in pair_ledgers),
+               terminals=[(x["terminal_a"]["type"],x["terminal_b"]["type"]) for x in pair_ledgers],
+               common_geometry_differences=sum(len(x["shared_geometry"]) for x in pair_ledgers))
+        print(sym,diagnostics[sym],flush=True)
+    demand(diagnostics["AUDUSD"]["priority_closes"]==63,"Missing AUDUSD priority controls")
+    demand(sum(v["promotions"] for v in diagnostics.values())==2,"Strict promotion receipts differ")
+    demand(sum(v["batch_controls"] for v in diagnostics.values())==4,"Batch receipts differ")
+    aggregate.update(methods=diagnostics,blind=blind_genealogy_packet(out,choices))
+    dump(out/"RESULTADO_GENEALOGIA_PRIVADO.json",aggregate)
+    return aggregate
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source",type=Path)
@@ -967,10 +1291,16 @@ def main():
     cli.add_argument("--browser",action="store_true",help="Exportar la película privada al visor local existente.")
     cli.add_argument("--atomico-desde",type=Path,help="Comparar experimento E01 con SQLite congelado.")
     cli.add_argument("--reglas-desde",type=Path,help="E07/E08 desde SQLite E01; source es la referencia SQLite original.")
+    cli.add_argument("--genealogia-desde",type=Path,help="Auditoría H4 genealógica; audit_matrix apunta al recibo E07/E08.")
     args=cli.parse_args()
     source=private_root(args.source)
     matrix=private_root(args.audit_matrix)
     out=private_root(args.output)
+    if args.genealogia_desde:
+        atomic=private_root(args.genealogia_desde)
+        out.mkdir()
+        audit_genealogy(source,atomic,matrix,out)
+        return
     if args.reglas_desde:
         atomic=private_root(args.reglas_desde)
         out.mkdir()
