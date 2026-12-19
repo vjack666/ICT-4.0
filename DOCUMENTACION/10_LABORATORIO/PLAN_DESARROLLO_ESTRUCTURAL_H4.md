@@ -2300,3 +2300,23 @@ A/B/C/D aportaron 23/23/16/14 registros (76 en total): 36 contactos únicos en 3
 **Prerregistro desde `683c76a`.** Reconstruir exactamente los 36 contactos deduplicados: 22 pérdidas y 14 defensas de contraste, una sola fuente y sin usar otros años. Emplear la misma prioridad C/A/B/D y conservar ambas direcciones. No tomar el 16/17 como tasa de giro: se trata de cuál extremo de la vela de contacto se cruza primero. Reproducir ese desenlace en 6 H4. Auditar la pérdida inicial con el clasificador de cruce continuo, precio de apertura/cierre y disponibilidad de pivote antes de abrir.
 
 Seguir el proceso en hasta 12 H4 desde el contacto, cortando en la primera discontinuidad. Congelar el pivote de protección perdido y el protector geométrico más cercano que quede por fuera, con origen más antiguo, confirmado antes de abrir e intacto hasta ese momento (si ninguno existe, no sustituir tras ver el futuro). Separar: avance que cruza el extremo de la vela de pérdida, cruce de esa segunda referencia, recobro por cierre del precio perdido y nueva autoridad externa opuesta en la variante elegida. Para distinguir nueva estructura de etiqueta del grafo, exigir además un protector opuesto nacido después de la pérdida, conocido antes de abrir la vela de asignación y no comprometido por apertura/cierre. Un recobro de precio no reactiva una identidad. Anotar los cortes tras huecos y el desacuerdo entre variantes cuando exista; no filtrar por resultado. Comparar el avance contrario de las defensas en las mismas seis velas y mantenerlas como control descriptivo. Verificar prefijos y espejo sin abrir reservas, sin reglas nuevas en el motor.
+
+#### Resultado: deterioro no equivale a giro externo
+
+Base `683c76a`, prerregistro `0cb266a`. Se reconstruyeron los 36 contactos de la réplica (22 pérdidas y 14 defensas) sin cambiar su selección. **22/22** pérdidas fueron cruces continuos por cierre, no saltos en la apertura.
+
+| Evidencia observada desde la pérdida | Casos |
+| --- | ---: |
+| Cruce local en contra dentro de seis H4 | 16/22 (un cruce a favor y cinco censurados) |
+| Pérdida del siguiente pivote antiguo conocido | 15/22: seis en el mismo cierre inicial, nueve después, sin solapamiento |
+| Regreso por cierre al lado anterior del nivel perdido | 8/22, desde la primera hasta la cuarta vela |
+| Nueva autoridad externa opuesta en el grafo, con pivote nuevo disponible antes de abrir | **1/22**, en la sexta vela |
+| Sin nueva autoridad observada dentro del horizonte | 21/22; no equivale a descartar una transición futura |
+
+Las filas comparten casos. Los 16 cruces locales aparecieron entre una y cinco velas; 14 en las tres primeras. Tres de esos 16 no cruzaron el nivel antiguo ni adquirieron autoridad opuesta. Los 14 controles con defensa tuvieron 7 cruces en contra, 6 a favor y uno sin cruce dentro de seis H4: el movimiento contrario tampoco es exclusivo de la pérdida. Son comparaciones descriptivas y no independientes. Dentro de 12 H4, 15 seguimientos quedaron cortados al llegar a una vela que, por el convenio de disponibilidad al siguiente open, se asociaba a una separación de 48 horas. No se cuentan como rechazos ni se reinicia el estado. Un contacto compartido discrepó en la elección del segundo pivote.
+
+**Ejemplo de la diferencia.** Partiendo de una protección bajista perdida, en la vela +1 se recobró el precio de esa protección, en +2 se cruzó el extremo y la segunda referencia, y en +5 volvió a recobrarse el precio. Sólo en +6 quedó acreditada en el grafo una asignación alcista con un protector distinto, nacido tras la pérdida y conocido antes de abrir. Es una observación única, no certificación de giro ni duración. No hubo asignación opuesta comparable en las 14 pérdidas de un apoyo alcista.
+
+**Decisión:** una pérdida por cierre abre deterioro; cruzar otra referencia describe profundidad, no dirección nueva; el recobro no da autoridad al nivel antiguo. Registrar y exigir separadamente la evidencia de autoridad nueva. No promover regla. Próximo contraste, si se amplía la evidencia: comparar esta genealogía con controles que recuperan precio sin obtener protector externo y exigir ejemplos del lado espejo en historia de desarrollo nueva.
+
+**Reproducción:** `python -I -B -X utf8 AUDITAR_DETERIORO_REPLICA_NZDJPY_H4.py RAIZ_REPLAYS DIRECTORIO_RECIBOS RUTA_PRIVADA_DESCARGA` con rutas absolutas en Eva, reutilizando el replay congelado y el CSV privado ya cotejado por huella. Recibo `319a03ed486e999a08d4d0ff2469e33ede6035679ad97b334e078a5c9c602ab3`; 22 prefijos del segundo nivel, 286 de seguimiento, 22 espejos y cuatro controles sintéticos. No se publicaron precios, datos privados ni cambios al motor; reservas intactas.
