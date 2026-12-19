@@ -1655,6 +1655,22 @@ Recibos histórico `69e728b3db6f1da7e293a7ea917843a19ade914f81585a05e15246b35e2f
 
 ### Controles internos del replay consolidado (Fase 8)
 
-- [ ] R01 — Mantener una sola proyección MSG V2. Probar recuperación causal desde el origen y reabrir SQLite en las cuatro variantes autorizadas sin recalcular el pasado ni alterar D1.
-- [ ] R02 — Verificar en Chromium real cambio de variante, avance/retroceso y cortes compartidos con fixtures A/B/C/D; inspeccionar marcadores, rupturas, niveles, FVG y tablero por separado.
-- [ ] R03 — Comprobar ausencia de evidencia futura, paridad de proyección con SQLite y estado correcto tras reinicio y navegación inversa. Publicar comandos y recibos; verificación interna separada y aceptación externa diferida.
+- [x] R01 — Mantener una sola proyección MSG V2. Probar recuperación causal desde el origen y reabrir SQLite en las cuatro variantes autorizadas sin recalcular el pasado ni alterar D1.
+- [x] R02 — Verificar en Chromium real cambio de variante, avance/retroceso y cortes compartidos con fixtures A/B/C/D; inspeccionar marcadores, rupturas, niveles, FVG y tablero por separado.
+- [x] R03 — Comprobar ausencia de evidencia futura, paridad de proyección con SQLite y estado correcto tras reinicio y navegación inversa. Publicar comandos y recibos; verificación interna separada y aceptación externa diferida.
+
+### Fase 8 — Cierre técnico interno del replay consolidado (19-dic-2026)
+
+**R01–R03 verificados internamente.** Base `4b4702c57381e0b3b78138cc3295080209199fef`, código `3e5ee241d506d24bf4d457bb4fa5de5585345e69`. Ningún modelo ni dato se modificó. Se reutilizan 12.448 cortes reabiertos desde SQLite y 116 reconstrucciones desde prefijos OHLC del mismo artefacto sellado de Fase 7. Chromium real admitió el archivo histórico privado de 89,801,809 bytes con el mismo flujo de carga del visor, y verificó 16 cortes representativos (inicio, contexto, desarrollo y final en A/B/C/D) mediante grafo y tablero. El límite anterior de 50 MB impedía abrirlo; el selector local admite hasta 128 MB. El servidor de prueba solo escucha en loopback, no expone archivos; su transporte de prueba no cambia el CSP del visor entregado.
+
+En sintético: 352 visitas con cambios de variante hacia adelante/atrás en ambos sentidos, además de las 88 visitas focales del método C. Paridad de nodos, aristas, marcadores, protecciones, zonas, segmentos y tablero; reinicio y rechazo de nodos futuros. No se cambia a una variante si todavía no posee un corte conocido. Verificación interna del Espía por ejecución de los manejadores reales en Node: tres cambios válidos/causales, una variante sin cortes, y umbral de archivo en tres límites; no es un dictamen externo. Regresión: 280 pruebas locales.
+
+Recibos privados `b809e56a6f8b37c3562487d5217d54daf37e9c66042ef25f8c171b19ef1701da` y sintético `e14907b26d5f92932b0c83a6672fab73fb27f097950405ddcf45621b0597475d`. Graphify offline `8fe4185ab8b59fd698f7e8069d01760c1ca39c6d6759fe35d9ea577729445ad1`. Comandos del mismo guion `MSG_V2/autoprueba_paridad_h4.py SALIDA --complete` y `MSG_V2/autoprueba_paridad_h4.py SALIDA_LOCAL --private-smoke REPLAY_SELLADO_DIR`. La inspección visual histórica es muestral; no certifica la interpretación del mercado. Se habilita Fase 9. Reservas cerradas, sin órdenes ni producción.
+
+## H4 — Fase 9: entrega informativa a H1
+
+### Controles internos de entrega H4 a H1 (Fase 9)
+
+- [ ] H01 — Extender el contrato existente de proyección con una entrega únicamente informativa de H4, identificada por símbolo, variante, corte H1, tipo de consulta y versión experimental.
+- [ ] H02 — Recuperar el último cierre H4 disponible desde MSG V2; incluir sesgo, estructura interna, momentum, protección, objetivos, zonas vigentes, contexto D1 provisional e identidades de evidencia. Sin deducir un sesgo H1 ni órdenes.
+- [ ] H03 — Verificar nulos y referencias causales antes/al/después de un cierre H4, cortes H1 históricos autorizados, recomputación de prefijos, paridad con replay y regresión. Verificación interna; aceptación independiente diferida.
