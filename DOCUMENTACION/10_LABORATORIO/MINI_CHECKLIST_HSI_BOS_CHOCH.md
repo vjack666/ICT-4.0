@@ -1770,3 +1770,8 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [ ] Aceptación independiente de alcance y salto; sin ampliar a H1 ni abrir reservas.
 
 - [x] Contraste focal F1–F5: diez vistas se reducen a tres rupturas. La etiqueta de protector posterior no agrega alcance verificable ni transferencia externa. Nueve capturas privadas reutilizadas; 290/290 pruebas. H4 pendiente de revisión metodológica independiente.
+
+### H4: preparación de revisión metodológica
+- [x] M01–M03: verificadas las huellas, recreada la ceguera tras identificar que V2 era reproducible desde el código publicado, rúbrica y custodia separadas.
+- [ ] M04: instrucciones listas; autorización de envío y destinatario pendientes.
+- [ ] M05–M10: recibir y sellar dictamen, reconciliar evidencia y decidir aceptación sin usar el paquete sintético como certificación histórica.

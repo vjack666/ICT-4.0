@@ -1730,7 +1730,7 @@ python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/capturar_orden_saltos_h4.py
 python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/preparar_orden_saltos_h4_neutral.py SALIDA_NEUTRAL_PRIVADA_NUEVA
 ```
 
-El receptor privado `GENEALOGIA_H4_FINAL/RONDA_CAUSAL_H4` conserva `CONTRASTAR_ORDEN_PIVOTES_H4.py` y `CONTRASTE_ORDEN_PIVOTES_H4_RECIBO_PRIVADO.json` (SHA-256 `7848374b072c5778c6048d3f1f796d55acbe41fc4d3729069dced470e0dd1b75`). Agregado de [saltos por par y variante](Evidencias/H4_ORDEN_SALTOS_AGREGADO.json). Rúbrica y paquete neutral: SHA-256 manifiesto `7796ae5175b2edf308e7db37471d09734503b74640da318bd8e2e3561ca08a1c`, ZIP `ecfc826fdc44421600ba6acff2e6b5f46bf83d2baa7095dd61364a8c3013ca4c`. Ninguna clave, precio histórico, hora concreta ni OHLC salió de Eva.
+El receptor privado `GENEALOGIA_H4_FINAL/RONDA_CAUSAL_H4` conserva `CONTRASTAR_ORDEN_PIVOTES_H4.py` y `CONTRASTE_ORDEN_PIVOTES_H4_RECIBO_PRIVADO.json` (SHA-256 `7848374b072c5778c6048d3f1f796d55acbe41fc4d3729069dced470e0dd1b75`). Agregado de [saltos por par y variante](Evidencias/H4_ORDEN_SALTOS_AGREGADO.json). Rúbrica y borrador V2 (retirado como entrega en M02): SHA-256 manifiesto `7796ae5175b2edf308e7db37471d09734503b74640da318bd8e2e3561ca08a1c`, ZIP `ecfc826fdc44421600ba6acff2e6b5f46bf83d2baa7095dd61364a8c3013ca4c`. Ninguna clave, precio histórico, hora concreta ni OHLC salió de Eva.
 
 **En simple:** una cosa es desde dónde despegó el precio y otra qué nivel lo protege ahora. Un mínimo que aparece después puede describir mejor el retroceso, pero de ahí no sale automáticamente una nueva autoridad. Tampoco sabemos por dónde pasó el precio entre el cierre y una apertura que ya saltó el nivel. Esa es la razón para comparar pausa vs conservación, sin declarar giro.
 
@@ -1769,3 +1769,31 @@ GBP/USD comparte el mismo incumbente y el mismo pivote propuesto en sus dos rupt
 **Reproducción:** `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_continuacion_orden_h4.py BASE SALIDA_PRIVADA_NUEVA`. El script verifica las huellas de los dos recibos privados previos antes de reconstruir. [Agregado focal](Evidencias/H4_CONTINUACION_FOCAL_AGREGADO.json). En Eva: `ORDEN_SALTOS_H4_20261219/CONTINUACION_FOCAL_VERIFICADA/CONTINUACION_H4_PRIVADO.json` conserva los vínculos y tiempos; `ORDEN_SALTOS_H4_20261219/INDICE_VISUAL_CONTINUACION_PRIVADO.json` enlaza por episodio las nueve capturas ya existentes y sus replays.
 
 **Decisión:** F1–F5 verificados en el alcance técnico. No hay apoyo para activar el protector posterior ni elegir una política de saltos; detener el contraste focal. El próximo paso recomendado es una lectura metodológica independiente del paquete neutral, no otra repetición del auditor ni una modificación de la lógica. No se contactó ningún revisor ni se abrió H1, reservas, producción u órdenes. H4 sigue sin certificar.
+
+
+### Puerta metodológica H4: paquete neutral y custodia
+
+Base técnica `412cf51`. La respuesta del chat «Plan estructural H4» fijó el alcance de esta etapa: M01–M03 y preparación de M04; detenerse antes de cualquier envío. Ese chat no es el revisor independiente. Se usaron sólo OHLC sintéticos: sin mercado histórico, reservas ni cambios al motor.
+
+- [x] **M01 Integridad.** Verificar ZIP, rúbrica y manifiesto, diez identificadores únicos, plantilla vacía y cinco miembros autorizados. Se repitió el paquete final byte por byte con la receta bajo custodia local.
+- [x] **M02 Ceguera previa al envío.** Se descartó V2: reproducir su generador público regeneró exactamente el ZIP y la tabla de estratos. No se envió. Se selló una edición con muestreo y receta privados, códigos opacos y carpetas de entrega y custodia separadas. Las diez series son distintas, con al menos doce velas y un solo corte cada una, sin coincidencia de prefijo inicial con V2 ni con los replays didácticos comprobados, incluidos sus reflejos. El ZIP no contiene receta, estratos, clave, salidas del motor, precios de mercado ni velas posteriores. La independencia del futuro revisor aún debe verificarse al recibir su declaración y dictamen.
+- [x] **M03 Congelamiento.** Fijar rúbrica, insumos, criterio de aceptación y archivos de entrega y custodia antes de cualquier dictamen. Abrir la tabla de correspondencias para conciliar sólo después de guardar y calcular la huella del dictamen original; no entregar receta, tabla ni capturas comentadas al examinador.
+- [ ] **M04 Envío autorizado.** Instrucciones redactadas en Eva; falta que Rubén autorice el destinatario y el envío. No confundir dirección técnica con evaluación ciega.
+- [ ] **M05 Dictámenes.** Diez respuestas por ID exacto, con evidencia causal y abstenciones justificadas; declaración de exposición previa y fuentes utilizadas.
+- [ ] **M06 Custodia del dictamen.** Guardar original y SHA-256, comprobar manifiesto y esquema antes de confrontar la clave. No corregir la respuesta original.
+- [ ] **M07 Reconciliación.** Verificar cada afirmación frente a OHLC al corte y genealogía existente; distinguir origen de confirmación y extender hacia el futuro sólo en una prueba separada.
+- [ ] **M08 Discrepancias.** Clasificar acuerdo, defecto reproducible, método alternativo defendible o ambigüedad no resuelta. No aceptar por coincidencia con el motor.
+- [ ] **M09 Dos ejes.** Dictaminar por separado orden/alcance del protector y saltos de precio con persistencia, suspensión o recuperación. No inferir precio intravela ni otorgar giro automáticamente.
+- [ ] **M10 Recomendación.** Aceptar, rechazar o mantener indeterminados los criterios. Una discrepancia causal material sin resolver bloquea aceptación. Diez fichas sintéticas no son validación histórica ni certificación completa.
+
+**Criterio de cierre:** un revisor sin acceso previo a casos ni respuestas devuelve las diez fichas, citando precios y tiempos cuando hace una afirmación, y explica sus abstenciones. Invalidan un juicio: datos futuros, retrodatación, un BOS/CHoCH sin testigo causal o atribuir autoridad externa sólo a amplitud, recencia, un cruce local o un salto. No imponer una cuota de acuerdo con el candidato. El material de explicación publicado no se comparte con el revisor. La identidad y la separación del examinador se documentan; un chat de planificación expuesto no es elegible.
+
+| Huella SHA-256 | Paquete sellado para eventual entrega |
+| --- | --- |
+| ZIP | `85422049f8fec8ea321ff180efe317aa6ec26bcbb5f046f525ba0acade43cb85` |
+| Manifiesto | `d549c56dfd5efb4d649cf99393924e0c2bbfa72d331a2f1288a36b06cf67c7d7` |
+| Rúbrica | `18e2ebbb86dae6c9033b3fadf8e3731545a726f6775772dde7b31d23bab5ea56` |
+
+**Custodia:** bajo `ORDEN_SALTOS_H4_20261219` en Eva: `REVISION_METODOLOGICA_H4_ENTREGA_FINAL/` sólo contiene el ZIP; `REVISION_METODOLOGICA_H4_CUSTODIA_FINAL/` contiene la receta y tabla privada. `INSTRUCCIONES_REVISOR_H4_LISTAS_NO_ENVIADAS.txt` y `RECIBO_PREFLIGHT_METODOLOGIA_H4.json` quedan aparte. No publicar ZIP ni archivos de custodia. El generador ahora recibe dos directorios privados disjuntos; para reproducir exactamente se pasa `--recipe` con la receta local bajo custodia. No se entrega esa receta ni las respuestas de referencia.
+
+**Estado:** M01–M03 cerradas; M04 preparada y sin entregar; M05–M10 pendientes. F1–F5 no se repiten. Candidato congelado, H4 sin certificar, H1 y reservas cerrados. `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`.

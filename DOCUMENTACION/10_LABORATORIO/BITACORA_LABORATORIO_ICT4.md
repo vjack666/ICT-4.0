@@ -1220,3 +1220,6 @@ Base `36c1cb0`; prerregistro `6fc9036`. El protector posterior al objetivo descr
 
 ### 2026-12-19 · Respuesta del chat de planificación ejecutada
 Base `df6e022`; prerregistro `4096db8`. La respuesta del chat «Plan estructural H4» pidió deduplicar y falsar el rol protector posterior. 10 vistas → 3 rupturas, 2 protectores candidatos y 4 combinaciones ruptura×linaje. Con y sin etiqueta no cambiaron alcance ni autoridad. Se deja el índice visual privado y pruebas 290/290, sin motor ni revisores. Se cierra este contraste, no la certificación de H4.
+
+### 2026-12-19 · Puerta de revisión H4 preparada
+Plan estructural H4 orientó M01–M04, sin ejercer de examinador. V2 del ZIP fue recreable junto con su tabla desde el generador público y no se envió. Paquete correctivo con diez series sintéticas nuevas, receta privada y custodia separada. ZIP, manifiesto y rúbrica verificados; reproducción byte por byte local. M01–M03 completas; M04 redactada y bloqueada antes del envío. Sin cambios al motor, reservas ni contacto con revisores.
