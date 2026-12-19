@@ -1807,3 +1807,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 **H4, primer toque del protector activo (desarrollo):** muestra de 12 contactos (9 defensas, 3 pérdidas); ninguno de los dos estados se convierte en sesgo ni en certificación. [Resultados por tipo de contacto](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-defender-el-nivel-no-confirm%C3%B3-continuaci%C3%B3n).
 
 **H4, robustez entre variantes (desarrollo):** 41 contactos únicos; el toque no determina el sesgo posterior. [Evidencia causal y desglose](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-ampliaci%C3%B3n-no-confirma-un-sesgo-despu%C3%A9s-del-toque). No cambia la puerta de aceptación.
+
+**H4, cadena después de la defensa (desarrollo):** completada la secuencia de ruptura, auditoría de cobertura y durabilidad. De 26 defensas sólo hubo una ruptura adicional con apoyo intacto, bajista, cuyo objetivo se recobró antes de una extensión. No supera la cobertura mínima. [Criterio y recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#cierre-de-la-cadena-una-sola-ruptura-adicional-y-no-se-sostuvo).

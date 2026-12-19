@@ -1289,3 +1289,7 @@ Desde `4593cbb`, prerregistro `53b7a3e`. 136 asignaciones, 12 contactos. Nueve d
 ### 19-dic-2026 — H4: robustez del primer toque entre variantes
 
 Base `bada8d9`, protocolo `326cde6`. 79 registros de A/B/C/D representan 41 contactos únicos; 28 fuera de cortes analizados en C. Defensas nuevas: 8 favorables, 7 contrarias y 2 censuradas. Paridad de C verificada. Se conserva como observación, sin acreditación. [Detalle](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-ampliaci%C3%B3n-no-confirma-un-sesgo-despu%C3%A9s-del-toque).
+
+### 19-dic-2026 — H4: cierre de la cadena tras una defensa
+
+Base `17d1c75`, protocolo `c5d77ea`. 26 defensas, 18 objetivos previos válidos, una ruptura posterior cuyo precio se recobró; ninguna ruptura alcista. Detenida por cobertura insuficiente antes de tocar reservas, sin promover regla. 290 regresiones protegidas. [Resultado reproducible](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#cierre-de-la-cadena-una-sola-ruptura-adicional-y-no-se-sostuvo).

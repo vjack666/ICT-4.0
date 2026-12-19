@@ -2249,3 +2249,19 @@ La muestra nueva deja defensas casi parejas: 8 a favor y 7 en contra. En toda la
 1. Sobre las seis H4 ya fijadas después de la defensa, registrar la primera ruptura continua por cierre del objetivo congelado antes de perder el apoyo por cierre o salto. Separar censura, objetivo ausente o ya roto por cierre previo, objetivo cruzado durante la defensa, y sin cruce. Comparar orden con el desenlace antiguo del primer extremo de la vela de contacto. Ruptura coincidente o posterior no es aviso anticipado. Un cruce antes de desenlace contrario es un contraejemplo. No otorgar autoridad.
 2. Si la señal no tiene cobertura suficiente, auditar sin relajar reglas qué faltaba: nivel entre apoyo y extremo, disponibilidad, distancia geométrica, pérdida o hueco. En los que sí señalan, comprobar durabilidad geométrica: desde el cierre que rompió el objetivo, durante seis H4, extensión por cierre más allá del extremo de esa vela frente a recobro del objetivo por cierre; informar censura y no extrapolar. Es otro desenlace, no prueba independiente.
 3. Parar si tras estos contrastes no hay por lo menos cinco señales evaluables por sentido para distinguir hipótesis sin reajustar sobre el mismo desarrollo; si aparecen, comparar en una fase posterior contra controles compatibles en tiempo y distancia antes de hablar de utilidad general. No abrir nuevas particiones ni tocar el motor.
+
+#### Cierre de la cadena: una sola ruptura adicional y no se sostuvo
+
+Base `17d1c75`, prerregistro `c5d77ea`. Reproducción exacta de la cohorte A/B/C/D deduplicada. Se aplicaron el contraste geométrico y, a continuación, las auditorías de cobertura y durabilidad, sin cambiar la regla ni la ventana.
+
+| Escalón | Resultado |
+| --- | --- |
+| 26 defensas | 18 con objetivo previo válido; siete objetivos ya consumidos; uno ausente. |
+| 18 objetivos válidos | 17 fuera del extremo de la vela de defensa; uno dentro. Un contacto compartido mostró objetivos distintos entre variantes. |
+| Antes de perder el apoyo, en seis H4 | Una ruptura bajista por cierre, en EUR/USD; siete pérdidas previas del apoyo, cinco huecos y cinco sin cruce. Ninguna ruptura alcista. |
+| Evaluación anterior de la vela de defensa | El único caso estaba entre los que no cruzaron ningún extremo de la vela de defensa. Rompió un pivote distinto, no anticipó un desenlace favorable de aquella prueba. |
+| Durabilidad desde esa única ruptura | Se volvió a cruzar por cierre el precio del objetivo en sentido contrario antes de extender más allá del extremo de la vela de ruptura. No se observó continuación sostenida según este contrato. |
+
+**Decisión:** se cumple la condición de parada por falta de casos evaluables, con cero alcistas y sólo un bajista. No se zanja la autoridad ni se declara inútil la memoria: conservar qué nivel se perdió, cuál seguía intacto y qué se recobró; no usar la secuencia como confirmación ni adaptar el umbral para rescatar la muestra. El requisito para reanudar este contraste es ampliar, con datos de desarrollo autorizados y no empleados para diseñar la hipótesis, la cobertura de episodios en ambos sentidos. No considerar el simple cambio de detector una réplica independiente.
+
+**Reproducción:** `python -I -B -X utf8 CONTRASTAR_CADENA_DEFENSA_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS` desde Eva. Reutiliza los selectores y la cinta A/B/C/D privados; sólo se publican agregados. SHA-256 del recibo `4c1e922e17dbbe5c620d9ce6085db229b958607249907ae673492ab0af66a0d2`. 26 sellos causales de objetivo, 126 prefijos de seguimiento, 26 espejos, nueve controles sintéticos y 290 regresiones protegidas; cero intentos de red o MT5 durante la regresión. Un control inicial confundía una mecha con una brecha de apertura; se ajustó sólo la vela sintética a un salto real. Sin cambios de motor, D1, H1, reservas ni producción.
