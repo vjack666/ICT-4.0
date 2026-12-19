@@ -15,7 +15,16 @@ from visor_msg_d1 import VENDOR
 SCHEMA="MSG_V2"
 HERE=Path(__file__).resolve().parent
 LIFECYCLE={"ACQUIRED","AUTHORITY_UNKNOWN","SUSPENDED","RESUMED","REPLACED","INVALIDATED"}
+H4_AT_OPEN={"h4_leg","h4_target","h4_reference_protection","h4_previous_protection","h4_new_protection","h4_previous_authority"}
 REFS={
+    "h4_crossing_candle":("candle_event",{"CANDLE"}),
+    "h4_target":("event",{"FRACTAL_CONFIRMED"}),
+    "h4_reference_protection":("event",{"FRACTAL_CONFIRMED"}),
+    "h4_previous_protection":("event",{"FRACTAL_CONFIRMED"}),
+    "h4_new_protection":("event",{"FRACTAL_CONFIRMED"}),
+    "h4_previous_authority":("event",{"H4_AUTHORITY"}),
+    "h4_leg":("event",{"HIERARCHY_LEG"}),
+    "h4_structural_cause":("event",{"BOS","CHOCH"}),
     "hierarchy_candle":("candle_event",{"CANDLE"}),
     "hierarchy_start":("event",{"FRACTAL_CONFIRMED"}),
     "hierarchy_end":("event",{"FRACTAL_CONFIRMED"}),
@@ -39,7 +48,7 @@ REFS={
     "parent":("parent_structure",{"BOS"}),
     "previous_allocation":("previous_authority_allocation",{"BOS"}),
 }
-LABEL={"HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
+LABEL={"H4_AUTHORITY":"Autoridad H4","H4_INTERACTION":"Interacción H4","HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
        "ACQUIRED":"Autoridad adquirida","AUTHORITY_UNKNOWN":"Autoridad indeterminada","SUSPENDED":"Suspendido",
        "RESUMED":"Reanudado","REPLACED":"Reemplazado","INVALIDATED":"Invalidado"}
 
@@ -110,6 +119,15 @@ class Resolver:
                     reason="ABSENT_AT_CUTOFF" if type(val) is (int if ty=="candle_timestamp" else str) else "INVALID_VALUE_TYPE"
                 elif target["kind"] not in allowed or (ty=="parent_structure" and target["lane"]!="outer"):
                     reason="WRONG_TARGET_KIND_OR_SCOPE"
+                elif relation=="h4_crossing_candle" and target["at"]!=e["at"]:
+                    reason="H4_WRONG_CROSSING_CANDLE"
+                elif relation in H4_AT_OPEN and target["available_at"]>self.candles[e["at"]]["payload"][O]:
+                    reason="H4_REFERENCE_NOT_KNOWN_AT_OPEN"
+                elif relation=="h4_previous_authority" and (
+                    target["lane"]!=e["lane"] or target["payload"].get("validity")!="ACTIVE"):
+                    reason="H4_WRONG_PREVIOUS_AUTHORITY"
+                elif relation=="h4_structural_cause" and (target["at"]!=e["at"] or target["lane"]!=e["lane"]):
+                    reason="H4_WRONG_CAUSAL_EVENT"
                 elif (hierarchy_error:=self._hierarchy_reference_error(e,relation,target)):
                     reason=hierarchy_error
                 elif relation=="candidate_prior" and (

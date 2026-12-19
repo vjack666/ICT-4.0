@@ -82,7 +82,8 @@ const h4Class={EXTERNAL_REFERENCE:"Referencia externa",NESTED_INTERNAL:"Movimien
  RETRACEMENT:"Retroceso contenido",EXPANSION:"Expansión por cierre",REFERENCE_REPLACED:"Referencia reemplazada",
  INVALIDATED:"Referencia invalidada",REOPEN_COMPROMISED:"Referencia comprometida al reabrir",
  GAP_NOT_EXPANSION:"Salto: no es expansión",EXTERNAL_REPLACEMENT_CANDIDATE:"Posible reemplazo externo",UNCLASSIFIED:"Sin clasificar",DISCONTINUITY:"Discontinuidad"};
-const relations={hierarchy_candle:"Vela de decisión",hierarchy_start:"Fractal inicial confirmado",hierarchy_end:"Fractal final confirmado",
+const relations={h4_crossing_candle:"Vela de cruce",h4_target:"Nivel confirmado",h4_leg:"Tramo H4",h4_reference_protection:"Protección de referencia",
+ h4_previous_protection:"Protección previa",h4_new_protection:"Nueva protección",h4_previous_authority:"Autoridad previa",h4_structural_cause:"Evento causal",hierarchy_candle:"Vela de decisión",hierarchy_start:"Fractal inicial confirmado",hierarchy_end:"Fractal final confirmado",
  hierarchy_parent:"Padre conocido",hierarchy_transition:"Nueva referencia",hierarchy_witness:"Cierre de expansión previo",candidate_origin:"Vela del extremo",candidate_evidence:"Cierre decisivo",candidate_prior:"Candidato previo",candidate_replaces:"Sustituye a",level:"Nivel",evidence:"Evidencia",parent:"Padre estructural",movement:"Movimiento",close:"Vela de cierre",target:"Nivel cruzado",protection:"Protección",previous_allocation:"Asignación anterior",confirmation_candle:"Vela de confirmación",origin_candle_cut:"Vela de origen",start:"Origen",structure_object:"Objeto estructural","lifecycle.point":"Nivel registrado","lifecycle.parent":"Padre de la protección","lifecycle.suspended_at":"Cierre de suspensión","hypothesis.swing_origin":"Origen del swing","hypothesis.displacement_origin":"Origen del desplazamiento","hypothesis.break_confirmed":"Protección respaldada",post_obstacle_confirmed_pivots:"Pivote posterior",prior_wick_breach:"Mecha previa"};
 const lifecycle=new Set(["ACQUIRED","RESUMED","SUSPENDED","REPLACED","INVALIDATED","AUTHORITY_UNKNOWN"]);
 const colors={BOS:"#75dfbc",CHOCH:"#ffd184",selected:"#9bc7ff",fractal:"#c0aafa",protection:"#78b0fc"};
@@ -121,7 +122,8 @@ function validate(p){
  if(!ms.some(m=>p.frames[m].length))throw Error("Sin cortes para reproducir.");
 }
 function fresh(){return {method:currentMethod,index:-1,nodes:new Map(),edges:[],problems:[],unknown:[],candles:new Map(),states:new Map()};}
-function nodeName(n){if(n.kind==="HIERARCHY_LEG"||n.kind==="HIERARCHY_PHASE")return h4Class[n.payload.classification]||n.label;return n.label||((labels[n.kind]||n.kind)+" · "+(labels[n.lane]||n.lane||""));}
+function nodeName(n){if(n.kind==="H4_AUTHORITY")return "Autoridad "+(labels[n.payload.validity]||n.payload.validity);
+ if(n.kind==="H4_INTERACTION")return "Interacción: "+n.payload.classification;if(n.kind==="HIERARCHY_LEG"||n.kind==="HIERARCHY_PHASE")return h4Class[n.payload.classification]||n.label;return n.label||((labels[n.kind]||n.kind)+" · "+(labels[n.lane]||n.lane||""));}
 function title(n){return nodeName(n)+" · "+date(n.at)+(Number.isFinite(n.price)?" · "+price(n.price):"");}
 function materialize(){
  if(!cache||cache.method!==currentMethod||cache.index>currentIndex)cache=fresh();
@@ -131,7 +133,8 @@ function materialize(){
   for(const c of d.candles)cache.candles.set(c.time,c);
   for(const n of d.nodes){
    cache.nodes.set(n.id,n);
-   if(n.object_id!=null&&lifecycle.has(n.kind))cache.states.set(lane(n)+":"+String(n.object_id),n);
+   if(n.kind==="H4_AUTHORITY")cache.states.set("h4:"+lane(n),n);
+   else if(n.object_id!=null&&lifecycle.has(n.kind))cache.states.set(lane(n)+":"+String(n.object_id),n);
   }
   cache.edges.push(...d.edges);cache.problems.push(...d.unresolved);cache.unknown.push(...(d.unknown||[]));cache.index=i;
  }
@@ -347,12 +350,12 @@ function renderInspector(){
  const dl=textEl("dl","");
  function pair(k,v){dl.append(textEl("dt",k),textEl("dd",asText(v)));}
  pair("Identificador",n.id);pair("Objeto",n.object_id);pair("Origen",date(n.origin));pair("Disponible al cierre",date(n.at));pair("Precio",price(n.price));
- if(n.kind==="HIERARCHY_LEG"||n.kind==="HIERARCHY_PHASE"){
+ if(["HIERARCHY_LEG","HIERARCHY_PHASE","H4_AUTHORITY","H4_INTERACTION"].includes(n.kind)||(packet?.frame==="H4"&&n.payload?.scope)){
   pair("Clasificación",nodeName(n));pair("Motivo",n.payload.reason);
-  pair("Autoridad","No concedida");
+  pair("Autoridad",n.payload.authority===true?"Activa en laboratorio":"No concedida");
  }
  pair("Ámbito",labels[lane(n)]);if(validity(n))pair("Estado de este evento",labels[validity(n)]||validity(n));
- const state=cache.states.get(lane(n)+":"+String(n.object_id));
+ const state=n.kind==="H4_AUTHORITY"?cache.states.get("h4:"+lane(n)):cache.states.get(lane(n)+":"+String(n.object_id));
  if(state&&state.id!==n.id)pair("Estado al corte",labels[validity(state)]||validity(state)||nodeName(state));
  e.append(dl);
  for(const edge of cache.edges.filter(x=>x.from===n.id||x.to===n.id)){

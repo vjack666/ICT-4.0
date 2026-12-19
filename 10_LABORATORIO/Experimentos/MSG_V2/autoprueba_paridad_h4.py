@@ -20,7 +20,7 @@ SCRIPT=r"""
 const verify=(x,why)=>{if(!x)throw Error(why)};
 const fixture=PAYLOAD, expected=EXPECTED;
 try{
-let checked=0, points=0, parentLinks=0, graphEdges=0;
+let checked=0, points=0, parentLinks=0, graphEdges=0, protectionChecks=0, segmentChecks=0;
 const initial=fixture.frames.C;
 window.loadMSG(fixture);
 verify(markers&&typeof markers.setMarkers==="function","chart_marker_API");
@@ -39,7 +39,14 @@ for(const i of [...initial.keys(),...initial.keys()].map((x,j)=>j<initial.length
  verify(eq(sort(cache.nodes.keys()),sort(e.ids)),"nodes at "+label);
  verify(eq(sort(cache.edges.map(x=>key(x.from,x.to,x.relation))),sort(e.edges.map(x=>key(...x)))),"edges at "+label);
  verify(eq(sort(observedMarks.map(x=>JSON.stringify(x))),sort(e.points.map(x=>JSON.stringify(x)))),"chart marker identity, origin and price at "+label);
- verify([...active.values()].length===0,"no active protection");
+ const live=sort([...active.values()].map(n=>key(n.id,n.price,n.lane)));
+ verify(eq(live,sort(e.active.map(x=>key(...x)))),"active authority at "+label);
+ verify(eq(sort(chartHits.filter(h=>h.start===null).map(h=>key(h.id,h.price))),sort(e.active.map(x=>key(x[0],x[1])))),"active protection lines");
+ protectionChecks+=live.length;
+ for(const [id,time,end,price] of e.segments){
+  verify(chartHits.some(x=>x.id===id&&x.start===time&&x.end===end&&x.price===price),"structural segment bounds");
+  segmentChecks++;
+ }
  for(const child of e.newParents){
   const audit=document.getElementById("jump-search");audit.value=child;audit.dispatchEvent(new Event("input"));
   const hit=document.querySelector('#events [data-target-id="'+CSS.escape(child)+'"]');
@@ -66,12 +73,12 @@ for(const i of [...initial.keys(),...initial.keys()].map((x,j)=>j<initial.length
  points+=e.points.length; checked++;
 }
 idx(initial.length-1);mode("active");
-verify(observedMarks.length===0&&document.getElementById("chart").dataset.protections==="0","active hides geometric-only points");
+verify(observedMarks.length===0&&Number(document.getElementById("chart").dataset.protections)===expected.at(-1).active.length,"active hides geometry, retains only current protection");
 mode("history");
 verify(eq(sort(observedMarks.map(x=>JSON.stringify(x))),sort(expected.at(-1).points.map(x=>JSON.stringify(x)))),"history restores points");
 verify(parentLinks>0&&graphEdges>0,"nonvacuous parent parity");
 const receipt=document.createElement("pre");receipt.id="j6-result";receipt.hidden=true;
-receipt.textContent=JSON.stringify({checked,points,parentLinks,graphEdges});document.body.append(receipt);
+receipt.textContent=JSON.stringify({checked,points,parentLinks,graphEdges,protectionChecks,segmentChecks});document.body.append(receipt);
 document.body.dataset.j6="pass";
 }catch(e){document.body.dataset.j6="fail";const n=document.createElement("pre");n.id="j6-error";n.textContent=e.stack;document.body.append(n);}
 })();
@@ -91,12 +98,16 @@ def series(seed, mirror=False):
     return out
 
 def collect(frames):
-    nodes={}; prices={}; links=[]; candles=set()
+    nodes={}; prices={}; links=[]; candles=set(); live={}; structural=[]
     for fr in frames:
         delta=fr["delta"]
         for c in delta["candles"]: candles.add(c["time"])
         for n in delta["nodes"]:
             nodes[n["id"]]=n
+            if n["kind"]=="H4_AUTHORITY":
+                if n["payload"]["validity"]=="ACTIVE": live[n["lane"]]=n
+                else: live.pop(n["lane"],None)
+            if n["kind"] in {"BOS","CHOCH"}: structural.append(n)
             if n["kind"] in {"FRACTAL_CANDIDATE","FRACTAL_CONFIRMED","FRACTAL_DISCARDED"}:
                 prices[n["object_id"]]=n
         parents=[x["from"] for x in delta["edges"] if x["relation"]=="hierarchy_parent"
@@ -105,13 +116,17 @@ def collect(frames):
         points=[(n["id"],n["start_time"],n["price"]) for n in prices.values()
                 if n["kind"]!="FRACTAL_DISCARDED"][-30:]
         yield dict(cut=fr["cut"],ids=list(nodes),edges=list(links),
-                   points=[x for x in points if x[1] in candles],newParents=parents)
+                   points=[x for x in points if x[1] in candles],newParents=parents,
+                   active=[(n["id"],n["price"],n["lane"]) for n in live.values()],
+                   segments=[(n["id"],n["start_time"],n["end_time"],n["price"]) for n in structural[-10:]
+                             if n["start_time"] in candles and n["end_time"] in candles and n["start_time"]<n["end_time"]])
 
-def run(dest, chrome):
+def run(dest, chrome, *, authority=False):
     dest.mkdir(parents=True,exist_ok=True)
-    test=lambda rows: packet(rows,"C",.015,"SYN",closed_through=rows[-1][T],include_hierarchy=True)[0]
+    test=lambda rows: packet(rows,"C",.015,"SYN",closed_through=rows[-1][T],include_hierarchy=True,include_authority=authority)[0]
     def has_parent(result):
-        return any(c["newParents"] for c in collect(result["frames"]["C"]))
+        frames=list(collect(result["frames"]["C"]))
+        return any(c["newParents"] for c in frames) and (not authority or any(c["active"] and c["segments"] for c in frames))
     seed=next(i for i in range(256) if has_parent(test(series(i))) and has_parent(test(series(i,True))))
     viewer=render().decode("utf8")
     out={}
@@ -138,6 +153,8 @@ def run(dest, chrome):
                 raise AssertionError(err.group(1) if err else "No browser receipt")
             out[direction]=json.loads(match.group(1))
             out[direction]["sqlite_cuts"]=len(restored)
+            if authority:
+                assert out[direction]["protectionChecks"]>0 and out[direction]["segmentChecks"]>0
             out[direction]["viewer_sha256"]=file_digest(__import__("io").BytesIO(viewer.encode("utf8")),"sha256").hexdigest()
         result={"browser":chrome.name,"synthetic":True,"seed":seed,"results":out}
         (dest/"recibo_paridad_j6.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
@@ -147,6 +164,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("output",type=Path)
     p.add_argument("--chrome",type=Path,default=default_browser())
+    p.add_argument("--authority",action="store_true")
     a=p.parse_args()
     if a.chrome is None: p.error("Use --chrome")
-    print(json.dumps(run(a.output,a.chrome),indent=2))
+    print(json.dumps(run(a.output,a.chrome,authority=a.authority),indent=2))

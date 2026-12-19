@@ -176,3 +176,89 @@ class H4HierarchyControls(unittest.TestCase):
                             )
                             self.assertEqual(any(e["relation"]=="hierarchy_parent" for e in edges),expected is None)
                             break
+
+class H4AuthorityControls(unittest.TestCase):
+    @staticmethod
+    def scenario(mirror=False, jump=False, gap=0, no_scope=False, gap_at=7, transfer=False, transfer_jump=False, outer_jump=False):
+        values=[110,110,115,112,110,109,110,116,119,121,119,121,104,99]
+        points={1:("DOWN",100,0),3:("UP",120,2),5:("DOWN",105,4),6:("UP",115,5)}
+        if transfer:
+            values=values[:10]+[119,121,123,124,128]
+            points.update({11:("DOWN",108,10),13:("UP",127,12)})
+        sideflip={"UP":"DOWN","DOWN":"UP"}
+        v=lambda x:220-x if mirror else x
+        events=[]; prev=110
+        for i,c in enumerate(values):
+            op=i*14400+(gap if i>=gap_at else 0); t=op+14400
+            opening=(116 if jump and i==7 else 128 if transfer_jump and i==14 else 121 if outer_jump and i==9 else prev)
+            lo,hi=sorted((v(min(opening,c)-.5),v(max(opening,c)+.5)))
+            events.append(dict(id=f"c{i}",kind="CANDLE",at=t,origin=op,available_at=t,
+                               object_id=f"c{i}",price=v(c),lane="data",references={},
+                               payload={O:op,T:t,"open":v(opening),"close":v(c),"high":hi,"low":lo}))
+            if i in points:
+                side,price,j=points[i]
+                events.append(dict(id=f"p{i}",kind="FRACTAL_CONFIRMED",at=t,origin=j*14400,
+                    available_at=t,object_id=f"pivot{i}",price=v(price),lane="data",references={},
+                    payload={"side":sideflip[side] if mirror else side}))
+            prev=c
+        from memoria_jerarquica_hsi import authority_h4, hierarchy_h4
+        h=[] if no_scope else hierarchy_h4(events)
+        return events,h,authority_h4(events,h)
+
+    def test_internal_break_never_grants_external_authority_and_choch_is_warning(self):
+        from memoria_jerarquica_hsi import authority_h4, hierarchy_h4
+        from proyectar_msg_v2 import Resolver
+        for mirror in (False,True):
+            events,h,out=self.scenario(mirror)
+            breaks=[(e["kind"],e["lane"],e["at"]//14400) for e in out if e["kind"] in {"BOS","CHOCH"}]
+            self.assertEqual(breaks,[("BOS","inner",8),("BOS","outer",10),("CHOCH","inner",13),("CHOCH","outer",14)])
+            self.assertTrue(any(e["payload"]["classification"]=="REPEATED_CROSS" for e in out))
+            warnings=[e for e in out if e["kind"]=="CHOCH"]
+            self.assertTrue(all(e["payload"]["transition"]=="WARNING_NOT_REVERSAL" for e in warnings))
+            self.assertEqual(sum(e["kind"]=="H4_AUTHORITY" and e["payload"]["validity"]=="ACTIVE" for e in out),2)
+            self.assertTrue(all(e["payload"]["entry_authorized"] is False for e in out))
+            for cut in [b["at"] for b in events if b["kind"]=="CANDLE"]:
+                prefix=[e for e in events if e["at"]<=cut]
+                self.assertEqual(authority_h4(prefix,hierarchy_h4(prefix)),[e for e in out if e["at"]<=cut])
+            resolver=Resolver()
+            for e in sorted(events+h+out,key=lambda e:e["at"]):
+                self.assertFalse(resolver.project(e)[2])
+
+    def test_gap_and_unscoped_cross_do_not_acquire_authority(self):
+        for mirror in (False,True):
+            for kwargs in (dict(jump=True),dict(gap=14400),dict(gap=96*3600+1),dict(no_scope=True)):
+                _,_,out=self.scenario(mirror,**kwargs)
+                self.assertFalse(any(e["kind"]=="BOS" and e["lane"]=="inner" for e in out))
+                if kwargs.get("no_scope"):
+                    self.assertTrue(any(e["payload"]["classification"]=="LOCAL_BREAK" for e in out))
+                    self.assertFalse(any(e["kind"] in {"BOS","CHOCH","H4_AUTHORITY"} for e in out))
+                if kwargs.get("jump"):
+                    self.assertTrue(any(e["payload"].get("opening_gap") for e in out))
+
+    def test_unverified_gap_suspends_without_inventing_a_choch(self):
+        for mirror in (False,True):
+            _,_,out=self.scenario(mirror,gap=96*3600+1,gap_at=12)
+            acquired=[e for e in out if e["kind"]=="H4_AUTHORITY" and e["payload"]["validity"]=="ACTIVE"]
+            suspended=[e for e in out if e["kind"]=="H4_AUTHORITY" and e["payload"]["validity"]=="SUSPENDED"]
+            self.assertEqual({e["lane"] for e in acquired},{"outer","inner"})
+            self.assertEqual({e["lane"] for e in suspended},{"outer","inner"})
+            self.assertFalse(any(e["kind"]=="CHOCH" for e in out))
+
+    def test_external_replacement_requires_its_own_closed_break(self):
+        for mirror in (False,True):
+            for jump in (False,True):
+                _,h,out=self.scenario(mirror,transfer=True,transfer_jump=jump)
+                self.assertTrue(any(x["payload"]["classification"]=="EXTERNAL_REPLACEMENT_CANDIDATE" for x in h))
+                transfers=[x for x in out if x["kind"]=="BOS" and x["lane"]=="outer" and x["payload"]["transition"]=="REPLACE"]
+                self.assertEqual(len(transfers),0 if jump else 1)
+                if transfers:
+                    self.assertTrue({"h4_previous_authority","h4_previous_protection","h4_new_protection"}.issubset(transfers[0]["references"]))
+                    self.assertEqual(transfers[0]["at"],15*14400)
+
+    def test_geometric_expansion_is_not_authority_on_an_open_jump(self):
+        for mirror in (False,True):
+            _,h,out=self.scenario(mirror,outer_jump=True)
+            cut=10*14400
+            self.assertTrue(any(x["at"]==cut and x["payload"]["classification"]=="EXPANSION" for x in h))
+            self.assertTrue(any(x["at"]==cut and x["lane"]=="outer" and x["payload"]["classification"]=="OPEN_JUMP" for x in out))
+            self.assertFalse(any(x["at"]==cut and x["lane"]=="outer" and x["kind"] in {"BOS","H4_AUTHORITY"} for x in out))

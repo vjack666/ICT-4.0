@@ -936,3 +936,81 @@ externa, no adjudicación ciega histórica.
 el rechazo de J6-F01, las dos suites separadas y la recuperación SQLite del
 Espía. No certifica metodología histórica, no otorga autoridad productiva,
 no aprueba D1 y no abre reservas. Sin órdenes ni cambios productivos.
+
+### Fase 3 H4 — autoridad estructural experimental lista para revisión
+
+**Continuidad.** Baseline `2fdb548`, 260 pruebas, ciclos aceptados 16/16 y
+6/6 conservados. Consultados Engram, Graphify, bitácora y contratos. No se
+modificó el motor D1; 518 cortes comparados con la base (259 por método)
+dan la misma lectura D1. El flujo H4 de jerarquía sin la opción nueva conserva
+exactamente sus 12.448 fotogramas y sus rupturas de referencia.
+
+**Reutilización y cuellos de botella.** HSI-02 (`classify`) conserva la
+geometría de vela; se añade `authority_h4` en la memoria existente como
+consumidor de `trajectory` y `hierarchy_h4`. MSG V2 conserva el proyector,
+el visor y SQLite; el visor no calcula señales. No se usa `eligible_breaks`
+ni la expansión J6 como veredicto de autoridad: una expansión geométrica puede
+ocurrir con salto de precio aun cuando las velas sean consecutivas. Un control
+espejo lo reprodujo y el nuevo clasificador rechazó su acreditación.
+El embudo HSI anterior se reprodujo: 1.554 cortes, 504 con corredor al abrir,
+457 cierres dentro, 445 continuos dentro y 22 con dos pivotes de cada lado;
+faltó corredor en 724 sin dirección principal y 326 con techo anterior al padre.
+Resultado legado intacto: 2 BOS internos y 0 CHoCH. La variante nueva requiere
+linaje H4, no que D1 ni el corredor legado autoricen cada tramo; no reduce umbrales.
+
+**Contrato aplicado.** Confirmación y elegibilidad desde la apertura; ni
+una mecha, ni un toque, ni un salto, ni un cruce local otorgan autoridad.
+Una ruptura continua a favor de un tramo confirmado puede adquirir autoridad
+interna o externa por separado. El protector es el otro extremo confirmado;
+su ruptura es CHoCH y advertencia, nunca un giro confirmado. Un salto que
+compromete al protector o una discontinuidad no verificada suspende en vez de
+inventar un CHoCH. Retomar requiere estructura nueva, no revivir el mismo nivel.
+La transferencia conserva alcance y dirección, exige objetivo más allá del
+anterior y un cierre nuevo, y abandona el contexto interno anterior si se
+reemplazó la referencia externa. No hay ascenso automático ni caducidad temporal.
+Cada interacción deja geometría, rol y motivo; los eventos de autoridad apuntan
+a la vela, el tramo, el nivel roto, el protector anterior y el nuevo si aplica.
+BOS/CHoCH se dibujan como segmentos horizontales; protección vigente aparte.
+
+**Comparación EUR/USD H4 en desarrollo** (2024 como contexto; 1.554 cierres de
+2025 por variante; no hay selección por frecuencia ni calibración retrospectiva):
+
+| Variante | BOS int. | CHoCH int. | BOS ext. | CHoCH ext. | Cruces locales | Cortes sin BOS/CHoCH | Transferencias int./ext. |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 15 | 5 | 28 | 8 | 92 | 1.499 | 5/18 |
+| B | 15 | 5 | 28 | 8 | 92 | 1.499 | 5/18 |
+| C | 10 | 2 | 31 | 13 | 110 | 1.499 | 3/18 |
+| D | 9 | 4 | 36 | 13 | 95 | 1.493 | 2/23 |
+
+A/B coincide. A/C discrepa en 76 cortes: 33 exclusivos de A, 33 de C,
+7 de clase/alcance y 3 de nivel. A/D: 82 (32 exclusivos de A, 38 de D,
+10 de clase/alcance y 2 de nivel). C/D: 24 (8 exclusivos de C, 14 de D,
+2 de clase/alcance). No se detectó desacuerdo de dirección conservando
+la misma clase en los cortes de intersección. C/D no prueba superioridad.
+Hubo 2/2/4/2 cierres en conflicto que el motor no acreditó, y 28/28/13/12
+cruces repetidos. Un control de desarrollo más estricto descartó reutilizar
+como protector un objetivo ya roto en el mismo ámbito; C perdió un BOS interno.
+Ninguna variante queda elegida.
+
+**Verificación local.** 265 pruebas. 116 reconstrucciones de prefijos desde
+OHLC (29 por variante, no 6.216 reejecuciones independientes), 12.448 cortes
+proyectados y recuperados íntegramente al reabrir SQLite, sin referencias
+sin resolver y con niveles de ruptura confirmados a la apertura. En Chromium,
+44 cortes sintéticos (88 visitas), incluidos 68 controles de protección vigente
+y 104 de extremos de segmentos, en ambos sentidos. Sin datos privados publicados.
+
+```sh
+python -B -X utf8 11_CALIDAD_AUDITORIA/ejecutar_pruebas.py
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py SALIDA_LOCAL --authority --chrome EJECUTABLE_CHROMIUM
+python -B -X utf8 10_LABORATORIO/Experimentos/replay_fractal_h4.py --authority FUENTE_SELLADA_2024_2025 SALIDA_PRIVADA_NUEVA
+```
+
+Recibo agregado local SHA-256
+`21f681274e01aa0834cb2ce4e782b7216dbf4acfed8fc69795d91f45456a4cad`;
+recibo de navegador SHA-256
+`413057db433fcbdd1731209e21a9bcab9953f20de464fd47f42048ee382a0498`.
+El revisor debe reproducir la prueba sintética, más un caso propio de salto
+o de conflicto padre/hijo, y devolver salida, versión, hash y límites.
+**Puerta A09 abierta**; ni la reproducción técnica ni la aceptación
+metodológica histórica se han declarado. No se inicia bias ni momentum.
+`OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`, reservas cerradas.

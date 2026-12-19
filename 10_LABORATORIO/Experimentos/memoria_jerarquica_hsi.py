@@ -476,3 +476,177 @@ if __name__=="__main__":
     ap.add_argument("dest",type=Path)
     a=ap.parse_args()
     print(json.dumps(audit(a.bundle.resolve(),a.dest.resolve()),indent=2,sort_keys=True))
+
+
+def authority_h4(events, hierarchy):
+    """Laboratory H4 overlay; consumes only the information available at each open."""
+    from decimal import Decimal
+    from evidencia_cruce_hsi import classify
+    from fractal_estructural import boundary
+    from collections import defaultdict
+
+    confirm=defaultdict(list); facts=defaultdict(list)
+    for e in events:
+        if e["kind"]=="FRACTAL_CONFIRMED": confirm[e["at"]].append(e)
+    for e in hierarchy: facts[e["at"]].append(e)
+    pivots={}; latest={}; parents={}; closed_legs=set()
+    allocated={}; proposed={}; retired=set(); crossed=set()
+    recovery={"outer":None,"inner":None}
+    result=[]; prior=None
+    candles=(e for e in events if e["kind"]=="CANDLE")
+
+    def ancestry_ok(leg):
+        while leg:
+            if leg in closed_legs: return False
+            leg=parents.get(leg)
+        return True
+
+    for candle in candles:
+        bar=candle["payload"]; cut=candle["at"]; op=bar[O]
+        def emit(kind, lane, classification, point=None, refs=None, **data):
+            eid=f'{candle["id"]}:authority:{len(result)+1}'
+            node=dict(id=eid,kind=kind,lane=lane,at=cut,available_at=cut,
+                      origin=point["origin"] if point else candle["origin"],
+                      price=point["price"] if point else bar["close"],
+                      object_id=point["object_id"] if point else candle["object_id"],
+                      references={"h4_crossing_candle":candle["id"],**(refs or {})},
+                      payload=dict(classification=classification,scope={"outer":"EXTERNAL","inner":"INTERNAL","data":"LOCAL"}[lane],
+                                   entry_authorized=False,**data))
+            result.append(node)
+            return node
+
+        def refs_for(slot, *, actor=None):
+            refs={"h4_leg":slot["leg"],"h4_reference_protection":slot["protect"]["id"]}
+            if actor:
+                refs.update(h4_previous_authority=actor["allocation"]["id"],h4_previous_protection=actor["protect"]["id"])
+            return refs
+
+        def transition(lane, validity, slot, rule, *, previous=None, cause=None):
+            refs={"h4_leg":slot["leg"],"h4_target":slot["cap"]["id"]}
+            if previous:
+                refs.update(h4_previous_authority=previous["allocation"]["id"],
+                            h4_previous_protection=previous["protect"]["id"])
+            if cause: refs["h4_structural_cause"]=cause["id"]
+            if validity=="ACTIVE": refs["h4_new_protection"]=slot["protect"]["id"]
+            else: refs["h4_previous_protection"]=slot["protect"]["id"]
+            status=emit("H4_AUTHORITY",lane,validity,slot["protect"],refs,validity=validity,
+                        reason=rule,direction=slot["side"],authority=validity=="ACTIVE")
+            return status
+
+        def lose(lane,slot,kind,reason,cause=None):
+            transition(lane,kind,slot,reason,previous=slot,cause=cause)
+            allocated.pop(lane,None); proposed.pop(lane,None); recovery[lane]=cut
+            if kind=="INVALIDATED": retired.add((lane,slot["protect"]["object_id"]))
+
+        if prior is not None:
+            cal=boundary(prior,bar,14400,tolerate_96h=True)
+            read={}
+            def evidence(point):
+                if point["id"] not in read:
+                    if point["at"]>op: raise ValueError("H4 level unavailable at opening")
+                    ev=classify(prior,bar,dict(id=point["id"],side=point["payload"]["side"],
+                                         origin=point["origin"],known=point["at"],level=point["price"]),cal,14400)
+                    read[point["id"]]=ev
+                return read[point["id"]]
+            def compromised(point):
+                sign=1 if point["payload"]["side"]=="UP" else -1
+                return any(sign*(Decimal(str(bar[k]))-Decimal(str(point["price"])))>0 for k in ("open","close"))
+            def log(point,lane,slot,role,actor=None):
+                ev=evidence(point); tag=ev["classification"]
+                if tag in {"NO_INTERACTION","NO_NEW_CROSS"}: return tag
+                previous=(lane,point["object_id"]) in crossed
+                label="REPEATED_CROSS" if tag=="CLOSE_CROSS" and previous else (
+                      "LOCAL_BREAK" if tag=="CLOSE_CROSS" and not slot else tag)
+                jump=tag=="OPEN_JUMP" or (cal!=CONTINUOUS and compromised(point)
+                                         and ((prior["close"]<=point["price"]<bar["open"]) if point["payload"]["side"]=="UP"
+                                              else (prior["close"]>=point["price"]>bar["open"])))
+                refs={"h4_target":point["id"],**(refs_for(slot,actor=actor) if slot else {})}
+                emit("H4_INTERACTION",lane,label,point,refs,evidence=tag,role=role,reason=ev["reason"],
+                     boundary=cal,known_at=point["at"],opening_gap=jump,
+                     body_cross=(bar["open"]<point["price"]<bar["close"] if point["payload"]["side"]=="UP"
+                                 else bar["open"]>point["price"]>bar["close"]),authority=False)
+                return label
+
+            evaluated=set(); old=dict(allocated); starts=dict(proposed); will_lose=set()
+            lost_here={h["references"].get("hierarchy_parent") for h in facts[cut]
+                       if h["payload"]["classification"] in {"INVALIDATED","REOPEN_COMPROMISED"}}
+            external_transfer=False
+            # Evaluate prior authority only. New confirmations and allocations never qualify on this candle.
+            for lane,actor in old.items():
+                protector=actor["protect"]
+                tag=log(protector,lane,actor,"PROTECTION",actor); evaluated.add(protector["id"])
+                if cal==UNRESOLVED or (cal!=CONTINUOUS and compromised(protector)):
+                    will_lose.add(lane)
+                    lose(lane,actor,"SUSPENDED","UNVERIFIED_CONTINUITY_OR_REOPENED_BEYOND_PROTECTION")
+                elif tag in {"CLOSE_CROSS","REPEATED_CROSS"}:
+                    crossed.add((lane,protector["object_id"])); will_lose.add(lane)
+                    choch=emit("CHOCH",lane,"EXTERNAL_CHOCH" if lane=="outer" else "INTERNAL_CHOCH",protector,
+                               {"h4_target":protector["id"],**refs_for(actor,actor=actor)},
+                               reason="CONTINUOUS_CLOSE_BEYOND_PREKNOWN_PROTECTION",transition="WARNING_NOT_REVERSAL",authority=False)
+                    lose(lane,actor,"INVALIDATED","PROTECTION_BROKEN_ON_CONTINUOUS_CLOSE",choch)
+            if "outer" in will_lose and "inner" in allocated:
+                will_lose.add("inner")
+                lose("inner",allocated["inner"],"SUSPENDED","EXTERNAL_AUTHORITY_CONTEXT_LOST")
+            for lane in ("outer","inner"):
+                if lane not in starts: continue
+                target_slot=starts[lane]; target=target_slot["cap"]; actor=old.get(lane)
+                tag=log(target,lane,target_slot,"TARGET",actor); evaluated.add(target["id"])
+                if tag!="CLOSE_CROSS": continue
+                crossed.add((lane,target["object_id"]))
+                if (lane in will_lose or (lane=="inner" and ("outer" in will_lose or external_transfer))
+                    or target_slot["leg"] in lost_here or target_slot.get("parent") in lost_here
+                    or not ancestry_ok(target_slot["leg"])
+                    or not ancestry_ok(target_slot.get("parent"))
+                    or (lane,target_slot["protect"]["object_id"]) in (retired | crossed)
+                    or compromised(target_slot["protect"])
+                    or (actor and (actor["side"]!=target_slot["side"] or
+                        (actor["cap"]["price"]>=target["price"] if actor["side"]=="UP" else actor["cap"]["price"]<=target["price"])))):
+                    emit("H4_INTERACTION",lane,"INSUFFICIENT_STRUCTURAL_EVIDENCE",target,
+                         {"h4_target":target["id"],**refs_for(target_slot,actor=actor)},
+                         evidence="CLOSE_CROSS",reason="CONFLICTING_OR_UNAVAILABLE_AUTHORITY",authority=False)
+                    continue
+                event=emit("BOS",lane,"EXTERNAL_BOS" if lane=="outer" else "INTERNAL_BOS",target,
+                           {"h4_target":target["id"],**({"h4_leg":target_slot["leg"],
+                            "h4_previous_authority":actor["allocation"]["id"],"h4_previous_protection":actor["protect"]["id"]}
+                            if actor else {"h4_leg":target_slot["leg"]}),
+                            "h4_new_protection":target_slot["protect"]["id"]},
+                           reason="CONTINUOUS_CLOSE_BEYOND_PREKNOWN_TARGET",transition="REPLACE" if actor else "ACQUIRE",
+                           authority=False)
+                state=transition(lane,"ACTIVE",target_slot,"FRESH_SAME_DIRECTION_EXTENSION" if actor else "ACQUISITION_BY_CLOSED_BREAK",
+                                 previous=actor,cause=event)
+                if lane=="outer" and actor:
+                    external_transfer=True
+                    if "inner" in allocated: lose("inner",allocated["inner"],"SUSPENDED","EXTERNAL_REFERENCE_TRANSFERRED")
+                allocated[lane]={**target_slot,"allocation":state}
+                # Keep this target for repeated-cross diagnostics, never to create another BOS.
+            for point in latest.values():
+                if point["id"] in evaluated: continue
+                tag=log(point,"data",None,"UNSCOPED")
+                if tag=="LOCAL_BREAK": crossed.add(("data",point["object_id"]))
+        # The transition at this close is not part of the opening snapshot above.
+        for h in facts[cut]:
+            label=h["payload"]["classification"]; r=h["references"]
+            if label in {"INVALIDATED","REOPEN_COMPROMISED","DISCONTINUITY"}:
+                if label=="DISCONTINUITY":
+                    closed_legs.update(parents); proposed.clear()
+                    for scope in recovery: recovery[scope]=cut
+                if "hierarchy_parent" in r: closed_legs.add(r["hierarchy_parent"])
+                for lane,slot in tuple(proposed.items()):
+                    if not ancestry_ok(slot["leg"]): proposed.pop(lane)
+        for point in confirm[cut]:
+            pivots[point["id"]]=point; latest[point["payload"]["side"]]=point
+        for h in facts[cut]:
+            label=h["payload"]["classification"]; r=h["references"]
+            if label not in {"EXTERNAL_REFERENCE","EXTERNAL_REPLACEMENT_CANDIDATE","NESTED_INTERNAL","RETRACEMENT"}: continue
+            lane="outer" if label.startswith("EXTERNAL") else "inner"
+            parent=r.get("hierarchy_parent"); parents[h["id"]]=parent
+            cap=pivots[r["hierarchy_end"]]; protector=pivots[r["hierarchy_start"]]
+            if not ancestry_ok(h["id"]) or (recovery[lane] is not None and protector["origin"]<recovery[lane]): continue
+            if ((lane,protector["object_id"]) in retired or (lane,protector["object_id"]) in crossed
+                or (lane,cap["object_id"]) in crossed): continue
+            actor=allocated.get(lane); side=cap["payload"]["side"]
+            if actor and (side!=actor["side"] or
+                          not (cap["price"]>actor["cap"]["price"] if side=="UP" else cap["price"]<actor["cap"]["price"])): continue
+            proposed[lane]=dict(leg=h["id"],parent=parent,side=side,cap=cap,protect=protector)
+        prior=bar
+    return result

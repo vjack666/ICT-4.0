@@ -141,11 +141,13 @@ def eligible_breaks(rows,points,sources):
     return result
 
 
-def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False):
+def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False):
     events,points,source=trajectory(rows,method,scale,symbol,closed_through=closed_through)
-    if include_hierarchy:
-        from memoria_jerarquica_hsi import hierarchy_h4
-        events=sorted(events+hierarchy_h4(events),key=lambda e:e["at"])
+    if include_authority or include_hierarchy:
+        from memoria_jerarquica_hsi import hierarchy_h4, authority_h4
+        hierarchy=hierarchy_h4(events)
+        overlay=authority_h4(events,hierarchy) if include_authority else []
+        events=sorted(events+hierarchy+overlay,key=lambda e:e["at"])
     closed=[r for r in rows if r[T]<=closed_through]
     breaks=eligible_breaks(closed,points,source)
     cuts=[b[T] for b in closed]; state={s:{c:"UNKNOWN" for c in cuts} for s in ("outer","inner")}
@@ -153,10 +155,18 @@ def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=Fal
     frames,summary=project(events,cuts,state,labels)
     if any(f["delta"]["unresolved"] for f in frames):
         raise ValueError("Unresolved lifecycle reference in MSG V2")
-    last=None
+    last=None; authority_state={}
     for f in frames:
         f["dashboard"]={"Marco":"H4","Modo":MODE,"Autoridad":"No evaluada; solo ciclo geométrico"}
-        if include_hierarchy:
+        if include_authority:
+            for n in f["delta"]["nodes"]:
+                if n["kind"]=="H4_AUTHORITY": authority_state[n["lane"]]=n
+            names={"ACTIVE":"Activa","SUSPENDED":"Suspendida","INVALIDATED":"Invalidada"}
+            for lane,label in (("outer","Autoridad externa"),("inner","Autoridad interna")):
+                node=authority_state.get(lane)
+                f["dashboard"][label]=names[node["payload"]["validity"]] if node else "Indeterminada"
+            f["dashboard"]["Autoridad"]="Experimental; no es sesgo ni señal de entrada"
+        if include_hierarchy or include_authority:
             last=next((n for n in reversed(f["delta"]["nodes"]) if n["kind"] in
                        {"HIERARCHY_PHASE","HIERARCHY_LEG"}),last)
             if last:
@@ -345,12 +355,140 @@ def verify_hierarchy(source, output):
     return receipt
 
 
+def verify_authority(source, output):
+    """Phase 3 aggregate receipt. Only the previously sealed development database is accepted."""
+    from collections import Counter
+    from contextlib import closing
+    from hashlib import file_digest
+    from itertools import combinations
+    import json
+    import sqlite3
+    import subprocess
+    from types import ModuleType
+    from ensayar_fractal_estructural import START,SPLIT,END
+    from memoria_jerarquica_hsi import hierarchy_h4,authority_h4,records,run
+    from proyectar_msg_v2 import render,persist_frames,reconstruct,structural_states
+    from revision_ciega_hsi04 import private_root
+    source,output=private_root(source),private_root(output)
+    if not source.name.startswith("fractal-C-reapertura-"): raise ValueError("Unexpected development source")
+    seal=json.loads((source/"recibo.json").read_bytes())
+    dbfile=source/"estructura.sqlite3"
+    with dbfile.open("rb") as f:
+        if file_digest(f,"sha256").hexdigest()!=seal["sqlite_sha256"] or seal["entry_authorized"] is not False:
+            raise ValueError("Development source seal differs")
+    with closing(sqlite3.connect(dbfile.as_uri()+"?mode=ro&immutable=1",uri=True)) as cx:
+        for frame in ("H4","D1"):
+            lo,hi=cx.execute("SELECT min(t),max(t) FROM nodes WHERE frame=?",(frame,)).fetchone()
+            if not START<=lo<=hi<END: raise ValueError("Unexpected development partition")
+        rows,snapshots=records(cx,"H4")
+        daily,daily_snapshots=records(cx,"D1")
+    assert all(START<=r[O]<r[T]<END for r in rows+daily)
+    baseline="2fdb548184a15fe30c499320b496560021be65a4"
+    def old_module(fn):
+        mod=ModuleType("baseline_"+fn)
+        here=__import__("pathlib").Path(__file__).resolve()
+        mod.__file__=str(here.with_name(fn+".py"))
+        raw=subprocess.check_output(["git","show",baseline+":10_LABORATORIO/Experimentos/"+fn+".py"],cwd=here.parents[2])
+        exec(compile(raw,mod.__file__,"exec"),mod.__dict__)
+        return mod
+    old_h=old_module("memoria_jerarquica_hsi")
+    old_r=old_module("replay_fractal_h4")
+    old_p=old_module("proyectar_msg_v2")
+    assert run(daily,daily_snapshots,86400,seal["scales"]["D1"],"D1")==old_h.run(
+               daily,daily_snapshots,86400,seal["scales"]["D1"],"D1")
+    d1checks=0
+    for method in ("fixed","displacement"):
+        new,labels=structural_states(daily,method,seal["scales"]["D1"])
+        then,labels0=old_p.structural_states(daily,method,seal["scales"]["D1"])
+        assert (new,labels)==(then,labels0)
+        d1checks+=sum(r[T]>=SPLIT for r in daily)
+    scale=seal["scales"]["H4"]; dev=[r[T] for r in rows if r[T]>=SPLIT]; last=rows[-1][T]
+    assert len(dev)==1554 and d1checks==518
+    funnel={}; _,legacy=run(rows,snapshots,STEP,scale,"H4",diagnostics=funnel)
+    assert legacy["BOS"]==2 and not legacy.get("CHOCH")
+    merged={"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":"EURUSD","mode":MODE,"entry_authorized":False,"frames":{}}
+    by_method={}; by_cut={}
+    for method in "ABCD":
+        events,_,_=trajectory(rows,method,scale,closed_through=last)
+        h=hierarchy_h4(events); overlay=authority_h4(events,h)
+        target={e["id"]:e for e in events+h+overlay}
+        opens={b[T]:b[O] for b in rows}
+        structural=[e for e in overlay if e["kind"] in {"BOS","CHOCH"}]
+        assert all(e["payload"]["entry_authorized"] is False for e in overlay)
+        for e in structural:
+            level=target[e["references"]["h4_target"]]
+            assert level["kind"]=="FRACTAL_CONFIRMED" and level["available_at"]<=opens[e["at"]]
+            assert (e["payload"]["scope"],e["lane"]) in {("INTERNAL","inner"),("EXTERNAL","outer")}
+            if e["kind"]=="CHOCH": assert e["payload"]["transition"]=="WARNING_NOT_REVERSAL"
+        # Each live reference is checked by Resolver; independently rebuild well-spaced raw OHLC prefixes.
+        sample=sorted(set(dev[::57]+dev[-1:]))
+        for cut in sample:
+            fresh,_,_=trajectory(rows,method,scale,closed_through=cut)
+            assert fresh==[e for e in events if e["at"]<=cut]
+            hh=hierarchy_h4(fresh)
+            assert hh==[e for e in h if e["at"]<=cut]
+            assert authority_h4(fresh,hh)==[e for e in overlay if e["at"]<=cut],(method,cut)
+        assert packet(rows,method,scale,"EURUSD",closed_through=last,include_hierarchy=True)==old_r.packet(
+                      rows,method,scale,"EURUSD",closed_through=last,include_hierarchy=True)
+        frames=packet(rows,method,scale,"EURUSD",closed_through=last,include_authority=True)[0]["frames"][method]
+        merged["frames"][method]=frames
+        obs=[e for e in overlay if e["at"]>=SPLIT]
+        counts=Counter(e["payload"]["classification"] for e in obs)
+        scopes=Counter(e["lane"]+":"+e["payload"]["classification"] for e in obs if e["kind"]=="H4_AUTHORITY")
+        sig={t:set() for t in dev}
+        for e in obs:
+            if e["kind"] in {"BOS","CHOCH"}: sig[e["at"]].add((e["payload"]["classification"],target[e["references"]["h4_target"]]["payload"]["side"],e["price"]))
+        by_cut[method]=sig
+        generated={n["id"]:n for f in frames for n in f["delta"]["nodes"]}
+        assert all(generated[e["id"]]["payload"]==e["payload"] for e in overlay)
+        interactions={}
+        for n in obs:
+            if n["kind"]=="H4_INTERACTION": interactions.setdefault(n["at"],[]).append(n)
+        by_method[method]=dict(clasificaciones=dict(counts),autoridad=dict(scopes),prefijos_frescos=len(sample),
+                               cortes_totales=len(frames),referencias_no_resueltas=sum(len(f["delta"]["unresolved"]) for f in frames),
+                               rupturas_por_direccion=dict(Counter(target[e["references"]["h4_target"]]["payload"]["side"] for e in structural if e["at"]>=SPLIT)),
+                               cortes_sin_BOS_CHOCH=sum(not x for x in sig.values()),
+                               transferencias=Counter(e["lane"] for e in obs if e["kind"]=="BOS" and e["payload"]["transition"]=="REPLACE"),
+                               expansiones_geometricas_con_salto=sum(e["at"]>=SPLIT and
+                                    e["payload"]["classification"]=="EXPANSION" and
+                                    any(o["payload"].get("opening_gap") for o in interactions.get(e["at"], ()))
+                                    for e in h))
+    output.mkdir(parents=True,exist_ok=False)
+    db=output/"MSG_V2_H4_AUTORIDAD.sqlite3"
+    persist_frames(db,merged["frames"])
+    with closing(sqlite3.connect(db.as_uri()+"?mode=ro",uri=True)) as cx:
+        assert all(reconstruct(cx,m,f[-1]["cut"])==f for m,f in merged["frames"].items())
+    (output/"H4_AUTORIDAD_REPLAY_PRIVADO.json").write_text(json.dumps(merged,separators=(",",":"))+"\n",encoding="utf8")
+    (output/"H4_AUTORIDAD_VISOR_PRIVADO.html").write_bytes(render())
+    differences={}
+    for a,b in combinations("ABCD",2):
+        c=Counter()
+        for t in dev:
+            x,y=by_cut[a][t],by_cut[b][t]
+            if x==y: continue
+            if not x or not y: c["solo_"+(a if x else b)]+=1
+            elif {e[0] for e in x}!={e[0] for e in y}: c["clase_o_alcance"]+=1
+            elif {(e[0],e[1]) for e in x}!={(e[0],e[1]) for e in y}: c["direccion"]+=1
+            else: c["nivel"]+=1
+        differences[a+"/"+b]=dict(c)
+    report=dict(modo=MODE,entry_authorized=False,reservas_abiertas=False,base=baseline,fuente_sha256=seal["sqlite_sha256"],
+                d1_cortes_idénticos=d1checks,h4_desarrollo=len(dev),variantes=by_method,
+                legado=dict(legacy),embudo_legado=funnel,
+                desacuerdos_por_corte={a+"/"+b:sum(by_cut[a][t]!=by_cut[b][t] for t in dev) for a,b in combinations("ABCD",2)},
+                tipos_de_desacuerdo=differences,sqlite_reabierto=True)
+    (output/"RECIBO_H4_AUTORIDAD.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf8")
+    print(json.dumps(report,sort_keys=True))
+    return report
+
+
 if __name__=="__main__":
     import argparse
     from pathlib import Path
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source",type=Path)
     parser.add_argument("output",type=Path)
-    parser.add_argument("--hierarchy",action="store_true")
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument("--hierarchy",action="store_true")
+    group.add_argument("--authority",action="store_true")
     args=parser.parse_args()
-    (verify_hierarchy if args.hierarchy else verify_development)(args.source,args.output)
+    (verify_authority if args.authority else verify_hierarchy if args.hierarchy else verify_development)(args.source,args.output)
