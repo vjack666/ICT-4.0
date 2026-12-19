@@ -439,6 +439,201 @@ def followup(database_root,source,manifest):
             scoped={m:len(loaded[m][1]) for m in "ABCD"},promotion=promotion)
     return totals
 
+def compare_recorded_lineage(reference, atomic, output):
+    """Check existing genealogies without ingesting or replaying any candles."""
+    def authority_exposure(frames):
+        nodes,links,_=extract(frames)
+        active={}; prior_inner={}; counts=Counter()
+        for f in frames:
+            opened=active.copy()
+            candle=next(n for n in f["delta"]["nodes"] if n["kind"]=="CANDLE")
+            t=f["cut"]; op=candle["origin"]
+            for n in f["delta"]["nodes"]:
+                if n["kind"]!="H4_AUTHORITY": continue
+                r=links[n["id"]]; state=n["payload"]["validity"]; lane=n["lane"]
+                if state!="ACTIVE":
+                    active.pop(lane,None)
+                    continue
+                protector=nodes[r["h4_new_protection"]]
+                obj=protector["object_id"]
+                if lane=="outer" and t>=SPLIT and obj in prior_inner:
+                    counts["same_identity_ever_previously_internal"]+=1
+                    old=opened.get("inner")
+                    ext=opened.get("outer")
+                    exact=bool(old and nodes[links[old["id"]]["h4_new_protection"]]["object_id"]==obj
+                               and old["at"]<=op and old["at"]<t)
+                    counts["same_identity_active_internal_at_open"]+=exact
+                    inner_target=links[(old if exact else prior_inner[obj])["id"]]["h4_target"]
+                    distinct=inner_target!=r["h4_target"]
+                    counts["same_identity_distinct_target_and_external_lineage"]+=bool(
+                        distinct and ext and r.get("h4_previous_authority")==ext["id"])
+                    counts["strict_active_inner_distinct_target_external_lineage"]+=bool(
+                        exact and distinct and ext and r.get("h4_previous_authority")==ext["id"])
+                if lane=="inner": prior_inner[obj]=n
+                active[lane]=n
+        return dict(counts)
+
+    summary={}
+    for symbol in SYMBOLS:
+        base=reference/symbol
+        def open_frames(path,m):
+            with closing(sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+                return reconstruct(db,m,END-1)
+        states={}; result={}; old_index={}
+        for method in "ABCD":
+            original=open_frames(base/"MSG_V2_AUTORIDAD_H4.sqlite3",method)
+            current=open_frames(atomic/(symbol+"_"+method+"_E01.sqlite3"),method) if method in "AB" else original
+            states[method]=read_states(current)
+            old_index[method]=read_states(original)
+            result[method]={"frozen":authority_exposure(original),"atomic":authority_exposure(current)}
+        explain=[]
+        # Use the existing report's exact per-close opposition rather than episode counts.
+        def signature(s,t):
+            return sorted(a+b for a,b in combinations("ABCD",2) if {s[a][t][1]["bias"],s[b][t][1]["bias"]}==DIR)
+        for t in states["A"]:
+            if t<SPLIT: continue
+            old=signature(old_index,t)
+            if not old: continue
+            cur=signature(states,t)
+            evidence={}
+            for m in "ABCD":
+                old_id,older=old_index[m][t]; new_id,new=states[m][t]
+                evidence[m]={"before":old_id,"after":new_id,
+                              "bias_before":older["bias"],"bias_after":new["bias"],
+                              "phase_before":older["phase"],"phase_after":new["phase"],
+                              "momentum_before":older["momentum"],"momentum_after":new["momentum"],
+                              "protection_before":older["outer"]["protection"],
+                              "protection_after":new["outer"]["protection"]}
+            explain.append(dict(cut=t,paired_before=old,paired_after=cur,evidence=evidence))
+        summary[symbol]={"prior_opposed":len(explain),"same_opposition_pairs":sum(x["paired_before"]==x["paired_after"] for x in explain),
+                         "strict_authority":result,"causal_rows":explain}
+    dump(output,summary)
+    return summary
+
+
+def atomic_comparison(source, manifest, reference, output):
+    """E01/E06/E08/E09: frozen history vs opt-in common-snapshot replay."""
+    from itertools import groupby
+    from unittest.mock import patch
+    from memoria_jerarquica_hsi import hierarchy_h4, authority_h4, reading_h4
+    from replay_fractal_h4 import trajectory
+
+    def reverse_facts(raw):
+        result=[]; cuts=[]
+        for cut,group in groupby(raw,key=lambda e:e["at"]):
+            seq=list(group); positions=[i for i,e in enumerate(seq) if e["kind"]=="FRACTAL_CONFIRMED"]
+            if len(positions)>1: cuts.append(cut)
+            for i,v in zip(positions,[seq[j] for j in reversed(positions)]): seq[i]=v
+            result.extend(seq)
+        return result,cuts
+
+    def reversed_trajectory(*args,**kwargs):
+        raw,points,sources=trajectory(*args,**kwargs)
+        return reverse_facts(raw)[0],points,sources
+
+    def stages(raw):
+        h=hierarchy_h4(raw,atomic=True); a=authority_h4(raw,h,atomic=True)
+        return h+a+reading_h4(raw,h,a)
+
+    def signature(frames, flip):
+        # Normalize only serialization IDs, never target, protector, start or parent identity.
+        from hashlib import sha256
+        flip_side={"UP":"DOWN","DOWN":"UP",**MIRROR}
+        indexed={}; result={}
+        families={"FRACTAL_CONFIRMED","HIERARCHY_LEG","HIERARCHY_PHASE","H4_READING","H4_AUTHORITY","BOS","CHOCH"}
+        fields=("side","direction","bias","internal_direction","momentum","phase","classification","validity","reason",
+                "batch_decision","batch_proposed_classification","batch_proposed_reason")
+        for f in frames:
+            edges=defaultdict(list)
+            for edge in f["delta"]["edges"]: edges[edge["from"]].append((edge["relation"],edge["to"]))
+            signed=[]
+            pending=list(f["delta"]["nodes"])
+            for n in pending:
+                q=n["payload"]; values=[]
+                for k in fields:
+                    v=q.get(k)
+                    values.append((k,flip_side.get(v,v) if flip and isinstance(v,str) else v))
+                # Parent, target and protector tokens include their exact pivot origin,
+                # side, and confirmation as well as the recursively referenced ancestry.
+                refs=sorted((rel,indexed[target]) for rel,target in edges[n["id"]])
+                token=sha256(encode([n["kind"],n["lane"],n["at"],n["origin"],values,refs])).hexdigest()
+                indexed[n["id"]]=token
+                if n["kind"] in families: signed.append(token)
+            result[f["cut"]]=sorted(signed)
+        return result
+
+    def zone_history(frames):
+        return [(n["at"],n["origin"],n["payload"]["low"],n["payload"]["high"],
+                 n["payload"]["classification"],n["payload"]["reason"])
+                for f in frames for n in f["delta"]["nodes"] if n["kind"]=="H4_FVG"]
+
+    aggregate={}
+    for symbol in SYMBOLS:
+        rows,proof=ingest(source,symbol,manifest); scale=proof["scale"]
+        inverse=[{O:x[O],T:x[T],"open":1/x["open"],"close":1/x["close"],"high":1/x["low"],"low":1/x["high"]} for x in rows]
+        symbol_result={}; state={}; frozen_state={}
+        reference_path=reference/symbol/"MSG_V2_AUTORIDAD_H4.sqlite3"
+        with closing(sqlite3.connect(reference_path.as_uri()+"?mode=ro&immutable=1",uri=True)) as cx:
+            for method in "ABCD":
+                def replay(data,atomic=True,zones=True):
+                    return packet(data,method,scale,symbol,closed_through=data[-1][T],include_reading=True,
+                                  include_zones=zones,atomic_hierarchy=atomic)[0]["frames"][method]
+                frozen=reconstruct(cx,method,END-1)
+                frames=replay(rows)
+                state[method]=read_states(frames); frozen_state[method]=read_states(frozen)
+                _,g,_,_=genealogy_metrics(frames,rows)
+                assert zone_history(frames)==zone_history(frozen), "Authority experiment altered FVG geometry or lifecycle"
+                if method in "CD": demand(frames==frozen,"Non-simultaneous reference changed")
+                changes=sum(state[method][t][1]["bias"]!=frozen_state[method][t][1]["bias"] for t in state[method] if t>=SPLIT)
+                stats=dict(bias_changes=changes,authority=g,period_cuts=proof["development"])
+                if method in "AB":
+                    ev=trajectory(rows,method,scale,symbol,closed_through=rows[-1][T])[0]
+                    _,ties=reverse_facts(ev)
+                    # Full graph paths are compared, normalizing input node presentation only.
+                    with patch("replay_fractal_h4.trajectory",reversed_trajectory):
+                        perm=replay(rows)
+                    demand(all(sorted(a["delta"]["nodes"],key=lambda n:n["id"])==sorted(b["delta"]["nodes"],key=lambda n:n["id"])
+                        and sorted(a["delta"]["edges"],key=encode)==sorted(b["delta"]["edges"],key=encode)
+                        and a["dashboard"]==b["dashboard"] for a,b in zip(frames,perm,strict=True)), "Atomic permutation mismatch")
+                    del perm
+                    h=stages(ev)
+                    selected=set(ties); selected.add(next(r[T] for r in rows if r[T]>=SPLIT))
+                    for cut in sorted(selected):
+                        raw_prefix=trajectory(rows,method,scale,symbol,closed_through=cut)[0]
+                        demand(stages(raw_prefix)==[e for e in h if e["at"]<=cut],"Atomic hierarchy/authority prefix mismatch")
+                    check=replay(rows,zones=False); inv=replay(inverse,zones=False)
+                    left=signature(check,False); right=signature(inv,True)
+                    diffs=[t for t in left if left[t]!=right[t]]
+                    mirror_bias=read_states(inv)
+                    positions=[f for f in frames if f["cut"] in ties]
+                    batches=Counter(n["payload"]["batch_decision"] for f in positions for n in f["delta"]["nodes"]
+                                    if n["kind"]=="HIERARCHY_LEG" and "batch_decision" in n["payload"])
+                    dest=output/(symbol+"_"+method+"_E01.sqlite3")
+                    persist_frames(dest,{method:frames})
+                    with closing(sqlite3.connect(dest.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+                        demand(reconstruct(db,method,END-1)==frames,"SQLite/replay mismatch")
+                    stats.update(ties=len(ties),ties_dev=sum(t>=SPLIT for t in ties),permuted_graph_cuts=len(frames),
+                                 prefix_cuts=len(selected),sqlite_frames=len(frames),mirror_graph_differences=len(diffs),
+                                 mirror_first_divergence=diffs[0] if diffs else None,
+                                 mirror_bias_differences=sum(MIRROR.get(v[1]["bias"],v[1]["bias"])!=mirror_bias[t][1]["bias"]
+                                    for t,v in state[method].items() if t>=SPLIT),batch_decisions=dict(batches))
+                    del check,inv
+                symbol_result[method]=stats
+                del frames,frozen
+        oppositions=lambda st,t: tuple((a,b) for a,b in combinations("ABCD",2)
+                      if {st[a][t][1]["bias"],st[b][t][1]["bias"]}==DIR)
+        cuts=[t for t in state["A"] if t>=SPLIT]
+        old=[t for t in cuts if oppositions(frozen_state,t)]
+        symbol_result["prior_opposed"]=len(old)
+        symbol_result["prior_opposed_exact_pairs_unchanged"]=sum(oppositions(state,t)==oppositions(frozen_state,t) for t in old)
+        symbol_result["still_opposed_from_prior"]=sum(bool(oppositions(state,t)) for t in old)
+        symbol_result["new_opposed"]=sum(bool(oppositions(state,t)) and not oppositions(frozen_state,t) for t in cuts)
+        aggregate[symbol]=symbol_result
+        dump(output/"RECIBO_MULTIESCALA_H4_PRIVADO.json",aggregate)
+        print(symbol, symbol_result["A"], flush=True)
+    return aggregate
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source",type=Path)
@@ -446,6 +641,7 @@ def main():
     cli.add_argument("output",type=Path)
     cli.add_argument("--verificar-sqlite",action="store_true",help="Contrastar la autoridad y FVG desde SQLite existente.")
     cli.add_argument("--browser",action="store_true",help="Exportar la película privada al visor local existente.")
+    cli.add_argument("--atomico-desde",type=Path,help="Comparar experimento E01 con SQLite congelado.")
     args=cli.parse_args()
     source=private_root(args.source)
     matrix=private_root(args.audit_matrix)
@@ -454,6 +650,11 @@ def main():
     receipt=source/"MANIFIESTO_5_PARES_RECUPERACION.json"
     manifest=json.loads(receipt.read_bytes())
     demand(manifest["cutoff_exclusive"]==END and manifest["entry_authorized"] is False,"Guardas de fuente inválidas")
+    if args.atomico_desde:
+        reference=private_root(args.atomico_desde)
+        out.mkdir()
+        atomic_comparison(source,manifest,reference,out)
+        return
     if args.verificar_sqlite:
         dump(out/"CONTRASTE_AUTORIDAD_FVG_PRIVADO.json",followup(out,source,manifest))
         return

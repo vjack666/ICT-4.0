@@ -113,6 +113,48 @@ class H4HierarchyControls(unittest.TestCase):
                                    price=change(price),object_id=f"o{i}",lane="data",references={},payload={"side":side}))
         return events
 
+    def test_atomic_same_close_does_not_turn_other_pivot_into_start(self):
+        from memoria_jerarquica_hsi import hierarchy_h4,authority_h4,reading_h4
+        for mirror in (False,True):
+            events=self.stream(mirror)
+            first=next(e for e in events if e["id"]=="p1")
+            second=next(e for e in events if e["id"]=="p3")
+            first["at"]=first["available_at"]=second["at"]
+            events=sorted(events,key=lambda e:(e["at"],e["kind"]!="CANDLE"))
+            i=events.index(second)
+            other=events.copy(); other[i-1],other[i]=events[i],events[i-1]
+            h=hierarchy_h4(events,atomic=True); a=authority_h4(events,h,atomic=True)
+            hb=hierarchy_h4(other,atomic=True); ab=authority_h4(other,hb,atomic=True)
+            self.assertEqual(h,hb); self.assertEqual(a,ab)
+            self.assertEqual(reading_h4(events,h,a),reading_h4(other,hb,ab))
+            both=[x for x in h if x["at"]==second["at"]]
+            self.assertEqual([x["payload"]["batch_decision"] for x in both],["REJECTED","REJECTED"])
+            self.assertTrue(all("hierarchy_start" not in e["references"] for e in both))
+            self.assertTrue(any(x["payload"]["classification"]=="EXTERNAL_REFERENCE" and x["at"]>second["at"] for x in h))
+            self.assertFalse(any(x["kind"]=="BOS" and x["at"]<=second["at"] for x in a))
+
+    def test_atomic_conflict_remembers_two_preknown_alternatives_without_grant(self):
+        from memoria_jerarquica_hsi import hierarchy_h4
+        from proyectar_msg_v2 import Resolver
+        for mirror in (False,True):
+            events=self.stream(mirror)
+            p5,p7=(next(e for e in events if e["id"]==k) for k in ("p5","p7"))
+            p5["at"]=p5["available_at"]=p7["at"]
+            # Earlier high and low are confirmed, with two simultaneous new,
+            # structurally contained legs under their common existing root.
+            p9,p11=(next(e for e in events if e["id"]==k) for k in ("p9","p11"))
+            p5["at"]=p5["available_at"]=6*14400
+            p9["at"]=p9["available_at"]=p11["at"]
+            events=sorted(events,key=lambda e:(e["at"],e["kind"]!="CANDLE"))
+            h=hierarchy_h4(events,atomic=True)
+            pair=[x for x in h if x["at"]==p11["at"] and x["kind"]=="HIERARCHY_LEG"]
+            self.assertEqual(len(pair),2)
+            self.assertTrue(all(x["payload"]["batch_decision"]=="UNRESOLVED" for x in pair))
+            self.assertTrue(all("hierarchy_proposed_parent" in x["references"] and
+                                "hierarchy_parent" not in x["references"] for x in pair))
+            resolve=Resolver()
+            self.assertFalse(any(resolve.project(e)[2] for e in sorted(events+h,key=lambda x:x["at"])))
+
     def test_history_nested_scope_expansion_invalidation_and_symmetry(self):
         from memoria_jerarquica_hsi import hierarchy_h4
         from proyectar_msg_v2 import Resolver

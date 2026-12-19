@@ -223,7 +223,7 @@ def run(rows, snapshots, seconds, scale, frame, *, diagnostics=None):
     return events, dict(count)
 
 
-def hierarchy_h4(events):
+def hierarchy_h4(events, *, atomic=False):
     """Phase-2 append-only H4 geometry. References are never authority grants."""
     from fractal_estructural import boundary
     prev_bar=None
@@ -293,21 +293,53 @@ def hierarchy_h4(events):
                     if beyond:
                         emit("HIERARCHY_PHASE","GAP_NOT_EXPANSION",{},parent=leg,
                              continuity=cal,reason="NO_CONTINUOUS_CLOSE_CROSS")
-        for point in nodes:
+        # Legacy is kept for the frozen reference. Experimental groups read the
+        # same snapshot: no leg or pivot from this close can qualify its peer.
+        snapshot=latest.copy() if atomic else latest
+        drafts=[]
+        def record(draft):
+            tag, refs, point, parent, data=draft
+            current=legs.get(root)
+            node=emit("HIERARCHY_LEG",tag,refs,point=point,parent=parent,**data)
+            return node,current
+
+        def commit(draft):
+            nonlocal root,expansion
+            tag,_,point,parent,data=draft
+            node,current=record(draft)
+            if tag=="EXTERNAL_REPLACEMENT_CANDIDATE":
+                emit("HIERARCHY_PHASE","REFERENCE_REPLACED",{"hierarchy_transition":node["id"]},
+                     parent=current,reason="PROVISIONAL_REPLACEMENT_NO_AUTHORITY")
+                legs.clear(); root=expansion=None
+            if tag!="UNCLASSIFIED":
+                legs[node["id"]]={"node":node,"lo":data["lower"],"hi":data["upper"],
+                                  "side":point["payload"]["side"],"depth":data["depth"],
+                                  "parent":parent["node"]["id"] if parent and root is not None else None}
+                if root is None:root=node["id"]
+
+        def propose(tag,refs,point,parent=None,**data):
+            draft=(tag,refs,point,parent,data)
+            if atomic:drafts.append(draft)
+            else:commit(draft)
+
+        sequence=sorted(nodes,key=lambda p:(p["origin"],p["id"])) if atomic else nodes
+        if atomic and len({p["payload"]["side"] for p in nodes})!=len(nodes):
+            raise ValueError("Atomic H4 requires at most one confirmed pivot per side and close")
+        for point in sequence:
             side=point["payload"]["side"]
-            opposite=latest.get(OTHER[side])
-            latest[side]=point
+            opposite=snapshot.get(OTHER[side])
+            if not atomic: latest[side]=point
             refs={"hierarchy_end":point["id"]}
             if opposite is None or opposite["origin"]>=point["origin"] or (
                 reset_at is not None and min(opposite["origin"],point["origin"])<reset_at):
-                emit("HIERARCHY_LEG","UNCLASSIFIED",refs,point=point,side=side,
+                propose("UNCLASSIFIED",refs,point,side=side,
                      reason="NO_EARLIER_OPPOSITE_CONFIRMED_AFTER_RESET")
                 continue
             refs["hierarchy_start"]=opposite["id"]
             low,high=sorted((opposite["price"],point["price"]))
             if low>=high or (side=="UP" and opposite["price"]>=point["price"]) or (
                 side=="DOWN" and opposite["price"]<=point["price"]):
-                emit("HIERARCHY_LEG","UNCLASSIFIED",refs,point=point,side=side,reason="DEGENERATE_LEG")
+                propose("UNCLASSIFIED",refs,point,side=side,reason="DEGENERATE_LEG")
                 continue
             current=legs.get(root)
             parent=None; classification="UNCLASSIFIED"; why="OVERLAP_OR_UNPROVEN_EXTENSION"; depth=0
@@ -333,16 +365,27 @@ def hierarchy_h4(events):
                     why="BOUNDARY_TOUCH_NOT_STRICT_CONTAINMENT"
                 elif bounds_relation(current,low,high)=="CONTAINED":
                     why="PARENT_NOT_KNOWN_AT_CHILD_ORIGIN"
-            node=emit("HIERARCHY_LEG",classification,refs,point=point,parent=parent,
-                      lower=low,upper=high,side=side,depth=depth,reason=why,eligibility=eligible)
-            if classification=="EXTERNAL_REPLACEMENT_CANDIDATE":
-                emit("HIERARCHY_PHASE","REFERENCE_REPLACED",{"hierarchy_transition":node["id"]},
-                     parent=current,reason="PROVISIONAL_REPLACEMENT_NO_AUTHORITY")
-                legs.clear(); root=expansion=None
-            if classification!="UNCLASSIFIED":
-                legs[node["id"]]={"node":node,"lo":low,"hi":high,"side":side,"depth":depth,
-                                  "parent":parent["node"]["id"] if parent and root is not None else None}
-                if root is None:root=node["id"]
+            propose(classification,refs,point,parent=parent,
+                    lower=low,upper=high,side=side,depth=depth,reason=why,eligibility=eligible)
+        if atomic:
+            eligible_drafts=[d for d in drafts if d[0]!="UNCLASSIFIED"]
+            # One geometric root and one internal proposal slot exist today.
+            # Competing updates must not overwrite one another. The old snapshot
+            # survives; both alternatives remain inspectable with their own IDs.
+            conflict=len(eligible_drafts)>1
+            for tag,refs,point,parent,data in drafts:
+                decision="REJECTED" if tag=="UNCLASSIFIED" else "UNRESOLVED" if conflict else "ACCEPTED"
+                detail={"batch_decision":decision,"batch_proposed_classification":tag,
+                        "batch_proposed_reason":data["reason"],"batch_size":len(nodes)} if len(nodes)>1 else {}
+                if conflict and tag!="UNCLASSIFIED":
+                    # Keep proposed lineage in metadata; a typed parent edge would
+                    # represent admitted containment and be read as such.
+                    refs=dict(refs)
+                    if parent: refs["hierarchy_proposed_parent"]=parent["node"]["id"]
+                    tag,parent="UNCLASSIFIED",None
+                    data={**data,"reason":"SIMULTANEOUS_INCOMPARABLE_PROPOSALS","eligibility":"NOT_ELIGIBLE"}
+                commit((tag,refs,point,parent,{**data,**detail}))
+            latest.update((p["payload"]["side"],p) for p in sequence)
         prev_bar=row;prior_close=close
     group=[]
     for e in events:
@@ -478,7 +521,7 @@ if __name__=="__main__":
     print(json.dumps(audit(a.bundle.resolve(),a.dest.resolve()),indent=2,sort_keys=True))
 
 
-def authority_h4(events, hierarchy):
+def authority_h4(events, hierarchy, *, atomic=False):
     """Laboratory H4 overlay; consumes only the information available at each open."""
     from decimal import Decimal
     from evidencia_cruce_hsi import classify
@@ -633,7 +676,8 @@ def authority_h4(events, hierarchy):
                 if "hierarchy_parent" in r: closed_legs.add(r["hierarchy_parent"])
                 for lane,slot in tuple(proposed.items()):
                     if not ancestry_ok(slot["leg"]): proposed.pop(lane)
-        for point in confirm[cut]:
+        confirmations=sorted(confirm[cut],key=lambda p:(p["origin"],p["id"])) if atomic else confirm[cut]
+        for point in confirmations:
             pivots[point["id"]]=point; latest[point["payload"]["side"]]=point
         for h in facts[cut]:
             label=h["payload"]["classification"]; r=h["references"]

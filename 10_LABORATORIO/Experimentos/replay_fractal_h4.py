@@ -260,14 +260,14 @@ def attach_d1_context(events, readings, snapshots, symbol, provenance):
     return nodes
 
 
-def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False, include_reading=False, include_zones=False, d1_context=None):
+def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False, include_reading=False, include_zones=False, d1_context=None, atomic_hierarchy=False):
     events,points,source=trajectory(rows,method,scale,symbol,closed_through=closed_through)
     include_reading=include_reading or include_zones or d1_context is not None
     include_authority=include_authority or include_reading
     if include_authority or include_hierarchy:
         from memoria_jerarquica_hsi import hierarchy_h4, authority_h4, reading_h4
-        hierarchy=hierarchy_h4(events)
-        overlay=authority_h4(events,hierarchy) if include_authority else []
+        hierarchy=hierarchy_h4(events,atomic=atomic_hierarchy)
+        overlay=authority_h4(events,hierarchy,atomic=atomic_hierarchy) if include_authority else []
         reading=reading_h4(events,hierarchy,overlay) if include_reading else []
         zones=zones_h4(events,hierarchy,overlay) if include_zones else []
         context=attach_d1_context(events,reading,d1_context[0],symbol,d1_context[1]) if d1_context is not None else []

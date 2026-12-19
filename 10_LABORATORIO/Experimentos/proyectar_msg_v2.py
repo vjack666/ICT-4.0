@@ -46,6 +46,7 @@ REFS={
     "hierarchy_start":("event",{"FRACTAL_CONFIRMED"}),
     "hierarchy_end":("event",{"FRACTAL_CONFIRMED"}),
     "hierarchy_parent":("event",{"HIERARCHY_LEG"}),
+    "hierarchy_proposed_parent":("event",{"HIERARCHY_LEG"}),
     "hierarchy_transition":("event",{"HIERARCHY_LEG"}),
     "hierarchy_witness":("event",{"HIERARCHY_PHASE"}),
     "candidate_origin":("candle_event",{"CANDLE"}),
@@ -131,7 +132,7 @@ class Resolver:
                 end["kind"]!="FRACTAL_CONFIRMED" or start["origin"]>=end["origin"] or
                 end["origin"]!=e["origin"] or end["object_id"]!=e["object_id"]):
                 return "HIERARCHY_LEG_MISMATCHED_PIVOTS"
-            if relation=="hierarchy_parent" and target["available_at"]>start["origin"]:
+            if relation in {"hierarchy_parent","hierarchy_proposed_parent"} and target["available_at"]>start["origin"]:
                 return "HIERARCHY_PARENT_NOT_KNOWN_AT_LEG_ORIGIN"
             if relation=="hierarchy_witness":
                 witness=target["payload"]
