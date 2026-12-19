@@ -2048,3 +2048,22 @@ En 3×: **11 de 37** cruces gruesos se sostuvieron, contra **4 de 19** sólo int
 **Condiciones fijadas en paralelo:** R = primer rechazo en el sentido que seguíamos (arriba para lectura alcista, abajo para bajista); O = primer cierre que atraviesa el borde contrario, no mera mecha; R+O = primera de ambas; RR = dos rechazos en el sentido seguido, en cierres consecutivos. Todos son avisos sobre la lectura original, nunca una concesión de sesgo opuesto. Medir en los 218 casos cuántos retornos al rango avisaron con antelación, cuántas expansiones sostenidas habrían descartado incorrectamente, demora y tiempo restante hasta el desenlace. Mismo denominador por variante, espejo y controles de borde. Mostrar la pareja EUR/GBP conocida, sin escoger otra para embellecer el resultado.
 
 **Criterio de investigación, no operativo:** un descarte automático sólo merecería validación ulterior si detecta al menos la mitad de los 170 fracasos antes del desenlace y pone en riesgo a lo sumo al 10% de los 48 positivos; comprobar que no se explique sólo por un sentido. Si no pasa, distinguir el valor como aviso del permiso para descartar. No ajustar umbrales ni cambiar H4, producción o reservas.
+
+**Control secundario antes de medir:** repetir exactamente las mismas alarmas con las envolventes previas de 3 y 30 velas H4 cerradas. Contrasta la idea de que el tramo grande es demasiado lento; no es búsqueda de parámetros ni se elige un horizonte por mejor cobertura.
+
+#### Resultado: la vela anterior avisa, pero no basta para descartar
+
+Base `39f39af`, diseño `839bff9`; cinco pares y los mismos 218 casos resueltos. Cada aviso debe llegar **antes**, no en el cierre que ya revela el desenlace. No se cambiaron los tramos ni la regla C/H4.
+
+| Regla de una vela anterior | Avisó antes de regresar al rango (170) | También habría descartado expansiones que sí se sostuvieron (48) | Antelación mediana en negativos |
+| --- | ---: | ---: | ---: |
+| R: rechazo por mecha y cierre de vuelta | 68 | 29 | 4 H4 |
+| O: cierre más allá del borde contrario | 29 | 10 | 4 H4 |
+| R u O, lo primero que llegue | 71 | 32 | 4 H4 |
+| Dos rechazos consecutivos en ese sentido | 6 | 3 | 3 H4 |
+
+**¿El rango grande hacía llegar tarde?** El mismo rechazo marcó **68 negativos y 33 positivos** con 3 velas previas, y **66 negativos y 33 positivos** con 30. Con una sola vela bajó a 29 las lecturas positivas comprometidas por el aviso, no eliminó ese ruido y no demostró ventaja temporal general: en los 63 negativos que detectaron tanto 1 como 30 velas, la de una vela avisó primero en **uno**, empataron en **59** y la de treinta avisó antes en **tres**. No se compara la mediana de cohortes distintas como si fuera ventaja emparejada.
+
+**Los dos EUR/GBP muestran el límite.** En el positivo, la primera H4 posterior barrió el máximo anterior y volvió a cerrar bajo él; más tarde el movimiento sí alcanzó la extensión. En el negativo, el mismo tipo de rechazo llegó en la primera H4 posterior, pero ese cierre ya era el regreso al rango que definía el desenlace. Fue una advertencia en un caso y una descripción de un fallo ya observado en el otro; no separó ambos con antelación.
+
+**Decisión:** conservar la vela anterior como *aviso local de debilidad*, no como descarte automático, giro confirmado ni nueva autoridad. Ninguna variante superó la condición preregistrada. Se compararon 15.560 barras en espejo y 14 controles de borde; cada primera alerta se verificó reconstruyendo su prefijo. En Eva, `PROBAR_RECHAZO_VELA_ANTERIOR_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS`, `RECIBO_RECHAZO_VELA_ANTERIOR_H4.json` y `RECHAZO_VELA_ANTERIOR_EVIDENCIA_PRIVADA.json` conservan la reproducción. No se publicaron velas ni se cambió el motor. H4 sigue abierto, reservas y producción intactas.

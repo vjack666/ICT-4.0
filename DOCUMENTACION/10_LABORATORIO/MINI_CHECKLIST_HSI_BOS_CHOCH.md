@@ -1791,3 +1791,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] Selección de protector previo: cuatro filtros ejecutados en paralelo, ninguno supera aceptación de desarrollo. [Matriz](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-ningún-filtro-de-protector-previo-pasó-el-umbral). No resuelve la autoridad inicial.
 
 - [x] Marcado de tramo grueso e interno antes de romper: 218 prefijos sellados, sin mejora estable en ambos sentidos. [Resultado y contraste visual](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-un-mismo-quiebre-del-tramo-principal-dos-desenlaces). Autoridad inicial sigue abierta.
+
+- [x] Vela H4 anterior: rechazo y cierre opuesto medidos en 218 episodios. [Resultados](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-vela-anterior-avisa-pero-no-basta-para-descartar). Útil como aviso de un intento local fallido, no validado como descarte automático ni cambio de autoridad.

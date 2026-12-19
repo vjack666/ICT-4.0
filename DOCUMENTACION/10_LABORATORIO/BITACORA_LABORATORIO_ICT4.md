@@ -1257,3 +1257,7 @@ Prerregistro `cc0983f`; cinco lotes, 218 episodios, 275 prefijos y espejo. Conoc
 ### H4 | Marcado previo del tramo principal
 
 Prerregistro `329cfcd`. Cinco procesos, 218 prefijos sellados y espejo. Escala 3×: 11/37 extensiones entre quiebres gruesos, 4/19 entre internos; no mejora en ambos sentidos y es sensible a escala. Dos casos alcistas EUR/GBP rompen protectores gruesos con la misma firma y terminan distinto. Se rechaza suficiencia de este criterio, no la investigación. [Resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-un-mismo-quiebre-del-tramo-principal-dos-desenlaces). Motor y reservas intactos.
+
+### H4 | Nivel alto/bajo de la vela anterior
+
+Prerregistro `839bff9`. Una vela previa: 68/170 fracasos anticipados y 29/48 expansiones que habría descartado mal. 3 velas: 68/33; 30: 66/33. En 63 fracasos compartidos por 1 y 30 velas, la primera avisó antes en uno y empató en 59. [Contraste y casos EUR/GBP](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-vela-anterior-avisa-pero-no-basta-para-descartar). No se aprueba como descarte duro; motor y reservas intactos.
