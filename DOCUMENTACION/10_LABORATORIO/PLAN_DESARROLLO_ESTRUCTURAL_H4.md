@@ -1738,3 +1738,13 @@ El receptor privado `GENEALOGIA_H4_FINAL/RONDA_CAUSAL_H4` conserva `CONTRASTAR_O
 
 
 **Evidencia visual y regresión de esta ronda:** 8 replays sintéticos espejo / 24 capturas en Chromium, enlazados en la [guía existente](Evidencias/H4_AUTORIDAD_VISUAL/README.md). En Eva: `ORDEN_SALTOS_H4_20261219/VISUAL_PRIVADO/LEEME_PRIVADO.txt`, siete fichas y 21 capturas históricas con navegador vs SQLite; el gráfico representa el motor congelado y las políticas B/C se documentan por separado. Regresión de este hito: 290/290, cero intentos de red o MT5 bajo el mismo guardia offline. O1/O2/J1/J2/Q1 cerrados como investigación técnica, no como aceptación metodológica. Las casillas V01–V10 se mantienen abiertas para la aceptación final.
+
+### Contraste focal de continuación tras respuesta de «Plan estructural H4»
+
+Base `df6e022`. Se acota a las diez vistas O→P con incumbente del mismo sentido y cierre más allá de su objetivo. No se abren reservas ni se reejecutan auditorías cerradas. La respuesta del chat aporta dirección técnica, no independencia.
+
+- [ ] F1. Deduplicar por par, corte de ruptura, origen/lado de objetivo y protector propuestos; agrupar luego por identidad causal y tiempo de concesión del incumbente entre variantes. Mostrar si dos propuestas comparten el mismo cierre de mercado.
+- [ ] F2. Reconstruir en el prefijo la autoridad, el objetivo y el protector vigentes al abrir; comprobar disponibilidad estricta, continuidad y testigo exacto al cierre.
+- [ ] F3. Contrafactual emparejado: conservar todos los hechos, precios, horas y grafo congelado; retirar sólo la proposición «el pivote posterior protege externamente». El rol agrega evidencia de alcance únicamente si un enlace de contención causal lo sitúa en el linaje del incumbente y una evidencia estructural lo distingue del mero cruce; transferencia exige BOS y autoridad con identidades exactas, no tamaño, antigüedad ni repetición de variantes.
+- [ ] F4. Controles: seis vistas de incumbente opuesto, dos tras pérdida del mismo sentido, seis CHoCH, 18 pivotes no disponibles y los cuatro saltos comprometidos únicos de la ronda previa, sin mezclar numeradores. Verificar espejo y prefijos focales; reutilizar las imágenes y ejecutar regresión.
+- [ ] F5. Publicar resultados agregados y dejar en Eva la genealogía y precios. Detener este experimento tras clasificar cada episodio: evidencia adicional, sólo geometría, o indeterminado. No declarar invalidez universal ni certificar H4.
