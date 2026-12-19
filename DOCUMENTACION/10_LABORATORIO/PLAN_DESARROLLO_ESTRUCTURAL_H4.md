@@ -1095,4 +1095,85 @@ Paquete privado ICT4_H4_AUDITORIA_CONSOLIDADA.zip, SHA-256 e2eac4daa227b34081b62
 
 Siguiente acción fuera de ejecución autónoma: un revisor no expuesto recibe **solo** el ZIP ciego y devuelve el dictamen bloqueado. Solo después puede contrastar paquete técnico y desacuerdos. La prueba sintética no certifica metodología histórica ni D1. OBSERVE_ONLY_NO_ORDER, entry_authorized=false. Reservas 2019–2023 y 2026 cerradas. Sin consultas a Grok, GitHub Actions, órdenes o producción.
 
-- [ ] Aceptación consolidada independiente del candidato H4. **Pendiente: no se envió el paquete a un revisor externo.**
+- [ ] Aceptación consolidada independiente del candidato H4. **Dictamen recibido y conciliado; la aceptación metodológica sigue pendiente.**
+
+### Fase 10 · Conciliación del dictamen ciego H4 (19-dic-2026)
+
+**Resultado: INSUFFICIENT INDEPENDENT EVIDENCE.** Paridad técnica reproducida
+en sintético; la jerarquía y la metodología histórica no quedan certificadas.
+Base de trabajo: `b217b5254dcc1417a3facece65a3d491b1a6c0ac`; candidato intacto:
+`bbb9992435117ebf4ee298c90db27107058e5d8c`. Revisor: ChatGPT temporal (Espía),
+con declaración de uso exclusivo del ZIP; no equivale a dictamen humano ni a
+verificación de independencia histórica.
+
+- [x] Original preservado, sin edición: SHA-256 `b7c04d07160fd8a60a0961e878fee3218870f175d601946f7824fe42ed646b4f`.
+  Manifiesto `afa5327f8b35a2f7bcd428e8fce0f538027f8e96b1fd268a4a4a82c61aa7a472`;
+  4/4 hashes, 12 IDs únicos, 12/12 campos de plantilla presentes. No hay vocabulario
+  cerrado para fase ni esquema interno de listas/objetos: se conserva la semántica original.
+- [x] Auditoría OHLC antes de abrir la clave: 210 velas, 32/32 pivotes citados
+  reproducidos, 14/14 eventos (12 rupturas geométricas y 2 recruces), 12/12
+  secuencias de momentum y 98/98 FVG geométricos con los tiempos declarados
+  de contacto e invalidación según la regla del revisor. Los dos protectores del
+  revisor tienen pivote confirmado al cierre de adquisición, no antes, y siguen
+  sin violación por cierre hasta el corte; eso no acredita por sí solo su alcance.
+- [x] Siete alertas de supuestos BOS/CHoCH: 0/7 figuran como tales en el JSON
+  original. En cada par indicado el cierre queda del lado incorrecto para la
+  dirección propuesta. Por ejemplo, 90,00 no rompe 89,75 a la baja; ese mismo
+  cierre sí cruzó 92,75 y ese es el nivel citado en la ruptura original.
+  Procedencia de las siete atribuciones no demostrada, no registrar como fallos del revisor ni del motor.
+- [x] Clave abierta tras validar el dictamen; SHA-256
+  `ff37c6fe5ed1f08006dfbbb66fb4d6a059b27fc84a3ae076b0b83895ef8a7e2c`.
+  48/48 salidas reproducidas desde el replay congelado y SQLite (lectura,
+  eventos del corte y entrega H4→H1 ya existente), 840/840 prefijos frescos;
+  16 eventos BOS de C/D con nivel conocido al abrir y cierre del lado correcto.
+  Sin CHoCH en estas cuatro salidas para estas fichas; no inferir cobertura general.
+- [x] Sin cambios de motor. Regresión local: 282/282. Matriz privada reproducible
+  SHA-256 `4cd108c35563aca938d35b125c40b8163a1139a0cffc064b3f4051c16a62a0ee`.
+  Incluye juicio original, velas exactas de cada evento, disponibilidad, IDs y
+  enlaces de MSG V2, historial de autoridad y FVG y categoría por campo.
+- [ ] Aceptación metodológica independiente: fijar escala, alcance interno/externo
+  y vocabulario de fases antes de contrastar nuevos casos de desarrollo. Hace
+  falta evidencia independiente capaz de resolver los dos sesgos opuestos y
+  distinguir el contacto de una invalidación durante reaperturas. Nueva revisión
+  solo con autorización; no se abre reserva ni se inicia H1.
+
+| Comparación al corte | A | B | C | D |
+| --- | ---: | ---: | ---: | ---: |
+| Sesgo externo (etiqueta normalizada) / 12 | 6 | 6 | 10 | 10 |
+| Dirección interna / 12 | 2 | 2 | 2 | 2 |
+| Momentum / 12 | 0 | 0 | 2 | 2 |
+| Protección externa: precio o ausencia / 12 | 10 | 10 | 6 | 6 |
+| Cruces con mismo caso, nivel y cierre, de 14 citados | 0 | 0 | 4 | 4 |
+| Nacimiento y límites FVG / 98 | 98 | 98 | 98 | 98 |
+| Primer contacto e invalidación exactos / 98 | 82 | 82 | 82 | 82 |
+
+Estos números no miden precisión: el acuerdo puede ser abstención compartida;
+las fases en texto libre no se puntuaron. El revisor agrupa mesetas con un
+vecino contiguo a cada lado; A/B exigen ventana 2+2 y descartan empates: 42
+descartes por igualdad y cero confirmaciones por variante en estas fichas.
+C/D confirman por desplazamiento: 80/74 pivotes. La distinta amplitud relativa
+y las reglas de confirmación cambian qué nivel representa el movimiento.
+En HX-CCCEC696C y HX-2BD7CC0A5, el revisor conserva la dirección inicial por
+protección intacta, pero C/D acreditan la primera autoridad opuesta tras un
+cierre posterior; no es un CHoCH que invalide un protector externo anterior
+del propio motor, ni prueba que una lectura tenga razón. El momentum por
+variación de tres cierres no es el momentum estructural. C no replica la
+etiqueta de momentum de su espejo en las fichas de compresión; una reflexión
+aritmética cambia los retornos porcentuales. No certifica simetría metodológica.
+Los 12 pares de contacto e invalidación en una misma vela se reducen a
+invalidación en el estado del motor, sin inferir trayectoria intravela.
+Los otros cuatro contactos/invalidaciones discrepantes se concentran en
+las dos fichas de reapertura de 12 horas: tolerado no equivale a evidencia
+de continuidad. Los huecos de 97 horas quedan sin resolver en ambas políticas.
+Los 82 acuerdos por variante incluyen zonas sin contacto ni invalidación.
+
+Reproducción desde el laboratorio, con dependencias locales habituales, usando
+solo el directorio privado que conserva los tres archivos originales:
+
+```powershell
+python -B -X utf8 10_LABORATORIO/Experimentos/reconciliar_dictamen_h4.py DIR_PRIVADO --comparar --salida MATRIZ.json
+python -B -X utf8 11_CALIDAD_AUDITORIA/ejecutar_pruebas.py
+```
+
+Solo OBSERVE_ONLY_NO_ORDER, entry_authorized=false. Sin modificar D1, contactar
+Grok, publicar OHLC privado, ejecutar órdenes, activar producción ni abrir 2019–2023 o 2026.

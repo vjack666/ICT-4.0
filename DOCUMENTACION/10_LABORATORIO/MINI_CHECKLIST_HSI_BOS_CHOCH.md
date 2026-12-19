@@ -1701,4 +1701,11 @@ Paquete privado ICT4_H4_AUDITORIA_CONSOLIDADA.zip, SHA-256 e2eac4daa227b34081b62
 
 Siguiente acción fuera de ejecución autónoma: un revisor no expuesto recibe **solo** el ZIP ciego y devuelve el dictamen bloqueado. Solo después puede contrastar paquete técnico y desacuerdos. La prueba sintética no certifica metodología histórica ni D1. OBSERVE_ONLY_NO_ORDER, entry_authorized=false. Reservas 2019–2023 y 2026 cerradas. Sin consultas a Grok, GitHub Actions, órdenes o producción.
 
-- [ ] Aceptación consolidada independiente del candidato H4. **Pendiente: no se envió el paquete a un revisor externo.**
+- [ ] Aceptación consolidada independiente del candidato H4. **Dictamen recibido y conciliado; la aceptación metodológica sigue pendiente.**
+
+### Fase 10 H4 · Conciliación posterior al dictamen (19-dic-2026)
+
+- [x] Proteger original y comprobar 4 hashes/12 IDs antes de abrir la clave.
+- [x] Reproducir 32 pivotes, 14 cruces y 98 zonas con OHLC sintético; las 7 alertas no pertenecen al dictamen registrado.
+- [x] Contrastar A/B/C/D: 48 reconstrucciones SQLite, 840 prefijos y 282 pruebas.
+- [ ] Aceptación independiente de metodología H4: **evidencia insuficiente**. Quedan escala y jerarquía comparables, adjudicación de los dos sesgos opuestos y reglas de reapertura. No se elige variante ni se continúa a H1. [Detalle en el plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#fase-10--conciliación-del-dictamen-ciego-h4-19-dic-2026).

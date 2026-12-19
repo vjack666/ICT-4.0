@@ -1169,4 +1169,16 @@ Paquete privado ICT4_H4_AUDITORIA_CONSOLIDADA.zip, SHA-256 e2eac4daa227b34081b62
 
 Siguiente acción fuera de ejecución autónoma: un revisor no expuesto recibe **solo** el ZIP ciego y devuelve el dictamen bloqueado. Solo después puede contrastar paquete técnico y desacuerdos. La prueba sintética no certifica metodología histórica ni D1. OBSERVE_ONLY_NO_ORDER, entry_authorized=false. Reservas 2019–2023 y 2026 cerradas. Sin consultas a Grok, GitHub Actions, órdenes o producción.
 
-- [ ] Aceptación consolidada independiente del candidato H4. **Pendiente: no se envió el paquete a un revisor externo.**
+- [ ] Aceptación consolidada independiente del candidato H4. **Dictamen recibido y conciliado; la aceptación metodológica sigue pendiente.**
+
+### 19-dic-2026 · Reconciliación de auditoría H4
+
+Dot, auditoría de laboratorio desde `b217b52`, candidato `bbb9992`. Original sin
+editar (SHA-256 `b7c04d07160fd8a60a0961e878fee3218870f175d601946f7824fe42ed646b4f`).
+32 pivotes, 14 cruces y 98 FVG del revisor reproducidos; 7 alertas no aparecen
+como eventos en el JSON original. Clave abierta únicamente para contrastar contra
+el dictamen ya bloqueado. 840 prefijos, 48 reconstrucciones SQLite, 282 pruebas.
+Sin defecto demostrado que justifique editar el candidato. Dictamen final:
+**INSUFFICIENT INDEPENDENT EVIDENCE** para metodología histórica. Comparativa
+privada en Eva y detalle/reproducción en el plan existente. Sin nueva revisión
+externa, reservas cerradas, sin H1.
