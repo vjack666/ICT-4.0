@@ -1534,3 +1534,23 @@ del visor complementa los 8 casos propios, 16 prefijos y 14 pruebas del Espía,
 no sustituye esas verificaciones ni certifica visualmente A/B/D. No se declara
 aceptación histórica ni se elige variante. No se inicia Fase 4 en este cierre,
 ni se abren reservas, modifica D1, toca producción o ejecutan órdenes.
+
+
+## H4 — Fase 4: bias, momentum y protección
+
+### Controles internos numerados (Fase 4)
+
+- [ ] B01 — Reproducir la regresión de A09 y registrar base, fuente sellada y reutilización.
+- [ ] B02 — Proyectar por carril autoridad, protector, dirección vigente y dirección recordada independiente. Probar alcista y bajista.
+- [ ] B03 — Derivar momentum estructural de expansión acreditada y fractales internos confirmados con ascendencia vigente, no de una media fija de velas. Un cambio geométrico no convierte el bias.
+- [ ] B04 — Separar retroceso, expansión, conflicto, neutralidad e indeterminación; definir neutralidad por evidencia, no como relleno cuando falten evidencias.
+- [ ] B05 — Persistir bias mientras conserve protección; CHoCH y discontinuidad detienen la acreditación, sin dar señal contraria. Probar reemplazo, suspensión, e inicio de autoridad por un BOS nuevo, nunca por simple regreso del precio.
+- [ ] B06 — Registrar el estado y sus causas como eventos tipados en MSG V2; reconstruir exactamente cada corte desde SQLite y comprobar que el overlay no cambie fases 1–3 ni D1.
+- [ ] B07 — Comparar A/B/C/D para EUR/USD usando 2024 de contexto y 2025 de desarrollo: prefijos OHLC recalculados, casos espejo, recuentos sin seleccionar variantes. Guardar recibos y hashes.
+- [ ] B08 — Verificación interna separada, regresión acumulada y publicación de evidencia reproducible. Las dudas metodológicas pasan a la auditoría consolidada; no se marca aceptación externa.
+
+### Cadena continua de H4 (decisión del propietario, 19-dic-2026)
+
+Desde A09 (base `d7cba2ac30d5b9ea54e7a5b1d1a301062b6f90b9`), cada fase 4–9 que pase sus controles internos entrega su salida a la siguiente sin esperar un dictamen externo. Cada fase conserva pruebas unitarias, integración, regresión, reconstrucción por prefijos, paridad y resultados de verificación interna del Espía. La Fase 10 reúne un solo paquete de revisión independiente. Las casillas de aceptación externa aplazadas se mantienen pendientes; ningún dictamen ni validación histórica se declara por anticipado. Sin consultas intermedias a Grok, sin cambios D1, sin abrir reservas, sin datos privados en GitHub y sin producción ni órdenes.
+
+Reutilización preliminar: `authority_h4` de Fase 3 como fuente de acreditación y protección, `hierarchy_h4` como fuente de hechos geométricos, replay y resolución tipada MSG V2 como medios de reconstrucción. No se reutiliza el momentum de tres velas de `estado_mercado.py`: responde al precio reciente, no a un cambio de autoridad o una relación jerárquica. Graphify auditado en la revisión de código `36c54f1`; los commits posteriores al código son documentales.

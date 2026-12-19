@@ -1072,3 +1072,8 @@ del visor complementa los 8 casos propios, 16 prefijos y 14 pruebas del Espía,
 no sustituye esas verificaciones ni certifica visualmente A/B/D. No se declara
 aceptación histórica ni se elige variante. No se inicia Fase 4 en este cierre,
 ni se abren reservas, modifica D1, toca producción o ejecutan órdenes.
+
+
+## 2026-12-19 — Apertura de Fase 4 H4 y ejecución continua
+
+Rubén autoriza encadenar fases 4–9 al pasar sus controles internos. Las revisiones independientes restantes quedan pendientes hasta el paquete consolidado de Fase 10. Base A09: `d7cba2a`. Se reutiliza Fase 3 para autoridad y MSG V2 para evidencia. No se modifican D1, reservas ni producción.
