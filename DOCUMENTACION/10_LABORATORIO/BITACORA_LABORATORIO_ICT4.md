@@ -1229,3 +1229,7 @@ Espía GPT recibió exclusivamente el ZIP sintético autorizado en chat temporal
 
 ### 2026-12-19 · Contraste de identidad y alcance tras el dictamen
 El chat de planificación indicó contrastar únicamente las cinco discrepancias. Se verificaron 15 prefijos y cinco cruces espejo. Separados origen, confirmación y alcance; sólo una diferencia estricta de alcance para el mismo objetivo entre A/A+E01 y C. El protector tardío correspondiente no es intercambiable. Identidad distinta a igual precio en el reemplazo. No se reabrió el dictamen, no se cambió el motor y H4 sigue sin certificar.
+
+### H4 | Alcance externo y empate temporal
+
+El contraste desde `202858c` separó disponibilidad de autoridad en dos casos sintéticos y sus espejos. Cuatro ablaciones de la etiqueta geométrica dejan el mismo cruce local sin nueva concesión externa para el objetivo evaluado; no aparece un testigo externo independiente. Doce comparaciones de prefijo coinciden. El replay tiene orden determinista, pero el archivo Forex Club no prueba el orden de disponibilidad cuando cierre y apertura comparten marca. [Plan, casillas y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#elegibilidad-al-abrir-y-evidencia-de-alcance-externo). Sin cambios al motor, datos privados publicados, reapertura de reservas ni selección de política de saltos.
