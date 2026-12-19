@@ -1,0 +1,20 @@
+{
+  "focal_cases": 5,
+  "strict_prefixes": 15,
+  "mirror_closed_cross_checks": 5,
+  "classes": {
+    "objetivo_antes": "DIFERENCIA_DE_ALCANCE_EN_OBJETIVO_COMUN",
+    "reemplazo_intacto": "IDENTIDAD_IGUAL_PRECIO",
+    "nacimiento": "DISPONIBILIDAD_PRIMERA_CONCESION",
+    "opuesta_posterior": "DISPONIBILIDAD_POR_CONFIRMACION",
+    "protector_antes": "IDENTIDAD_PROTECCION_Y_BORDE_TEMPORAL"
+  },
+  "strict_common_target_scope_difference": 1,
+  "full_pair_scope_agreement_not_established": true,
+  "variant_C_target_availability_at_open": {
+    "strict": 4,
+    "equal": 1
+  },
+  "jump_policy": "UNRESOLVED_NOT_RETESTED",
+  "entry_authorized": false
+}

@@ -1226,3 +1226,6 @@ Plan estructural H4 orientó M01–M04, sin ejercer de examinador. V2 del ZIP fu
 
 ### 2026-12-19 · Dictamen ciego H4 conciliado
 Espía GPT recibió exclusivamente el ZIP sintético autorizado en chat temporal. Se verificaron los diez IDs y se selló el original antes de abrir la correspondencia; 62 pivotes locales y 103 giros auxiliares del revisor reprocesados. Resultado: dos acuerdos de salvaguarda, un acuerdo parcial, cinco discrepancias metodológicas y dos políticas de salto no resueltas. Se preserva el motor y no se acepta aún la metodología H4 completa. Sólo se publica el agregado; custodia y declaraciones originales quedan en Eva.
+
+### 2026-12-19 · Contraste de identidad y alcance tras el dictamen
+El chat de planificación indicó contrastar únicamente las cinco discrepancias. Se verificaron 15 prefijos y cinco cruces espejo. Separados origen, confirmación y alcance; sólo una diferencia estricta de alcance para el mismo objetivo entre A/A+E01 y C. El protector tardío correspondiente no es intercambiable. Identidad distinta a igual precio en el reemplazo. No se reabrió el dictamen, no se cambió el motor y H4 sigue sin certificar.

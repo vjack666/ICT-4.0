@@ -1775,3 +1775,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] M01–M03: verificadas las huellas, recreada la ceguera tras identificar que V2 era reproducible desde el código publicado, rúbrica y custodia separadas.
 - [x] M04: autorización de Rubén y envío verificado a Espía GPT sin la clave.
 - [x] M05–M10: diez dictámenes sellados y conciliados. Salvaguardas parcialmente corroboradas; **no se aprueba H4 completo** ni se abre validación reservada.
+
+- [x] I1–I5: cinco desacuerdos clasificados por identidad, disponibilidad o alcance del objetivo común; 15 prefijos y cinco cruces espejo. Sin ganador metodológico, política de salto ni certificación.

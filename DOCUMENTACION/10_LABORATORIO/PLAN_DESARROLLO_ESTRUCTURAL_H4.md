@@ -1822,8 +1822,27 @@ El dueño autorizó a Espía GPT como revisor ciego. Se envió únicamente el ZI
 
 Orden técnica del chat de planificación tras el dictamen. Base `57c9fc4`. Limitarse a las cinco discrepancias ya conciliadas. No repetir el dictamen ni elegir política de salto.
 
-- [ ] I1. Reutilizar los cinco casos y fijar identidad por origen, lado, precio, confirmación y referencias.
-- [ ] I2. Separar la confirmación estrictamente previa, exactamente a la apertura y posterior; comparar alcance sólo cuando los pivotes comparables ya estaban disponibles.
-- [ ] I3. Identificar primer testigo distinto y, si sólo coincide el objetivo pero no la pareja completa, declarar ese límite. Mantener el motor congelado.
-- [ ] I4. Repetir prefijos y controles espejo de la relación causal, reutilizar las capturas didácticas y emitir agregado sin revelar las fichas ni su correspondencia.
-- [ ] I5. Actualizar plan, checklist, bitácora y Engram. No elegir un método, certificar H4 ni iniciar H1.
+- [x] I1. Reutilizar los cinco casos y fijar identidad por origen, lado, precio, confirmación y referencias.
+- [x] I2. Separar la confirmación estrictamente previa, exactamente a la apertura y posterior; comparar alcance sólo cuando los pivotes comparables ya estaban disponibles.
+- [x] I3. Identificar primer testigo distinto y, si sólo coincide el objetivo pero no la pareja completa, declarar ese límite. Mantener el motor congelado.
+- [x] I4. Repetir prefijos y controles espejo de la relación causal, reutilizar las capturas didácticas y emitir agregado sin revelar las fichas ni su correspondencia.
+- [x] I5. Actualizar plan, checklist, bitácora y Engram. No elegir un método, certificar H4 ni iniciar H1.
+
+
+#### Resultado: cinco discrepancias, tres causas distintas
+
+Se volvió sólo a las cinco discrepancias metodológicas ya selladas, desde `57c9fc4` y el prerregistro `e39febb`. Se conservó cada pivote con identidad de origen, confirmación, precio y enlaces del grafo; la coincidencia de precio no basta. Apertura y confirmación se compararon en el eje real de cada ficha sintética, no por el orden en que aparecía el texto del reporte.
+
+| Ficha por función | Primera diferencia causal reproducida | Dictamen |
+| --- | --- | --- |
+| Primera concesión | C confirma objetivo y pierna justo en el cierre que coincide con la apertura de la ruptura; el método geométrico bilateral no tenía un pivote previo confirmado en esa referencia. | Disponibilidad exactamente al abrir, no desacuerdo puro de alcance. |
+| Adquisición tras pérdida | Sobre el mismo extremo geométrico, C fija el pivote antes; la meseta del Espía se confirma exactamente al abrir. | Diferencia temporal de confirmación. |
+| Protector anterior al objetivo | C protege con un pivote anterior; el protector tardío descrito por Espía sólo se confirma al cierre de la ruptura. A y A+E01 conocen el objetivo exactamente al abrir, C antes. | Identidad de protección y borde temporal; no hay pareja común estrictamente preconocida. |
+| Objetivo anterior al protector | A, A+E01 y C conocen el mismo objetivo estrictamente antes de abrir; aun igualando al momento de confirmación más tardío, todos lo conocían. A/A+E01 lo dejan como cruce local, C enlaza pierna externa y protector anterior con BOS. El propuesto después por el Espía se confirma en el cierre evaluado. | Diferencia real de alcance en el objetivo común entre variantes. No se atribuye al Espía un juicio sobre una pareja exacta que no estaba disponible. |
+| Reemplazo sin toque | Los dos protectores de C tienen idéntico precio y distinto origen; ambos eran preconocidos. El nuevo BOS enlaza a la identidad nueva. El precio aislado no permite detectar la sustitución. | Identidad distinta al mismo precio; no es «la misma protección». |
+
+**Criterio verificado:** de cinco objetivos bajo C, cuatro estrictamente previos a la apertura y uno exactamente en la apertura. Los cinco protectores de C que acreditaron la transición estaban confirmados antes. Sólo un caso demuestra alcance distinto con el mismo objetivo y disponibilidad estrictamente previa en los métodos comparados. No demuestra superioridad ni resuelve el emparejamiento de objetivo y protector en todos los métodos. No se volvió a evaluar la política de saltos.
+
+**Pruebas y evidencia:** 15 prefijos frescos (cinco fichas × A/C/A+E01) coinciden con el prefijo del replay completo y cinco cruces por cierre conservan su semántica bajo reflejo de precio; no se presentan como una validación de los mercados. [Agregado reproducible](Evidencias/H4_IDENTIDAD_ALCANCE_AGREGADO.json). En Eva se preservan `CONTRASTAR_IDENTIDAD_ALCANCE_H4.py` e `IDENTIDAD_ALCANCE_ESPIA_PRIVADO.json` bajo `DICTAMEN_ESPIA_H4_20261219`. Para explicar la distinción de identidad se reutiliza [el ejemplo sintético de reemplazo](Evidencias/H4_AUTORIDAD_VISUAL/reemplazo_intacto_original_evento.png), distinto de la ficha ciega. Sin enviar otra ronda, cambiar el motor, abrir reservas ni habilitar H1.
+
+**Cierre:** I1–I5 completadas. La siguiente decisión metodológica debe fijar si el feed justifica considerar la confirmación exactamente en la apertura y cómo exige probar el linaje para que el alcance sea externo. Mantener indeterminada la política de saltos y H4 sin certificar.
