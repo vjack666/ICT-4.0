@@ -1630,8 +1630,31 @@ Recibos histórico `edf39f968b722d7f98c3496832d746f174a5dd942be9dc37fc8c58d2f4a7
 
 ### Controles internos del contexto superior (Fase 7)
 
-- [ ] C01 — Consumir la memoria D1 C2 ya sellada, por símbolo, identidad, método, disponibilidad y fuente. Sin recalcular ni modificar D1; todos los valores se rotulan provisionales.
-- [ ] C02 — Elegir independientemente el D1 conocido al abrir H4 y el conocido al cerrar. Al cierre simultáneo, el D1 nuevo solamente pertenece al enlace de cierre. Si falta evidencia, conservar nulos y estado distinto de neutral.
-- [ ] C03 — Adjuntar al MSG V2 del mismo H4 una referencia con procedencia y lectura de alineación/oposición. No copiar toda la gráfica ni confundir la anotación D1 con la autoridad H4.
-- [ ] C04 — Comparar H4 con y sin contexto y con contexto modificado en pruebas sintéticas. Deben preservarse fractales, rupturas, niveles, zonas y lecturas H4. Validar prefijos, replay, SQLite, navegador y regresión.
-- [ ] C05 — Verificación interna, evidencia versionada y dudas pendientes. No resolver ni certificar la jerarquía de D1 en esta fase.
+- [x] C01 — Consumir la memoria D1 C2 ya sellada, por símbolo, identidad, método, disponibilidad y fuente. Sin recalcular ni modificar D1; todos los valores se rotulan provisionales.
+- [x] C02 — Elegir independientemente el D1 conocido al abrir H4 y el conocido al cerrar. Al cierre simultáneo, el D1 nuevo solamente pertenece al enlace de cierre. Si falta evidencia, conservar nulos y estado distinto de neutral.
+- [x] C03 — Adjuntar al MSG V2 del mismo H4 una referencia con procedencia y lectura de alineación/oposición. No copiar toda la gráfica ni confundir la anotación D1 con la autoridad H4.
+- [x] C04 — Comparar H4 con y sin contexto y con contexto modificado en pruebas sintéticas. Deben preservarse fractales, rupturas, niveles, zonas y lecturas H4. Validar prefijos, replay, SQLite, navegador y regresión.
+- [x] C05 — Verificación interna, evidencia versionada y dudas pendientes. No resolver ni certificar la jerarquía de D1 en esta fase.
+
+### Fase 7 — Cierre técnico interno de D1 → H4 (19-dic-2026)
+
+**C01–C05 verificados internamente.** Base `f3281e236c4e60d6be00a3932b0972b257cbdba6`. Código `68d69c086bdedf39a125ba23b94de6d0adc1aa26`. Se adjunta únicamente la memoria D1 C2 sellada, por referencia original, método y SHA-256 de origen; no se recalcula D1 ni se le atribuye autoridad sobre H4. La salida D1 se rotula provisional: momentum ausente se conserva nulo, y el blanco en el conocimiento no significa neutral. En 518 cierres simultáneos por variante, el D1 nuevo se conoce al cierre de H4, no en su apertura.
+
+280 regresiones; 116 prefijos recreados, los 12.448 cuadros de H4 idénticos con/sin contexto fuera de la anotación. La versión reforzada volvió a proyectarlos y coincidió exactamente con SQLite. Chrome: 44 cortes sintéticos y 968 campos visuales comparados. Espía interno: 528 comparaciones positivas y 14 controles inválidos rechazados por dirección; se detectaron y corrigieron omisión de contexto D1 conocido, inconsistencia bajo un mismo ID, declaración de procedencia inválida y fuentes futuras, entre otros defectos.
+
+| Variante | Alineado | Opuesto | D1 indeterminado | H4 indeterminado |
+| --- | ---: | ---: | ---: | ---: |
+| A | 346 | 74 | 1020 | 114 |
+| B | 346 | 74 | 1020 | 114 |
+| C | 337 | 55 | 1020 | 142 |
+| D | 328 | 55 | 1020 | 151 |
+
+Recibos histórico `69e728b3db6f1da7e293a7ea917843a19ade914f81585a05e15246b35e2f04b2`, paridad del refuerzo `95885debc3d61bbd22a14a278bbc8c35b31d87230c12abce3a4feaa5ef33f5f4`, navegador `4350f28d97e51b0eca0a4166e3a86d76a5b500ff0e15f51f05a50e9e4453dbaf`. Graphify offline `a571a4b308e4701b7fec15b3a443fcdb92be93f3cf9fb754dd3fa1fe15c9c92c`. Reproducción con `replay_fractal_h4.py --context-d1 FASE3_DIR FUENTE_SELLADA SALIDA` y `MSG_V2/autoprueba_paridad_h4.py SALIDA --context-d1`. D1 no certificado, reservas cerradas, sin órdenes, despliegue ni publicación privada. Se habilita Fase 8.
+
+## H4 — Fase 8: replay estructural integrado
+
+### Controles internos del replay consolidado (Fase 8)
+
+- [ ] R01 — Mantener una sola proyección MSG V2. Probar recuperación causal desde el origen y reabrir SQLite en las cuatro variantes autorizadas sin recalcular el pasado ni alterar D1.
+- [ ] R02 — Verificar en Chromium real cambio de variante, avance/retroceso y cortes compartidos con fixtures A/B/C/D; inspeccionar marcadores, rupturas, niveles, FVG y tablero por separado.
+- [ ] R03 — Comprobar ausencia de evidencia futura, paridad de proyección con SQLite y estado correcto tras reinicio y navegación inversa. Publicar comandos y recibos; verificación interna separada y aceptación externa diferida.
