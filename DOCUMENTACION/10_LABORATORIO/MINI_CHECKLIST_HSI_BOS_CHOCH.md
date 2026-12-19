@@ -1803,3 +1803,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 **H4, actividad del feed (desarrollo):** contraste causal de ticks completado; no supera la puerta de incorporación como filtro (pierde 2 de 3 positivos previos). Queda como observación, no autoridad. [Resultados](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-m%C3%A1s-actividad-no-un-filtro-de-autoridad).
 
 **H4, defensa tras el quiebre (desarrollo):** completado el contraste causal. Cuatro avances con apoyo, ninguno con retesteo; no procede una regla obligatoria. Independencia y acreditación siguen pendientes. [Evidencia](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-no-hubo-retesteo-en-los-cuatro-avances-con-apoyo).
+
+**H4, primer toque del protector activo (desarrollo):** muestra de 12 contactos (9 defensas, 3 pérdidas); ninguno de los dos estados se convierte en sesgo ni en certificación. [Resultados por tipo de contacto](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-defender-el-nivel-no-confirm%C3%B3-continuaci%C3%B3n).

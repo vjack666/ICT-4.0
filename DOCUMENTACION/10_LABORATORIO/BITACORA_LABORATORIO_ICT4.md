@@ -1281,3 +1281,7 @@ Base `f1231a9`, prerregistro `60d76dd`. Conciliadas 15.560 velas H4 de desarroll
 ### 19-dic-2026 — H4: defensa después de un quiebre
 
 Desde `d960469`, prerregistro `ff8740a`, 46 quiebres elegibles y cuatro avances con apoyo: ninguno retesteó. Dos extendieron y dos quedaron censurados al puntuar el avance. No se impone una espera al motor ni se modifica la definición de retesteo. [Reproducción y comprobaciones](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-no-hubo-retesteo-en-los-cuatro-avances-con-apoyo).
+
+### 19-dic-2026 — H4: contactos de apoyos externos activos
+
+Desde `4593cbb`, prerregistro `53b7a3e`. 136 asignaciones, 12 contactos. Nueve defensas: una extensión favorable, tres cruces contrarios, tres sin cruce, dos censuradas. Tres pérdidas: una favorable, una contraria, una censurada. No se activa confirmación por defensa ni giro por pérdida. [Fuente y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-defender-el-nivel-no-confirm%C3%B3-continuaci%C3%B3n).

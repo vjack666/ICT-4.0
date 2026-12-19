@@ -2204,3 +2204,19 @@ Sólo **4/46** produjeron avance con apoyo nuevo y previo al cierre (dos en cada
 - Desde la asignación observar hasta 12 H4. Detener en discontinuidad o cuando la autoridad haya sido sustituida/suspendida/invalidada antes de evaluar el contacto. Exigir que tanto la asignación como el pivote sean conocidos estrictamente antes de abrir. Un contacto contemporáneo a esa disponibilidad es ambiguo: no desplazarlo a una vela posterior para inventar un primer contacto.
 - Al tocar: distinguir toque exacto y cierre válido, mecha que atraviesa y vuelve a cerrar del lado válido, cierre que pierde el nivel, empate al cierre, y apertura más allá del nivel; no adjudicar orden intravela ni tratar saltos como quiebre continuo. Mantener los ticks como contexto, no filtro.
 - Medir en las seis H4 posteriores al contacto qué extremo de la vela de contacto se cruza primero por cierre continuo: favorable a la dirección original o contrario. Es la misma regla para todas las clases y no usa el propio apoyo como desenlace, para evitar tautologías. Separar censura por hueco, final, y ausencia de cruce; conservar simetría. Verificar prefijos. No pasar a motor ni certificar por conteos de desarrollo.
+
+#### Resultado: defender el nivel no confirmó continuación
+
+Base `4593cbb`, prerregistro `53b7a3e`. De 136 asignaciones externas activas de C, 12 tuvieron un primer contacto elegible; 52 se truncaron por hueco, 27 se sustituyeron antes del contacto, 43 completaron el plazo sin tocar y dos quedaron al final de serie. No se interpretó censura como fallo.
+
+| Primer contacto | Cruce favorable | Cruce contrario | Sin cruce en 6 H4 | Hueco |
+| --- | ---: | ---: | ---: | ---: |
+| Defensa con mecha | 1 | 2 | 3 | 2 |
+| Defensa tras toque exacto | 0 | 1 | 0 | 0 |
+| Pérdida al cierre | 1 | 1 | 0 | 1 |
+
+De las nueve defensas, tres tuvieron primero un cierre que cruzó el extremo contrario de la vela de contacto; sólo una el favorable. No se deduce que la pérdida cause un giro: un caso de pérdida incluso cruzó primero en el sentido original. Las tres pérdidas observadas fueron de apoyos bajistas: el caso espejo comprueba la lógica, no la simetría empírica. Sin saltos ni empates entre los contactos elegibles, pero ambas categorías se probaron en sintético. Resultado descriptivo con muestra pequeña y censura alta; no es tasa operativa.
+
+**Decisión:** registrar defensa y pérdida como hechos diferentes y no promover ninguno a confirmación direccional. Un cierre de defensa prueba que ese cierre respetó el nivel, no que la estructura siga avanzando. El siguiente contraste con poder para decidir tendría que ampliar contactos elegibles o cambiar la pregunta a una transición explícita; no alargar esta ventana sólo para obtener un mejor número.
+
+**Reproducción:** `python -I -B -X utf8 CONTRASTAR_PRIMER_CONTACTO_APOYO_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS`. Reutiliza la geometría de HSI y los cinco replays privados MSG V2 cotejados por huella; recibo `81984be2898b4dcae87026cc1bafea0772ad286c1e6725c03fc7a623685eb102`. 12 prefijos del contacto, 84 del seguimiento, cinco series espejo, siete controles sintéticos. Sin cambios al motor, producción, órdenes o reservas.
