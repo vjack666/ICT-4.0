@@ -1686,8 +1686,55 @@ La reconciliación privada conserva la ruta custodiada de los dictámenes y key;
 
 Base congelada `36c1cb0`. Sólo 2024 como contexto y 2025 como desarrollo, cinco pares y variantes congeladas (E01 separado si se usa), sin reservas ni producción. No certificar por número de señales, cobertura, concordancia con Espía o resultado financiero.
 
-- [ ] O1. Distinguir origen del impulso, extremo objetivo y protector adquirido. P→O y O→P son geometrías, no autoridad. Comparar nacimiento sin autoridad, continuación/reemplazo, alta opuesta y estructura interna bajo el mismo requisito de disponibilidad a la apertura. Refutar la suficiencia de un orden por caso con pivote posterior, CHoCH del protector, salto, linaje ausente o transferencia injustificada.
-- [ ] O2. Mantener los 18 controles de pivotes no disponibles como no elegibles; no tratarlos como errores. Examinar los 24 casos con ambos pivotes y los seis CHoCH. El apoyo empírico de una función distinta no demuestra que sea necesaria ni determina un ganador metodológico.
-- [ ] J1. Comparar `cierre previo`, `apertura` y `cierre` con protector vigente antes de abrir: salto sólo si el cierre previo estaba del lado protegido (o exactamente en el nivel) y la apertura ya está estrictamente al otro lado. `body_cross` es un control con apertura del lado protegido y cierre del lado contrario. Separar marcas temporales contiguas, hueco tolerado y continuidad desconocida. No se infieren operaciones intravela.
-- [ ] J2. Comparar, sin reescribir la serie base: A = autoridad observada; B = suspensión direccional por salto con cierre del lado comprometido (sin modificar la identidad histórica); C = misma suspensión con resolución posterior a partir de observaciones estrictamente posteriores: retorno confirmado por cierre continuo que no autoriza giro, o un BOS externo distinto acreditado por el motor con protector propio; mantener indeterminado si no hay testigo. Una mecha, la edad o una recuperación en la propia vela no otorgan autoridad nueva. Historial afectado por C es una proyección contrafactual, no un replay de un motor nuevo.
-- [ ] Q1. Probar disponibilidad, prefijos, espejo y preservar la regresión. Mostrar capturas causales con el visor existente, y conservar en Eva velas reales y claves. Preparar paquete neutral que no deje inferir cortes anteriores de una misma ficha; congelar rúbrica y respuestas aparte. No contactar revisores; entregar los resultados agregados al chat de planificación autorizado por Rubén.
+- [x] O1. Distinguir origen del impulso, extremo objetivo y protector adquirido. P→O y O→P son geometrías, no autoridad. Comparar nacimiento sin autoridad, continuación/reemplazo, alta opuesta y estructura interna bajo el mismo requisito de disponibilidad a la apertura. Refutar la suficiencia de un orden por caso con pivote posterior, CHoCH del protector, salto, linaje ausente o transferencia injustificada.
+- [x] O2. Mantener los 18 controles de pivotes no disponibles como no elegibles; no tratarlos como errores. Examinar los 24 casos con ambos pivotes y los seis CHoCH. El apoyo empírico de una función distinta no demuestra que sea necesaria ni determina un ganador metodológico.
+- [x] J1. Comparar `cierre previo`, `apertura` y `cierre` con protector vigente antes de abrir: salto sólo si el cierre previo estaba del lado protegido (o exactamente en el nivel) y la apertura ya está estrictamente al otro lado. `body_cross` es un control con apertura del lado protegido y cierre del lado contrario. Separar marcas temporales contiguas, hueco tolerado y continuidad desconocida. No se infieren operaciones intravela.
+- [x] J2. Comparar, sin reescribir la serie base: A = autoridad observada; B = suspensión direccional por salto con cierre del lado comprometido (sin modificar la identidad histórica); C = misma suspensión con resolución posterior a partir de observaciones estrictamente posteriores: retorno confirmado por cierre continuo que no autoriza giro, o un BOS externo distinto acreditado por el motor con protector propio; mantener indeterminado si no hay testigo. Una mecha, la edad o una recuperación en la propia vela no otorgan autoridad nueva. Historial afectado por C es una proyección contrafactual, no un replay de un motor nuevo.
+- [x] Q1. Probar disponibilidad, prefijos, espejo y preservar la regresión. Mostrar capturas causales con el visor existente, y conservar en Eva velas reales y claves. Preparar paquete neutral que no deje inferir cortes anteriores de una misma ficha; congelar rúbrica y respuestas aparte. No contactar revisores; entregar los resultados agregados al chat de planificación autorizado por Rubén.
+
+
+#### Resultado del contraste de orden y salto
+
+**El orden de los pivotes distingue una función posible, no quién gobierna.** A partir del baseline `36c1cb0` y del prerregistro `6fc9036`, se reprodujeron los dos desacuerdos sin cambiar el motor. Datos: 2024 contextual y 2025 de desarrollo. Se mantiene abierta la aceptación metodológica.
+
+| Par | Rol geométrico O→P (sin autoridad) | CHoCH del protector vigente | Pivote no disponible | Saltos únicos con cierre comprometido | Saltos únicos recuperados en esa vela |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| EUR/USD | 0 | 0 | 0 | 1 | 0 |
+| GBP/USD | 10 | 2 | 0 | 1 | 4 |
+| USD/JPY | 0 | 4 | 2 | 1 | 0 |
+| AUD/USD | 8 | 0 | 4 | 1 | 0 |
+| EUR/GBP | 0 | 0 | 12 | 0 | 1 |
+| **Total** | **18** | **6** | **18** | **4** | **5** |
+
+Las tres primeras columnas corresponden a 42 evaluaciones rama×vista del paquete anterior. Las dos últimas deduplican por par y corte **sólo** saltos que atravesaron el protector activo a la apertura en A/B/C/D (no todos los saltos del mercado). Las etiquetas de cada columna no son intercambiables.
+
+**Pivotes y autoridad.** Entre las 18 vistas elegibles, agrupadas en cuatro ramas GBP/USD y AUD/USD, hubo 10 continuaciones en el mismo sentido que sí superaban el objetivo vigente; seis lecturas rivalizaron con una autoridad contraria aún activa; dos venían de una pérdida en el mismo sentido. Ninguna era un primer nacimiento sin contexto ni reversión tras pérdida. Ninguna de las 18 tenía alcance acreditado en el grafo para ese objetivo exacto. Los seis CHoCH son controles negativos: el nivel pasó a ser un protector roto, no un objetivo BOS disponible para conceder autoridad. Los 18 sin pivotes disponibles siguen descartados sin retrodatación.
+
+En las 30 vistas congeladas de contexto más desarrollo, **1.924 altas externas** (30 primeros nacimientos en 2024, 1.130 extensiones del mismo sentido, 422 nuevas altas del mismo sentido tras pérdida, 342 opuestas tras pérdida) y **593 internas** usaron protector antes de objetivo. Es evidencia del contrato implementado, no una prueba de necesidad de ese orden. El orden alternativo es defendible como **rol geométrico** en continuidad del mismo sentido; no queda demostrada autoridad externa, ni aplicabilidad a primer nacimiento o giro. No se elige una regla por frecuencia; rechazar la suficiencia de cualquiera de los dos órdenes.
+
+**Salto de precio.** En 31.080 cortes-vista A/B/C/D de 2025 hubo 19.186 protectores válidos a la apertura. Se encontraron 17 saltos-vista (nueve cortes par×tiempo): 10 recuperados al cierre de esa vela (cinco cortes), siete con cierre comprometido (cuatro cortes). Entre estos siete: cuatro en dos cortes de reloj continuo (GBP/USD y AUD/USD) retuvieron la autoridad en el congelado; tres en hueco tolerado (EUR/USD y USD/JPY) ya suspendían. Ningún salto de ese grupo originó CHoCH en ese corte. Los 252 cruces de cuerpo continuos se conservaron como control separado y cuatro cruces de cuerpo con interrupción tolerada no se confunden con ellos. No se deduce trayectoria intravela.
+
+| Política | Resultado sobre siete suspensiones experimentales |
+| --- | --- |
+| A, congelado observado | Cuatro vistas retuvieron autoridad en la vela comprometida; tres ya estaban suspendidas. |
+| B, suspender hasta otro BOS acreditado | Siete resoluciones por BOS propio entre 13 y 36 velas H4; 178 cierres-vista suspendidos, 38 mientras A conservaba estado activo. |
+| C, suspender y permitir recuperación causal | Dos copias del mismo evento GBP/USD recuperaron el protector aún vigente al cierre siguiente por regreso continuo; cinco resolvieron con un BOS propio posterior. 154 cierres-vista suspendidos, 14 mientras A conservaba estado activo. |
+
+B y C son proyecciones del estado sobre el replay congelado; no se simularon detectores nuevos ni se interpretan como políticas mejores. Si el cierre vuelve al lado protegido en la misma vela no se dispara esta proyección; si aparece BOS posterior se requiere identidad nueva y protector acreditado. AUD/USD demuestra que no todo salto comprometido se recupera en la vela siguiente. Cualquier aplicación fuera de esta muestra sigue sin resolver.
+
+**Pruebas y reproducción.** 91 prefijos proyectados y rehechos a partir de MSG V2; 62.240 cuadros reflejados por inversión de precio para controlar la simetría del auditor (no del rendimiento). 30 grafos históricos contrastados para pivotes, 66 nodos exactos comprobados. Los seis dictámenes originales no se modificaron. Los replays visuales históricos y el recibo privado se guardan en Eva. El paquete neutral sintético se mantiene sin enviar, con diez historias de semilla distinta y un solo corte por historia; la clave separada conserva los estratos sin publicar veredictos. No equivale a una validación histórica independiente.
+
+```powershell
+python -B -X utf8 10_LABORATORIO/Experimentos/auditar_saltos_autoridad_h4.py BASE SALIDA_PRIVADA
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/capturar_orden_saltos_h4.py SALIDA_DIDACTICA_NUEVA
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/preparar_orden_saltos_h4_neutral.py SALIDA_NEUTRAL_PRIVADA_NUEVA
+```
+
+El receptor privado `GENEALOGIA_H4_FINAL/RONDA_CAUSAL_H4` conserva `CONTRASTAR_ORDEN_PIVOTES_H4.py` y `CONTRASTE_ORDEN_PIVOTES_H4_RECIBO_PRIVADO.json` (SHA-256 `7848374b072c5778c6048d3f1f796d55acbe41fc4d3729069dced470e0dd1b75`). Agregado de [saltos por par y variante](Evidencias/H4_ORDEN_SALTOS_AGREGADO.json). Rúbrica y paquete neutral: SHA-256 manifiesto `7796ae5175b2edf308e7db37471d09734503b74640da318bd8e2e3561ca08a1c`, ZIP `ecfc826fdc44421600ba6acff2e6b5f46bf83d2baa7095dd61364a8c3013ca4c`. Ninguna clave, precio histórico, hora concreta ni OHLC salió de Eva.
+
+**En simple:** una cosa es desde dónde despegó el precio y otra qué nivel lo protege ahora. Un mínimo que aparece después puede describir mejor el retroceso, pero de ahí no sale automáticamente una nueva autoridad. Tampoco sabemos por dónde pasó el precio entre el cierre y una apertura que ya saltó el nivel. Esa es la razón para comparar pausa vs conservación, sin declarar giro.
+
+**Siguiente paso:** examinar sólo la hipótesis de continuación O→P y qué prueba independiente requiere, conservando los conflictos, los CHoCH y los casos sin ambos niveles como negativos. La revisión del chat de planificación es asesoría, no certificación. H4 pendiente; H1, reservas, motor, producción y órdenes intactos.
+
+
+**Evidencia visual y regresión de esta ronda:** 8 replays sintéticos espejo / 24 capturas en Chromium, enlazados en la [guía existente](Evidencias/H4_AUTORIDAD_VISUAL/README.md). En Eva: `ORDEN_SALTOS_H4_20261219/VISUAL_PRIVADO/LEEME_PRIVADO.txt`, siete fichas y 21 capturas históricas con navegador vs SQLite; el gráfico representa el motor congelado y las políticas B/C se documentan por separado. Regresión de este hito: 290/290, cero intentos de red o MT5 bajo el mismo guardia offline. O1/O2/J1/J2/Q1 cerrados como investigación técnica, no como aceptación metodológica. Las casillas V01–V10 se mantienen abiertas para la aceptación final.

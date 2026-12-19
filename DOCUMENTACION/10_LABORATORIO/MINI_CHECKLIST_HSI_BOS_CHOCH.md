@@ -1762,3 +1762,9 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] Separar reemplazo sin toque, cierre al otro lado durante la vigencia, CHoCH, suspensión y nueva adquisición. El salto GBP/USD con reloj continuo no se convierte en reversión.
 - [x] Verificación histórica del visor en Eva: 50 fichas, 150 capturas, replay con OHLC al corte, líneas activas y grafo; el índice y las capturas permanecen privados.
 - [ ] Aceptación metodológica independiente: protector antes/después del objetivo, autoridad previa, saltos con reloj regular y abstención de lotes rivales. No fijar ganador ni abrir reservas.
+
+### H4: orden de pivotes y saltos
+- [x] O1/O2: contraste causal, 18 vistas elegibles sólo como rol alternativo, seis CHoCH y 18 controles no disponibles.
+- [x] J1/J2: cuatro saltos únicos comprometidos, políticas separadas con historial intacto.
+- [x] Q1: 91 prefijos, espejo, regresión offline 290/290, capturas didácticas y custodia del paquete neutral.
+- [ ] Aceptación independiente de alcance y salto; sin ampliar a H1 ni abrir reservas.

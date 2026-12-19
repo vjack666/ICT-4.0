@@ -111,3 +111,16 @@ Abre `visor_msg_v2.html` en la salida y carga el JSON de la ficha. Usa «−1 ve
 [Recibo de capturas y replay](recibo.json) · [Recibo de la prueba de navegador](recibo_paridad_replay_h4_completo.json)
 
 **Continuación de la investigación:** el [contraste histórico de cinco pares](../../PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-histórico-y-conciliación-del-ciclo-h4) distingue lo que estas gráficas ilustran de lo que se reprodujo en desarrollo. Las capturas históricas no se publican.
+
+## Orden de pivotes y saltos
+
+Estos ejemplos son sintéticos. No muestran que el segundo orden otorgue autoridad ni que convenga suspender siempre. El replay muestra la conducta observada del motor congelado; las políticas hipotéticas se explican aparte en el plan.
+
+| Caso | Antes | En la vela | Después | Espejo en la vela | Replay |
+| --- | --- | --- | --- | --- | --- |
+| Protector antes que objetivo | [Antes](ORDEN_Y_SALTOS/protector_antes_original_antes.png) | [Cierre](ORDEN_Y_SALTOS/protector_antes_original_evento.png) | [Después](ORDEN_Y_SALTOS/protector_antes_original_despues.png) | [Espejo](ORDEN_Y_SALTOS/protector_antes_espejo_evento.png) | [OHLC sintético](ORDEN_Y_SALTOS/protector_antes_original.json) |
+| Objetivo antes que protector | [Antes](ORDEN_Y_SALTOS/objetivo_antes_original_antes.png) | [Cierre](ORDEN_Y_SALTOS/objetivo_antes_original_evento.png) | [Después](ORDEN_Y_SALTOS/objetivo_antes_original_despues.png) | [Espejo](ORDEN_Y_SALTOS/objetivo_antes_espejo_evento.png) | [OHLC sintético](ORDEN_Y_SALTOS/objetivo_antes_original.json) |
+| Salto y recuperación posterior | [Antes](ORDEN_Y_SALTOS/salto_recupera_original_antes.png) | [Cierre](ORDEN_Y_SALTOS/salto_recupera_original_evento.png) | [Después](ORDEN_Y_SALTOS/salto_recupera_original_despues.png) | [Espejo](ORDEN_Y_SALTOS/salto_recupera_espejo_evento.png) | [OHLC sintético](ORDEN_Y_SALTOS/salto_recupera_original.json) |
+| Salto y precio todavía comprometido | [Antes](ORDEN_Y_SALTOS/salto_sigue_comprometido_original_antes.png) | [Cierre](ORDEN_Y_SALTOS/salto_sigue_comprometido_original_evento.png) | [Después](ORDEN_Y_SALTOS/salto_sigue_comprometido_original_despues.png) | [Espejo](ORDEN_Y_SALTOS/salto_sigue_comprometido_espejo_evento.png) | [OHLC sintético](ORDEN_Y_SALTOS/salto_sigue_comprometido_original.json) |
+
+Para explicarlo a Rubén, comparar sólo dos capturas a la vez y señalar qué pivote se conocía primero, qué pasó en la vela y qué **no** demuestra ese cierre. El [recibo de replay](ORDEN_Y_SALTOS/recibo_orden_saltos.json) incluye las identidades y los tres cortes, sin datos de mercado.

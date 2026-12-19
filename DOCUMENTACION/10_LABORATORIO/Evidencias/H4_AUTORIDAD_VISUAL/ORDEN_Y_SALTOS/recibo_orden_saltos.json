@@ -1,0 +1,536 @@
+{
+  "scope": "SYNTHETIC_DIDACTIC_NOT_METHOD_ACCEPTANCE",
+  "examples": {
+    "objetivo_antes": {
+      "original": {
+        "cut_indices": [
+          19,
+          20,
+          21
+        ],
+        "cut_seconds": [
+          288000,
+          302400,
+          316800
+        ],
+        "node": {
+          "id": "SYN:H4:A:UP:187200:FRACTAL_CONFIRMED",
+          "kind": "FRACTAL_CONFIRMED",
+          "lane": "data",
+          "origin": 187200,
+          "at": 230400,
+          "price": 117.25341796875,
+          "object_id": "SYN:H4:A:UP:187200",
+          "payload": {
+            "side": "UP",
+            "state": "CONFIRMED",
+            "reason": "WINDOW_CONFIRMED",
+            "symbol": "SYN",
+            "frame": "H4",
+            "method": "A",
+            "first_observed": 201600,
+            "confirmation_at": 230400,
+            "authority": false,
+            "entry_authorized": false
+          },
+          "label": "Fractal confirmado",
+          "start_time": 187200,
+          "end_time": 216000
+        },
+        "geometric_other": {
+          "id": "SYN:H4:A:DOWN:244800:FRACTAL_CONFIRMED",
+          "kind": "FRACTAL_CONFIRMED",
+          "lane": "data",
+          "origin": 244800,
+          "at": 288000,
+          "price": 105.74560546875,
+          "object_id": "SYN:H4:A:DOWN:244800",
+          "payload": {
+            "side": "DOWN",
+            "state": "CONFIRMED",
+            "reason": "WINDOW_CONFIRMED",
+            "symbol": "SYN",
+            "frame": "H4",
+            "method": "A",
+            "first_observed": 259200,
+            "confirmation_at": 288000,
+            "authority": false,
+            "entry_authorized": false
+          },
+          "label": "Fractal confirmado",
+          "start_time": 244800,
+          "end_time": 273600
+        },
+        "replay": "objetivo_antes_original.json",
+        "observed_candle": {
+          "open_broker_epoch": 288000,
+          "closed_by_broker_epoch": 302400,
+          "open": 114,
+          "close": 119,
+          "low": 113.744873046875,
+          "high": 119.255126953125
+        },
+        "capturas": [
+          "objetivo_antes_original_antes.png",
+          "objetivo_antes_original_evento.png",
+          "objetivo_antes_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "cut_indices": [
+          19,
+          20,
+          21
+        ],
+        "cut_seconds": [
+          288000,
+          302400,
+          316800
+        ],
+        "node": {
+          "id": "SYN:H4:A:DOWN:187200:FRACTAL_CONFIRMED",
+          "kind": "FRACTAL_CONFIRMED",
+          "lane": "data",
+          "origin": 187200,
+          "at": 230400,
+          "price": 82.74658203125,
+          "object_id": "SYN:H4:A:DOWN:187200",
+          "payload": {
+            "side": "DOWN",
+            "state": "CONFIRMED",
+            "reason": "WINDOW_CONFIRMED",
+            "symbol": "SYN",
+            "frame": "H4",
+            "method": "A",
+            "first_observed": 201600,
+            "confirmation_at": 230400,
+            "authority": false,
+            "entry_authorized": false
+          },
+          "label": "Fractal confirmado",
+          "start_time": 187200,
+          "end_time": 216000
+        },
+        "geometric_other": {
+          "id": "SYN:H4:A:UP:244800:FRACTAL_CONFIRMED",
+          "kind": "FRACTAL_CONFIRMED",
+          "lane": "data",
+          "origin": 244800,
+          "at": 288000,
+          "price": 94.25439453125,
+          "object_id": "SYN:H4:A:UP:244800",
+          "payload": {
+            "side": "UP",
+            "state": "CONFIRMED",
+            "reason": "WINDOW_CONFIRMED",
+            "symbol": "SYN",
+            "frame": "H4",
+            "method": "A",
+            "first_observed": 259200,
+            "confirmation_at": 288000,
+            "authority": false,
+            "entry_authorized": false
+          },
+          "label": "Fractal confirmado",
+          "start_time": 244800,
+          "end_time": 273600
+        },
+        "replay": "objetivo_antes_espejo.json",
+        "observed_candle": {
+          "open_broker_epoch": 288000,
+          "closed_by_broker_epoch": 302400,
+          "open": 86,
+          "close": 81,
+          "low": 80.744873046875,
+          "high": 86.255126953125
+        },
+        "capturas": [
+          "objetivo_antes_espejo_antes.png",
+          "objetivo_antes_espejo_evento.png",
+          "objetivo_antes_espejo_despues.png"
+        ]
+      }
+    },
+    "protector_antes": {
+      "original": {
+        "cut_indices": [
+          19,
+          20,
+          21
+        ],
+        "cut_seconds": [
+          288000,
+          302400,
+          316800
+        ],
+        "node": {
+          "id": "SYN:H4:A:UP:187200:FRACTAL_CONFIRMED",
+          "kind": "FRACTAL_CONFIRMED",
+          "lane": "data",
+          "origin": 187200,
+          "at": 230400,
+          "price": 117.25341796875,
+          "object_id": "SYN:H4:A:UP:187200",
+          "payload": {
+            "side": "UP",
+            "state": "CONFIRMED",
+            "reason": "WINDOW_CONFIRMED",
+            "symbol": "SYN",
+            "frame": "H4",
+            "method": "A",
+            "first_observed": 201600,
+            "confirmation_at": 230400,
+            "authority": false,
+            "entry_authorized": false
+          },
+          "label": "Fractal confirmado",
+          "start_time": 187200,
+          "end_time": 216000
+        },
+        "geometric_other": {
+          "id": "SYN:H4:A:DOWN:57600:FRACTAL_CONFIRMED",
+          "kind": "FRACTAL_CONFIRMED",
+          "lane": "data",
+          "origin": 57600,
+          "at": 100800,
+          "price": 97.748779296875,
+          "object_id": "SYN:H4:A:DOWN:57600",
+          "payload": {
+            "side": "DOWN",
+            "state": "CONFIRMED",
+            "reason": "WINDOW_CONFIRMED",
+            "symbol": "SYN",
+            "frame": "H4",
+            "method": "A",
+            "first_observed": 72000,
+            "confirmation_at": 100800,
+            "authority": false,
+            "entry_authorized": false
+          },
+          "label": "Fractal confirmado",
+          "start_time": 57600,
+          "end_time": 86400
+        },
+        "replay": "protector_antes_original.json",
+        "observed_candle": {
+          "open_broker_epoch": 288000,
+          "closed_by_broker_epoch": 302400,
+          "open": 114,
+          "close": 119,
+          "low": 113.744873046875,
+          "high": 119.255126953125
+        },
+        "capturas": [
+          "protector_antes_original_antes.png",
+          "protector_antes_original_evento.png",
+          "protector_antes_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "cut_indices": [
+          19,
+          20,
+          21
+        ],
+        "cut_seconds": [
+          288000,
+          302400,
+          316800
+        ],
+        "node": {
+          "id": "SYN:H4:A:DOWN:187200:FRACTAL_CONFIRMED",
+          "kind": "FRACTAL_CONFIRMED",
+          "lane": "data",
+          "origin": 187200,
+          "at": 230400,
+          "price": 82.74658203125,
+          "object_id": "SYN:H4:A:DOWN:187200",
+          "payload": {
+            "side": "DOWN",
+            "state": "CONFIRMED",
+            "reason": "WINDOW_CONFIRMED",
+            "symbol": "SYN",
+            "frame": "H4",
+            "method": "A",
+            "first_observed": 201600,
+            "confirmation_at": 230400,
+            "authority": false,
+            "entry_authorized": false
+          },
+          "label": "Fractal confirmado",
+          "start_time": 187200,
+          "end_time": 216000
+        },
+        "geometric_other": {
+          "id": "SYN:H4:A:UP:57600:FRACTAL_CONFIRMED",
+          "kind": "FRACTAL_CONFIRMED",
+          "lane": "data",
+          "origin": 57600,
+          "at": 100800,
+          "price": 102.251220703125,
+          "object_id": "SYN:H4:A:UP:57600",
+          "payload": {
+            "side": "UP",
+            "state": "CONFIRMED",
+            "reason": "WINDOW_CONFIRMED",
+            "symbol": "SYN",
+            "frame": "H4",
+            "method": "A",
+            "first_observed": 72000,
+            "confirmation_at": 100800,
+            "authority": false,
+            "entry_authorized": false
+          },
+          "label": "Fractal confirmado",
+          "start_time": 57600,
+          "end_time": 86400
+        },
+        "replay": "protector_antes_espejo.json",
+        "observed_candle": {
+          "open_broker_epoch": 288000,
+          "closed_by_broker_epoch": 302400,
+          "open": 86,
+          "close": 81,
+          "low": 80.744873046875,
+          "high": 86.255126953125
+        },
+        "capturas": [
+          "protector_antes_espejo_antes.png",
+          "protector_antes_espejo_evento.png",
+          "protector_antes_espejo_despues.png"
+        ]
+      }
+    },
+    "salto_recupera": {
+      "original": {
+        "cut_indices": [
+          15,
+          16,
+          17
+        ],
+        "cut_seconds": [
+          230400,
+          244800,
+          259200
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 230400,
+          "price": 115.25,
+          "object_id": "SYN:H4:C:UP:144000",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "DOWN",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 216000
+        },
+        "geometric_other": null,
+        "replay": "salto_recupera_original.json",
+        "observed_candle": {
+          "open_broker_epoch": 230400,
+          "closed_by_broker_epoch": 244800,
+          "open": 116.25,
+          "close": 116.0,
+          "low": 115.875,
+          "high": 116.375
+        },
+        "capturas": [
+          "salto_recupera_original_antes.png",
+          "salto_recupera_original_evento.png",
+          "salto_recupera_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "cut_indices": [
+          15,
+          16,
+          17
+        ],
+        "cut_seconds": [
+          230400,
+          244800,
+          259200
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 230400,
+          "price": 84.75,
+          "object_id": "SYN:H4:C:DOWN:144000",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "UP",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 216000
+        },
+        "geometric_other": null,
+        "replay": "salto_recupera_espejo.json",
+        "observed_candle": {
+          "open_broker_epoch": 230400,
+          "closed_by_broker_epoch": 244800,
+          "open": 83.75,
+          "close": 84.0,
+          "low": 83.625,
+          "high": 84.125
+        },
+        "capturas": [
+          "salto_recupera_espejo_antes.png",
+          "salto_recupera_espejo_evento.png",
+          "salto_recupera_espejo_despues.png"
+        ]
+      }
+    },
+    "salto_sigue_comprometido": {
+      "original": {
+        "cut_indices": [
+          15,
+          16,
+          17
+        ],
+        "cut_seconds": [
+          230400,
+          244800,
+          259200
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 230400,
+          "price": 115.25,
+          "object_id": "SYN:H4:C:UP:144000",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "DOWN",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 216000
+        },
+        "geometric_other": null,
+        "replay": "salto_sigue_comprometido_original.json",
+        "observed_candle": {
+          "open_broker_epoch": 230400,
+          "closed_by_broker_epoch": 244800,
+          "open": 116.25,
+          "close": 116.0,
+          "low": 115.875,
+          "high": 116.375
+        },
+        "capturas": [
+          "salto_sigue_comprometido_original_antes.png",
+          "salto_sigue_comprometido_original_evento.png",
+          "salto_sigue_comprometido_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "cut_indices": [
+          15,
+          16,
+          17
+        ],
+        "cut_seconds": [
+          230400,
+          244800,
+          259200
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 230400,
+          "price": 84.75,
+          "object_id": "SYN:H4:C:DOWN:144000",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "UP",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 216000
+        },
+        "geometric_other": null,
+        "replay": "salto_sigue_comprometido_espejo.json",
+        "observed_candle": {
+          "open_broker_epoch": 230400,
+          "closed_by_broker_epoch": 244800,
+          "open": 83.75,
+          "close": 84.0,
+          "low": 83.625,
+          "high": 84.125
+        },
+        "capturas": [
+          "salto_sigue_comprometido_espejo_antes.png",
+          "salto_sigue_comprometido_espejo_evento.png",
+          "salto_sigue_comprometido_espejo_despues.png"
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "objetivo_antes_espejo.json": "1a8fea955fa0e699bc695cefc8016979c38dad52c30e2902dde7fa2a33780bcb",
+    "objetivo_antes_espejo_antes.png": "20ed66706630e151476be779b9d3ef00b130594eb7da4437fb8d5742ea420696",
+    "objetivo_antes_espejo_despues.png": "8058c391b0f2d3964d1e4b71bf7424d0ba9beeba2d9f6b887447a0d846497c70",
+    "objetivo_antes_espejo_evento.png": "2663ac96200ec3d8375e88ed38b1fe6e69f143ae8d1c4c1cbb20948ad3a6f31c",
+    "objetivo_antes_original.json": "e997f23335476f26e2344bd33d7e011d616b5e3bf175d1959c71c3eac667e935",
+    "objetivo_antes_original_antes.png": "e5a94f08a269aba5bba732eef94121223fdb6bac4544f88fff0ccd3884013bca",
+    "objetivo_antes_original_despues.png": "0586989e3f89720882f760f70e18d5f7e58966eeedc75d74db3cfb7ff307e152",
+    "objetivo_antes_original_evento.png": "54379cdc83be02aa1e9d67cd1131cf615a2e3f23d26b13de0af9098d21d2cfed",
+    "protector_antes_espejo.json": "1a8fea955fa0e699bc695cefc8016979c38dad52c30e2902dde7fa2a33780bcb",
+    "protector_antes_espejo_antes.png": "20ed66706630e151476be779b9d3ef00b130594eb7da4437fb8d5742ea420696",
+    "protector_antes_espejo_despues.png": "8058c391b0f2d3964d1e4b71bf7424d0ba9beeba2d9f6b887447a0d846497c70",
+    "protector_antes_espejo_evento.png": "2663ac96200ec3d8375e88ed38b1fe6e69f143ae8d1c4c1cbb20948ad3a6f31c",
+    "protector_antes_original.json": "e997f23335476f26e2344bd33d7e011d616b5e3bf175d1959c71c3eac667e935",
+    "protector_antes_original_antes.png": "e5a94f08a269aba5bba732eef94121223fdb6bac4544f88fff0ccd3884013bca",
+    "protector_antes_original_despues.png": "0586989e3f89720882f760f70e18d5f7e58966eeedc75d74db3cfb7ff307e152",
+    "protector_antes_original_evento.png": "54379cdc83be02aa1e9d67cd1131cf615a2e3f23d26b13de0af9098d21d2cfed",
+    "salto_recupera_espejo.json": "09aaa3c8f3b9a03f3a42aaebadadc6c7e74dede584fb9e715b008b4279aef51f",
+    "salto_recupera_espejo_antes.png": "4dc2e1123b677b48915a8f96f840a3f46fe65bcc68b7beda4a25a5daa1390028",
+    "salto_recupera_espejo_despues.png": "381c6d1190b4d81d476bbef61f43cf15f391dce7807a2fd0629fc9c5c5dfab5a",
+    "salto_recupera_espejo_evento.png": "5c0d35f87e89df1265ed24b219d1240cc9171d3977d43f2ca0ace94266afd528",
+    "salto_recupera_original.json": "19e4dc7d1bcb07651edc343d743b18a8d01d3649f777978067c8f880a192f740",
+    "salto_recupera_original_antes.png": "f173f7be8bdd254ce436ceb80c94c67e5249a9b20b1c9832efe88b8f96c798ca",
+    "salto_recupera_original_despues.png": "dea265cd93de81f9ab3e1cdf38e11c6870c843a19c45e6c86ada8b95743554ea",
+    "salto_recupera_original_evento.png": "d1f3d07d1ec9dfe862cf645d23a25ab4f5f1f146bf77dd7554f459bc855894a7",
+    "salto_sigue_comprometido_espejo.json": "9040f83f002b47ec5362c529319665946b764aeafedb81f939ef222466cbaf35",
+    "salto_sigue_comprometido_espejo_antes.png": "4dc2e1123b677b48915a8f96f840a3f46fe65bcc68b7beda4a25a5daa1390028",
+    "salto_sigue_comprometido_espejo_despues.png": "845d5ffe755417e96dd126aea8acb05190479ee40cfd3edb0cb79c86be573073",
+    "salto_sigue_comprometido_espejo_evento.png": "579d0dec2a8b7a2f6a22b11db33562f15afd420f0ea4becf1f752e28f66f188b",
+    "salto_sigue_comprometido_original.json": "264c5921bdb62595527c74762b928585f9dae9cd224f40f344c9080f0c966248",
+    "salto_sigue_comprometido_original_antes.png": "f173f7be8bdd254ce436ceb80c94c67e5249a9b20b1c9832efe88b8f96c798ca",
+    "salto_sigue_comprometido_original_despues.png": "49fe10896f086fbe1471d577d4ecc774a4473adcc7b06180c6e7c5c50ca5e3ca",
+    "salto_sigue_comprometido_original_evento.png": "a028cb2da2787220f4dd26637ca9daeb4f7e7783fdef6bada0139ab8c6f8ca8a",
+    "visor_msg_v2.html": "95cbd7ca06c508c5073f54cbff609036310f1db43e13ac5b06faf8b170d62b8f"
+  }
+}
