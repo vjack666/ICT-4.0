@@ -251,6 +251,11 @@
       "id": "msg-h4-causal-fractal-lifecycle",
       "type": "evidence",
       "summary": "H4: ciclo observacional candidato, confirmado y descartado en MSG V2, separado de autoridad y sesgo. No modifica D1; aceptación independiente pendiente."
+    },
+    {
+      "id": "msg-h4-hierarchy-provisional",
+      "type": "evidence",
+      "summary": "H4: embudo HSI-03 reproducido y relaciones provisionales en MSG V2; 6.216 prefijos, cero autoridad, revisión independiente pendiente."
     }
   ],
   "edges": [
@@ -538,6 +543,11 @@
       "from": "msg-d1-neutral-geometry-export",
       "to": "msg-h4-causal-fractal-lifecycle",
       "relation": "reuses_auditable_projection_without_inheriting_d1_authority"
+    },
+    {
+      "from": "msg-h4-causal-fractal-lifecycle",
+      "to": "msg-h4-hierarchy-provisional",
+      "relation": "uses_only_confirmed_geometry_as_of_cut"
     }
   ]
 }

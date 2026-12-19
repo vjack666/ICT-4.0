@@ -89,3 +89,58 @@ class HsiNestedState(unittest.TestCase):
                 self.assertEqual(s["internal"]["parent_id"],"main")
                 self.assertEqual(events[-1]["marker"]["parent_known"],step)
                 self.assertIsNone(as_of(events,3*step)["internal"]["direction"])
+
+
+class H4HierarchyControls(unittest.TestCase):
+    @staticmethod
+    def stream(mirror=False, gap=0):
+        step=14400
+        change=lambda p: 220-p if mirror else p
+        closes=[110]*13+[121,119,99,104]
+        pivots={1:("DOWN",100,0),3:("UP",120,2),5:("DOWN",105,4),
+                7:("UP",115,6),9:("DOWN",106,8),11:("UP",111,10)}
+        events=[]
+        for i,last in enumerate(closes):
+            op=i*step+(gap if i>=13 else 0); t=op+step
+            p=change(last)
+            events.append(dict(id=f"bar{i}",kind="CANDLE",origin=op,available_at=t,at=t,price=p,
+                               object_id=f"bar{i}",lane="data",references={},
+                               payload={O:op,T:t,"open":p,"close":p,"high":p+1,"low":p-1}))
+            if i in pivots:
+                side,price,j=pivots[i]
+                if mirror:side={"UP":"DOWN","DOWN":"UP"}[side]
+                events.append(dict(id=f"p{i}",kind="FRACTAL_CONFIRMED",origin=j*step,available_at=t,at=t,
+                                   price=change(price),object_id=f"o{i}",lane="data",references={},payload={"side":side}))
+        return events
+
+    def test_history_nested_scope_expansion_invalidation_and_symmetry(self):
+        from memoria_jerarquica_hsi import hierarchy_h4
+        from proyectar_msg_v2 import Resolver
+        bycase=[]
+        for mirror in (False,True):
+            events=self.stream(mirror)
+            out=hierarchy_h4(events)
+            tags=[e["payload"]["classification"] for e in out]
+            self.assertIn("EXTERNAL_REFERENCE",tags)
+            self.assertIn("NESTED_INTERNAL",tags)
+            self.assertIn("RETRACEMENT",tags)
+            self.assertIn("EXPANSION",tags)
+            self.assertIn("INVALIDATED",tags)
+            self.assertGreaterEqual(max(e["payload"].get("depth",0) for e in out),2)
+            self.assertTrue(all(e["payload"]["authority"] is False for e in out))
+            for cut in [x["at"] for x in events if x["kind"]=="CANDLE"]:
+                self.assertEqual(hierarchy_h4([e for e in events if e["at"]<=cut]),
+                                 [e for e in out if e["at"]<=cut])
+            resolve=Resolver()
+            self.assertFalse(any(resolve.project(e)[2] for e in sorted(events+out,key=lambda x:x["at"])))
+            bycase.append(tags)
+        self.assertEqual(*bycase)
+
+    def test_reopening_does_not_promote_and_exact_large_gap_resets(self):
+        from memoria_jerarquica_hsi import hierarchy_h4
+        for gap,expected in ((96*3600,"GAP_NOT_EXPANSION"),(96*3600+1,"DISCONTINUITY")):
+            out=hierarchy_h4(self.stream(gap=gap))
+            kinds=[x["payload"]["classification"] for x in out]
+            self.assertIn(expected,kinds)
+            self.assertNotIn("EXPANSION",kinds)
+            self.assertFalse(any(x["payload"]["authority"] for x in out))

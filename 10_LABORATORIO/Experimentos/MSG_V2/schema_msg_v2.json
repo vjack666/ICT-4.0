@@ -182,7 +182,9 @@
             "REPLACED",
             "INVALIDATED",
             "FRACTAL_CANDIDATE",
-            "FRACTAL_DISCARDED"
+            "FRACTAL_DISCARDED",
+            "HIERARCHY_LEG",
+            "HIERARCHY_PHASE"
           ]
         },
         "lane": {

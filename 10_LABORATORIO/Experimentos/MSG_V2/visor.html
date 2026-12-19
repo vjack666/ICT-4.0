@@ -78,7 +78,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}dt{font-size:.8r
 const $=id=>document.getElementById(id);
 const svgNS="http://www.w3.org/2000/svg";
 const labels={BOS:"BOS",CHOCH:"CHoCH",ACQUIRED:"Adquirida",RESUMED:"Reanudada",SUSPENDED:"Suspendida",REPLACED:"Reemplazada",INVALIDATED:"Invalidada",AUTHORITY_UNKNOWN:"Autoridad indeterminada",FRACTAL_CONFIRMED:"Fractal confirmado",MOVEMENT:"Movimiento",CANDLE:"Vela",outer:"Externa",inner:"Interna",data:"Evidencia",ACTIVE:"Activa",UNKNOWN:"Indeterminada"};
-const relations={candidate_origin:"Vela del extremo",candidate_evidence:"Cierre decisivo",candidate_prior:"Candidato previo",candidate_replaces:"Sustituye a",level:"Nivel",evidence:"Evidencia",parent:"Padre estructural",movement:"Movimiento",close:"Vela de cierre",target:"Nivel cruzado",protection:"Protección",previous_allocation:"Asignación anterior",confirmation_candle:"Vela de confirmación",origin_candle_cut:"Vela de origen",start:"Origen",structure_object:"Objeto estructural","lifecycle.point":"Nivel registrado","lifecycle.parent":"Padre de la protección","lifecycle.suspended_at":"Cierre de suspensión","hypothesis.swing_origin":"Origen del swing","hypothesis.displacement_origin":"Origen del desplazamiento","hypothesis.break_confirmed":"Protección respaldada",post_obstacle_confirmed_pivots:"Pivote posterior",prior_wick_breach:"Mecha previa"};
+const h4Class={EXTERNAL_REFERENCE:"Referencia externa",NESTED_INTERNAL:"Movimiento interno anidado",
+ RETRACEMENT:"Retroceso contenido",EXPANSION:"Expansión por cierre",REFERENCE_REPLACED:"Referencia reemplazada",
+ INVALIDATED:"Referencia invalidada",REOPEN_COMPROMISED:"Referencia comprometida al reabrir",
+ GAP_NOT_EXPANSION:"Salto: no es expansión",EXTERNAL_REPLACEMENT_CANDIDATE:"Posible reemplazo externo",UNCLASSIFIED:"Sin clasificar",DISCONTINUITY:"Discontinuidad"};
+const relations={hierarchy_candle:"Vela de decisión",hierarchy_start:"Fractal inicial confirmado",hierarchy_end:"Fractal final confirmado",
+ hierarchy_parent:"Padre conocido",hierarchy_transition:"Nueva referencia",hierarchy_witness:"Cierre de expansión previo",candidate_origin:"Vela del extremo",candidate_evidence:"Cierre decisivo",candidate_prior:"Candidato previo",candidate_replaces:"Sustituye a",level:"Nivel",evidence:"Evidencia",parent:"Padre estructural",movement:"Movimiento",close:"Vela de cierre",target:"Nivel cruzado",protection:"Protección",previous_allocation:"Asignación anterior",confirmation_candle:"Vela de confirmación",origin_candle_cut:"Vela de origen",start:"Origen",structure_object:"Objeto estructural","lifecycle.point":"Nivel registrado","lifecycle.parent":"Padre de la protección","lifecycle.suspended_at":"Cierre de suspensión","hypothesis.swing_origin":"Origen del swing","hypothesis.displacement_origin":"Origen del desplazamiento","hypothesis.break_confirmed":"Protección respaldada",post_obstacle_confirmed_pivots:"Pivote posterior",prior_wick_breach:"Mecha previa"};
 const lifecycle=new Set(["ACQUIRED","RESUMED","SUSPENDED","REPLACED","INVALIDATED","AUTHORITY_UNKNOWN"]);
 const colors={BOS:"#75dfbc",CHOCH:"#ffd184",selected:"#9bc7ff",fractal:"#c0aafa",protection:"#78b0fc"};
 const date=x=>Number.isFinite(x)?new Date(x*1000).toISOString().slice(0,packet?.frame==="H4"?16:10).replace("T"," "):"—";
@@ -116,7 +121,7 @@ function validate(p){
  if(!ms.some(m=>p.frames[m].length))throw Error("Sin cortes para reproducir.");
 }
 function fresh(){return {method:currentMethod,index:-1,nodes:new Map(),edges:[],problems:[],unknown:[],candles:new Map(),states:new Map()};}
-function nodeName(n){return n.label||((labels[n.kind]||n.kind)+" · "+(labels[n.lane]||n.lane||""));}
+function nodeName(n){if(n.kind==="HIERARCHY_LEG"||n.kind==="HIERARCHY_PHASE")return h4Class[n.payload.classification]||n.label;return n.label||((labels[n.kind]||n.kind)+" · "+(labels[n.lane]||n.lane||""));}
 function title(n){return nodeName(n)+" · "+date(n.at)+(Number.isFinite(n.price)?" · "+price(n.price):"");}
 function materialize(){
  if(!cache||cache.method!==currentMethod||cache.index>currentIndex)cache=fresh();
@@ -170,6 +175,10 @@ function graphSubset(){
   else for(const l of ["outer","inner"]){
    const n=all.findLast(n=>lane(n)===l&&["BOS","CHOCH","ACQUIRED","SUSPENDED","RESUMED","INVALIDATED","REPLACED"].includes(n.kind));
    if(n&&visible(n))seeds.push(n);
+  }
+  if(!selected&&packet?.frame==="H4"){
+   const relation=all.findLast(n=>(n.kind==="HIERARCHY_LEG"||n.kind==="HIERARCHY_PHASE")&&visible(n));
+   if(relation)seeds.push(relation);
   }
   if(!seeds.length)seeds=all.filter(visible).slice(-3);
  }
@@ -338,6 +347,10 @@ function renderInspector(){
  const dl=textEl("dl","");
  function pair(k,v){dl.append(textEl("dt",k),textEl("dd",asText(v)));}
  pair("Identificador",n.id);pair("Objeto",n.object_id);pair("Origen",date(n.origin));pair("Disponible al cierre",date(n.at));pair("Precio",price(n.price));
+ if(n.kind==="HIERARCHY_LEG"||n.kind==="HIERARCHY_PHASE"){
+  pair("Clasificación",nodeName(n));pair("Motivo",n.payload.reason);
+  pair("Autoridad","No concedida");
+ }
  pair("Ámbito",labels[lane(n)]);if(validity(n))pair("Estado de este evento",labels[validity(n)]||validity(n));
  const state=cache.states.get(lane(n)+":"+String(n.object_id));
  if(state&&state.id!==n.id)pair("Estado al corte",labels[validity(state)]||validity(state)||nodeName(state));

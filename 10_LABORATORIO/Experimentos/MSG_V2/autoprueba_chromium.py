@@ -137,8 +137,31 @@ const search=document.getElementById("jump-search");
 search.value=gone.id;search.dispatchEvent(new Event("input"));
 check(document.querySelector("#events [data-target-id='"+CSS.escape(gone.id)+"']"),"discard_can_be_inspected");
 check([...active.values()].length===0,"no_structural_protection");
+const previewMode=document.getElementById("mode");
+const mode=m=>{previewMode.value=m;previewMode.dispatchEvent(new Event("change"));};
+idx(confirmed-1);
+check(chartHits.some(x=>x.id===c.id),"h4_history_before_toggle");
+mode("active");
+check(previewMode.value==="active" && !chartHits.some(x=>x.id===c.id),"h4_active_hides_candidate");
+check(document.getElementById("chart").dataset.protections==="0","h4_active_no_authority");
+mode("history");
+check(chartHits.some(x=>x.id===c.id),"h4_history_restores_candidate");
+const relIdx=frames.findIndex(f=>f.delta.nodes.some(n=>n.kind==="HIERARCHY_LEG"));
+if(relIdx>=0){
+ const rel=frames[relIdx].delta.nodes.find(n=>n.kind==="HIERARCHY_LEG");
+ idx(relIdx); check(cache.nodes.has(rel.id),"hierarchy_visible_at_available_cut");
+ if(relIdx>0){idx(relIdx-1);check(!cache.nodes.has(rel.id),"hierarchy_not_visible_at_earlier_cut");idx(relIdx);}
+ search.value=rel.id;search.dispatchEvent(new Event("input"));
+ document.querySelector("#events [data-target-id='"+CSS.escape(rel.id)+"']")?.click();
+ check(selected===rel.id&&document.getElementById("inspector").textContent.includes(rel.payload.reason),"hierarchy_reason_inspectable");
+ search.value="";search.dispatchEvent(new Event("input"));
+}
+
 if(methods.length>1){const sel=document.getElementById("method");sel.value=methods[1];sel.dispatchEvent(new Event("change"));
 check(cache.method===methods[1]&&!cache.nodes.has(c.id),"h4_variant_isolation");}
+mode(SCREEN_VIEW);
+check(previewMode.value===SCREEN_VIEW,"h4_capture_mode_"+SCREEN_VIEW);
+
 document.body.dataset.browserResult="passed";
 const receipt=document.createElement("pre");receipt.id="browser-results";receipt.hidden=true;receipt.textContent=JSON.stringify(checks);document.body.append(receipt);
 }catch(e){document.body.dataset.browserResult="failed";const r=document.createElement("pre");r.id="browser-error";r.textContent=e.stack;document.body.append(r);}
@@ -180,6 +203,7 @@ def run(compiled: Path, replay: Path, output: Path, chrome: Path) -> dict:
     payload = json.dumps(p, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     output.mkdir(parents=True, exist_ok=True)
     checks = None
+    by_mode = {}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
         base = Path(temp).resolve()
         for view in ("history", "active"):
@@ -193,11 +217,12 @@ def run(compiled: Path, replay: Path, output: Path, chrome: Path) -> dict:
                 raise AssertionError(error.group(1) if error else "Sin recibo del navegador.")
             result = re.search(r'<pre id="browser-results"[^>]*>(.*?)</pre>', dom, re.S)
             checks = json.loads(result.group(1))
+            by_mode[view] = checks
             screenshot = (output / f"msg-v2-{view}.png").resolve()
             invoke(chrome, base / f"profile-capture-{view}", test_html, f"--screenshot={screenshot}")
             if screenshot.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
                 raise AssertionError("Captura PNG inválida.")
-    receipt = {"browser": chrome.name, "synthetic": p["synthetic"], "checks": checks,
+    receipt = {"browser": chrome.name, "synthetic": p["synthetic"], "checks": checks, "checks_by_mode": by_mode,
                "captures": ["msg-v2-history.png", "msg-v2-active.png"]}
     (output / "recibo_browser_msg_v2.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+"\n",
                                                      encoding="utf-8")

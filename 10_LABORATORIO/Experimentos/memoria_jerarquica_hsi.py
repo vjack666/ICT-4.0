@@ -32,24 +32,39 @@ def micro_pivots(rows, seconds, scale, frame):
             for p in displacement(norm,seconds,scale*INTERNAL_RATIO)]
 
 
-def corridor(prev, opened):
+def corridor(prev, opened, *, trace=None):
+    def reason(code):
+        if trace is not None:trace(code)
+        return None
     parent, anchor, cap = prev["parent"], prev["anchor"], prev["cap"]
-    if prev["bias"] not in DIRECTION or not all((parent,anchor,cap)):
-        return None
+    if prev["bias"] not in DIRECTION:
+        return reason("PRINCIPAL_NO_DIRECTION")
+    if not parent or not anchor or not cap:
+        return reason("MISSING_PARENT_ANCHOR_OR_CAP")
     side=DIRECTION[prev["bias"]]
-    if (cap["side"]!=side or anchor["side"]!=OTHER[side] or cap["origin"]<parent["known"]
-        or not anchor["known"]<=parent["known"]<=cap["known"]<=opened):
-        return None
+    if cap["side"]!=side or anchor["side"]!=OTHER[side]:
+        return reason("INCONSISTENT_SIDES")
+    if cap["origin"]<parent["known"]:
+        return reason("CAP_PREDATES_PARENT")
+    if not anchor["known"]<=parent["known"]<=cap["known"]<=opened:
+        return reason("LEVEL_NOT_AVAILABLE_AT_OPEN")
     low,high=(anchor["level"],cap["level"]) if side=="UP" else (cap["level"],anchor["level"])
-    return (low,high) if low<high else None
+    if low>=high:
+        return reason("INVALID_BOUNDS")
+    if trace is not None:trace("CORRIDOR_AVAILABLE")
+    return low,high
 
 
-def advance(state, candidates, prev, bar, bounds, boundary, seconds):
+def advance(state, candidates, prev, bar, bounds, boundary, seconds, *, trace=None):
     """Apply one closed bar; never write to parent or principal state."""
+    def note(reason):
+        if trace is not None: trace(reason)
     if not bounds or boundary==UNRESOLVED:
+        note("UNRESOLVED_BOUNDARY" if boundary==UNRESOLVED else "NO_CORRIDOR")
         return state, None
     lo, hi=bounds
     if not lo < bar["close"] < hi:
+        note("CLOSE_OUTSIDE_CORRIDOR")
         return state, None
     anchor=state["anchor"]
     def eligible(p):
@@ -57,9 +72,11 @@ def advance(state, candidates, prev, bar, bounds, boundary, seconds):
     def crossed(p):
         return eligible(p) and classify(prev,bar,p,boundary,seconds)["classification"]=="CLOSE_CROSS"
     if crossed(anchor):
+        note("CHOCH_EMITTED")
         return {"direction":None,"anchor":None,"warning":[anchor["side"],bar[T]]}, ("CHOCH",anchor)
     recent={k:[p for p in candidates[k] if eligible(p)] for k in OTHER}
     if not all(recent.values()):
+        note("MISSING_OPPOSITE_OR_SAME_SIDE_CONFIRMED_IN_RANGE")
         return state, None
     up,down=recent["UP"][-1],recent["DOWN"][-1]
     side=state["direction"]
@@ -67,24 +84,33 @@ def advance(state, candidates, prev, bar, bounds, boundary, seconds):
     if warning:
         side=warning[0]
         if min(up["origin"],down["origin"])<warning[1]:
+            note("REVERSAL_PAIR_PREDATES_WARNING")
             return state,None
     elif not side:
         if min(map(len,recent.values()))<2:
+            note("NEED_TWO_CONFIRMED_PER_SIDE")
             return state,None
         high_old,low_old=recent["UP"][-2],recent["DOWN"][-2]
         side=("UP" if high_old["level"]<up["level"] and low_old["level"]<down["level"] else
               "DOWN" if high_old["level"]>up["level"] and low_old["level"]>down["level"] else None)
+    if not side:
+        note("PAIR_DOES_NOT_DEFINE_DIRECTION")
+        return state,None
     if side:
         target,new=(up,down) if side=="UP" else (down,up)
         direction_valid=(new["level"]<bar["close"] if side=="UP" else new["level"]>bar["close"])
-        if crossed(target) and direction_valid:
+        target_crossed=crossed(target)
+        if target_crossed and direction_valid:
             if anchor and new["origin"]<=anchor["origin"]:
                 new=anchor
+            note("BOS_EVENT")
             return {"direction":side,"anchor":new,"warning":None},("BOS",target)
+        note("PARTNER_NOT_VALID_AT_CLOSE" if target_crossed and not direction_valid else
+             "INTERACTION_"+classify(prev,bar,target,boundary,seconds)["classification"])
     return state,None
 
 
-def run(rows, snapshots, seconds, scale, frame):
+def run(rows, snapshots, seconds, scale, frame, *, diagnostics=None):
     pivots=micro_pivots(rows,seconds,scale,frame)
     recent={k:deque(maxlen=2) for k in OTHER}
     cursor=0
@@ -96,6 +122,9 @@ def run(rows, snapshots, seconds, scale, frame):
     accepted_bos=set()
     events=[]
     count=Counter()
+    def tally(group,key):
+        if diagnostics is not None:
+            k=diagnostics.setdefault(group,Counter());k[key]+=1
     for i,bar in enumerate(rows):
         t=bar[T]
         snap=snapshots[t]
@@ -113,28 +142,40 @@ def run(rows, snapshots, seconds, scale, frame):
             accepted_bos.clear()
         while cursor<len(pivots) and pivots[cursor]["known"]<=bar[O]:
             p=pivots[cursor]
+            if t>=SPLIT:tally("pivot_admission",("NO_PRIOR_PARENT" if not pre_parent else
+                       "ORIGIN_OLDER_THAN_PARENT" if p["origin"]<pre_parent["known"] else "ADMITTED"))
             if pre_parent and p["origin"]>=pre_parent["known"]:
+                if t>=SPLIT and len(recent[p["side"]])==2:tally("additional","QUEUE_EVICTION")
                 recent[p["side"]].append(p)
             cursor+=1
-        bounds=corridor(prev,bar[O]) if prev else None
+        bounds=corridor(prev,bar[O],trace=(lambda k:tally("corridor_by_close",k)) if diagnostics is not None and t>=SPLIT else None) if prev else None
+        if t>=SPLIT:tally("boundary_by_close",boundary)
         marked=None
         range_ok=bool(bounds and bounds[0]<bar["close"]<bounds[1])
         invalidated_inside=bool(state["anchor"] and (not bounds or
                                   not bounds[0]<state["anchor"]["level"]<bounds[1]))
+        why=[]
         if state["direction"] and (not range_ok or invalidated_inside):
+            why.append("ACTIVE_SCOPE_SUSPENDED_OUTSIDE_OR_NO_CORRIDOR" if not range_ok else "ACTIVE_ANCHOR_OUTSIDE")
             state={"direction":None,"anchor":None,"warning":None}
             if t>=SPLIT:
                 count["scope_suspended"]+=1
         elif i and range_ok:
-            candidate,marked=advance(state,recent,rows[i-1],bar,bounds,boundary,seconds)
+            candidate,marked=advance(state,recent,rows[i-1],bar,bounds,boundary,seconds,
+                                     trace=why.append if diagnostics is not None else None)
             if marked and marked[0]=="BOS" and marked[1]["id"] in accepted_bos:
                 if t>=SPLIT:
                     count["repeated_bos_suppressed"]+=1
                 marked=None
+                why[:]=["REPEATED_BOS_SUPPRESSED"]
             else:
                 state=candidate
                 if marked and marked[0]=="BOS":
                     accepted_bos.add(marked[1]["id"])
+        if t>=SPLIT:
+            tally("close_terminal",why[-1] if why else "NO_CORRIDOR" if not bounds else
+                  "CLOSE_OUTSIDE_CORRIDOR" if not range_ok else "NO_PREVIOUS_BAR")
+            if active_id!=post_id:tally("additional","PARENT_CHANGED_AT_CLOSE")
         marker=None
         if marked:
             kind,p=marked
@@ -176,7 +217,142 @@ def run(rows, snapshots, seconds, scale, frame):
             count["principal_diff"]+=principal["bias"]!=snap["bias"] or principal["anchor"]!=snap["anchor"]
             if marker:
                 count[marker["kind"]]+=1
+    if diagnostics is not None:
+        for p in pivots[cursor:]:
+            if p["known"]>=SPLIT:tally("pivot_unconsumed","NO_LATER_OBSERVED_OPEN")
     return events, dict(count)
+
+
+def hierarchy_h4(events):
+    """Phase-2 append-only H4 geometry. References are never authority grants."""
+    from fractal_estructural import boundary
+    prev_bar=None
+    latest={}
+    legs={}
+    root=None
+    expansion=None
+    reset_at=None
+    prior_close=None
+    candle=None
+    serial=0
+    history=[]
+    def emit(kind, tag, refs, *, point=None, parent=None, **data):
+        nonlocal serial
+        serial+=1
+        node=dict(id=f'{candle["id"]}:hierarchy:{serial}',kind=kind,lane="data",
+            at=candle["at"],available_at=candle["at"],origin=point["origin"] if point else candle["origin"],
+            price=point["price"] if point else candle["payload"]["close"],
+            object_id=point["object_id"] if point else candle["object_id"],
+            references={"hierarchy_candle":candle["id"],**refs},
+            payload={"classification":tag,"authority":False,"entry_authorized":False,**data})
+        if parent: node["references"]["hierarchy_parent"]=parent["node"]["id"]
+        history.append(node)
+        return node
+    def broken(leg, value):
+        return value<leg["lo"] if leg["side"]=="UP" else value>leg["hi"]
+    def bounds_relation(leg, low, high):
+        if leg["lo"]<low<high<leg["hi"]:return "CONTAINED"
+        if leg["lo"]<=low<high<=leg["hi"]:return "BOUNDARY_TOUCH"
+        return "OUTSIDE"
+    def descends(key, ancestor):
+        while key in legs:
+            if key==ancestor:return True
+            key=legs[key]["parent"]
+        return False
+    def consume(nodes):
+        nonlocal root,expansion,reset_at,prev_bar,prior_close
+        if candle is None:return
+        row=candle["payload"]; t=row[T]; op=row[O]; close=row["close"]
+        cal=boundary(prev_bar,row,14400,tolerate_96h=True) if prev_bar else "START"
+        # Never decide against geometry introduced at the same close.
+        if prev_bar:
+            obsolete=[]
+            if cal==UNRESOLVED:
+                emit("HIERARCHY_PHASE","DISCONTINUITY",{},continuity=cal,reason="CONTEXT_RESET")
+                latest.clear(); legs.clear(); root=expansion=None; reset_at=t
+            else:
+                for key,leg in tuple(legs.items()):
+                    if leg["node"]["at"]>op:continue
+                    if broken(leg,close) or (cal!=CONTINUOUS and broken(leg,row["open"])):
+                        emit("HIERARCHY_PHASE","INVALIDATED" if cal==CONTINUOUS else "REOPEN_COMPROMISED",{},
+                             parent=leg,continuity=cal,reason="ORIGIN_BOUNDARY_BREACHED")
+                        obsolete.append(key)
+                lost=[k for k in legs if any(descends(k,x) for x in obsolete)]
+                for k in lost: legs.pop(k)
+                if root in lost:
+                    root=expansion=None; latest.clear(); reset_at=t
+                if root in legs and expansion is None and cal==CONTINUOUS:
+                    leg=legs[root]; target=leg["hi"] if leg["side"]=="UP" else leg["lo"]
+                    crossed=(prior_close<=target<close if leg["side"]=="UP" else prior_close>=target>close)
+                    if crossed and leg["node"]["at"]<=op:
+                        expansion=emit("HIERARCHY_PHASE","EXPANSION",{},parent=leg,continuity=cal,
+                                       eligibility="REVIEW_CANDIDATE",observed_open=op,reason="KNOWN_TARGET_CROSSED_BY_CLOSE")
+                elif root in legs and cal!=CONTINUOUS:
+                    leg=legs[root]; target=leg["hi"] if leg["side"]=="UP" else leg["lo"]
+                    beyond=any(x>target if leg["side"]=="UP" else x<target for x in (row["open"],close))
+                    if beyond:
+                        emit("HIERARCHY_PHASE","GAP_NOT_EXPANSION",{},parent=leg,
+                             continuity=cal,reason="NO_CONTINUOUS_CLOSE_CROSS")
+        for point in nodes:
+            side=point["payload"]["side"]
+            opposite=latest.get(OTHER[side])
+            latest[side]=point
+            refs={"hierarchy_end":point["id"]}
+            if opposite is None or opposite["origin"]>=point["origin"] or (
+                reset_at is not None and min(opposite["origin"],point["origin"])<reset_at):
+                emit("HIERARCHY_LEG","UNCLASSIFIED",refs,point=point,side=side,
+                     reason="NO_EARLIER_OPPOSITE_CONFIRMED_AFTER_RESET")
+                continue
+            refs["hierarchy_start"]=opposite["id"]
+            low,high=sorted((opposite["price"],point["price"]))
+            if low>=high or (side=="UP" and opposite["price"]>=point["price"]) or (
+                side=="DOWN" and opposite["price"]<=point["price"]):
+                emit("HIERARCHY_LEG","UNCLASSIFIED",refs,point=point,side=side,reason="DEGENERATE_LEG")
+                continue
+            current=legs.get(root)
+            parent=None; classification="UNCLASSIFIED"; why="OVERLAP_OR_UNPROVEN_EXTENSION"; depth=0
+            eligible="NOT_ELIGIBLE"
+            if current is None:
+                classification,why="EXTERNAL_REFERENCE","INITIAL_GEOMETRIC_REFERENCE_ONLY"
+            else:
+                # Parent must predate the child leg's origin, not just its confirmation.
+                candidates=[l for l in legs.values() if l["node"]["at"]<=opposite["origin"]
+                            and bounds_relation(l,low,high)=="CONTAINED"]
+                # Deeper established lineage takes precedence; no size grants authority.
+                candidates.sort(key=lambda l:(-l["depth"],l["hi"]-l["lo"],-l["node"]["at"],l["node"]["id"]))
+                if candidates:
+                    parent=candidates[0]; depth=parent["depth"]+1
+                    classification="RETRACEMENT" if parent["side"]!=side else "NESTED_INTERNAL"
+                    why="STRICT_PRICE_CONTAINMENT_UNDER_PREKNOWN_PARENT"
+                elif expansion and expansion["at"]<=op and side==current["side"] and (
+                    high>current["hi"] if side=="UP" else low<current["lo"]
+                ) and current["node"]["at"]<=opposite["origin"] and point["origin"]>=expansion["payload"]["observed_open"]:
+                    parent=current;refs["hierarchy_witness"]=expansion["id"]
+                    classification,why,eligible="EXTERNAL_REPLACEMENT_CANDIDATE","CONFIRMED_LEG_AFTER_PRIOR_CLOSE_CROSS","REVIEW_CANDIDATE"
+                elif bounds_relation(current,low,high)=="BOUNDARY_TOUCH":
+                    why="BOUNDARY_TOUCH_NOT_STRICT_CONTAINMENT"
+                elif bounds_relation(current,low,high)=="CONTAINED":
+                    why="PARENT_NOT_KNOWN_AT_CHILD_ORIGIN"
+            node=emit("HIERARCHY_LEG",classification,refs,point=point,parent=parent,
+                      lower=low,upper=high,side=side,depth=depth,reason=why,eligibility=eligible)
+            if classification=="EXTERNAL_REPLACEMENT_CANDIDATE":
+                emit("HIERARCHY_PHASE","REFERENCE_REPLACED",{"hierarchy_transition":node["id"]},
+                     parent=current,reason="PROVISIONAL_REPLACEMENT_NO_AUTHORITY")
+                legs.clear(); root=expansion=None
+            if classification!="UNCLASSIFIED":
+                legs[node["id"]]={"node":node,"lo":low,"hi":high,"side":side,"depth":depth,
+                                  "parent":parent["node"]["id"] if parent and root is not None else None}
+                if root is None:root=node["id"]
+        prev_bar=row;prior_close=close
+    group=[]
+    for e in events:
+        if e["kind"]=="CANDLE":
+            consume(group);candle=e;group=[]
+        elif e["kind"]=="FRACTAL_CONFIRMED":
+            group.append(e)
+    consume(group)
+    return history
+
 
 
 def as_of(events, cut):

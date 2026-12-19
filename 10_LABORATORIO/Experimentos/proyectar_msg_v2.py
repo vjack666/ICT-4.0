@@ -16,6 +16,12 @@ SCHEMA="MSG_V2"
 HERE=Path(__file__).resolve().parent
 LIFECYCLE={"ACQUIRED","AUTHORITY_UNKNOWN","SUSPENDED","RESUMED","REPLACED","INVALIDATED"}
 REFS={
+    "hierarchy_candle":("candle_event",{"CANDLE"}),
+    "hierarchy_start":("event",{"FRACTAL_CONFIRMED"}),
+    "hierarchy_end":("event",{"FRACTAL_CONFIRMED"}),
+    "hierarchy_parent":("event",{"HIERARCHY_LEG"}),
+    "hierarchy_transition":("event",{"HIERARCHY_LEG"}),
+    "hierarchy_witness":("event",{"HIERARCHY_PHASE"}),
     "candidate_origin":("candle_event",{"CANDLE"}),
     "candidate_evidence":("candle_event",{"CANDLE"}),
     "candidate_prior":("event",{"FRACTAL_CANDIDATE"}),
@@ -33,7 +39,7 @@ REFS={
     "parent":("parent_structure",{"BOS"}),
     "previous_allocation":("previous_authority_allocation",{"BOS"}),
 }
-LABEL={"FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
+LABEL={"HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
        "ACQUIRED":"Autoridad adquirida","AUTHORITY_UNKNOWN":"Autoridad indeterminada","SUSPENDED":"Suspendido",
        "RESUMED":"Reanudado","REPLACED":"Reemplazado","INVALIDATED":"Invalidado"}
 
@@ -80,6 +86,10 @@ class Resolver:
                     reason="ABSENT_AT_CUTOFF" if type(val) is (int if ty=="candle_timestamp" else str) else "INVALID_VALUE_TYPE"
                 elif target["kind"] not in allowed or (ty=="parent_structure" and target["lane"]!="outer"):
                     reason="WRONG_TARGET_KIND_OR_SCOPE"
+                elif relation in ("hierarchy_parent","hierarchy_witness") and (
+                     target["available_at"]>self.candles[e["at"]]["payload"][O] or
+                     target["available_at"]>=e["at"]):
+                    reason="HIERARCHY_NOT_KNOWN_AT_OPEN"
                 elif relation=="candidate_prior" and (
                       target["object_id"]!=e["object_id"] or target["available_at"]>=e["at"]):
                     reason="INVALID_FRACTAL_TRANSITION"

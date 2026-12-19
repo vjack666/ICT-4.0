@@ -1269,3 +1269,37 @@ Comando: `python -B -X utf8 -m unittest discover -s 11_CALIDAD_AUDITORIA/Pruebas
 - [x] Baseline D1 sin cambios e inventario contrastado en Eva.
 - [x] Cuatro variantes H4 contrastadas en desarrollo: 100 prefijos sin cambios retrospectivos; 2024 solo calibración.
 - [ ] Resolver contención y expansión/retroceso sin otorgar autoridad por tamaño. Ver [Plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md).
+
+
+## H4 — Fase 2: jerarquía, contención, expansión y retroceso
+
+Alcance exclusivo de laboratorio EUR/USD H4: 2024 contexto, 2025 desarrollo; A/B/C/D por separado, sin recalibración a resultados. No se concede autoridad ni sesgo por geometría. Reservas, D1 y producción intactos.
+
+- [x] J1. Main y regresión basal; cotejar Engram, bitácora, Graphify y dependencias vigentes; conservar el ciclo 16/16.
+- [x] J2. Reproducir HSI-03 con 1.554 cierres; contabilizar admisión de pivotes y todos los primeros motivos de descarte por cierre hasta BOS/CHoCH, más pruebas contrafactuales no certificadas.
+- [x] J3. Probar contención causal con extremos confirmados, referencia padre conocida al abrir, inclusión estricta y linaje inmutable. Distinguir contacto, expansión por cierre, retroceso contenido, invalidación y ausencia de evidencia. Sin ascenso por tamaño ni por ruptura interna.
+- [x] J4. Integrar los hechos al MSG V2 existente con referencias tipadas, vista y archivo de replay; conservar BOS/CHoCH como líneas y FVG como áreas.
+- [x] J5. Comparar A/B/C/D: conteos, motivos de abstención, potencial de autoridad, desacuerdos y referencias no resueltas. Verificar que el estado en cada prefijo coincida, no se modifique el pasado y no se exponga información futura. Conservar regresión D1.
+- [ ] J6. Revisión técnica independiente de relaciones y casos límite. No autocompletar la casilla; mantener pendiente de dictamen.
+
+
+**Límites heredados.** Graphify anterior a este paquete estaba anclado en `7c470c5c`; el índice se refrescó offline con código rastreado de `9df3d4b` antes de implementar (174 fuentes, 2.964 nodos, 7.727 aristas). D5 anterior fue revisión separada de 14 pruebas focales y dos contrapruebas, no reproducción independiente de los 6.216 prefijos históricos. Los 16/16 siguen limitados al ciclo de vida; la jerarquía D1 sigue pendiente y no es una entrada para esta regla H4. El antiguo recibo de Chromium H4 no verificaba el cambio de modo: el script inició ambos casos en histórico. Las nuevas pruebas cambian explícitamente a activo y de vuelta al histórico, con recibos diferenciados; esto corrige cobertura, no un defecto demostrado del motor.
+### Resultado técnico de laboratorio: EUR/USD H4, 19 de diciembre de 2026
+
+**HSI-03 reproducido:** 1.554 cierres → 504 con corredor conocido → 457 con cierre dentro → 445 continuos dentro → 182 con al menos un extremo confirmado por lado → 22 con dos por lado → 2 BOS y 0 CHoCH. Los 22 describen un requisito para inicializar dirección, no un denominador universal para BOS de continuación. El inventario de geometría micro tuvo 598 confirmaciones en 2025; por el momento de procesamiento a la apertura, la admisión tuvo su propio denominador (597 consumidos): 274 admitidos, 274 sin padre previo y 49 de origen anterior al padre. Antes de clasificar se observaron 92 salidas de la cola por capacidad y 96 cambios del padre al cierre; son recuentos no excluyentes. El HSI-03 previo no registraba nacimientos provisionales y no se les imputó una cifra. La tabla de candidatos abajo proviene del ciclo A/B/C/D, no de ese embudo anterior.
+
+- **Disponibilidad del corredor, por cierre:** `CAP_PREDATES_PARENT` 326, `CORRIDOR_AVAILABLE` 504, `PRINCIPAL_NO_DIRECTION` 724.
+- **Primer motivo terminal por cierre (suman 1.554):** `ACTIVE_ANCHOR_OUTSIDE` 1, `ACTIVE_SCOPE_SUSPENDED_OUTSIDE_OR_NO_CORRIDOR` 1, `BOS_EVENT` 2, `CLOSE_OUTSIDE_CORRIDOR` 46, `INTERACTION_INSUFFICIENT` 1, `INTERACTION_NO_INTERACTION` 10, `INTERACTION_NO_NEW_CROSS` 7, `INTERACTION_WICK_CROSS` 1, `MISSING_OPPOSITE_OR_SAME_SIDE_CONFIRMED_IN_RANGE` 269, `NEED_TWO_CONFIRMED_PER_SIDE` 164, `NO_CORRIDOR` 1050, `PAIR_DOES_NOT_DEFINE_DIRECTION` 2.
+- **Hipótesis descartada como criterio de selección:** bajar o subir la escala interna no elimina el cuello de botella del corredor. Controles congelados sin escoger por cantidad: ratio 0,375 → 627 confirmaciones, 3 BOS/0 CHoCH; ratio 0,625 → 560 confirmaciones, 2 BOS/0 CHoCH. Ambos conservan 504 corredores.
+- **Regla provisional a auditar:** emparejar dos extremos opuestos confirmados; un padre debe haberse conocido antes del origen del tramo hijo y contenerlo estrictamente por precio. Ante varios padres elegibles, primero profundidad y luego menor amplitud/fecha/ID para la relación geométrica, no para autoridad. Sentido opuesto dentro del padre = retroceso; mismo sentido = interno. El límite tocado no equivale a contención estricta. Expansión requiere cruzar por cierre un objetivo previo en continuidad; un salto no cuenta. Un posterior extremo confirmado en el mismo sentido puede anotar un posible reemplazo, no otorgarlo. Invalidación o reapertura comprometida corta la referencia sin reescribir el historial. La pausa sin evidencia se registra como tal. No se infiere sesgo.
+
+| Variante | Candidatos | Confirmados | Clasificados | Sin clasificar | Internos | Retrocesos | Expansiones | Posibles reemplazos externos | Profundidad máxima |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 1085 | 359 | 150 | 209 | 35 | 37 | 40 | 37 | 3 |
+| B | 1085 | 359 | 150 | 209 | 35 | 37 | 40 | 37 | 3 |
+| C | 1823 | 414 | 183 | 231 | 42 | 41 | 46 | 44 | 2 |
+| D | 1751 | 386 | 168 | 218 | 34 | 34 | 45 | 43 | 2 |
+
+Desacuerdos de tipo de hechos emitidos por corte: `A/B` 0, `A/C` 721, `A/D` 702, `B/C` 721, `B/D` 702, `C/D` 148. No equivalen a un error, ni el número de relaciones a calidad estructural. Cada variante registró abstenciones por motivo (incluidos toque, padre posterior al origen, solapamiento no demostrado o extremo contrario ausente tras invalidación). Cero referencias técnicas sin resolver, cero autoridad concedida y 6.216 prefijos H4 reconstruidos sin diferencias. Se reabrió SQLite y coincidieron los 12.448 cortes completos. Ciclo H4 de Fase 1 idéntico en sus 12.448 cortes; HSI D1 idéntico en sus 518 cierres, sin modificar su metodología. Regresión: 259 pruebas. Chromium: 17 comprobaciones por modo H4 y 25 D1; histórico y activo ejercitados por separado, sin dar autoridad a un candidato. Sin modificación de segmentos BOS/CHoCH ni de la geometría FVG.
+
+Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/replay_fractal_h4.py --hierarchy GRAFO_DESARROLLO_SELLADO DIRECTORIO_LOCAL_NUEVO`. Recibo privado SHA-256 `9ab68617fecd92452bc0407da7ac9796df595732d0621440cbe2f62e2a07860b`. Sin velas privadas en GitHub. **J6 pendiente de una revisión independiente específica de esta jerarquía.** No se eligió variante ni se inició otro objetivo. Reservas 2019–2023 y 2026 selladas; sin órdenes ni producción.

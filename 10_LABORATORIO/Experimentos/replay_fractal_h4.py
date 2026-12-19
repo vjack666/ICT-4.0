@@ -141,8 +141,11 @@ def eligible_breaks(rows,points,sources):
     return result
 
 
-def packet(rows, method, scale, symbol, *, closed_through):
+def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False):
     events,points,source=trajectory(rows,method,scale,symbol,closed_through=closed_through)
+    if include_hierarchy:
+        from memoria_jerarquica_hsi import hierarchy_h4
+        events=sorted(events+hierarchy_h4(events),key=lambda e:e["at"])
     closed=[r for r in rows if r[T]<=closed_through]
     breaks=eligible_breaks(closed,points,source)
     cuts=[b[T] for b in closed]; state={s:{c:"UNKNOWN" for c in cuts} for s in ("outer","inner")}
@@ -150,8 +153,16 @@ def packet(rows, method, scale, symbol, *, closed_through):
     frames,summary=project(events,cuts,state,labels)
     if any(f["delta"]["unresolved"] for f in frames):
         raise ValueError("Unresolved lifecycle reference in MSG V2")
+    last=None
     for f in frames:
         f["dashboard"]={"Marco":"H4","Modo":MODE,"Autoridad":"No evaluada; solo ciclo geométrico"}
+        if include_hierarchy:
+            last=next((n for n in reversed(f["delta"]["nodes"]) if n["kind"] in
+                       {"HIERARCHY_PHASE","HIERARCHY_LEG"}),last)
+            if last:
+                f["dashboard"].update({"Último hecho H4":last["label"]+": "+last["payload"]["classification"],
+                                       "Evidencia H4":last["payload"]["reason"]})
+
     return {"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":symbol,
             "mode":MODE,"entry_authorized":False,"frames":{method:frames}},breaks
 
@@ -243,11 +254,103 @@ def verify_development(source, output):
     return receipt
 
 
+def verify_hierarchy(source, output):
+    """Replay the existing H4 lifecycle plus provisional hierarchy; no OOS access."""
+    from bisect import bisect_right
+    from contextlib import closing
+    from hashlib import file_digest
+    import json,sqlite3
+    from revision_ciega_hsi04 import private_root
+    from memoria_jerarquica_hsi import records,run,micro_pivots,hierarchy_h4
+    from proyectar_msg_v2 import render,persist_frames,reconstruct
+    from ensayar_fractal_estructural import START,SPLIT,END
+    source,output=private_root(source),private_root(output)
+    if not source.name.startswith("fractal-C-reapertura-"):
+        raise ValueError("Unexpected development source")
+    dbfile=source/"estructura.sqlite3"
+    seal=json.loads((source/"recibo.json").read_bytes())
+    with dbfile.open("rb") as f:
+        if file_digest(f,"sha256").hexdigest()!=seal["sqlite_sha256"] or seal["entry_authorized"] is not False:
+            raise ValueError("Source hash or observe-only mismatch")
+    with closing(sqlite3.connect(dbfile.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+        # This existing, sealed experiment contains only 2024 and 2025.
+        lo,hi=db.execute("SELECT min(t),max(t) FROM nodes WHERE frame='H4'").fetchone()
+        if not START<=lo<=hi<END: raise ValueError("Unexpected data partition")
+        rows,snapshots=records(db,"H4")
+    assert all(START<=r[O]<r[T]<END for r in rows)
+    scale=seal["scales"]["H4"]; development=[b[T] for b in rows if b[T]>=SPLIT]
+    assert len(development)==1554
+    legacy={}; actual,counts=run(rows,snapshots,STEP,scale,"H4",diagnostics=legacy)
+    assert (actual,counts)==run(rows,snapshots,STEP,scale,"H4")
+    assert counts["BOS"]==2 and not counts.get("CHOCH") and sum(legacy["close_terminal"].values())==len(development)
+    legacy_confirmed=sum(p["known"]>=SPLIT for p in micro_pivots(rows,STEP,scale,"H4"))
+    from unittest.mock import patch
+    sensitivity={}
+    for ratio in (.375,.625):
+        with patch("memoria_jerarquica_hsi.INTERNAL_RATIO",ratio):
+            _,shadow=run(rows,snapshots,STEP,scale,"H4")
+            sensitivity[str(ratio)]={"confirmed_geometry":sum(p["known"]>=SPLIT for p in micro_pivots(rows,STEP,scale,"H4")),
+                       "BOS":shadow.get("BOS",0),"CHOCH":shadow.get("CHOCH",0),"corridors":shadow["corridor_prior"]}
+
+    merged={"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":"EURUSD","mode":MODE,
+            "entry_authorized":False,"frames":{}}
+    metrics={}; series={}
+    for method in "ABCD":
+        trace,_,_=trajectory(rows,method,scale,closed_through=rows[-1][T])
+        h=hierarchy_h4(trace)
+        at_trace=[e["at"] for e in trace]; at_h=[e["at"] for e in h]
+        for cut in development:
+            subset=trace[:bisect_right(at_trace,cut)]
+            assert hierarchy_h4(subset)==h[:bisect_right(at_h,cut)],(method,cut)
+        graph,_=packet(rows,method,scale,"EURUSD",closed_through=rows[-1][T],include_hierarchy=True)
+        frames=graph["frames"][method]
+        exported=[n for f in frames for n in f["delta"]["nodes"] if n["kind"].startswith("HIERARCHY_")]
+        expected=[(e["id"],e["at"],e["payload"]) for e in h]
+        assert [(n["id"],n["at"],n["payload"]) for n in exported]==expected
+        assert not any(x["payload"]["authority"] or x["payload"]["entry_authorized"] for x in exported)
+        merged["frames"][method]=frames
+        focus=[e for e in h if e["at"]>=SPLIT]
+        classes=Counter(e["payload"]["classification"] for e in focus)
+        reasons=Counter(e["payload"]["reason"] for e in focus if e["payload"]["classification"]=="UNCLASSIFIED")
+        latest=Counter()
+        depths=[e["payload"].get("depth",0) for e in focus]
+        for cut in development:
+            latest[cut]=tuple(e["payload"]["classification"] for e in h[
+                bisect_right(at_h,cut-1):bisect_right(at_h,cut)])
+        series[method]=latest
+        metrics[method]={"confirmados":sum(e["kind"]==CONFIRMED and e["at"]>=SPLIT for e in trace),
+            "candidatos":sum(e["kind"]==CANDIDATE and e["at"]>=SPLIT for e in trace),
+            "clasificaciones":classes,"sin_clasificar_motivo":reasons,
+            "relaciones_padre_activas_emitidas":sum("hierarchy_parent" in e["references"] for e in focus),
+            "contencion_padre_hijo":classes["NESTED_INTERNAL"]+classes["RETRACEMENT"],
+            "max_profundidad":max(depths,default=0),"sin_resolver_tecnicas":0,"prefijos":len(development),
+            "autoridad_otorgada":0}
+        print(method,json.dumps(metrics[method],sort_keys=True),flush=True)
+    disagreements={f"{a}/{b}":sum(series[a][t]!=series[b][t] for t in development)
+                   for i,a in enumerate("ABCD") for b in "ABCD"[i+1:]}
+    output.mkdir(exist_ok=False)
+    frame_db=output/"MSG_V2_H4_JERARQUIA.sqlite3"
+    persist_frames(frame_db,merged["frames"])
+    with closing(sqlite3.connect(frame_db.as_uri()+"?mode=ro",uri=True)) as cx:
+        assert all(reconstruct(cx,m,v[-1]["cut"])==v for m,v in merged["frames"].items())
+    (output/"H4_JERARQUIA_REPLAY_PRIVADO.json").write_text(json.dumps(merged,separators=(",",":"))+"\n",encoding="utf8")
+    (output/"H4_JERARQUIA_VISOR_PRIVADO.html").write_bytes(render())
+    receipt={"modo":MODE,"entry_authorized":False,"holdouts_opened":False,
+             "source_sha256":seal["sqlite_sha256"],"funnel_legacy":legacy,"legacy":counts,
+             "legacy_confirmados_2025_por_fecha_de_confirmacion":legacy_confirmed,
+             "legacy_admision_denominador_por_apertura_de_ingesta":sum(legacy["pivot_admission"].values()),
+             "variantes":metrics,"desacuerdos_por_corte":disagreements,"sensibilidad_legacy_no_calibrada":sensitivity,"reconstruccion_sqlite":True}
+    (output/"RECIBO_H4_JERARQUIA.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n",encoding="utf8")
+    print(json.dumps(receipt,sort_keys=True))
+    return receipt
+
+
 if __name__=="__main__":
     import argparse
     from pathlib import Path
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--hierarchy",action="store_true")
     args=parser.parse_args()
-    verify_development(args.source,args.output)
+    (verify_hierarchy if args.hierarchy else verify_development)(args.source,args.output)
