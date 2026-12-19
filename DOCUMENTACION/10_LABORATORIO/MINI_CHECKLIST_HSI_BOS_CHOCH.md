@@ -1815,3 +1815,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 **H4, deterioro en NZD/JPY (desarrollo):** auditadas 22 pérdidas, 15 alcanzaron otra referencia antigua y sólo una mostró nueva autoridad opuesta causal en su variante. No promover giro por pérdida. [Desglose y recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-deterioro-no-equivale-a-giro-externo).
 
 **H4, genealogía del caso NZD/JPY +6:** ablación técnica completada. Sobreviven cruce y nuevo pivote; no se acredita una pierna externa preconocida. Sin promoción de autoridad. [Evidencia](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-el-cruce-existe-el-alcance-externo-no-queda-acreditado).
+
+**H4, reloj de apertura (desarrollo):** 143/1.084 activaciones externas tienen empate del objetivo/pierna; 22/79 firmas dan un nuevo cruce posterior, no rehabilitan el cruce original. [Auditoría](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-el-empate-de-apertura-es-recurrente). Conservada la transición independiente y la puerta metodológica.
