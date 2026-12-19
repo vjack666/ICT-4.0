@@ -1768,3 +1768,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] J1/J2: cuatro saltos únicos comprometidos, políticas separadas con historial intacto.
 - [x] Q1: 91 prefijos, espejo, regresión offline 290/290, capturas didácticas y custodia del paquete neutral.
 - [ ] Aceptación independiente de alcance y salto; sin ampliar a H1 ni abrir reservas.
+
+- [x] Contraste focal F1–F5: diez vistas se reducen a tres rupturas. La etiqueta de protector posterior no agrega alcance verificable ni transferencia externa. Nueve capturas privadas reutilizadas; 290/290 pruebas. H4 pendiente de revisión metodológica independiente.

@@ -1743,8 +1743,29 @@ El receptor privado `GENEALOGIA_H4_FINAL/RONDA_CAUSAL_H4` conserva `CONTRASTAR_O
 
 Base `df6e022`. Se acota a las diez vistas O→P con incumbente del mismo sentido y cierre más allá de su objetivo. No se abren reservas ni se reejecutan auditorías cerradas. La respuesta del chat aporta dirección técnica, no independencia.
 
-- [ ] F1. Deduplicar por par, corte de ruptura, origen/lado de objetivo y protector propuestos; agrupar luego por identidad causal y tiempo de concesión del incumbente entre variantes. Mostrar si dos propuestas comparten el mismo cierre de mercado.
-- [ ] F2. Reconstruir en el prefijo la autoridad, el objetivo y el protector vigentes al abrir; comprobar disponibilidad estricta, continuidad y testigo exacto al cierre.
-- [ ] F3. Contrafactual emparejado: conservar todos los hechos, precios, horas y grafo congelado; retirar sólo la proposición «el pivote posterior protege externamente». El rol agrega evidencia de alcance únicamente si un enlace de contención causal lo sitúa en el linaje del incumbente y una evidencia estructural lo distingue del mero cruce; transferencia exige BOS y autoridad con identidades exactas, no tamaño, antigüedad ni repetición de variantes.
-- [ ] F4. Controles: seis vistas de incumbente opuesto, dos tras pérdida del mismo sentido, seis CHoCH, 18 pivotes no disponibles y los cuatro saltos comprometidos únicos de la ronda previa, sin mezclar numeradores. Verificar espejo y prefijos focales; reutilizar las imágenes y ejecutar regresión.
-- [ ] F5. Publicar resultados agregados y dejar en Eva la genealogía y precios. Detener este experimento tras clasificar cada episodio: evidencia adicional, sólo geometría, o indeterminado. No declarar invalidez universal ni certificar H4.
+- [x] F1. Deduplicar por par, corte de ruptura, origen/lado de objetivo y protector propuestos; agrupar luego por identidad causal y tiempo de concesión del incumbente entre variantes. Mostrar si dos propuestas comparten el mismo cierre de mercado.
+- [x] F2. Reconstruir en el prefijo la autoridad, el objetivo y el protector vigentes al abrir; comprobar disponibilidad estricta, continuidad y testigo exacto al cierre.
+- [x] F3. Contrafactual emparejado: conservar todos los hechos, precios, horas y grafo congelado; retirar sólo la proposición «el pivote posterior protege externamente». El rol agrega evidencia de alcance únicamente si un enlace de contención causal lo sitúa en el linaje del incumbente y una evidencia estructural lo distingue del mero cruce; transferencia exige BOS y autoridad con identidades exactas, no tamaño, antigüedad ni repetición de variantes.
+- [x] F4. Controles: seis vistas de incumbente opuesto, dos tras pérdida del mismo sentido, seis CHoCH, 18 pivotes no disponibles y los cuatro saltos comprometidos únicos de la ronda previa, sin mezclar numeradores. Verificar espejo y prefijos focales; reutilizar las imágenes y ejecutar regresión.
+- [x] F5. Publicar resultados agregados y dejar en Eva la genealogía y precios. Detener este experimento tras clasificar cada episodio: evidencia adicional, sólo geometría, o indeterminado. No declarar invalidez universal ni certificar H4.
+
+
+#### Resultado focal tras la respuesta del chat de planificación
+
+En base `df6e022` y prerregistro `4096db8`, se ejecutó la orden acotada del chat «Plan estructural H4». Su dictamen fue dirección técnica, no revisión independiente.
+
+| Par | Vistas | Rupturas únicas | Protectores propuestos | Ruptura × linaje previo | Clasificación |
+| --- | ---: | ---: | ---: | ---: | --- |
+| GBP/USD | 8 | 2 | 1 | 2 | Sólo información geométrica en ambas |
+| AUD/USD | 2 | 1 | 1 | 2 | Sólo información geométrica en la ruptura |
+| **Total** | **10** | **3** | **2** | **4** | **0/3 con evidencia nueva de alcance** |
+
+GBP/USD comparte el mismo incumbente y el mismo pivote propuesto en sus dos rupturas; AUD/USD tiene un único par/cierre contra dos linajes incumbentes, C y D. Hay tres linajes incumbentes globales y las tres rupturas observadas son alcistas. Los espejos sólo comprueban lógica, no equivalencia empírica de mercado.
+
+**Comparación con y sin el rol O→P:** ambos pivotes ya estaban confirmados antes de la apertura, el cruce fue continuo, el objetivo propuesto estaba más allá del objetivo vigente y el protector propuesto más afuera que la protección vigente. La envolvente candidata incluye el rango anterior; no es contención dentro de él. Conservar el precio y el nodo no equivale a darle autoridad. En las diez vistas, el pivote propuesto participa en otras piernas, pero ninguna aporta un vínculo de alcance con la pierna que gobierna para esa nueva pareja, ni BOS externo con objetivo y protector exactos. En AUD/USD el pivote ya había servido como protector externo en las dos vistas, pero **antes** y con otra pareja; no era el protector activo al cruce. Con o sin la etiqueta experimental, se mantienen la misma identidad incumbente y cero transferencias nuevas. Eso descarta la suficiencia de la etiqueta en esta muestra, no toda variante O→P.
+
+**Controles y pruebas:** permanecieron separados los seis conflictos con autoridad opuesta, dos casos del mismo sentido tras pérdida, seis CHoCH, 18 faltas de disponibilidad y cuatro episodios únicos de salto con cierre comprometido. Pasaron diez prefijos SQLite, nueve prefijos recalculados desde OHLC (antes/cierre/después para una vista representativa por ruptura), diez verificaciones de espejo y **290/290 pruebas offline**, sin acceso a red ni inicialización de MT5. Se reutilizaron nueve capturas previamente verificadas, tres por ruptura, con su replay y genealogía privados. No hubo necesidad de generar imágenes duplicadas.
+
+**Reproducción:** `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_continuacion_orden_h4.py BASE SALIDA_PRIVADA_NUEVA`. El script verifica las huellas de los dos recibos privados previos antes de reconstruir. [Agregado focal](Evidencias/H4_CONTINUACION_FOCAL_AGREGADO.json). En Eva: `ORDEN_SALTOS_H4_20261219/CONTINUACION_FOCAL_VERIFICADA/CONTINUACION_H4_PRIVADO.json` conserva los vínculos y tiempos; `ORDEN_SALTOS_H4_20261219/INDICE_VISUAL_CONTINUACION_PRIVADO.json` enlaza por episodio las nueve capturas ya existentes y sus replays.
+
+**Decisión:** F1–F5 verificados en el alcance técnico. No hay apoyo para activar el protector posterior ni elegir una política de saltos; detener el contraste focal. El próximo paso recomendado es una lectura metodológica independiente del paquete neutral, no otra repetición del auditor ni una modificación de la lógica. No se contactó ningún revisor ni se abrió H1, reservas, producción u órdenes. H4 sigue sin certificar.

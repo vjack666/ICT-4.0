@@ -1217,3 +1217,6 @@ Inicio `971e0f9`; protocolo previo `652a95d`. 30 bases vista/par sólo lectura. 
 
 ### 2026-12-19 · Orden de pivotes y saltos H4
 Base `36c1cb0`; prerregistro `6fc9036`. El protector posterior al objetivo describe un candidato de continuación, no una alta de autoridad. Los saltos separan reloj continuo de precio continuo. A/B/C son observación congelada y dos proyecciones, no otro motor. Regresión 290/290; siete fichas históricas y 21 capturas se quedan en Eva; ocho replays espejo y 24 capturas sintéticas acompañan la guía. Rúbrica neutral congelada, no enviada. H4 sin certificar.
+
+### 2026-12-19 · Respuesta del chat de planificación ejecutada
+Base `df6e022`; prerregistro `4096db8`. La respuesta del chat «Plan estructural H4» pidió deduplicar y falsar el rol protector posterior. 10 vistas → 3 rupturas, 2 protectores candidatos y 4 combinaciones ruptura×linaje. Con y sin etiqueta no cambiaron alcance ni autoridad. Se deja el índice visual privado y pruebas 290/290, sin motor ni revisores. Se cierra este contraste, no la certificación de H4.
