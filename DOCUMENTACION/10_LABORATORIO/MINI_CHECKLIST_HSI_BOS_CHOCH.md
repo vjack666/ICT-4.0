@@ -1781,3 +1781,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] T1–T6: contraste acotado de elegibilidad y alcance. 12 prefijos y cuatro ablaciones emparejadas. Se conserva el cruce, no la autoridad externa sin un testigo adicional. Igualdad al abrir no acreditada en el archivo histórico; no cambia el motor. [Resultado y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#elegibilidad-al-abrir-y-evidencia-de-alcance-externo). V01-V10 siguen abiertos.
 
 - [x] N1–N6: investigación del nacimiento sin padre ejecutada. C0/C1 son evidencia geométrica y C2 identifica progresión, pero se activa también en invalidación sin giro. No se aprueba como regla de autoridad. [Resultados y visuales](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-nacimiento-de-autoridad-sin-padre).
+
+- [x] Cierre de la tesis sobre nacimiento sin padre: cinco pares, 7.770 cierres de desarrollo. Se rechaza el testigo como regla suficiente; condicionar cualquier alta futura a evidencia nueva e independiente. [Dictamen y controles](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-de-cierre-autoridad-inicial-h4). No certifica H4 ni cambia el motor.

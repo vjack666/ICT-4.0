@@ -1237,3 +1237,7 @@ El contraste desde `202858c` separó disponibilidad de autoridad en dos casos si
 ### H4 | Nacimiento de autoridad sin padre
 
 Prerregistro `eba1aa3`. C2 prueba que se puede reconstruir ruptura–retroceso–nueva ruptura sin leer la etiqueta externa, pero también se activa en invalidación sin giro. No separa primera alta de readquisición ni justifica una nueva concesión. 62 prefijos y SQLite, 60 referencias causales, seis negativos de borde, simetría en los 11 pares de controles y 290 regresiones protegidas. [Resultado y visuales](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-nacimiento-de-autoridad-sin-padre). Sin cambios al motor ni acceso a reservas.
+
+### H4 | Dictamen de la tesis de autoridad inicial
+
+Base `92a1fec`; prerregistro `458b532`. En 7.770 cierres de 2025 el testigo no circular presentó 166 combinaciones en 129 cortes: 17 coincidencias con pérdida de protección (16 sin BOS externo sobre el objetivo), un cruce local sin BOS externo y cero primeras altas corroboradas. Cerrado como investigación; la falta de testigo exige abstención metodológica. Ver [dictamen y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-de-cierre-autoridad-inicial-h4). Reservas, motor y producción intactos.
