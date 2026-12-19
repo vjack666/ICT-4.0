@@ -1196,3 +1196,9 @@ Base `f3d49be`; código aislado `37a08d6`, validación MSG V2 `bcc20b7`, lectura
 ### 19-dic-2026 | E07/E08: análisis por episodios y ablación aislada
 
 Base `2280ba2`, prerregistro `df0874c` y `1e4e6aa`, auditor `ea62441`. Los 1.512 cortes opuestos forman 116 episodios direccionales y 241 materiales; los 259 cambios de GBP/USD/AUD/USD forman 31 episodios materiales. Cero refutaciones de lecturas acreditadas opuestas al cierre; el control posterior de apertura (código 08ef595) detecta 59 cortes con una protección refutada y rival intacta. Se conservan 4 lotes de E01 sin autoridad. En las 2.236 oportunidades, retirar el testigo de BOS externo permite 45 casos sin respaldo, y retirarlo junto con el linaje permite 1.121. La mediana de amplitud 2024 no basta para acreditar. Pasaron 288 pruebas, 40 prefijos, espejo en 62.240 cuadros y 16 cortes en el visor. Réplica de seis recibos byte por byte. No se cambia el motor ni se certifica H4. [Evidencia y límites](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-e07e08).
+
+### 19-dic-2026 | Genealogía H4 y revisión ciega preparada
+
+Base `965c46c`, preregistro `cd20e5f`, auditor `83601be` y guardia de hojas `35362a2`. Los 63 cierres AUD/USD son dos pares de autoridades (15 y 48), cuatro episodios materiales. Cinco piernas comparten extremos pero no clases/vínculos; los dos BOS externos de E01 corresponden a su propia genealogía, no a la reinterpretación de un CHoCH como giro inmediato. Un grupo acaba por suspensión/sustitución; el otro muestra invalidación bajista y sustitución alcista en el mismo cierre, sin backdating. Controles de cinco pares, 290 pruebas, 4 prefijos, 121 comprobaciones espejo y 16 cortes de visor. Se prepararon 19 fichas privadas, con clave separada y sin enviar a revisor. No se cambia el motor ni se certifica H4.
+
+[Detalle y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-la-auditoría-genealógica-h4).

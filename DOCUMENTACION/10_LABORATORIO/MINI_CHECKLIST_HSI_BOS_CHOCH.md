@@ -1730,3 +1730,11 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 
 - [x] E07/E08 (protocolo ejecutado): 1.512 cierres agrupados en 116 episodios direccionales y 241 materiales; 259 cambios en 31 episodios materiales. Cero refutaciones directas bajo el criterio fijado. La ablación aisló el valor contractual de persistencia, testigo y linaje sin cambiar el motor. [Resultados y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-e07e08).
 - [ ] Aceptación H4: validar con revisor independiente la política de autoridad entre escalas; no promover ni elegir variante con estas pruebas de desarrollo.
+
+### Genealogía de autoridades rivales H4
+
+- [x] Reconstruidos los 63 cierres focales AUD/USD (dos pares, cuatro episodios), con controles en los cinco pares, evidencia espejo y prefijos.
+- [x] Rúbrica y paquete ciego de 19 casos preparados; SHA-256 registrado, clave privada separada. Sin enviar a un revisor.
+- [ ] Dictamen metodológico independiente: no se elige autoridad universal; H4 sin certificar. Sin H1 ni reservas.
+
+[Auditoría, resultados y comandos](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-la-auditoría-genealógica-h4).
