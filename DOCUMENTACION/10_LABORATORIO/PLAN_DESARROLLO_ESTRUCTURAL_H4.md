@@ -1817,3 +1817,13 @@ El dueño autorizó a Espía GPT como revisor ciego. Se envió únicamente el ZI
 **M10, recomendación:** aceptar como corroboración sintética limitada las salvaguardas de causalidad, abstención y ausencia de giro automático. **No aprobar todavía la metodología H4.** Persisten discrepancias de alcance/identidad y de suspensión/recuperación ante salto; no hay defecto causal probado del motor en las comprobaciones realizadas, ni base para promover O→P como autoridad. La diferencia entre un nivel geométrico y una concesión externa no se arregla con cuota de acuerdo. No se cierran V01–V10 ni se abre la validación reservada. El siguiente contraste recomendado es un protocolo metodológico medible que separe: disponibilidad del pivote (incluida igualdad al abrir), alcance con linaje exacto y estado por salto con reloj continuo, con controles espejo. No se autoriza una nueva revisión o cambio de motor por este informe.
 
 **Estado:** M04–M09 ejecutadas; M10 emite una recomendación de aceptación parcial de salvaguardas, no de la metodología completa. M01–M10 son casillas de ejecución y salida de esta ronda, no una certificación. [Recibo agregado de la conciliación](Evidencias/H4_DICTAMEN_ESPIA_AGREGADO.json). Sin compartir custodia, reservas, H1, producción u órdenes.
+
+### Contraste posterior: identidad, reloj y alcance del pivote
+
+Orden técnica del chat de planificación tras el dictamen. Base `57c9fc4`. Limitarse a las cinco discrepancias ya conciliadas. No repetir el dictamen ni elegir política de salto.
+
+- [ ] I1. Reutilizar los cinco casos y fijar identidad por origen, lado, precio, confirmación y referencias.
+- [ ] I2. Separar la confirmación estrictamente previa, exactamente a la apertura y posterior; comparar alcance sólo cuando los pivotes comparables ya estaban disponibles.
+- [ ] I3. Identificar primer testigo distinto y, si sólo coincide el objetivo pero no la pareja completa, declarar ese límite. Mantener el motor congelado.
+- [ ] I4. Repetir prefijos y controles espejo de la relación causal, reutilizar las capturas didácticas y emitir agregado sin revelar las fichas ni su correspondencia.
+- [ ] I5. Actualizar plan, checklist, bitácora y Engram. No elegir un método, certificar H4 ni iniciar H1.
