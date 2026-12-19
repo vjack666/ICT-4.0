@@ -133,6 +133,23 @@ class H4HierarchyControls(unittest.TestCase):
             self.assertTrue(any(x["payload"]["classification"]=="EXTERNAL_REFERENCE" and x["at"]>second["at"] for x in h))
             self.assertFalse(any(x["kind"]=="BOS" and x["at"]<=second["at"] for x in a))
 
+    def test_atomic_graph_rejects_same_close_start(self):
+        from memoria_jerarquica_hsi import hierarchy_h4
+        from proyectar_msg_v2 import Resolver
+        for mirror in (False,True):
+            events=self.stream(mirror)
+            first,second=(next(e for e in events if e["id"]==k) for k in ("p1","p3"))
+            first["at"]=first["available_at"]=second["at"]
+            events.sort(key=lambda e:(e["at"],e["kind"]!="CANDLE"))
+            h=hierarchy_h4(events,atomic=True)
+            target=next(e for e in h if e["references"]["hierarchy_end"]=="p3")
+            target["references"]["hierarchy_start"]="p1"
+            resolve=Resolver()
+            for e in sorted(events+h,key=lambda e:e["at"]):
+                _,_,unresolved,_,_=resolve.project(e)
+                if e is target:
+                    self.assertEqual([x["reason"] for x in unresolved],["HIERARCHY_BATCH_START_NOT_PREKNOWN"])
+
     def test_atomic_conflict_remembers_two_preknown_alternatives_without_grant(self):
         from memoria_jerarquica_hsi import hierarchy_h4
         from proyectar_msg_v2 import Resolver

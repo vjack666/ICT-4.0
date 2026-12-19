@@ -594,7 +594,10 @@ def atomic_comparison(source, manifest, reference, output):
                         perm=replay(rows)
                     demand(all(sorted(a["delta"]["nodes"],key=lambda n:n["id"])==sorted(b["delta"]["nodes"],key=lambda n:n["id"])
                         and sorted(a["delta"]["edges"],key=encode)==sorted(b["delta"]["edges"],key=encode)
-                        and a["dashboard"]==b["dashboard"] for a,b in zip(frames,perm,strict=True)), "Atomic permutation mismatch")
+                        and {k:v for k,v in a.items() if k!="delta"}=={k:v for k,v in b.items() if k!="delta"}
+                        and {k:v for k,v in a["delta"].items() if k not in {"nodes","edges"}}==
+                            {k:v for k,v in b["delta"].items() if k not in {"nodes","edges"}}
+                        for a,b in zip(frames,perm,strict=True)), "Atomic permutation mismatch")
                     del perm
                     h=stages(ev)
                     selected=set(ties); selected.add(next(r[T] for r in rows if r[T]>=SPLIT))

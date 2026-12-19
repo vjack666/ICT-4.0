@@ -122,7 +122,13 @@ class Resolver:
         self.d1_latest_cut=None
 
     def _hierarchy_reference_error(self,e,relation,target):
-        if relation not in ("hierarchy_parent","hierarchy_witness"):
+        batch=e["kind"]=="HIERARCHY_LEG" and e["payload"].get("batch_size",0)>1
+        if batch and relation=="hierarchy_start" and target["available_at"]>=e["at"]:
+            return "HIERARCHY_BATCH_START_NOT_PREKNOWN"
+        if batch and relation=="hierarchy_end" and (target["available_at"]!=e["at"] or
+                target["origin"]!=e["origin"] or target["object_id"]!=e["object_id"]):
+            return "HIERARCHY_BATCH_END_NOT_OWN_PIVOT"
+        if relation not in ("hierarchy_parent","hierarchy_proposed_parent","hierarchy_witness"):
             return None
         open_at=self.candles[e["at"]]["payload"][O]
         if e["kind"]=="HIERARCHY_LEG":
@@ -139,7 +145,8 @@ class Resolver:
                 if (witness.get("classification")!="EXPANSION" or
                     type(witness.get("observed_open")) is not int or
                     witness["observed_open"]>end["origin"] or
-                    target["references"].get("hierarchy_parent")!=e["references"].get("hierarchy_parent")):
+                    target["references"].get("hierarchy_parent")!=(e["references"].get("hierarchy_parent")
+                                                             or e["references"].get("hierarchy_proposed_parent"))):
                     return "HIERARCHY_INVALID_EXPANSION_WITNESS"
         if target["available_at"]>open_at or target["available_at"]>=e["at"]:
             return "HIERARCHY_NOT_KNOWN_AT_OPEN"
