@@ -1159,3 +1159,14 @@ Recibos privados `b809e56a6f8b37c3562487d5217d54daf37e9c66042ef25f8c171b19ef1701
 Se probaron 12.428 consultas H1 de desarrollo 2025 (apertura y cierre de 6.214 velas H1) por variante: 49.712 devoluciones totales, 84 reconstrucciones de prefijo; tiempos y objetos coinciden con SQLite. Verificación interna del Espía: 704 consultas sintéticas, control de zona inválida retirada al cierre, símbolo y variante ajenos rechazados, y defecto de lista H4 desordenada corregido y reproducido en ambos sentidos. 282 regresiones acumuladas. No se modifica la estrategia ni se infiere un sesgo H1.
 
 Recibo SHA-256 `8b8a3518c38a3d1735c5da20ba26258f4b1d609e3bc2f29f5df6d61645511739`; Graphify offline `3b8de7f9963d047078f80eed527804cfd87e96e2de187b981e78feff108975f0`. Reproducción: `replay_fractal_h4.py --handoff REPLAY_SELLADO_DIR FUENTE_SELLADA_2024_2025 SALIDA_LOCAL_NUEVA`. Se prepara el paquete único de Fase 10, sin contactar al revisor. Reservas y producción intactas.
+
+
+### Fase 10 — Paquete consolidado listo; puerta independiente abierta (19-dic-2026)
+
+**Q01–Q04 completados exclusivamente como preparación interna.** H4 Fases 4–9 cerradas técnicamente; 282 pruebas acumuladas. Candidato congelado para revisión: bbb9992435117ebf4ee298c90db27107058e5d8c; árbol: dee252d70c5c90aa321d4cd6af6ed7d5e0c81cb0. No se congela una metodología aprobada ni se selecciona A/B/C/D.
+
+Paquete privado ICT4_H4_AUDITORIA_CONSOLIDADA.zip, SHA-256 e2eac4daa227b34081b62ae32c13b0723b951a6860d3357f04fb41d55f9eae7b, con instrucciones, versión, hashes por fuente, recibos agregados, comandos y alcance de verificación. Contiene el ZIP interno PAQUETE_CIEGO_ENTREGAR_PRIMERO.zip, SHA-256 c8d5a09108293afc67f911a9e97cc047e172510652f329a5541a9dc2ef521621: 12 fichas sintéticas, velas hasta cada corte, gráficas sin anotaciones, rúbrica y plantilla. La clave de comparación queda en Eva en archivo separado; no se entrega al revisor. No se publica ningún ZIP, vela, respuesta o archivo privado en GitHub.
+
+Siguiente acción fuera de ejecución autónoma: un revisor no expuesto recibe **solo** el ZIP ciego y devuelve el dictamen bloqueado. Solo después puede contrastar paquete técnico y desacuerdos. La prueba sintética no certifica metodología histórica ni D1. OBSERVE_ONLY_NO_ORDER, entry_authorized=false. Reservas 2019–2023 y 2026 cerradas. Sin consultas a Grok, GitHub Actions, órdenes o producción.
+
+- [ ] Aceptación consolidada independiente del candidato H4. **Pendiente: no se envió el paquete a un revisor externo.**

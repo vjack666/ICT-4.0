@@ -1,5 +1,7 @@
 # ICT 4.0 — Desarrollo estructural H4
 
+**Estado actual (19-dic-2026):** H4 listo para una sola auditoría externa. Resultado interno por fase: 4 (8/8), 5 (5/5), 6 (5/5), 7 (5/5), 8 (3/3), 9 (3/3), 10 preparación (4/4). Los listados generales describen el alcance; los controles numerados y sus recibos registran el cumplimiento verificado. La aprobación externa sigue pendiente. D1, producción y reservas no se tocaron.
+
 **Dirección técnica de la fábrica | 19 de diciembre de 2026**
 
 🟢 **Decisión técnica: podemos comenzar el desarrollo de H4 sin esperar la certificación definitiva de D1.**
@@ -1079,7 +1081,18 @@ ni se abren reservas, modifica D1, toca producción o ejecutan órdenes.
 
 ### Controles de preparación del dictamen único (Fase 10)
 
-- [ ] Q01 — Congelar el candidato técnico: revisión, huellas por fuente, periodos permitidos, metodología y criterios de aceptación. Dejar A/B/C/D separadas.
-- [ ] Q02 — Entregar paquete neutral con casos sintéticos reproducibles, plantilla de dictamen y manifiesto SHA-256. Sin veredictos, claves, datos privados ni horizontes posteriores al corte.
-- [ ] Q03 — Asentar en el paquete técnico separado los comandos, recibos y alcance verificable de fractales, jerarquía, autoridad, sesgo/momentum, FVG, contexto D1, entrega H1 y replay. Distinguir paridad técnica de aceptación histórica.
-- [ ] Q04 — Registrar diferencias metodológicas y controles pendientes. Detener ejecución autónoma al dejar el paquete listo; no contactar revisores ni marcar aprobación externa.
+- [x] Q01 — Congelar el candidato técnico: revisión, huellas por fuente, periodos permitidos, metodología y criterios de aceptación. Dejar A/B/C/D separadas.
+- [x] Q02 — Entregar paquete neutral con casos sintéticos reproducibles, plantilla de dictamen y manifiesto SHA-256. Sin veredictos, claves, datos privados ni horizontes posteriores al corte.
+- [x] Q03 — Asentar en el paquete técnico separado los comandos, recibos y alcance verificable de fractales, jerarquía, autoridad, sesgo/momentum, FVG, contexto D1, entrega H1 y replay. Distinguir paridad técnica de aceptación histórica.
+- [x] Q04 — Registrar diferencias metodológicas y controles pendientes. Detener ejecución autónoma al dejar el paquete listo; no contactar revisores ni marcar aprobación externa.
+
+
+### Fase 10 — Paquete consolidado listo; puerta independiente abierta (19-dic-2026)
+
+**Q01–Q04 completados exclusivamente como preparación interna.** H4 Fases 4–9 cerradas técnicamente; 282 pruebas acumuladas. Candidato congelado para revisión: bbb9992435117ebf4ee298c90db27107058e5d8c; árbol: dee252d70c5c90aa321d4cd6af6ed7d5e0c81cb0. No se congela una metodología aprobada ni se selecciona A/B/C/D.
+
+Paquete privado ICT4_H4_AUDITORIA_CONSOLIDADA.zip, SHA-256 e2eac4daa227b34081b62ae32c13b0723b951a6860d3357f04fb41d55f9eae7b, con instrucciones, versión, hashes por fuente, recibos agregados, comandos y alcance de verificación. Contiene el ZIP interno PAQUETE_CIEGO_ENTREGAR_PRIMERO.zip, SHA-256 c8d5a09108293afc67f911a9e97cc047e172510652f329a5541a9dc2ef521621: 12 fichas sintéticas, velas hasta cada corte, gráficas sin anotaciones, rúbrica y plantilla. La clave de comparación queda en Eva en archivo separado; no se entrega al revisor. No se publica ningún ZIP, vela, respuesta o archivo privado en GitHub.
+
+Siguiente acción fuera de ejecución autónoma: un revisor no expuesto recibe **solo** el ZIP ciego y devuelve el dictamen bloqueado. Solo después puede contrastar paquete técnico y desacuerdos. La prueba sintética no certifica metodología histórica ni D1. OBSERVE_ONLY_NO_ORDER, entry_authorized=false. Reservas 2019–2023 y 2026 cerradas. Sin consultas a Grok, GitHub Actions, órdenes o producción.
+
+- [ ] Aceptación consolidada independiente del candidato H4. **Pendiente: no se envió el paquete a un revisor externo.**
