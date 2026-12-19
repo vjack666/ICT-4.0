@@ -304,22 +304,26 @@ Ejemplo: H4 puede conservar una estructura externa alcista mientras desarrolla u
 
 No todo máximo superado es un BOS. No todo mínimo roto es un CHoCH.
 
-### Checklist
+### Checklist numerado (base J6: `2fdb548`)
 
-- [ ] Reutilizar el clasificador de evidencia HSI-02.
-- [ ] Registrar contactos y mechas.
-- [ ] Registrar cruces confirmados mediante cuerpo.
-- [ ] Diferenciar saltos de apertura.
-- [ ] Comprobar que el nivel era conocido antes de la ruptura.
-- [ ] Identificar el protector estructural anterior.
-- [ ] Clasificar BOS interno.
-- [ ] Clasificar BOS externo.
-- [ ] Clasificar CHoCH interno.
-- [ ] Clasificar CHoCH externo.
-- [ ] Separar advertencia de giro confirmado.
-- [ ] Evitar rupturas duplicadas.
-- [ ] Conservar el historial de autoridad.
-- [ ] Auditar casos de ascenso de niveles exclusivamente en H4.
+- [ ] **A01 · Base (J6):** confirmar main, Engram, Graphify, contratos, 260 pruebas y mantenimiento de 16/16 + 6/6.
+- [ ] **A02 · Auditoría (A01):** reproducir el embudo de corredor y documentar qué se reutiliza, adapta o descarta.
+- [ ] **A03 · Autoridad (A02):** separar referencia geométrica, adquisición, conservación, suspensión, invalidación, transferencia e incertidumbre.
+- [ ] **A04 · Interacción (A03):** HSI-02, toque, mecha, cuerpo, cierre, salto, recuce y ruptura local, con controles espejo.
+- [ ] **A05 · Clasificación (A04):** BOS/CHoCH interno y externo con autoridad de alcance conocido al abrir; CHoCH no confirma giro.
+- [ ] **A06 · Integración (A05):** registrar referencias tipadas inmutables; verificar motor, grafo, SQLite, replay y navegador.
+- [ ] **A07 · Replay (A06):** 2024 contexto y 2025 desarrollo EUR/USD H4 en A/B/C/D; contrastar desacuerdos y prefijos sin seleccionar por cantidad.
+- [ ] **A08 · Regresión (A07):** mantener D1 idéntico, reproducir desde Git y publicar solo código y evidencia agregada.
+- [ ] **A09 · Puerta (A08):** detenerse en reproducción técnica independiente; no inferir aceptación histórica del ensayo sintético.
+
+**Reglas previas a la implementación:** reutilizar HSI-02 para geometría,
+los fractales confirmados y su linaje H4 para proponer referencias, y el replay,
+SQLite y el visor existentes. No heredar el corredor D1 ni bajar umbrales.
+Para adquirir autoridad se necesita un cierre continuo que supere un objetivo
+conocido al abrir y un protector confirmado del mismo tramo. Una ruptura local,
+mecha, toque o salto no adquieren autoridad. La transferencia requiere alcance,
+dirección y evidencia nueva; queda prohibido el ascenso automático de interno
+a externo. Sin vencimiento por edad. Reservas cerradas y sin producción.
 
 ### Pruebas obligatorias
 
