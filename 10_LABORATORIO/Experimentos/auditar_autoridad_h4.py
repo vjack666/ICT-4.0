@@ -984,7 +984,7 @@ def ancestry_nodes(ix,seed,cut):
         if not uid or uid in result: continue
         if uid not in nodes or nodes[uid]["at"]>cut: raise ValueError("Noncausal genealogy")
         result.add(uid)
-        waiting.extend(dst for rel,dst in refs[uid].items() if rel in GENEALOGY_EDGES)
+        waiting.extend(dst for rel,dst in refs.get(uid,{}).items() if rel in GENEALOGY_EDGES)
     return sorted(result,key=lambda uid:(nodes[uid]["at"],uid))
 
 def pivot_token(n):
