@@ -1962,3 +1962,20 @@ Los tres positivos compartidos por base y distancia tuvieron la misma mediana de
 **Evidencia:** 70 verificaciones de prefijo, 292 usos de protector con identidad y confirmación previa verificadas, 15.560 velas con inversión recíproca y resultados equivalentes del predicado, 290 pruebas protegidas sin intentos MT5/red. La captura positiva y negativa se conservan en Eva: vista anterior, propuesta y desenlace de evaluación por separado, sin incorporar este último al replay causal de la propuesta. Reproducir desde el checkout con Python `-I -B` y `EJECUTAR_LOTE_CUSUM_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS`; `CAPTURAR_LOTE_CUSUM_H4.py` acepta los mismos argumentos. Los guiones y las velas de los cinco pares quedan en custodia local. Sólo se publica agregado. Sin reservas, motor, H1, producción ni órdenes.
 
 **Próximo contraste que sí aporta:** usar la distancia como filtro candidato congelado y auditar los 45 positivos no anticipados: distinguir ausencia de un protector válido de protector que sólo se conoce después del desenlace, sin relajar causalidad. El filtro discrimina mejor que la base dentro de esta muestra, pero no acredita un nacimiento externo.
+
+#### Auditoría paralela de los 45 positivos no anticipados
+
+**Base `15b7d8b`.** Cinco lotes simultáneos, uno por par, sobre los mismos replays de 2024–2025. No se recalibró el filtro de distancia ni se volvió a seleccionar la cohorte. Huellas del replay verificadas contra el recibo original. Se reprodujeron exactamente las decisiones del filtro congelado en los 48 positivos y 170 negativos resueltos. Los cambios de condición que se muestran a continuación son diagnósticos sobre esa misma muestra, no reglas promovidas.
+
+| Primera limitación efectiva en los 45 omitidos | Casos |
+| --- | ---: |
+| Había un candidato contrario, pero no obtuvo confirmación utilizable antes de terminar el episodio | 23 |
+| El protector sí fue utilizable, pero en el corte del desenlace o después | 14 |
+| No apareció un candidato contrario dentro del episodio | 8 |
+| Había un protector utilizable a tiempo y sólo faltó alcanzar el umbral de distancia | 0 |
+
+De los 14 tardíos, uno fue elegible en el corte del desenlace y 13 después; en seis el origen geométrico precedía a la vela resolutiva, aunque su disponibilidad estricta no. En 17 de los 45 el desenlace llegó en dos velas H4 o menos; este conteo es descriptivo y se solapa con los grupos. **El cuello de botella observado es la disponibilidad del protector**, no la distancia.
+
+**Contrafactuales emparejados, positivos / falsas propuestas antes del desenlace:** C congelado con distancia, **3 / 3**; sustituir geometría por A, **4 / 2** pero pierde uno de los tres aciertos y añade otros dos; usar D, **2 / 3** y pierde un acierto; permitir igualdad temporal en C, **4 / 4**, sin resolver la precedencia histórica del feed. Permitir orígenes también dentro de las 30 velas previas, aún exigiendo confirmación estricta para decidir, alcanza **39 / 29**: conserva los tres originales, añade 36 positivos y 26 falsos. Ese último resultado no demuestra que los niveles anteriores gobernaran la estructura; sólo desplaza el cuello de botella de disponibilidad a selección de autoridad. No se incorpora ningún cambio al motor.
+
+**Reproducción:** en Eva, `DIAGNOSTICAR_45_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS` con Python `-I -B` abre un proceso por par, usa `EPISODIOS_LOTE_CUSUM_H4_PRIVADOS.json` preexistente, verifica las huellas de origen y conserva `DIAGNOSTICO_45_H4_PRIVADO.json` y `RECIBO_45_H4_AGREGADO.json`. La prueba siguiente, si se construye un criterio nuevo, debe filtrar **qué nivel anterior merece proteger** en lugar de bajar el umbral o aceptar todos. H4 sigue abierto. Reservas, D1/H1, motor y producción intactos.

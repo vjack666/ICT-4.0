@@ -1785,3 +1785,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] Cierre de la tesis sobre nacimiento sin padre: cinco pares, 7.770 cierres de desarrollo. Se rechaza el testigo como regla suficiente; condicionar cualquier alta futura a evidencia nueva e independiente. [Dictamen y controles](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-de-cierre-autoridad-inicial-h4). No certifica H4 ni cambia el motor.
 
 - [x] Lote comparativo preregistrado y ejecutado: distancia 3 falsas frente a 12, mismos tres positivos anticipados y misma demora; CUSUM pierde los tres. [Resultados, limitaciones y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-lote-h4). Autoridad inicial abierta, sin cambio del motor.
+
+- [x] 45/45 omisiones H4 auditadas en cinco lotes. [Cuello de botella: disponibilidad del protector](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-paralela-de-los-45-positivos-no-anticipados). No se acredita autoridad a un nivel anterior por defecto.

@@ -1245,3 +1245,7 @@ Base `92a1fec`; prerregistro `458b532`. En 7.770 cierres de 2025 el testigo no c
 ### H4 | Contraste aislado de CUSUM y filtros
 
 Prerregistro `186be00`. 536 episodios en 7.770 cierres de 2025. CUSUM descartado como filtro incremental del diseño: 1 falso y 0 positivos anticipados frente a 12 y 3 de la base. Distancia: 3 falsos, los mismos 3 positivos anticipados y mediana de demora intacta. Cobertura insuficiente para acreditar autoridad inicial. 70 prefijos, espejo recíproco y 290 pruebas protegidas. [Informe](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-lote-h4). Evidencia visual histórica en Eva; sin datos privados en GitHub y sin cambios al motor, reservas ni producción.
+
+### H4 | Diagnóstico de los 45 positivos omitidos
+
+Cinco lotes paralelos: 23 candidatos sin confirmación utilizable, 14 protectores tardíos, ocho sin candidato contrario. Con el protector congelado, distancia no descartó ningún positivo que tuviera protector válido a tiempo. Admitir orígenes anteriores recupera 36 positivos, pero añade 26 falsas propuestas; no aprobado. [Auditoría y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-paralela-de-los-45-positivos-no-anticipados). Motor sin cambios.
