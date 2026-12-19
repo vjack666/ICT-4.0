@@ -404,9 +404,11 @@ $("cut").onchange=()=>{stop();applyCut(Number($("cut").value));};
 $("mode").onchange=()=>{graphRender();drawChart(false);renderInspector();};
 $("jump-search").oninput=renderAudit;
 $("method").onchange=()=>{
- stop();const prevCut=packet.frames[currentMethod][currentIndex].cut;
- currentMethod=$("method").value;cache=null;selected=null;dateOptions();
- const idx=packet.frames[currentMethod].findLastIndex(f=>f.cut<=prevCut);applyCut(Math.max(0,idx),true);
+ stop();const prevCut=packet.frames[currentMethod][currentIndex].cut,nextMethod=$("method").value;
+ const idx=packet.frames[nextMethod].findLastIndex(f=>f.cut<=prevCut);
+ if(idx<0){$("method").value=currentMethod;$("data-status").textContent="La variante no tiene un corte disponible en ese momento.";return;}
+ currentMethod=nextMethod;cache=null;selected=null;dateOptions();applyCut(idx,true);
+ $("data-status").textContent=packet.synthetic?"Demostración sintética cargada.":"Reproducción privada cargada.";
 };
 window.loadMSG=function loadMSG(p){
  validate(p);stop();packet=p;cache=null;selected=null;lastChartCut=null;controls={outer:true,inner:true,data:true};cam={x:0,y:0,k:1};syncToggles();
@@ -419,11 +421,12 @@ window.loadMSG=function loadMSG(p){
  $("data-status").textContent=p.synthetic?"Demostración sintética cargada.":"Reproducción privada cargada.";
  $("data-status").dataset.error="false";
 };
-$("replay-file").addEventListener("change",async e=>{
- const f=e.target.files[0];if(!f)return;
- try{if(f.size>50_000_000)throw Error("El archivo excede 50 MB.");window.loadMSG(JSON.parse(await f.text()));}
+async function loadReplayFile(f){
+ if(!f)return;
+ try{if(f.size>128_000_000)throw Error("El archivo excede 128 MB.");window.loadMSG(JSON.parse(await f.text()));}
  catch(err){$("data-status").textContent=err?.message||"No se pudo abrir el replay.";$("data-status").dataset.error="true";}
-});
+}
+$("replay-file").addEventListener("change", e=>loadReplayFile(e.target.files[0]));
 </script>
 </body>
 </html>
