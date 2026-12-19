@@ -1823,3 +1823,14 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 **H4, CUSUM acumulado (desarrollo):** 0/22 recruces anticipados; 3/16 avisos tempranos de deterioro, no de giro. Se conserva como alarma experimental y se registra el estado de las hipótesis comparadas. [Detalle](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-acumulativo-cusum-avisa-en-algunos-deterioros-no-anticipa-el-recruce).
 
 **H4, seis líneas metodológicas (desarrollo):** contraste acumulativo terminado, sin promoción. Coexistencia multiescala y regiones confirmadas como descripción; orden intravela no identificable. [Tabla y recibos](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultados-de-los-seis-contrastes).
+## H4: auditoría causal de genealogía entre escalas
+
+- [x] Reusar las seis pruebas y mantener sus conclusiones negativas.
+- [x] Congelar criterio no circular; conservar origen, confirmación y disponibilidad de ambas escalas.
+- [x] Contrastar geometría, dirección, ancla común y clasificador congelado sobre 79 cortes.
+- [x] Someter a controles padre falso, simultaneidad, doble toque y pérdida de apoyo.
+- [x] Verificar 79 prefijos, 79 recíprocos, SQLite, Chromium y 290 regresiones.
+- [x] Reutilizar el visor privado antes/evento/después con relación tipada.
+- [ ] Demostrar evidencia estructural incremental: 2 pares de control comparables, 0 testigos gruesos históricos. Evidencia insuficiente; no se acredita autoridad externa ni se certifica H4.
+
+Resultados y reproducción: [plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-la-auditoría-causal-entre-escalas).

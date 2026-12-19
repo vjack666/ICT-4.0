@@ -2487,3 +2487,59 @@ No se declara valor causal incremental si la única diferencia es una
 coincidencia por construcción o no hay controles comparables. No se declara
 autoridad externa por coincidencia direccional, contención, BOS o CUSUM.
 
+### Resultado de la auditoría causal entre escalas
+
+**Dictamen: evidencia insuficiente de valor estructural incremental; el
+parentesco geométrico no acredita autoridad externa.** El protocolo quedó
+fijado en `33b5c4c`. Se evaluaron las 79 firmas únicas previamente inventariadas;
+16 quedaron censuradas por hueco o fin de serie, no cuentan como negativos.
+
+| Señal disponible antes de abrir | Recruce (22) | Sin recruce (41) |
+|---|---:|---:|
+| Ambas escalas disponibles | 15 | 30 |
+| Contención geométrica | 11 | 14 |
+| Misma dirección | 13 | 16 |
+| Direcciones opuestas | 2 | 14 |
+| Contención y dirección | 9 | 10 |
+| Ancla común exacta con precedencia fina | 4 | 7 |
+| Ancla común coincide con fractal dinámico conocido, por vela y lado | 1 | 4 |
+| Empate de confirmación con apertura, alguna escala | 8 | 6 |
+| Asignación externa congelada, mismo corte y dirección | 3 | 2 |
+| Primer cruce del objetivo grueso con apoyo intacto | 0 | 0 |
+
+El mismo extremo, confirmado primero a escala fina y luego gruesa, aporta
+trazabilidad que no da la simple contención. No demuestra quién gobierna H4.
+Entre 19 casos con geometría y dirección sólo se pudieron emparejar dos
+controles distintos con ancla no compartida, dentro de estratos por par,
+dirección y tipo de corte; no se estima una ventaja predictiva con esos
+estratos. Ninguno de los cinco cortes con asignación externa congelada
+presentó el testigo grueso requerido por el protocolo. Eso no refuta por sí
+solo al clasificador: éste utiliza una definición distinta de nivel. El
+testigo propuesto tiene control sintético positivo, pero cero históricos en
+esta ventana. No generalizar a otros umbrales, feeds, horas ni cohortes.
+
+Se verificaron 79 prefijos recalculados, 79 inversiones recíprocas y seis
+controles: vínculo verdadero, falso por ancla distinta, confirmación conjunta,
+empate con apertura, apoyo perdido y reflejo. En el doble toque de control
+sólo se califica el cierre, sin inferir orden intravela. La asociación con
+fractales usa coincidencia de vela y lado antes de abrir, no coincidencia de
+precio ni nomenclatura de autoridad. El comparador no emplea CUSUM como veto
+ni reabre ninguna de las seis conclusiones anteriores.
+
+El visor MSG V2 privado conserva las dos confirmaciones, el extremo compartido
+y la relación tipada de movimiento; el recruce se muestra en su propio corte.
+Se reconstruyeron 16 cortes en SQLite, 3 prefijos exactos y 4 pasos en
+Chromium (antes, evento, después y regreso). Las 290 regresiones pasaron
+sin conexión a MT5 ni órdenes; la primera ejecución del arnés usó un stub
+sin constantes de MetaTrader y se corrigió sustituyendo sólo las llamadas
+operativas, sin cambios de código del motor.
+
+Reproducción en Eva, desde el checkout y utilizando el directorio existente
+de recibos privados: ejecutar `AUDITAR_GENEALOGIA_ENTRE_ESCALAS_H4.py` y
+`VISOR_GENEALOGIA_ENTRE_ESCALAS_H4.py` con Python 3 y los parámetros
+`RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`; reutilizan los
+replays verificados y el detector DC de los seis contrastes. SHA-256 de
+recibo agregado: `c2c52f0f6507f0bdbf2c32ca8848f6f0e2ecf8f2e990fcb8b3c86c722e000288`.
+No se publican velas, sellos de casos ni el visor privado.
+H4 permanece sin certificar; D1, H1, reservas y producción no cambiaron.
+OBSERVE_ONLY_NO_ORDER; entry_authorized=false.
