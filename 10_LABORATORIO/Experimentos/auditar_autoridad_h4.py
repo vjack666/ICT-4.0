@@ -500,7 +500,7 @@ def compare_recorded_lineage(reference, atomic, output):
                 old_id,older=old_index[m][t]; new_id,new=states[m][t]
                 evidence[m]={"before":old_id,"after":new_id,
                               "bias_before":older["bias"],"bias_after":new["bias"],
-                              "phase_before":older["phase"],"phase_after":new["phase"],
+                              "phase_before":older["classification"],"phase_after":new["classification"],
                               "momentum_before":older["momentum"],"momentum_after":new["momentum"],
                               "protection_before":older["outer"]["protection"],
                               "protection_after":new["outer"]["protection"]}
