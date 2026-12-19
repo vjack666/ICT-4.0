@@ -262,3 +262,83 @@ class H4AuthorityControls(unittest.TestCase):
             self.assertTrue(any(x["at"]==cut and x["payload"]["classification"]=="EXPANSION" for x in h))
             self.assertTrue(any(x["at"]==cut and x["lane"]=="outer" and x["payload"]["classification"]=="OPEN_JUMP" for x in out))
             self.assertFalse(any(x["at"]==cut and x["lane"]=="outer" and x["kind"] in {"BOS","H4_AUTHORITY"} for x in out))
+
+
+
+class H4ReadingControls(unittest.TestCase):
+    def test_mirrored_choch_loses_bias_without_granting_reversal(self):
+        from memoria_jerarquica_hsi import reading_h4
+        for mirror,expected in ((False,"BULLISH"),(True,"BEARISH")):
+            e,h,a=H4AuthorityControls.scenario(mirror)
+            out=reading_h4(e,h,a)
+            at=lambda index: next(n["payload"] for n in reversed(out) if n["at"]<=(index+1)*14400)
+            self.assertEqual(at(0)["bias"],"UNKNOWN")
+            self.assertEqual(at(3)["classification"],"NEUTRAL")
+            self.assertEqual(at(7)["inner"]["direction"],expected)
+            self.assertEqual(at(7)["bias"],"UNKNOWN")
+            self.assertEqual(at(9)["bias"],expected)
+            self.assertEqual(at(10)["bias"],expected)
+            self.assertEqual(at(10)["momentum"],"UNKNOWN")
+            self.assertEqual(at(10)["classification"],"PROTECTED_UNRESOLVED")
+            self.assertEqual(at(11)["momentum"],"UNKNOWN")
+            self.assertEqual(at(13)["bias"],"TRANSITION")
+            self.assertEqual(at(13)["outer"]["remembered"],expected)
+            self.assertIsNone(at(13)["outer"]["protection"])
+            self.assertIsNotNone(at(13)["outer"]["previous_protection"])
+
+    def test_mirrored_gap_suspends_without_recovering_from_price_alone(self):
+        from memoria_jerarquica_hsi import reading_h4
+        for mirror,expected in ((False,"BULLISH"),(True,"BEARISH")):
+            e,h,a=H4AuthorityControls.scenario(mirror,gap=96*3600+1,gap_at=12)
+            n=reading_h4(e,h,a)[-1]["payload"]
+            self.assertEqual(n["bias"],"UNKNOWN")
+            self.assertEqual(n["outer"]["status"],"SUSPENDED")
+            self.assertEqual(n["outer"]["remembered"],expected)
+            self.assertIsNone(n["outer"]["protection"])
+
+    def test_actual_bos_replaces_protector_but_open_jump_does_not(self):
+        from memoria_jerarquica_hsi import reading_h4
+        for mirror in (False,True):
+            for jump in (False,True):
+                e,h,a=H4AuthorityControls.scenario(mirror,transfer=True,transfer_jump=jump)
+                out=reading_h4(e,h,a)
+                n=out[-1]["payload"]["outer"]
+                self.assertEqual(n["protection"]["id"],"p1" if jump else "p11")
+                self.assertEqual(None if n["previous_protection"] is None else n["previous_protection"]["id"],None if jump else "p1")
+                if not jump:
+                    self.assertEqual(out[-1]["payload"]["classification"],"EXPANSION")
+                    self.assertEqual(out[-1]["payload"]["momentum"],"BEARISH" if mirror else "BULLISH")
+
+    def test_reconstruction_is_append_only_and_graph_rejects_wrong_lane(self):
+        from memoria_jerarquica_hsi import reading_h4,hierarchy_h4,authority_h4
+        from proyectar_msg_v2 import Resolver
+        for mirror in (False,True):
+            events,h,a=H4AuthorityControls.scenario(mirror)
+            out=reading_h4(events,h,a)
+            for cut in [e["at"] for e in events if e["kind"]=="CANDLE"]:
+                prefix=[e for e in events if e["at"]<=cut]
+                hh=hierarchy_h4(prefix)
+                self.assertEqual(reading_h4(prefix,hh,authority_h4(prefix,hh)),[n for n in out if n["at"]<=cut])
+            resolver=Resolver()
+            check=False
+            for n in sorted(events+h+a+out,key=lambda e:e["at"]):
+                if not check and n["kind"]=="H4_READING" and n["references"]["h4_state_inner"] and not n["references"]["h4_state_outer"]:
+                    bad={**n,"references":{**n["references"],"h4_state_outer":n["references"]["h4_state_inner"]}}
+                    self.assertEqual([u["reason"] for u in resolver.project(bad)[2]],["H4_WRONG_STATE_SCOPE"])
+                    check=True
+                else: self.assertEqual(resolver.project(n)[2],[])
+            self.assertTrue(check)
+
+    def test_opposition_does_not_downgrade_external_bias(self):
+        from memoria_jerarquica_hsi import reading_h4
+        from copy import deepcopy
+        for mirror,expected,opposing in ((False,"BULLISH","BEARISH"),(True,"BEARISH","BULLISH")):
+            events,h,a=H4AuthorityControls.scenario(mirror)
+            limit=10*14400
+            e=[n for n in events if n["at"]<=limit]; hh=[n for n in h if n["at"]<=limit]
+            aa=deepcopy([n for n in a if n["at"]<=limit])
+            inner=next(n for n in aa if n["kind"]=="H4_AUTHORITY" and n["lane"]=="inner")
+            inner["payload"]["direction"]="UP" if mirror else "DOWN"
+            state=reading_h4(e,hh,aa)[-1]["payload"]
+            self.assertEqual((state["bias"],state["inner"]["direction"],state["momentum"],state["classification"],state["conflict"]),
+                             (expected,opposing,opposing,"CONFLICT",True))

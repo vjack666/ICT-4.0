@@ -20,7 +20,7 @@ SCRIPT=r"""
 const verify=(x,why)=>{if(!x)throw Error(why)};
 const fixture=PAYLOAD, expected=EXPECTED;
 try{
-let checked=0, points=0, parentLinks=0, graphEdges=0, protectionChecks=0, segmentChecks=0;
+let checked=0, points=0, parentLinks=0, graphEdges=0, protectionChecks=0, segmentChecks=0, readingChecks=0;
 const initial=fixture.frames.C;
 window.loadMSG(fixture);
 verify(markers&&typeof markers.setMarkers==="function","chart_marker_API");
@@ -36,6 +36,14 @@ for(const i of [...initial.keys(),...initial.keys()].map((x,j)=>j<initial.length
  idx(i);
  const e=expected[i], label=String(e.cut);
  verify(document.body.dataset.cut===label,"cut "+label);
+ if(e.reading){
+   for(const [title,expected] of Object.entries(e.reading)){
+     const values=[...document.querySelectorAll("#dashboard .metric span")];
+     const key=values.find(el=>el.textContent===title);
+     verify(!!key&&key.nextElementSibling?.textContent===expected,"reading "+title+" at "+label);
+     readingChecks++;
+   }
+ }
  verify(eq(sort(cache.nodes.keys()),sort(e.ids)),"nodes at "+label);
  verify(eq(sort(cache.edges.map(x=>key(x.from,x.to,x.relation))),sort(e.edges.map(x=>key(...x)))),"edges at "+label);
  verify(eq(sort(observedMarks.map(x=>JSON.stringify(x))),sort(e.points.map(x=>JSON.stringify(x)))),"chart marker identity, origin and price at "+label);
@@ -78,7 +86,7 @@ mode("history");
 verify(eq(sort(observedMarks.map(x=>JSON.stringify(x))),sort(expected.at(-1).points.map(x=>JSON.stringify(x)))),"history restores points");
 verify(parentLinks>0&&graphEdges>0,"nonvacuous parent parity");
 const receipt=document.createElement("pre");receipt.id="j6-result";receipt.hidden=true;
-receipt.textContent=JSON.stringify({checked,points,parentLinks,graphEdges,protectionChecks,segmentChecks});document.body.append(receipt);
+receipt.textContent=JSON.stringify({checked,points,parentLinks,graphEdges,protectionChecks,segmentChecks,...(readingChecks?{readingChecks}:{})});document.body.append(receipt);
 document.body.dataset.j6="pass";
 }catch(e){document.body.dataset.j6="fail";const n=document.createElement("pre");n.id="j6-error";n.textContent=e.stack;document.body.append(n);}
 })();
@@ -115,15 +123,20 @@ def collect(frames):
         links.extend((x["from"],x["to"],x["relation"]) for x in delta["edges"])
         points=[(n["id"],n["start_time"],n["price"]) for n in prices.values()
                 if n["kind"]!="FRACTAL_DISCARDED"][-30:]
-        yield dict(cut=fr["cut"],ids=list(nodes),edges=list(links),
+        reading={k:v for k,v in fr["dashboard"].items() if k in {
+                 "Sesgo externo H4","Dirección externa recordada","Dirección interna H4",
+                 "Momentum estructural H4","Fase estructural H4","Protector externo H4",
+                 "Protector interno H4","Causa estructural H4"}}
+        yield dict(**({"reading":reading} if reading else {}),cut=fr["cut"],ids=list(nodes),edges=list(links),
                    points=[x for x in points if x[1] in candles],newParents=parents,
                    active=[(n["id"],n["price"],n["lane"]) for n in live.values()],
                    segments=[(n["id"],n["start_time"],n["end_time"],n["price"]) for n in structural[-10:]
                              if n["start_time"] in candles and n["end_time"] in candles and n["start_time"]<n["end_time"]])
 
-def run(dest, chrome, *, authority=False):
+def run(dest, chrome, *, authority=False, reading=False):
+    authority=authority or reading
     dest.mkdir(parents=True,exist_ok=True)
-    test=lambda rows: packet(rows,"C",.015,"SYN",closed_through=rows[-1][T],include_hierarchy=True,include_authority=authority)[0]
+    test=lambda rows: packet(rows,"C",.015,"SYN",closed_through=rows[-1][T],include_hierarchy=True,include_authority=authority,include_reading=reading)[0]
     def has_parent(result):
         frames=list(collect(result["frames"]["C"]))
         return any(c["newParents"] for c in frames) and (not authority or any(c["active"] and c["segments"] for c in frames))
@@ -157,7 +170,7 @@ def run(dest, chrome, *, authority=False):
                 assert out[direction]["protectionChecks"]>0 and out[direction]["segmentChecks"]>0
             out[direction]["viewer_sha256"]=file_digest(__import__("io").BytesIO(viewer.encode("utf8")),"sha256").hexdigest()
         result={"browser":chrome.name,"synthetic":True,"seed":seed,"results":out}
-        (dest/"recibo_paridad_j6.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
+        (dest/("recibo_paridad_lectura_h4.json" if reading else "recibo_paridad_j6.json")).write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
         return result
 
 if __name__=="__main__":
@@ -165,6 +178,7 @@ if __name__=="__main__":
     p.add_argument("output",type=Path)
     p.add_argument("--chrome",type=Path,default=default_browser())
     p.add_argument("--authority",action="store_true")
+    p.add_argument('--reading',action='store_true')
     a=p.parse_args()
     if a.chrome is None: p.error("Use --chrome")
-    print(json.dumps(run(a.output,a.chrome,authority=a.authority),indent=2))
+    print(json.dumps(run(a.output,a.chrome,authority=a.authority,reading=a.reading),indent=2))

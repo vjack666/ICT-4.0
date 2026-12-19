@@ -650,3 +650,136 @@ def authority_h4(events, hierarchy):
             proposed[lane]=dict(leg=h["id"],parent=parent,side=side,cap=cap,protect=protector)
         prior=bar
     return result
+
+
+
+def reading_h4(events, hierarchy, authority):
+    """Append only structural readings at closed candles; no authority is inferred here."""
+    from itertools import groupby
+
+    history=[]; legs={}; closed=set(); lanes={}; remembered={}
+    grants={}; lookup={}; latest_ref=None; geometrical_break=None
+    last=None; expansion_ended=set()
+    directional={"UP":"BULLISH","DOWN":"BEARISH"}
+    stream=sorted(events+hierarchy+authority,key=lambda e:e["at"])
+
+    def ancestry(leg, root=None, *, live=True):
+        seen=set()
+        while leg is not None and leg in legs:
+            if (live and leg in closed) or leg in seen: return False
+            if leg==root: return True
+            seen.add(leg)
+            point=legs[leg]
+            # A replacement's parent link records lineage, not current containment.
+            if point["payload"]["classification"].startswith("EXTERNAL"): break
+            leg=point["references"].get("hierarchy_parent")
+        return root is None
+
+    def lane_value(lane):
+        event=lanes.get(lane)
+        if not event:
+            return dict(direction="UNKNOWN",remembered="UNKNOWN",status="UNKNOWN",protection=None,
+                        previous_protection=None,authority=None,target=None)
+        p=event["payload"]; r=event["references"]
+        protection=lookup.get(r.get("h4_new_protection"))
+        previous=lookup.get(r.get("h4_previous_protection"))
+        target=lookup.get(r.get("h4_target")) if protection else None
+        def level(x):
+            return None if x is None else dict(id=x["id"],object_id=x["object_id"],price=x["price"],
+                                               side=x["payload"]["side"],known_at=x["available_at"])
+        return dict(direction=directional[p["direction"]] if p["validity"]=="ACTIVE" else
+                    "TRANSITION" if p["validity"]=="INVALIDATED" else "UNKNOWN",
+                    remembered=remembered[lane],status=p["validity"],protection=level(protection),
+                    previous_protection=level(previous),authority=event["id"],target=level(target))
+
+    for cut, group in groupby(stream,key=lambda e:e["at"]):
+        candle=None; consequences=[]
+        for e in group:
+            lookup[e["id"]]=e
+            kind=e["kind"]; p=e["payload"]; r=e["references"]; tag=p.get("classification")
+            if kind=="CANDLE": candle=e
+            elif kind=="HIERARCHY_LEG" and tag!="UNCLASSIFIED":
+                legs[e["id"]]=e
+                if tag.startswith("EXTERNAL"):
+                    latest_ref=e["id"]; geometrical_break=None
+            elif kind=="HIERARCHY_PHASE":
+                if tag=="DISCONTINUITY":
+                    closed.update(legs); latest_ref=None; geometrical_break=None
+                    consequences.append(e)
+                elif tag in {"INVALIDATED","REOPEN_COMPROMISED","REFERENCE_REPLACED"}:
+                    closed.add(r["hierarchy_parent"])
+                    consequences.append(e)
+                elif tag in {"EXPANSION","GAP_NOT_EXPANSION"}:
+                    if r.get("hierarchy_parent")==latest_ref:
+                        geometrical_break=e["id"]
+                        consequences.append(e)
+            elif kind=="H4_AUTHORITY":
+                lane=e["lane"]
+                if p["validity"]=="ACTIVE":
+                    remembered[lane]=directional[p["direction"]]
+                    grants[lane]=e
+                lanes[lane]=e
+                consequences.append(e)
+        if candle is None: raise ValueError("H4 reading requires closed candle for every event")
+        outer=lane_value("outer"); inner=lane_value("inner")
+        outer_live=outer["protection"] is not None
+        inner_live=inner["protection"] is not None
+        bias=outer["direction"]; momentum="UNKNOWN"
+        phase="UNRESOLVED"; why="NO_ACCREDITED_EXTERNAL_DIRECTION"
+        evidence=None
+        conflict=outer_live and inner_live and bias!=inner["direction"]
+        if outer_live:
+            grant=grants["outer"]; root=grant["references"]["h4_leg"]
+            nested=next((n for key,n in reversed(legs.items()) if key!=root and
+                         n["at"]>grant["at"] and ancestry(key,root,live=False)),None)
+            if nested and not ancestry(nested["id"],root): nested=None
+            cap=outer["target"]["price"]; close=candle["payload"]["close"]
+            reentered=close<=cap if grant["payload"]["direction"]=="UP" else close>=cap
+            contrary_warning=any(e["kind"]=="H4_AUTHORITY" and e["lane"]=="inner" and
+                                 e["payload"]["validity"]=="INVALIDATED" and
+                                 e["payload"]["direction"]==grant["payload"]["direction"] for e in consequences)
+            if reentered or contrary_warning: expansion_ended.add(grant["id"])
+            if nested and nested["payload"]["side"]!=grant["payload"]["direction"]:
+                phase="RETRACEMENT"; why="CONFIRMED_NESTED_OPPOSITE_MOVEMENT"
+                momentum=directional[nested["payload"]["side"]]; evidence=nested
+            elif conflict:
+                phase="CONFLICT"; why="ACCREDITED_INTERNAL_DIRECTION_OPPOSES_EXTERNAL"
+                evidence=lanes["inner"]; momentum=inner["direction"]
+            elif nested:
+                phase="ALIGNED_INTERNAL"; why="CONFIRMED_NESTED_ALIGNED_MOVEMENT"
+                momentum=directional[nested["payload"]["side"]]; evidence=nested
+            elif ancestry(root) and grant["id"] not in expansion_ended:
+                phase="EXPANSION"; why="EXTERNAL_BOS_WITH_ACTIVE_PROTECTION"
+                momentum=bias; evidence=lookup[grant["references"]["h4_structural_cause"]]
+            else:
+                phase="PROTECTED_UNRESOLVED"
+                why=("AUTHORITY_INTACT_EXPANSION_ENDED" if ancestry(root)
+                     else "AUTHORITY_INTACT_GEOMETRY_NOT_CURRENT")
+                evidence=grant
+        elif outer["status"] in {"INVALIDATED","SUSPENDED"}:
+            phase="TRANSITION" if outer["status"]=="INVALIDATED" else "UNRESOLVED"
+            why="PROTECTION_INVALIDATED_NOT_REVERSAL" if phase=="TRANSITION" else "AUTHORITY_SUSPENDED"
+            evidence=lanes["outer"]
+        elif latest_ref and ancestry(latest_ref) and geometrical_break is None and not inner_live:
+            ref=legs[latest_ref]; bounds=ref["payload"]
+            if bounds["lower"]<=candle["payload"]["close"]<=bounds["upper"]:
+                phase="NEUTRAL"; why="INSIDE_CONFIRMED_BRACKET_NO_ACCREDITED_DIRECTION"
+                momentum="NEUTRAL"; evidence=ref
+        if not outer_live and inner_live:
+            momentum=inner["direction"]
+            evidence=lanes["inner"]
+            if outer["status"]=="UNKNOWN": phase="INTERNAL_ONLY";why="INTERNAL_DIRECTION_NOT_EXTERNAL_AUTHORITY"
+        state=dict(classification=phase,reason=why,outer=outer,inner=inner,bias=bias,
+                   momentum=momentum,conflict=conflict,entry_authorized=False)
+        if last and state==last["payload"] and not consequences: continue
+        refs=dict(h4_state_candle=candle["id"],h4_state_outer=outer["authority"],
+                  h4_state_inner=inner["authority"],h4_state_motion=evidence["id"] if evidence else None,
+                  h4_state_previous=last["id"] if last else None)
+        # Also link the event(s) that ended old context if no new impulse replaced it.
+        for i,e in enumerate(consequences):
+            refs[f"h4_state_cause.{i}"]=e["id"]
+        eid=candle["id"]+":reading"
+        last=dict(id=eid,kind="H4_READING",lane="data",at=cut,available_at=cut,origin=candle["origin"],
+                  price=candle["price"],object_id=eid,references=refs,payload=state)
+        history.append(last)
+    return history

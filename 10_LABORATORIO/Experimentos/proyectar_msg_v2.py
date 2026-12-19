@@ -23,6 +23,12 @@ REFS={
     "h4_previous_protection":("event",{"FRACTAL_CONFIRMED"}),
     "h4_new_protection":("event",{"FRACTAL_CONFIRMED"}),
     "h4_previous_authority":("event",{"H4_AUTHORITY"}),
+    "h4_state_candle":("candle_event",{"CANDLE"}),
+    "h4_state_outer":("event",{"H4_AUTHORITY"}),
+    "h4_state_inner":("event",{"H4_AUTHORITY"}),
+    "h4_state_motion":("event",{"BOS","H4_AUTHORITY","HIERARCHY_LEG"}),
+    "h4_state_previous":("event",{"H4_READING"}),
+    "h4_state_cause":("event",{"H4_AUTHORITY","HIERARCHY_PHASE"}),
     "h4_leg":("event",{"HIERARCHY_LEG"}),
     "h4_structural_cause":("event",{"BOS","CHOCH"}),
     "hierarchy_candle":("candle_event",{"CANDLE"}),
@@ -48,7 +54,7 @@ REFS={
     "parent":("parent_structure",{"BOS"}),
     "previous_allocation":("previous_authority_allocation",{"BOS"}),
 }
-LABEL={"H4_AUTHORITY":"Autoridad H4","H4_INTERACTION":"Interacción H4","HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
+LABEL={"H4_READING":"Lectura estructural H4","H4_AUTHORITY":"Autoridad H4","H4_INTERACTION":"Interacción H4","HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
        "ACQUIRED":"Autoridad adquirida","AUTHORITY_UNKNOWN":"Autoridad indeterminada","SUSPENDED":"Suspendido",
        "RESUMED":"Reanudado","REPLACED":"Reemplazado","INVALIDATED":"Invalidado"}
 
@@ -91,7 +97,7 @@ class Resolver:
         if self.events and self.last_cut>e["at"]:
             raise ValueError("Events out of order")
         self.last_cut=e["at"]
-        refs=[(k,*REFS.get(k,("untyped",set())),v) for k,v in sorted(e["references"].items())]
+        refs=[(k,*REFS.get("h4_state_cause" if k.startswith("h4_state_cause.") else k,("untyped",set())),v) for k,v in sorted(e["references"].items())]
         p=e["payload"]
         refs.extend(("hypothesis."+k,"structural_object",{"FRACTAL_CONFIRMED"},v)
                     for k,v in sorted(p.get("hypotheses",{}).items()))
@@ -119,7 +125,13 @@ class Resolver:
                     reason="ABSENT_AT_CUTOFF" if type(val) is (int if ty=="candle_timestamp" else str) else "INVALID_VALUE_TYPE"
                 elif target["kind"] not in allowed or (ty=="parent_structure" and target["lane"]!="outer"):
                     reason="WRONG_TARGET_KIND_OR_SCOPE"
-                elif relation=="h4_crossing_candle" and target["at"]!=e["at"]:
+                elif relation in {"h4_state_outer","h4_state_inner"} and target["lane"]!=relation.rsplit("_",1)[-1]:
+                    reason="H4_WRONG_STATE_SCOPE"
+                elif relation.startswith("h4_state_cause.") and target["at"]!=e["at"]:
+                    reason="H4_STATE_CAUSE_WRONG_CUT"
+                elif relation=="h4_state_previous" and target["at"]>=e["at"]:
+                    reason="H4_PREVIOUS_READING_NOT_EARLIER"
+                elif relation in {"h4_crossing_candle","h4_state_candle"} and target["at"]!=e["at"]:
                     reason="H4_WRONG_CROSSING_CANDLE"
                 elif relation in H4_AT_OPEN and target["available_at"]>self.candles[e["at"]]["payload"][O]:
                     reason="H4_REFERENCE_NOT_KNOWN_AT_OPEN"

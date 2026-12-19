@@ -183,6 +183,7 @@
             "INVALIDATED",
             "FRACTAL_CANDIDATE",
             "FRACTAL_DISCARDED",
+            "H4_READING",
             "H4_AUTHORITY",
             "H4_INTERACTION",
             "HIERARCHY_LEG",

@@ -141,13 +141,15 @@ def eligible_breaks(rows,points,sources):
     return result
 
 
-def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False):
+def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False, include_reading=False):
     events,points,source=trajectory(rows,method,scale,symbol,closed_through=closed_through)
+    include_authority=include_authority or include_reading
     if include_authority or include_hierarchy:
-        from memoria_jerarquica_hsi import hierarchy_h4, authority_h4
+        from memoria_jerarquica_hsi import hierarchy_h4, authority_h4, reading_h4
         hierarchy=hierarchy_h4(events)
         overlay=authority_h4(events,hierarchy) if include_authority else []
-        events=sorted(events+hierarchy+overlay,key=lambda e:e["at"])
+        reading=reading_h4(events,hierarchy,overlay) if include_reading else []
+        events=sorted(events+hierarchy+overlay+reading,key=lambda e:e["at"])
     closed=[r for r in rows if r[T]<=closed_through]
     breaks=eligible_breaks(closed,points,source)
     cuts=[b[T] for b in closed]; state={s:{c:"UNKNOWN" for c in cuts} for s in ("outer","inner")}
@@ -155,7 +157,7 @@ def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=Fal
     frames,summary=project(events,cuts,state,labels)
     if any(f["delta"]["unresolved"] for f in frames):
         raise ValueError("Unresolved lifecycle reference in MSG V2")
-    last=None; authority_state={}
+    last=None; authority_state={}; reading_state=None
     for f in frames:
         f["dashboard"]={"Marco":"H4","Modo":MODE,"Autoridad":"No evaluada; solo ciclo geométrico"}
         if include_authority:
@@ -173,8 +175,30 @@ def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=Fal
                 f["dashboard"].update({"Último hecho H4":last["label"]+": "+last["payload"]["classification"],
                                        "Evidencia H4":last["payload"]["reason"]})
 
+        if include_reading:
+            reading_state=next((n["payload"] for n in reversed(f["delta"]["nodes"])
+                                if n["kind"]=="H4_READING"),reading_state)
+            f["dashboard"].update(reading_dashboard(reading_state))
     return {"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":symbol,
             "mode":MODE,"entry_authorized":False,"frames":{method:frames}},breaks
+
+
+
+
+def reading_dashboard(state):
+    words={"BULLISH":"Alcista","BEARISH":"Bajista","NEUTRAL":"Neutral","UNKNOWN":"Indeterminado",
+           "TRANSITION":"Transición","EXPANSION":"Expansión acreditada","RETRACEMENT":"Retroceso confirmado",
+           "CONFLICT":"Direcciones en conflicto","ALIGNED_INTERNAL":"Movimiento interno alineado",
+           "UNRESOLVED":"Sin evidencia suficiente","INTERNAL_ONLY":"Solo estructura interna acreditada",
+           "PROTECTED_UNRESOLVED":"Protector vigente, fase incierta"}
+    def name(value): return words.get(value,value)
+    def protection(lane):
+        level=state[lane]["protection"]
+        return ("Alto " if level["side"]=="UP" else "Bajo ")+str(level["price"]) if level else "Sin nivel acreditado"
+    return {"Sesgo externo H4":name(state["bias"]),"Dirección externa recordada":name(state["outer"]["remembered"]),
+            "Dirección interna H4":name(state["inner"]["direction"]),"Momentum estructural H4":name(state["momentum"]),
+            "Fase estructural H4":name(state["classification"]),"Protector externo H4":protection("outer"),
+            "Protector interno H4":protection("inner"),"Causa estructural H4":state["reason"]}
 
 
 def verify_development(source, output):
@@ -481,6 +505,93 @@ def verify_authority(source, output):
     return report
 
 
+def verify_reading(source, output, phase3):
+    """Reproduce Phase 4 on the exact Phase 3 development source; compare its frozen output."""
+    from collections import Counter
+    from contextlib import closing
+    from hashlib import file_digest
+    from pathlib import Path
+    import json
+    import sqlite3
+    from ensayar_fractal_estructural import START,SPLIT,END
+    from memoria_jerarquica_hsi import records
+    from proyectar_msg_v2 import render,persist_frames,reconstruct
+    from revision_ciega_hsi04 import private_root
+    source,output,phase3=map(private_root,(source,output,phase3))
+    seal=json.loads((source/"recibo.json").read_bytes())
+    file=source/"estructura.sqlite3"
+    def checksum(path):
+        with path.open("rb") as f: return file_digest(f,"sha256").hexdigest()
+    sha=checksum(file)
+    if (not source.name.startswith("fractal-C-reapertura-") or seal["entry_authorized"] is not False or
+        sha!=seal["sqlite_sha256"] or sha!="2b92626724726812481fcf2effcc33eae93e6fe266586bc5671321d7178c3425"):
+        raise ValueError("Unexpected sealed development source")
+    with closing(sqlite3.connect(file.as_uri()+"?mode=ro&immutable=1",uri=True)) as cx:
+        lo,hi=cx.execute("SELECT min(t),max(t) FROM nodes WHERE frame='H4'").fetchone()
+        if not START<=lo<=hi<END: raise ValueError("Unexpected development partition")
+        rows,_=records(cx,"H4")
+    if not all(START<=r[O]<r[T]<END for r in rows): raise ValueError("Out-of-partition candle")
+    dev=[r[T] for r in rows if r[T]>=SPLIT]; last=rows[-1][T]
+    assert len(dev)==1554
+    scale=seal["scales"]["H4"]
+    receipt=phase3/"RECIBO_H4_AUTORIDAD.json"
+    if checksum(receipt)!="21f681274e01aa0834cb2ce4e782b7216dbf4acfed8fc69795d91f45456a4cad":
+        raise ValueError("Unexpected Phase 3 receipt")
+    baseline_db=phase3/"MSG_V2_H4_AUTORIDAD.sqlite3"
+    methods={}; all_frames={}
+    by_method={}
+    with closing(sqlite3.connect(baseline_db.as_uri()+"?mode=ro&immutable=1",uri=True)) as cx:
+        for method in "ABCD":
+            frames=packet(rows,method,scale,"EURUSD",closed_through=last,include_reading=True)[0]["frames"][method]
+            old=reconstruct(cx,method,last)
+            assert len(frames)==len(old)==len(rows)
+            sample=sorted(set(dev[::57]+dev[-1:]))
+            for cut in sample:
+                fresh=packet(rows,method,scale,"EURUSD",closed_through=cut,include_reading=True)[0]["frames"][method]
+                assert fresh==[f for f in frames if f["cut"]<=cut],(method,cut)
+            totals={k:Counter() for k in ("bias","momentum","classification")}
+            readings=0; state=None; bias_by_cut={}
+            for new, prev in zip(frames,old,strict=True):
+                d=new["delta"]; assert new["cut"]==prev["cut"]
+                nodes=[n for n in d["nodes"] if n["kind"]=="H4_READING"]
+                assert len(nodes)<=1
+                if nodes:
+                    readings+=1; state=nodes[0]["payload"]
+                assert state is not None
+                assert {k:new["dashboard"][k] for k in prev["dashboard"]}==prev["dashboard"]
+                assert [n for n in d["nodes"] if n["kind"]!="H4_READING"]==prev["delta"]["nodes"]
+                for k in ("edges","unknown"):
+                    assert [x for x in d[k] if not x["relation"].startswith("h4_state_")]==prev["delta"][k]
+                assert d["candles"]==prev["delta"]["candles"] and not d["unresolved"]
+                assert (state["bias"] in {"BULLISH","BEARISH"})==(state["outer"]["protection"] is not None)
+                assert state["entry_authorized"] is False
+                if new["cut"]>=SPLIT:
+                    for k in totals: totals[k][state[k]]+=1
+                    bias_by_cut[new["cut"]]=state["bias"]
+            by_method[method]=bias_by_cut
+            methods[method]=dict(cortes=len(frames),prefijos=len(sample),cambios=readings,**totals)
+            all_frames[method]=frames
+    assert all_frames["A"]!=[] and by_method["A"]==by_method["B"]
+    output.mkdir(parents=True,exist_ok=False)
+    db=output/"MSG_V2_H4_LECTURA.sqlite3"
+    persist_frames(db,all_frames)
+    with closing(sqlite3.connect(db.as_uri()+"?mode=ro",uri=True)) as cx:
+        for method,frames in all_frames.items():
+            assert reconstruct(cx,method,last)==frames
+    merged={"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":"EURUSD","mode":MODE,
+            "entry_authorized":False,"frames":all_frames}
+    (output/"H4_LECTURA_REPLAY_PRIVADO.json").write_text(json.dumps(merged,separators=(",",":"))+"\n",encoding="utf8")
+    (output/"H4_LECTURA_VISOR_PRIVADO.html").write_bytes(render())
+    report=dict(modo=MODE,entry_authorized=False,reservas_abiertas=False,fuente_sha256=sha,
+                fase3_recibo_sha256=checksum(receipt),fase3_preservada=True,desarrollo_por_variante=len(dev),
+                variantes=methods,sqlite_sha256=checksum(db),sqlite_reabierto=True,
+                cortes_sesgo_distinto={a+"/"+b:sum(by_method[a][t]!=by_method[b][t] for t in dev)
+                                          for a,b in (("A","C"),("A","D"),("C","D"))})
+    (output/"RECIBO_H4_LECTURA.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf8")
+    print(json.dumps(report,sort_keys=True))
+    return report
+
+
 if __name__=="__main__":
     import argparse
     from pathlib import Path
@@ -490,5 +601,9 @@ if __name__=="__main__":
     group=parser.add_mutually_exclusive_group()
     group.add_argument("--hierarchy",action="store_true")
     group.add_argument("--authority",action="store_true")
+    group.add_argument("--reading",type=Path,metavar="PHASE3_DIR")
     args=parser.parse_args()
+    if args.reading:
+        verify_reading(args.source,args.output,args.reading)
+        raise SystemExit(0)
     (verify_authority if args.authority else verify_hierarchy if args.hierarchy else verify_development)(args.source,args.output)
