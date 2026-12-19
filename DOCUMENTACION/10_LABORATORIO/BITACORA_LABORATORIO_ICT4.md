@@ -1182,3 +1182,7 @@ Sin defecto demostrado que justifique editar el candidato. Dictamen final:
 **INSUFFICIENT INDEPENDENT EVIDENCE** para metodología histórica. Comparativa
 privada en Eva y detalle/reproducción en el plan existente. Sin nueva revisión
 externa, reservas cerradas, sin H1.
+
+### 19-dic-2026 · Autoridad H4, cinco pares
+
+Base f146a18, hipótesis b9371c7, auditor db579605ef2e2f51db2636f4ee3224717c25625e. 7770 cierres de 2025, 1527 con sesgos acreditados opuestos; 260 prefijos, 62240 cortes SQLite, 80 comprobaciones visuales históricas y 282 pruebas. Identificado y aislado el defecto de orden simultáneo en A/B. El motor congelado y D1 no se tocaron. Las 16 diferencias FVG corresponden al registro del contacto o a continuidad, no a autoridad. Hipótesis automatismo de promoción y simetría plena A/B rechazadas. Seguimiento privado en Eva; documentación pública y respuestas Q01–Q40 en plan H4. Evidencia metodológica todavía insuficiente; sin H1, producción, órdenes o reservas.

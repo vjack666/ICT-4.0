@@ -1192,3 +1192,159 @@ Responsable: Dot. Base documental `f146a186b47a4bb307b3277fe5f32e91e3d8f337`. Mo
 3. **AD3 · Autoridad en desacuerdo:** agrupar cierres consecutivos por pareja y direcciones de A/B/C/D. Reconstruir el linaje y enumerar todos los cambios de protector/estado en cada episodio, no atribuir autoridad a amplitud ni momentum. No elegir variante por cobertura. Comprobar simetría factual con transformación recíproca de OHLC y consignar diferencias de los métodos, sin exigir igualdad de precios.
 4. **AD4 · FVG:** comprobar si las 16 diferencias ya auditadas se reproducen sin introducir autoridad, separando contacto, profundidad, cierre distal y continuidad. Rechazar la hipótesis de causa por jerarquía si las transiciones de zona resultan idénticas sin BOS asociados.
 5. **AD5 · Controles de entrega:** validar hashes y cobertura, reconstruir episodios desde MSG V2, cotejar prefijos reconstruidos, persistencia SQLite y representación en visor existente; preservar 282 pruebas. Publicar solo datos agregados y comandos; genealogías detalladas y velas quedan privadas. Si hay ambigüedad no se fuerza dirección, no se modifica D1 ni se abre H1.
+
+### Autoridad fractal H4 · Resultado y auditoría Q01–Q40 (19-dic-2026)
+
+**Dictamen: no hay criterio validado de desempate ni certificación histórica.** Las decisiones de cada variante se reprodujeron causalmente y se detectó un defecto de orden en A/B al confirmar dos extremos en una misma vela. Se preservó el motor congelado; la inversión de orden se usó como contraprueba, no como arreglo.
+
+Base documental `f146a186b47a4bb307b3277fe5f32e91e3d8f337`; prerregistro `b9371c7`; auditor de laboratorio `db579605ef2e2f51db2636f4ee3224717c25625e`. Motor H4 congelado para revisión `bbb9992435117ebf4ee298c90db27107058e5d8c`. 2024 contexto, 2025 desarrollo. El eje del bróker no certifica UTC real. A/B son el mismo camino fijo observable para este experimento; no son dos evidencias independientes.
+
+#### Comparación histórica por par
+
+| Par | H4 2024 | H4 2025 | Cierres únicos opuestos | A/C opuestos (episodios) | A/D opuestos (episodios) | C/D opuestos (episodios) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AUDUSD | 1558 | 1554 | 356 | 347 (10) | 280 (11) | 2 (1) |
+| EURGBP | 1558 | 1554 | 242 | 236 (12) | 160 (8) | 70 (4) |
+| EURUSD | 1558 | 1554 | 279 | 222 (7) | 279 (8) | 39 (1) |
+| GBPUSD | 1558 | 1554 | 141 | 107 (10) | 111 (11) | 30 (3) |
+| USDJPY | 1558 | 1554 | 509 | 325 (12) | 267 (10) | 256 (5) |
+
+Total: **15560 velas físicas** (7790 contexto y 7770 desarrollo), 31080 decisiones de desarrollo; 1527 cierres únicos con sesgos acreditados opuestos. Un mismo cierre puede contar en varios cruces de variantes, pero solo una vez en la columna de cierres únicos. Cambio contra UNKNOWN o TRANSITION se conserva separado; no se interpreta como desacuerdo alcista/bajista.
+
+| Comparación | Cierres diferentes | Episodios diferentes | Cierres opuestos | Episodios opuestos |
+| --- | ---: | ---: | ---: | ---: |
+| A/B | 0 | 0 | 0 | 0 |
+| A/C | 4867 | 171 | 1237 | 51 |
+| A/D | 4933 | 172 | 1097 | 48 |
+| B/C | 4867 | 171 | 1237 | 51 |
+| B/D | 4933 | 172 | 1097 | 48 |
+| C/D | 1439 | 46 | 397 | 14 |
+
+Las genealogías privadas enlazan cada episodio opuesto con los IDs de ambos protectores, sus pivotes de origen y confirmación, piernas y padres, cruce exacto, causa de acreditación y cambios/suspensiones/invalidaciones. Cada comparación de cierres consulta el historial disponible al corte. No se publican precios, velas privadas ni las películas.
+
+#### Cómo se gana, pierde y conserva autoridad
+
+- **Adquisición y continuidad:** 268 adquisiciones externas y 336 sustituciones (604 asignaciones activas), 252 invalidaciones y 14 suspensiones. 138 nuevas autoridades opuestas (tras 129 invalidaciones y 9 suspensiones); sin traspaso opuesto con protector anterior todavía activo. La sustitución de igual dirección exige un objetivo exterior más avanzado y protector de la nueva pierna sin comprometerse.
+- **Ascenso interno:** 4 asignaciones externas por variante (dos casos distintos, en EURUSD y AUDUSD, repetidos por A/B) usan exactamente un protector acreditado internamente antes. 4 satisfacen también sustitución de autoridad activa y objetivo distinto. Ninguno de los 161 BOS internos basta por sí solo para cambiar simultáneamente de escala (0 casos). No se infiere promoción por precio parecido, tamaño de movimiento o número de cruces.
+- **Separación de señales:** cero sesgos direccionales sin protector; 1551 cortes-variante con momentum opuesto al sesgo acreditado. El momentum describe el movimiento; un cruce local, una mecha o un salto no acreditan una nueva dirección externa.
+
+#### Simetría: defecto reproducible, candidato intacto
+
+| Variante | Sesgos espejo coincidentes | Protectores espejo coincidentes | Base por variante |
+| --- | ---: | ---: | ---: |
+| A | 7395 | 7215 | 7770 |
+| B | 7395 | 7215 | 7770 |
+| C | 7770 | 7770 | 7770 |
+| D | 7770 | 7770 | 7770 |
+
+Se invirtió el precio como 1/precio y se intercambiaron máximos y mínimos con el mismo reloj. La escala logarítmica conserva su sentido bajo reciprocidad. En A/B, confirmar máximo y mínimo en el mismo corte no garantiza equivalencia: la jerarquía consume uno primero y modifica el contexto que recibe el otro. En el contrafactual se invirtió **solo** el orden de las confirmaciones simultáneas, no se cambió ningún pivote, OHLC, cierre, umbral, regla de cruces ni datos de entrada.
+
+| Par | Confirmaciones simultáneas | Diferencias de eventos de lectura en 2025: orden fijo | Tras contraprueba | Primer desacuerdo jerárquico (eje bróker) |
+| --- | ---: | ---: | ---: | --- |
+| AUDUSD | 21 | 61 | 0 | 2024-01-19 00:00 |
+| EURGBP | 18 | 22 | 0 | 2024-01-24 20:00 |
+| EURUSD | 21 | 14 | 0 | 2024-03-01 04:00 |
+| GBPUSD | 17 | 11 | 0 | 2024-04-12 04:00 |
+| USDJPY | 15 | 0 | 0 | 2024-01-31 04:00 |
+
+El agregado de diferencias de **eventos de lectura** del contrafactual va de 108 a 0; no es el mismo denominador que los estados repetidos vela a vela. Un resultado coincidente en C/D no valida la metodología. Corrección propuesta para un ensayo posterior: evaluar confirmaciones simultáneas desde un único estado previo e impedir que el orden UP→DOWN decida la autoridad; si compiten y falta evidencia, conservar indeterminado. Añadir controles de vela exterior y simetría causal y compararlo contra este candidato intacto.
+
+#### FVG: las 16 diferencias no vienen del fractal con autoridad
+
+- **12** contactos geométricos con cierre distal en la misma vela: el revisor anota dos hechos y el estado del motor solo anota INVALIDATED. Coinciden la hora y los límites.
+- **2** toques de reapertura sin cierre distal: el motor espera un contacto continuo posterior.
+- **2** cruces distales en reapertura: el motor suspende y exige continuidad para la invalidación posterior. Los cuatro casos de reapertura son dos pares espejo con hueco de 12 horas. El hueco tolerado preserva contexto, no demuestra el camino recorrido por el precio.
+- Las 16 divergencias conservan alcance UNKNOWN; 24/24 controles sintéticos internos sin cambio de trayectoria al cambiar el alcance. En los cinco pares, 1442 nacimientos de 2025 y todas sus trayectorias (dirección, límites, tiempos, estados y motivo) son idénticos entre A/B/C/D. La etiqueta de alcance/POI sí puede cambiar: A/B/C/D asocian 46/46/30/32 zonas a alcance estructural. Eso no autoriza entrada.
+
+#### Evidencia, reproducción y publicación
+
+- **P:** [prerregistro de hipótesis](https://github.com/vjack666/ICT-4.0/blob/b9371c7/DOCUMENTACION/10_LABORATORIO/PLAN_DESARROLLO_ESTRUCTURAL_H4.md).
+- **A:** [auditor reutilizando replay y MSG V2](https://github.com/vjack666/ICT-4.0/blob/db579605ef2e2f51db2636f4ee3224717c25625e/10_LABORATORIO/Experimentos/auditar_autoridad_h4.py).
+- **M:** `RESUMEN_CINCO_PARES_H4.json` SHA-256 `fb5fb129f0003f6b7a88cd54e7d54299f9784514f7f3b0a6db5495c5bf957e95`; manifiesto de fuente `1e1eeb046167479ed7d2d0ee0a89025343c79bdc9bfd183833a216665a08652b`. Los hashes por par y el comando quedan abajo, no se publican las velas.
+- **C:** `CONTRASTE_AUTORIDAD_FVG_PRIVADO.json` SHA-256 `b0ce68c17b5148c9a59e083130a367b3000ca39bf4078da07e405d4ed63d1439`. Parte del mismo replay SQLite; incluye la intervención aislada sobre el orden y las referencias de ascensos.
+- **E:** cinco `MSG_V2_AUTORIDAD_H4.sqlite3` y cinco `EPISODIOS_H4_PRIVADOS.json`; 62240 cortes reconstruidos al reabrir SQLite y 260 prefijos reproducidos; 1078 rupturas verificadas.
+- **B:** [visor y prueba existentes](../../10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py), 80 comprobaciones de navegador histórico (5 pares) y 88 visitas sintéticas, además de comprobaciones de protectores, segmentos y flechas. Navegador histórico muestral.
+- **T:** [regresión local](../../11_CALIDAD_AUDITORIA/ejecutar_pruebas.py): 282/282 PASS. Diff sin cambios al motor D1/H4, al visor ni a producción.
+- **G:** Graphify local, índice de código `db579605ef2e2f51db2636f4ee3224717c25625e`, SHA-256 `0bb9d91b208e079bc11f063f9f20c600ddc95c4a871198dd7c07a3c59777308b`.
+- **D:** este plan, [checklist existente](MINI_CHECKLIST_HSI_BOS_CHOCH.md) y [bitácora](BITACORA_LABORATORIO_ICT4.md) en la revisión de entrega de GitHub main; resumen complementario en Engram.
+
+
+| Par | SHA-256 de la fuente H4 | SHA-256 del SQLite privado |
+| --- | --- | --- |
+| AUDUSD | `be0cfaaf2d596621e64d93d7fc4fd0376fa3afdacba7e5b5fd4e3beecefd2148` | `43c409d1948d18cadc62b6efabc7567afc8336ccfce0d5889073a5fbef3a2ea9` |
+| EURGBP | `76da6a7ac1e46847879c3885e5c9d5e041caebbb0c0911597fb7c635963a1e8f` | `23ef1c41a3d9890c6c70084fc1a0244ec46b9ecad48974db30ac5e171250a04a` |
+| EURUSD | `dceb58fc71286f99b692c64df68ba0e99b0328fb9ca682e19bd93a8032924149` | `6655b6934810f1cad3513f5918eeb47e0b7d21618d7f5b89349ff050ff25f510` |
+| GBPUSD | `0979230b1b97cf7dc461ff14c436145ee4d549e6f08b65e71dbd2141a6ff09ef` | `12ba49b16bb34a812b31b70cd2387e0b2114b798e171847b7b0b1e8f08d3ea1f` |
+| USDJPY | `7d552f09b9aac3badfb43990a858443027840230d1ea15bdfc3c5428c8b212b8` | `22cbe1112a5ef333b7976a9561fd3a2b89bf81b8021e0edc1e54ea337bcb103b` |
+
+Comandos (rutas absolutas autorizadas en Eva, entorno Python del laboratorio):
+
+```powershell
+python -B -X utf8 10_LABORATORIO/Experimentos/auditar_autoridad_h4.py DATOS_H4_PRE_RESERVA MATRIZ_CIEGA_PRIVADA SALIDA_NUEVA --browser
+python -B -X utf8 10_LABORATORIO/Experimentos/auditar_autoridad_h4.py DATOS_H4_PRE_RESERVA MATRIZ_CIEGA_PRIVADA SALIDA_NUEVA --verificar-sqlite
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py RECIBO_CHROME_NUEVO --private-smoke SALIDA_NUEVA/EURUSD
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py RECIBO_SINTETICO_NUEVO --complete
+python -B -X utf8 11_CALIDAD_AUDITORIA/ejecutar_pruebas.py
+```
+
+#### Auditoría de cumplimiento: 40 respuestas individuales
+
+Las referencias **P/A/M/C/E/B/T/G/D** identifican arriba el archivo, revisión y evidencia verificable. Los resultados con información insuficiente quedan explícitamente abiertos.
+
+| ID | Estado | Respuesta y resultados | Evidencia, limitación o acción |
+| --- | --- | --- | --- |
+| Q01 | YES | Exhaustivo dentro del alcance: 1527 cierres únicos con sesgos acreditados opuestos, entre 7770 cierres de desarrollo. La tabla separa oposición de diferencias contra abstención. | M · Tabla por par; no extrapolar fuera de 2025. |
+| Q02 | YES | Se localizaron los fractales que sostienen cada lectura emitida: protector y objetivo exactos por ID en cada episodio, con asignaciones inicial, final e intermedias. | E · Identidad del motor, no prueba de cuál de los dos debe gobernar. |
+| Q03 | YES | Reconstruidos el origen, confirmación, contención, jerarquía, cruces y el linaje de autoridad; cada nodo consultado está en el historial hasta el cierre de su episodio. | E · SQLite privado y exportación por pares; ni los precios ni los archivos se publican. |
+| Q04 | YES | 1078 BOS/CHoCH pasan los controles de cierre y nivel previo. 336 sustituciones externas exigen superar el objetivo anterior; una primera adquisición usa una referencia geométrica, no una autoridad externa preexistente. | M/E · Se separaron los tipos; no se contó un BOS interno como externo. |
+| Q05 | PARTIAL | 4 coincidencias de identidad interna previa (2 casos distintos en A/B) → protección externa; 4 además sustituyen autoridad externa activa con objetivo externo distinto. 0 ascensos inmediatos entre 161 BOS internos. | C/E · Casos de existencia bajo estas reglas, no ley universal de promoción. |
+| Q06 | YES | 268 adquisiciones, 336 reemplazos, 252 invalidaciones y 14 suspensiones externas. 138 cambios opuestos: 129 después de invalidación y 9 después de suspensión. | E · El motor no transfiere a la dirección contraria mientras el protector previo sigue activo; no se confunde recuperar lectura con reactivar un protector retirado. |
+| Q07 | YES | El motor exige linaje, nivel confirmado y conocido, cruce continuo y protección coherente. La amplitud cambia la detección en C/D, no confiere autoridad. | A/E · Alcance del contrato y falsaciones observadas; no garantiza interpretación de mercado. |
+| Q08 | YES | Separados estados de lectura; 1551 cortes-variante mantienen autoridad con momentum contrario. | M · Un CHoCH es pérdida o aviso, no confirmación de giro. |
+| Q09 | YES | Las 16 trayectorias sintéticas fueron comparadas y se cotejaron 1442 nacimientos históricos en los cinco pares. | C · Los historiales sintéticos son los mismos en A/B/C/D. |
+| Q10 | YES | 12: contacto e invalidación en la misma vela. 2: primer toque diferido hasta vela continua. 2: suspensión por cierre de reapertura más allá del borde distal; invalidación posterior. | C · Causas separadas de la etiqueta de autoridad. |
+| Q11 | YES | Son diferencias de registro o política de continuidad, no un defecto de autoridad demostrado. Cambiar solo el alcance en 24 controles no movió el ciclo. | C · No inferir contacto intravela ni rellenar huecos. |
+| Q12 | YES | AD1–AD5 declaran pruebas que pueden refutarlas y sus condiciones de no aceptación. | P · Hipótesis antes de ejecutar el contraste. |
+| Q13 | YES | Registro previo a la simulación histórica en la revisión b9371c7; sin modificar el motor. | P · Solo se inspeccionaron metadatos de entrada antes de congelar. |
+| Q14 | YES | Cinco pares, cuatro variantes y 31080 decisiones de desarrollo; reutilizados replay y MSG V2. | A/M · La comparación mide el laboratorio, no generalización con reserva. |
+| Q15 | YES | 7790 velas de contexto 2024 y 7770 de 2025 por par agregado; ningún OHLC fuera del intervalo se materializó o interpretó. | A/M · Del archivo pre-reserva se filtra solo por la primera columna; fecha en eje del bróker. |
+| Q16 | YES | Rechazados ascenso automático por BOS interno, explicación de FVG por alcance y simetría plena de A/B. Sin ajuste para subir cobertura. | P/C · Controles negativos y prueba de orden conservados. |
+| Q17 | YES | Se reproduce ausencia de dirección sin protector y de giro automático tras CHoCH; los ciclos FVG no cambian al cambiar variante. El efecto de orden se aísla en 4 pares con divergencia de eventos de lectura. | M/C · La existencia de reglas comunes no implica igual sesgo. |
+| Q18 | YES | Segmentos de protección por identidad y dirección en cierres consecutivos; máximo observado 430 velas. Se censan 870 cambios de estado/protección. | M/E · Se cuentan velas del replay, no tiempo continuo de mercado. |
+| Q19 | PARTIAL | Sesgo espejo A/B/C/D: 7395/7395/7770/7770 sobre 7770 por variante. Invertir el orden simultáneo cambia el contrafactual de A; faltan corrección del candidato y certificación. | C · La inversión es prueba, no una regla para desplegar. |
+| Q20 | YES | 260 prefijos reconstruidos, 62240 cortes SQLite, 1078 cruces validados por evidencia conocida antes de abrir la vela y cero infracciones detectadas. | A/M · Exhaustivo para cruces de este conjunto y muestral para reconstrucción fresca. |
+| Q21 | YES | Paridad exacta con SQLite en 62240 cortes; 80 comprobaciones de navegador histórico y 88 visitas sintéticas para marcadores y relaciones. | B/E · Prueba visual histórica muestral, no se revisaron todos los píxeles. |
+| Q22 | YES | 282 pruebas acumuladas PASS. El candidato congelado no se editó; solo se añadió el auditor de laboratorio y documentación. | T/A · Pruebas locales, sin GitHub Actions. |
+| Q23 | YES | Sin archivos del motor D1 ni parámetros D1 modificados con respecto a la base; regresión acumulada incluye los controles D1. | T · No se volvieron a leer históricos reservados de D1. |
+| Q24 | NO | Podemos explicar qué fractal eligió cada variante y por qué. No hay una regla validada de desempate entre variantes que sostienen sesgos opuestos. | E/C · No forzar consolidación de resultados. |
+| Q25 | PARTIAL | La variante se abstiene si no hay protector acreditado, la evidencia llegó tarde, hay conflicto estructural o discontinuidad no resuelta. El consenso entre variantes no tiene regla certificada. | A/E · Mantener oposición como indeterminada para una lectura común. |
+| Q26 | NO | No se designó variante superior. La mejor simetría observada no prueba mejor validez estructural. | M/C · Falta rúbrica de jerarquía independiente. |
+| Q27 | YES | Los motores usan escalas y genealogías distintas. En muestras discordantes pueden sostener protectores causalmente válidos sin que el precio pruebe cuál representa el nivel de orden mayor. | M/E · El defecto de orden en A/B agrava parte de la diferencia, no explica necesariamente toda la discrepancia. |
+| Q28 | PARTIAL | Cada decisión emitida queda enlazada con datos y reglas reproducibles. No puede justificar una preferencia universal entre las metodologías discordantes. | E/C · No certificar interpretación histórica. |
+| Q29 | YES | Plan de desarrollo H4 actualizado con hipótesis, resultados y este cuestionario. | D · Sección de autoridad del plan existente. |
+| Q30 | YES | El checklist HSI/H4 distingue ejecución, simetría abierta y certificación pendiente. | D · No se marca completado el criterio independiente. |
+| Q31 | YES | Bitácora incluye base, prueba de orden, FVG, conclusión y alcance. | D · Sin duplicar plan maestro. |
+| Q32 | YES | Resumen de resultados y rechazos guardado en Engram Cloud. | D · No se archivaron velas ni genealogías privadas en Engram. |
+| Q33 | YES | Índice Graphify offline de código actualizado: 3105 nodos, 7984 enlaces. | G · Recibo fechado vinculado al commit de código. |
+| Q34 | YES | El plan, checklist y bitácora se publicaron en main; implementación, comprobaciones y base enlazadas. Publicación verificada por SHA remoto contra Eva. | D · Este documento pertenece al commit final de entrega. |
+| Q35 | YES | Los paquetes 2019–2023 y 2026 siguen sellados. El filtrado no incorpora OHLC de años excluidos. | A · No hay evaluación OOS. |
+| Q36 | YES | No se contactó a Grok ni se pidió una nueva revisión externa. | D · El contraste FVG auxiliar fue interno. |
+| Q37 | YES | Se reutilizaron laboratorio, detector, memoria, MSG V2 y visor. Se añadieron una herramienta de auditoría y evidencia en la carpeta privada existente. | A/D · Sin motores ni planes paralelos. |
+| Q38 | YES | No se editó ni se activó producción; los cambios Git son exclusivamente de laboratorio y documentación. | T · Revisión de diff entre f146a18 y la entrega. |
+| Q39 | YES | No se ejecutaron órdenes. OBSERVE_ONLY_NO_ORDER; entry_authorized=false. | A/M · No se cargó MT5 para la prueba. |
+| Q40 | YES | No se inició H1. El alcance termina con el dictamen de autoridad H4. | D · Se respeta la puerta metodológica. |
+
+#### Dictamen ejecutivo y seis preguntas finales
+
+**40 preguntas: YES 34/40; PARTIAL 4/40; NO 2/40; BLOCKED 0/40. Cumplimiento verificado: 85.0%.** Esto no mide porcentaje certificado del motor.
+
+Pruebas y datos: 282 acumuladas; 24 controles FVG internos; 15560 velas físicas; 31080 decisiones de desarrollo; 260 prefijos reconstruidos; 62240 cortes SQLite y 80 comprobaciones históricas en el navegador.
+
+1. **¿Cuál fractal debe mandar si se contradicen?** No está establecido como regla general. Se conoce el protector exacto y el linaje que sostiene cada lectura.
+2. **¿Puede el motor decir por qué eligió ese fractal?** Sí, para su propia decisión: nivel, vela de ruptura, protección vigente, linaje y disponibilidad. No demuestra que su lectura sea la correcta al compararla con otra.
+3. **¿Se reproduce en los cinco pares?** Sí como procedimiento causal de desarrollo. La simetría y la corrección metodológica son preguntas distintas.
+4. **¿Qué falta para certificar H4 históricamente?** Resolver el orden de confirmaciones simultáneas sin depender de arbitraje por dirección, congelar una rúbrica para distinguir jerarquías rivales, validar de forma independiente con datos autorizados y reservar una comprobación ciega posterior. No se amplió la autorización ni se abrieron reservas.
+5. **¿Está listo para H1?** No. Se detuvo antes de H1.
+6. **¿Qué sostiene la recomendación?** Linajes completos, verificación de cruces y de prefijos, el contrafactual que aísla el defecto de orden, la comparación espejo y las divergencias de FVG reducidas a evidencia de contacto y continuidad. El defecto se confirmó; no se corrigió el candidato congelado.
+
+**Hipótesis:** AD1 respaldada dentro de la muestra; AD2 compatible solo con adquisiciones causalmente documentadas (rechazado ascenso automático); AD3 identifica discordancia y dependencia de orden (rechazada simetría plena de A/B y no resuelto desempate); AD4 rechaza la autoridad como causa de las 16 divergencias; AD5 pasa técnicamente con alcance muestral del navegador. Sin Grok, sin producción, sin órdenes, sin GitHub Actions, sin modificar D1 y sin acceder a reservas.

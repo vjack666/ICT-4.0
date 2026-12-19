@@ -1709,3 +1709,14 @@ Siguiente acción fuera de ejecución autónoma: un revisor no expuesto recibe *
 - [x] Reproducir 32 pivotes, 14 cruces y 98 zonas con OHLC sintético; las 7 alertas no pertenecen al dictamen registrado.
 - [x] Contrastar A/B/C/D: 48 reconstrucciones SQLite, 840 prefijos y 282 pruebas.
 - [ ] Aceptación independiente de metodología H4: **evidencia insuficiente**. Quedan escala y jerarquía comparables, adjudicación de los dos sesgos opuestos y reglas de reapertura. No se elige variante ni se continúa a H1. [Detalle en el plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#fase-10--conciliación-del-dictamen-ciego-h4-19-dic-2026).
+
+### Autoridad H4 · Cierre de investigación y criterio pendiente (19-dic-2026)
+
+- [x] AD1. Linaje y cruce causal validados para adquisiciones, reemplazos e invalidaciones observados.
+- [x] AD2. Comparadas 604 asignaciones externas y 161 BOS internos; ascenso no automático.
+- [x] AD3. Cinco pares y 1527 cierres con sesgo opuesto cartografiados en MSG V2.
+- [x] AD4. Descompuestas las 16 divergencias FVG. Sin cambio de ciclo por alcance.
+- [x] AD5. 282 pruebas, 260 prefijos, 62240 cortes SQLite y 80 comprobaciones de Chrome histórico.
+- [ ] Corregir y revalidar tratamiento de confirmaciones simultáneas en A/B sin modificar el candidato de referencia.
+- [ ] Certificar desempate de autoridad y validez histórica con evidencia independiente autorizada.
+Sin H1. Ver respuestas Q01–Q40 en [el plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#autoridad-fractal-h4--resultado-y-auditoría-q01q40-19-dic-2026).
