@@ -1108,7 +1108,7 @@ verificación de independencia histórica.
 
 - [x] Original preservado, sin edición: SHA-256 `b7c04d07160fd8a60a0961e878fee3218870f175d601946f7824fe42ed646b4f`.
   Manifiesto `afa5327f8b35a2f7bcd428e8fce0f538027f8e96b1fd268a4a4a82c61aa7a472`;
-  4/4 hashes, 12 IDs únicos, 12/12 campos de plantilla presentes. No hay vocabulario
+  4/4 hashes, 12 IDs únicos, 12/12 fichas con todos los campos de plantilla presentes. No hay vocabulario
   cerrado para fase ni esquema interno de listas/objetos: se conserva la semántica original.
 - [x] Auditoría OHLC antes de abrir la clave: 210 velas, 32/32 pivotes citados
   reproducidos, 14/14 eventos (12 rupturas geométricas y 2 recruces), 12/12
@@ -1174,6 +1174,11 @@ solo el directorio privado que conserva los tres archivos originales:
 python -B -X utf8 10_LABORATORIO/Experimentos/reconciliar_dictamen_h4.py DIR_PRIVADO --comparar --salida MATRIZ.json
 python -B -X utf8 11_CALIDAD_AUDITORIA/ejecutar_pruebas.py
 ```
+
+Graphify actualizado sin LLM, sobre el código de `2a01a1489f041b637fe67696cbcb0841a603b985`:
+3.083 nodos y 7.892 enlaces; SHA-256 del grafo
+`759a7897f7b103d806aff5acec6544bd259585d466010e8c4bdee67694682518`.
+Resumen de la conciliación guardado en Engram; sin compartir el dictamen ni la clave.
 
 Solo OBSERVE_ONLY_NO_ORDER, entry_authorized=false. Sin modificar D1, contactar
 Grok, publicar OHLC privado, ejecutar órdenes, activar producción ni abrir 2019–2023 o 2026.
