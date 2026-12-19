@@ -351,3 +351,30 @@ class H4ContextControls(unittest.TestCase):
             if mode=="future_choch": n["payload"]["at_close"]["last_choch"]=f"C2:D1:CHoCH:{t+1}:0"
             if mode=="false_alignment": n["payload"]["classification"]="ALIGNED"
             self.assertIn("H4_D1_CONTEXT_INADMISSIBLE",[x["reason"] for x in r.project(n)[2]])
+
+
+
+    def test_d1_same_identity_cannot_be_reinterpreted_between_open_and_close(self):
+        from copy import deepcopy
+        from replay_fractal_h4 import trajectory,attach_d1_context,STEP
+        from memoria_jerarquica_hsi import hierarchy_h4,authority_h4,reading_h4
+        from proyectar_msg_v2 import Resolver
+        rows,_=H4ZoneControls.source()
+        e,_,_=trajectory(rows,"C",.02,"SYN",closed_through=rows[-1][T])
+        h=hierarchy_h4(e); a=authority_h4(e,h); readings=reading_h4(e,h,a)
+        t=STEP
+        source={"method":"C2","symbol":"SYN","source_sha256":"c"*64}
+        dates={t:(f"C2:D1:BIAS:{t}:0",{"bias":"BEARISH"}),
+               3*t:(f"C2:D1:BIAS:{3*t}:0",{"bias":"BULLISH"})}
+        events=sorted(e+h+a+readings+attach_d1_context(e,readings,dates,"SYN",source),key=lambda n:n["at"])
+        for mode in ("changed_close","changed_both","missing_open","missing_before_new_close"):
+            r=Resolver()
+            for n in events:
+                if n["kind"]=="H4_D1_CONTEXT" and n["at"]==(3 if mode=="missing_before_new_close" else 2)*t:
+                    bad=deepcopy(n)
+                    if mode in ("changed_close","changed_both"): bad["payload"]["at_close"]["bias"]="BULLISH"
+                    if mode=="changed_both": bad["payload"]["at_open"]["bias"]="BULLISH"
+                    if mode in ("missing_open","missing_before_new_close"): bad["payload"]["at_open"]=None
+                    self.assertIn("H4_D1_CONTEXT_INADMISSIBLE",[x["reason"] for x in r.project(bad)[2]])
+                    break
+                self.assertEqual(r.project(n)[2],[])

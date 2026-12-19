@@ -117,6 +117,8 @@ class Resolver:
         self.h4_remembered={}
         self.h4_previous_reading=None
         self.d1_source=None
+        self.d1_snapshots={}
+        self.d1_latest_cut=None
 
     def _hierarchy_reference_error(self,e,relation,target):
         if relation not in ("hierarchy_parent","hierarchy_witness"):
@@ -323,11 +325,21 @@ class Resolver:
                 (self.d1_source is None or source==self.d1_source) and
                 valid_d1_snapshot(a,e["origin"]) and valid_d1_snapshot(b,e["at"]) and
                 not (a is not None and (b is None or a["known_at"]>b["known_at"])) and
+                (b is None or b["known_at"]>e["origin"] or a==b) and
+                (self.d1_latest_cut is None or self.d1_latest_cut>e["origin"] or
+                 (a is not None and a["known_at"]>=self.d1_latest_cut)) and
+                all(x is None or self.d1_snapshots.get(x["id"],x)==x for x in (a,b)) and
                 e["references"].get("h4_d1_candle")==current["id"] and previous is not None and
                 e["references"].get("h4_d1_reading")==previous["id"] and
                 p.get("classification")==d1_h4_relation(b["bias"] if b else None,previous["payload"]["bias"]) and
                 p.get("entry_authorized") is False and p.get("validation")=="PROVISIONAL")
-            if acceptable:self.d1_source=source
+            if acceptable:
+                from copy import deepcopy
+                self.d1_source=source.copy()
+                for x in (a,b):
+                    if x is not None:
+                        self.d1_snapshots.setdefault(x["id"],deepcopy(x))
+                        self.d1_latest_cut=max(self.d1_latest_cut or x["known_at"],x["known_at"])
             else:
                 unresolved.append({"from":e["id"],"type":"event","relation":"h4_d1_reading",
                     "value":e["references"].get("h4_d1_reading"),"reason":"H4_D1_CONTEXT_INADMISSIBLE"})
