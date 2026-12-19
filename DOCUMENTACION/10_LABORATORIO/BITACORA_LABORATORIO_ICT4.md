@@ -1233,3 +1233,7 @@ El chat de planificación indicó contrastar únicamente las cinco discrepancias
 ### H4 | Alcance externo y empate temporal
 
 El contraste desde `202858c` separó disponibilidad de autoridad en dos casos sintéticos y sus espejos. Cuatro ablaciones de la etiqueta geométrica dejan el mismo cruce local sin nueva concesión externa para el objetivo evaluado; no aparece un testigo externo independiente. Doce comparaciones de prefijo coinciden. El replay tiene orden determinista, pero el archivo Forex Club no prueba el orden de disponibilidad cuando cierre y apertura comparten marca. [Plan, casillas y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#elegibilidad-al-abrir-y-evidencia-de-alcance-externo). Sin cambios al motor, datos privados publicados, reapertura de reservas ni selección de política de saltos.
+
+### H4 | Nacimiento de autoridad sin padre
+
+Prerregistro `eba1aa3`. C2 prueba que se puede reconstruir ruptura–retroceso–nueva ruptura sin leer la etiqueta externa, pero también se activa en invalidación sin giro. No separa primera alta de readquisición ni justifica una nueva concesión. 62 prefijos y SQLite, 60 referencias causales, seis negativos de borde, simetría en los 11 pares de controles y 290 regresiones protegidas. [Resultado y visuales](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-nacimiento-de-autoridad-sin-padre). Sin cambios al motor ni acceso a reservas.

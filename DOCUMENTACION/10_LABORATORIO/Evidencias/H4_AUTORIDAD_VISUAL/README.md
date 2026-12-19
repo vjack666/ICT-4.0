@@ -124,3 +124,7 @@ Estos ejemplos son sintéticos. No muestran que el segundo orden otorgue autorid
 | Salto y precio todavía comprometido | [Antes](ORDEN_Y_SALTOS/salto_sigue_comprometido_original_antes.png) | [Cierre](ORDEN_Y_SALTOS/salto_sigue_comprometido_original_evento.png) | [Después](ORDEN_Y_SALTOS/salto_sigue_comprometido_original_despues.png) | [Espejo](ORDEN_Y_SALTOS/salto_sigue_comprometido_espejo_evento.png) | [OHLC sintético](ORDEN_Y_SALTOS/salto_sigue_comprometido_original.json) |
 
 Para explicarlo a Rubén, comparar sólo dos capturas a la vez y señalar qué pivote se conocía primero, qué pasó en la vela y qué **no** demuestra ese cierre. El [recibo de replay](ORDEN_Y_SALTOS/recibo_orden_saltos.json) incluye las identidades y los tres cortes, sin datos de mercado.
+
+### Dos cruces no siempre hacen nacer una autoridad
+
+Control construido: primer cierre más allá de la referencia, retroceso confirmado y segundo cierre más allá de la extensión. El visor conserva el grafo congelado; el criterio experimental no añade una autoridad dibujada. [Antes](doble_cruce_original_antes.png) · [Segundo cruce](doble_cruce_original_evento.png) · [Después](doble_cruce_original_despues.png). Como contraste, [invalidación sin giro](invalida_sin_giro_original_evento.png): una secuencia de precios que satisface la prueba de dos pasos no acredita por sí sola una nueva estructura principal. [Hallazgos y límites](../../PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-nacimiento-de-autoridad-sin-padre).
