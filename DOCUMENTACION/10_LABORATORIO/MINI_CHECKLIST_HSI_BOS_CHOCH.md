@@ -1795,3 +1795,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] Vela H4 anterior: rechazo y cierre opuesto medidos en 218 episodios. [Resultados](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-vela-anterior-avisa-pero-no-basta-para-descartar). Útil como aviso de un intento local fallido, no validado como descarte automático ni cambio de autoridad.
 
 - [x] Híbrido de memoria y filtros, comparación completa: 771 cortes adicionales con memoria persistente; los vínculos permiten atribuir pérdidas de apoyo, no anticiparon las 68 vueltas al rango con vínculo. [Resultados, validación y límites](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-híbrido-más-memoria-y-trazabilidad-no-autoridad-acreditada). No integrado al motor.
+
+- [x] Tres apoyos y escalera H4 ejecutados en cinco lotes. [Resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-tres-referencias-distintas-y-pérdida-por-escalones): pérdida local no equivale a pérdida del origen; ninguno de los escalones anticipó el desenlace en la muestra. Sin certificación H4.

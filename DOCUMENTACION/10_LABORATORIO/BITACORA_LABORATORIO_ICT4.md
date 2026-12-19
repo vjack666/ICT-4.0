@@ -1265,3 +1265,7 @@ Prerregistro `839bff9`. Una vela previa: 68/170 fracasos anticipados y 29/48 exp
 ### H4 | Lote completo de memoria vinculada y filtros
 
 Prerregistro local `a149543`. Memoria persistente pasó de 3.350 a 4.121 cortes con rupturas; los vínculos añadieron trazabilidad, no autoridad ni predicción de reingresos. Rechazo se deja como aviso; distancia 8/1 entre vínculos en 218 episodios de desarrollo, no certificación. 55 prefijos, 6.690 verificaciones de geometría, 290 regresiones y cuatro pasos de visor. [Matriz y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-híbrido-más-memoria-y-trazabilidad-no-autoridad-acreditada). Sin motor, reservas ni producción.
+
+### H4 | Tres apoyos y pérdida escalonada
+
+Prerregistro `5f288f9`. 270 prefijos sellados y espejo, cuatro casos con tres candidatos distintos; en cuatro regresos cae apoyo de vela conservando el origen, y en dos cae retroceso sin caída del origen. Escalera: 80 regresos con pérdida, 21 en el desenlace, 59 después. Cinco orígenes caídos; un solo caso GBP/USD completó el testigo posterior, sin acreditar giro. 290 pruebas. [Informe y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-tres-referencias-distintas-y-pérdida-por-escalones). Reservas y motor intactos.
