@@ -2442,3 +2442,48 @@ Base `45af3d8`, protocolo `764c85b`, sensibilidad `0187007`. Misma cohorte sella
 **Decisión acumulativa:** conservar las seis líneas con esta evidencia. Cambio direccional es una medida por escala, no sustituto del reloj causal; Harel y el procesamiento atómico ayudan a representar los hechos sin fabricar precedencia. No promover un detector ni una regla de autoridad. Si se sigue hacia una regla estructural, contrastar el **vínculo preconocido entre escalas** con una referencia geométrica externa independiente y controles, no sumar alertas.
 
 **Reproducción:** `EJECUTAR_SEIS_CONTRASTES_H4.py RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY` y `SENSIBILIDAD_DOBLE_TOQUE_H4.py` con los mismos argumentos y rutas absolutas en Eva (Python `-I -B`). Recibo lote `c74b0ecb9fa8af6c111393109211b2346dbf6d11baee1e0a667f90a3d980766d`; sensibilidad `1b7b8ce18cfda68eeca65d0583e8d06a671ac385604186ffa2c5a1479a9dd107`. Espejos de detector y alarmas por par, 183 prefijos del cambio direccional, cuatro controles sintéticos y 290 regresiones protegidas. Se verificó la inicialización antes de la primera vela y se corrigió la comparación del espejo que confundía «alto primero» con el recorrido original en sentido opuesto; no se cambió el umbral ni los desenlaces. Sin datos privados publicados, motor, producción, H1/D1 o reservas.
+## Auditoría de genealogía causal entre escalas H4
+
+### Protocolo fijado antes del recuento
+
+Se conserva el resultado de los seis contrastes y la base 4f5ba9fa. Se reutilizan
+los mismos replays y ventanas autorizadas: contexto 2024 y desarrollo 2025 de los
+cinco pares ForexClub; contexto 2014 y desarrollo 2015–2018 NZDJPY. No se abren
+reservas. OBSERVE_ONLY_NO_ORDER; entry_authorized=false.
+
+Para cada uno de los 79 episodios únicos del inventario, tomar el corte final
+de la ventana de seis velas, el recruce fresco o la pérdida de apoyo, lo que
+ocurra primero. Excluir huecos y fin sin seguimiento del comparativo resuelto.
+Usar Directional Change (DC) 1× y 4× ya congelados; un extremo de cierre es
+observable en su vela de origen, pero sólo se identifica como ancla del tramo
+al cierre confirmatorio. Exigir confirmaciones estrictamente anteriores a la
+apertura evaluada, sin cruzar huecos. Marcar el empate por separado.
+
+* **Geometría:** existe tramo fino activo con origen dentro de la ventana
+  temporal del tramo grueso (desde su origen hasta su confirmación) y extremo
+  dentro del intervalo de precios grueso entre origen y confirmación.
+* **Dirección:** signos activos coincidentes, independientemente de geometría.
+* **Genealogía de ancla común:** además de geometría y dirección, identidad
+  exacta de vela/ancla y confirmación fina estrictamente anterior a la gruesa.
+  No escoger un hijo alternativo después de conocer el resultado. Comparar
+  controles de ancla diferente con geometría y dirección coincidentes en la
+  misma pareja, lado y condición de cruce; si no hay pares el contraste queda
+  insuficiente. No confundir que el control rechace un enlace falso con una
+  validación externa del alcance.
+* **Testigo de escala gruesa:** el último evento DC 4× opuesto del segmento
+  anterior proporciona un objetivo independiente; el nivel debe ser conocido
+  antes de la apertura. Exigir primer cruce de cuerpo por cierre (no salto ni
+  mecha), apoyo de ancla gruesa opuesta no perdido desde su confirmación y
+  coherencia con la dirección del episodio. Informar el testigo separado de
+  la genealogía y contrastar la coincidencia con fractales confirmados del
+  grafo congelado por identidad de vela y lado, sin reutilizar sus etiquetas.
+  Un testigo geométrico independiente no acredita por sí solo autoridad.
+* Comparar con las asignaciones externas congeladas del MSG V2 sólo después
+  del cálculo. Usar acuerdos, desacuerdos, casos no resueltos y controles de
+  padre falso, empate, doble toque sin orden y apoyo invalidado. Reproducir
+  prefijos y reciprocales, y registrar los cortes en el visor/SQLite.
+
+No se declara valor causal incremental si la única diferencia es una
+coincidencia por construcción o no hay controles comparables. No se declara
+autoridad externa por coincidencia direccional, contención, BOS o CUSUM.
+
