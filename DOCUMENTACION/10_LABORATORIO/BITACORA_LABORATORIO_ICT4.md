@@ -1317,3 +1317,7 @@ Base `f8b6fc1`. Anotación de sólo lectura por objetivo, tramo y protector; 1.0
 ### 19-dic-2026 — CUSUM acumulado sobre reloj y deterioro H4
 
 Base `bad3c62`, protocolo `c92a2f4`. Alarma congelada: cero avisos anticipados en 22 recruces, tres en 16 deterioros; no acredita autoridad. Se mantienen las hipótesis anteriores registradas como resultados, contextos o preguntas abiertas. 109 prefijos y 23.609 velas espejo. [Recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-acumulativo-cusum-avisa-en-algunos-deterioros-no-anticipa-el-recruce).
+
+### 19-dic-2026 — Seis contrastes metodológicos acumulativos H4
+
+Base `45af3d8`, prerregistro `764c85b`, sensibilidad `0187007`. CUSUM y un cierre aislado no anticiparon los 22 recruces; escalas opuestas en 1.971/5.823 cortes definidos; 79 empates preservados por regiones; orden intravela ambiguo en 32 dobles toques de rango 10, pese a 18 cierres direccionales. 290 regresiones. [Método, resultados y recibos](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultados-de-los-seis-contrastes).
