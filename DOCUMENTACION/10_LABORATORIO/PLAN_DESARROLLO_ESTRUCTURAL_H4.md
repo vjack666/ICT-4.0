@@ -2224,3 +2224,20 @@ De las nueve defensas, tres tuvieron primero un cierre que cruzó el extremo con
 ### Robustez del primer toque en A/B/C/D
 
 **Prerregistro desde `bada8d9`.** Aplicar sin cambios la regla del primer contacto (12 H4) y su desenlace geométrico (6 H4) a A/B/C/D, en los mismos cinco pares de 2025. Duplicar el detector no duplica la evidencia: deduplicar por par, origen, lado, precio y corte de contacto. Mostrar también número de cortes únicos y, como contraste, episodios no detectados en C ni en una vela ya utilizada en C. Contabilizar censura y apoyo perdido, y desglosar por lado. Verificar paridad exacta de C con el recibo anterior, espejos y prefijos; no tomar una variante como verdad ni presentar esto como réplica independiente. Sin cambiar umbral, ventanas, motor o reservas.
+
+#### Resultado: la ampliación no confirma un sesgo después del toque
+
+Base `bada8d9`, prerregistro `326cde6`. A/B/C/D aportaron 27/27/12/13 contactos respectivamente: **79 registros, 41 contactos únicos en 40 cortes**. A y B coincidieron en este experimento. La identidad se deduplicó por par, origen, lado, precio y corte. En los contactos compartidos las variantes coincidieron en clase y desenlace; la diferencia está en qué apoyos llegan a seleccionar, no en lo que hizo la vela.
+
+| Muestra y primer contacto | Favorable | Contrario | Sin cruce | Hueco |
+| --- | ---: | ---: | ---: | ---: |
+| Todos, 26 defensas | 9 | 10 | 3 | 4 |
+| Todos, 15 pérdidas | 4 | 6 | 1 | 4 |
+| Fuera de los cortes de C, 17 defensas | 8 | 7 | 0 | 2 |
+| Fuera de los cortes de C, 11 pérdidas | 3 | 5 | 1 | 2 |
+
+La muestra nueva deja defensas casi parejas: 8 a favor y 7 en contra. En toda la muestra, tras defensa alcista hubo 4 cruces favorables y 7 contrarios; tras defensa bajista, 5 favorables y 3 contrarios. Catorce de las quince pérdidas fueron de estructuras bajistas. No se promueve una regla a partir de una asimetría de muestra ni se cuentan las filas superpuestas como réplicas. C conserva su recibo exacto.
+
+**Decisión:** persistir el evento de defensa o pérdida como observación de qué hizo el precio, nunca como sesgo por sí solo. Para romper este empate, la pregunta siguiente es si, después del contacto, aparece una secuencia causal que supere un nivel estructural preconocido sin perder el apoyo, no contar más copias del mismo toque.
+
+**Reproducción:** en Eva, `python -I -B -X utf8 CONTRASTAR_ROBUSTEZ_CONTACTO_ABCD_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS`. Reutiliza `CONTRASTAR_PRIMER_CONTACTO_APOYO_H4.py` con selector de variante, sin reescribir el recibo anterior. Recibo `3770796acc14a6eb1dbcacb15d428f5f2c5b0479efa2b76f0009f8a95f3260b8`. 79 prefijos de contacto, 553 de desenlace, cinco pares espejo en cada variante y siete controles sintéticos repetidos. No se modificó motor, grafo, datos, D1, H1, reservas ni producción.

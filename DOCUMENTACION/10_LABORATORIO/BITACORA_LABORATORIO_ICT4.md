@@ -1285,3 +1285,7 @@ Desde `d960469`, prerregistro `ff8740a`, 46 quiebres elegibles y cuatro avances 
 ### 19-dic-2026 — H4: contactos de apoyos externos activos
 
 Desde `4593cbb`, prerregistro `53b7a3e`. 136 asignaciones, 12 contactos. Nueve defensas: una extensión favorable, tres cruces contrarios, tres sin cruce, dos censuradas. Tres pérdidas: una favorable, una contraria, una censurada. No se activa confirmación por defensa ni giro por pérdida. [Fuente y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-defender-el-nivel-no-confirm%C3%B3-continuaci%C3%B3n).
+
+### 19-dic-2026 — H4: robustez del primer toque entre variantes
+
+Base `bada8d9`, protocolo `326cde6`. 79 registros de A/B/C/D representan 41 contactos únicos; 28 fuera de cortes analizados en C. Defensas nuevas: 8 favorables, 7 contrarias y 2 censuradas. Paridad de C verificada. Se conserva como observación, sin acreditación. [Detalle](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-ampliaci%C3%B3n-no-confirma-un-sesgo-despu%C3%A9s-del-toque).
