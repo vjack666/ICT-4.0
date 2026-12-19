@@ -1783,3 +1783,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] N1–N6: investigación del nacimiento sin padre ejecutada. C0/C1 son evidencia geométrica y C2 identifica progresión, pero se activa también en invalidación sin giro. No se aprueba como regla de autoridad. [Resultados y visuales](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-nacimiento-de-autoridad-sin-padre).
 
 - [x] Cierre de la tesis sobre nacimiento sin padre: cinco pares, 7.770 cierres de desarrollo. Se rechaza el testigo como regla suficiente; condicionar cualquier alta futura a evidencia nueva e independiente. [Dictamen y controles](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-de-cierre-autoridad-inicial-h4). No certifica H4 ni cambia el motor.
+
+- [x] Lote comparativo preregistrado y ejecutado: distancia 3 falsas frente a 12, mismos tres positivos anticipados y misma demora; CUSUM pierde los tres. [Resultados, limitaciones y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-lote-h4). Autoridad inicial abierta, sin cambio del motor.

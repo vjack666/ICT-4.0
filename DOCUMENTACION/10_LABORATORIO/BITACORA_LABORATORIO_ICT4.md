@@ -1241,3 +1241,7 @@ Prerregistro `eba1aa3`. C2 prueba que se puede reconstruir ruptura–retroceso�
 ### H4 | Dictamen de la tesis de autoridad inicial
 
 Base `92a1fec`; prerregistro `458b532`. En 7.770 cierres de 2025 el testigo no circular presentó 166 combinaciones en 129 cortes: 17 coincidencias con pérdida de protección (16 sin BOS externo sobre el objetivo), un cruce local sin BOS externo y cero primeras altas corroboradas. Cerrado como investigación; la falta de testigo exige abstención metodológica. Ver [dictamen y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-de-cierre-autoridad-inicial-h4). Reservas, motor y producción intactos.
+
+### H4 | Contraste aislado de CUSUM y filtros
+
+Prerregistro `186be00`. 536 episodios en 7.770 cierres de 2025. CUSUM descartado como filtro incremental del diseño: 1 falso y 0 positivos anticipados frente a 12 y 3 de la base. Distancia: 3 falsos, los mismos 3 positivos anticipados y mediana de demora intacta. Cobertura insuficiente para acreditar autoridad inicial. 70 prefijos, espejo recíproco y 290 pruebas protegidas. [Informe](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-lote-h4). Evidencia visual histórica en Eva; sin datos privados en GitHub y sin cambios al motor, reservas ni producción.

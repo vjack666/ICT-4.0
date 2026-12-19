@@ -1940,3 +1940,25 @@ El motor congelado sigue una secuencia de tres pasos: `hierarchy_h4` crea una ge
 6. C2 (dos rupturas, sobre la lógica preexistente y mismos episodios) y grafo congelado C en el mismo intervalo, sólo como referencias. No se tratan como verdad.
 
 **Criterio previo.** Para atribuir valor incremental, exigir frente a protector + escala: menos falsos positivos antes del desenlace, ningún positivo detectado adicionalmente perdido y no aumentar mediana de demora en los positivos compartidos. Exigir al menos diez positivos resueltos y diez negativos resueltos en cohorte, y al menos diez negativos propuestos por la base para recomendar avance; si la base nunca dispara falsos, no se puede demostrar reducción. Mostrar alertas internas, abstenciones y propuestas tardías por separado. Paridad de prefijos y espejo recíproco; control de regresión y dos ejemplos visuales causales cuando existan. Un resultado positivo sólo apoya el filtro medido, no certifica autoridad H4 ni habilita H1.
+
+#### Resultado del lote H4
+
+**Decisión:** CUSUM no aportó valor incremental con el diseño congelado; permanencia fue redundante; distancia fue el único filtro que superó el criterio emparejado, **como candidato para otra prueba**, no como regla de autoridad. Los tres positivos conservados son demasiado pocos para validar el alcance externo y faltó anticipar 45 de los 48 positivos. El nacimiento de autoridad H4 sigue abierto.
+
+En 7.770 cierres H4 de cinco pares en 2025, con contexto y normalización de 2024, hubo 536 episodios de evaluación: 48 extensiones sostenidas, 170 regresos al rango, 52 sin desenlace usable y 266 cruces internos de control. La etiqueta de extensión se calculó sólo para evaluar, no para generar propuestas. Las muestras se deduplicaron dentro de cada tipo de episodio por par; los controles internos no son una muestra independiente adicional para inferencia.
+
+| Método | Positivos anticipados / 48 | Falsas propuestas / 170 | Tardías | Propuestas internas / 266 |
+| --- | ---: | ---: | ---: | ---: |
+| Protector solo | 3 | 12 | 14 | 137 |
+| Protector + escala, base | 3 | 12 | 14 | 0 |
+| Base + CUSUM | 0 | 1 | 6 | 0 |
+| Base + permanencia | 3 | 12 | 14 | 0 |
+| Base + distancia de un cuarto de rango | 3 | 3 | 14 | 0 |
+| C2 anterior | 0 | 7 | 1 | 8 |
+| Replay C congelado | 12 | 32 | 4 | 38 |
+
+Los tres positivos compartidos por base y distancia tuvieron la misma mediana de demora: siete velas H4 desde la ruptura. CUSUM también emitió alarma direccional en 21 episodios internos antes de que la compuerta de escala la excluyera. Las tres detecciones conservadas por distancia se distribuyeron en EUR/USD, AUD/USD y EUR/GBP; las tres falsas propuestas quedaron en GBP/USD (una) y USD/JPY (dos). No se modifica el umbral para mejorar estas cifras. La base también registró 11 propuestas en casos indeterminados, y distancia, ocho; no se reclasificaron como aciertos ni fallos.
+
+**Evidencia:** 70 verificaciones de prefijo, 292 usos de protector con identidad y confirmación previa verificadas, 15.560 velas con inversión recíproca y resultados equivalentes del predicado, 290 pruebas protegidas sin intentos MT5/red. La captura positiva y negativa se conservan en Eva: vista anterior, propuesta y desenlace de evaluación por separado, sin incorporar este último al replay causal de la propuesta. Reproducir desde el checkout con Python `-I -B` y `EJECUTAR_LOTE_CUSUM_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS`; `CAPTURAR_LOTE_CUSUM_H4.py` acepta los mismos argumentos. Los guiones y las velas de los cinco pares quedan en custodia local. Sólo se publica agregado. Sin reservas, motor, H1, producción ni órdenes.
+
+**Próximo contraste que sí aporta:** usar la distancia como filtro candidato congelado y auditar los 45 positivos no anticipados: distinguir ausencia de un protector válido de protector que sólo se conoce después del desenlace, sin relajar causalidad. El filtro discrimina mejor que la base dentro de esta muestra, pero no acredita un nacimiento externo.
