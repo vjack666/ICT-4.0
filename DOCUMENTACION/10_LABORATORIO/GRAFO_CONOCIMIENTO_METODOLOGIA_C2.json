@@ -216,6 +216,11 @@
       "id": "msg-d1-opposing-adjudication",
       "type": "evidence",
       "summary": "Two development-only opposing cases: continuity changes scale in one; competing protection lacks proved external authority in the other. No promotion; independent gate remains."
+    },
+    {
+      "id": "msg-d1-intact-protection-transfer",
+      "type": "evidence",
+      "summary": "Development-only: replacement of intact external protection observed in same-direction continuation; opposite-direction transfer and unsupported subordination remain unproven."
     }
   ],
   "edges": [
@@ -468,6 +473,11 @@
       "from": "msg-d1-accredited-bias",
       "to": "msg-d1-opposing-adjudication",
       "relation": "isolates_continuity_scale_and_protected_fractal_authority"
+    },
+    {
+      "from": "msg-d1-opposing-adjudication",
+      "to": "msg-d1-intact-protection-transfer",
+      "relation": "falsifies_unsupported_opposite_transfer_without_changing_lifecycle"
     }
   ]
 }

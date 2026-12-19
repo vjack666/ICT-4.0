@@ -1008,3 +1008,7 @@ antes de elegir entre el límite vigente y el original.
 
 ## Contraste de las dos discrepancias D1
 La auditoría focalizada de la base 601a9fa separa un cambio de escala por política (GBPUSD) de un protector intermedio sin autoridad externa probada (EURGBP). No promueve fractales ni sustituye el dictamen ciego. Ver controles y reproducción en [checklist HSI/SLA/MSG](MINI_CHECKLIST_HSI_BOS_CHOCH.md#adjudicación-focalizada-d1-base-601a9fa).
+
+
+## Vigencia de la autoridad externa D1
+El contraste dirigido discrimina sustitución en continuidad de un cambio de sentido con protección intacta. El primero aparece en desarrollo; el segundo no queda acreditado. No se introduce expiración ni se modifica el motor. Ver el [checklist HSI/SLA/MSG](MINI_CHECKLIST_HSI_BOS_CHOCH.md#transferencia-de-autoridad-d1-contraste-acotado-base-dce418f).

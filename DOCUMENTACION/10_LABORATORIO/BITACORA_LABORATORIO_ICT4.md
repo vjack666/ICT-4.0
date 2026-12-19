@@ -758,3 +758,7 @@ del dictamen externo exigido. Congelamiento, 2019–2023 y 2026 cerrados.
 
 ## 18-dic-2026 | Adjudicación focalizada D1
 Dos casos revisados con MSG V2 en Eva y datos previos a cada corte; se preservan los 15 asimétricos. GBPUSD: continuidad cambia la escala del BOS; no promueve el protector interno. EURGBP: nivel local roto, pero no el protector exterior; la política conservadora suspende sin acreditar reversión. Espejo de desplazamiento invierte las direcciones, sin ascensos. 244 pruebas; sin cambios al motor y sin abrir reservas. Paquete privado no ciego; no sustituye una evaluación externa.
+
+
+## 18-dic-2026 | Transferencia de autoridad D1
+Base dce418f. Seis sustituciones en el mismo sentido con ancla anterior intacta bajo 96 h; tres ascensos estrictos, uno parcial y dos sustituciones sin ascenso. Las inversiones vistas con invalidación previa o con política conservadora no prueban un giro con autoridad antigua activa. Se mantienen motor, caso ciego y reserva sin cambios.

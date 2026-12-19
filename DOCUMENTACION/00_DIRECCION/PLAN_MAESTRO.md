@@ -44,3 +44,7 @@ anexo ciego previo a dictamen independiente y sin pasar a H4.
 
 ## Seguimiento Objetivo 01 · D1
 Adjudicación técnica focalizada registrada en el [checklist HSI/SLA/MSG](../10_LABORATORIO/MINI_CHECKLIST_HSI_BOS_CHOCH.md#adjudicación-focalizada-d1-base-601a9fa). El desacuerdo es de continuidad/escala en un caso y de autoridad del protector en otro. Falta dictamen ciego independiente; no hay cambio al candidato ni apertura de particiones.
+
+
+## Objetivo 01 · vigencia estructural
+Reemplazar protección durante una continuación no equivale a cambiar de sesgo. Se completó el contraste acotado; sigue pendiente la aceptación independiente de D1. No se amplió a H4.
