@@ -1809,3 +1809,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 **H4, robustez entre variantes (desarrollo):** 41 contactos únicos; el toque no determina el sesgo posterior. [Evidencia causal y desglose](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-ampliaci%C3%B3n-no-confirma-un-sesgo-despu%C3%A9s-del-toque). No cambia la puerta de aceptación.
 
 **H4, cadena después de la defensa (desarrollo):** completada la secuencia de ruptura, auditoría de cobertura y durabilidad. De 26 defensas sólo hubo una ruptura adicional con apoyo intacto, bajista, cuyo objetivo se recobró antes de una extensión. No supera la cobertura mínima. [Criterio y recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#cierre-de-la-cadena-una-sola-ruptura-adicional-y-no-se-sostuvo).
+
+**H4, réplica en par nuevo (2015–2018):** NZD/JPY, cuatro años, 36 contactos únicos y 14 defensas (7 por sentido), sin ninguna ruptura adicional que completara la cadena. Sigue sin acreditarse la regla. [Evidencia reproducible](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-r%C3%A9plica-de-cuatro-a%C3%B1os-en-nzdjpy).

@@ -1293,3 +1293,7 @@ Base `bada8d9`, protocolo `326cde6`. 79 registros de A/B/C/D representan 41 cont
 ### 19-dic-2026 — H4: cierre de la cadena tras una defensa
 
 Base `17d1c75`, protocolo `c5d77ea`. 26 defensas, 18 objetivos previos válidos, una ruptura posterior cuyo precio se recobró; ninguna ruptura alcista. Detenida por cobertura insuficiente antes de tocar reservas, sin promover regla. 290 regresiones protegidas. [Resultado reproducible](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#cierre-de-la-cadena-una-sola-ruptura-adicional-y-no-se-sostuvo).
+
+### 19-dic-2026 — Réplica H4 NZD/JPY, 2015–2018
+
+Base `618d20e`, protocolo `19002cb`. NZD/JPY ganó la criba 2014 de 12 cruces Dukascopy BID UTC tras excluir filas sin actividad. Cuatro años evaluados, 36 contactos, siete defensas alcistas y siete bajistas; ninguna completó la regla congelada. 290 regresiones protegidas. [Cobertura, restricciones y recibos](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-r%C3%A9plica-de-cuatro-a%C3%B1os-en-nzdjpy). No se sincronizó GitLab, no se publicó OHLC y no se abrieron reservas.
