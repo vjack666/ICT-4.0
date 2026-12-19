@@ -52,6 +52,30 @@ class Resolver:
         self.pivots={}
         self.summary=Counter()
 
+    def _hierarchy_reference_error(self,e,relation,target):
+        if relation not in ("hierarchy_parent","hierarchy_witness"):
+            return None
+        open_at=self.candles[e["at"]]["payload"][O]
+        if e["kind"]=="HIERARCHY_LEG":
+            start=self.events.get(e["references"].get("hierarchy_start"))
+            end=self.events.get(e["references"].get("hierarchy_end"))
+            if (not start or not end or start["kind"]!="FRACTAL_CONFIRMED" or
+                end["kind"]!="FRACTAL_CONFIRMED" or start["origin"]>=end["origin"] or
+                end["origin"]!=e["origin"] or end["object_id"]!=e["object_id"]):
+                return "HIERARCHY_LEG_MISMATCHED_PIVOTS"
+            if relation=="hierarchy_parent" and target["available_at"]>start["origin"]:
+                return "HIERARCHY_PARENT_NOT_KNOWN_AT_LEG_ORIGIN"
+            if relation=="hierarchy_witness":
+                witness=target["payload"]
+                if (witness.get("classification")!="EXPANSION" or
+                    type(witness.get("observed_open")) is not int or
+                    witness["observed_open"]>end["origin"] or
+                    target["references"].get("hierarchy_parent")!=e["references"].get("hierarchy_parent")):
+                    return "HIERARCHY_INVALID_EXPANSION_WITNESS"
+        if target["available_at"]>open_at or target["available_at"]>=e["at"]:
+            return "HIERARCHY_NOT_KNOWN_AT_OPEN"
+        return None
+
     def project(self,e):
         if e["id"] in self.events or not e["origin"]<=e["available_at"]==e["at"]:
             raise ValueError("Duplicate event or impossible availability")
@@ -86,10 +110,8 @@ class Resolver:
                     reason="ABSENT_AT_CUTOFF" if type(val) is (int if ty=="candle_timestamp" else str) else "INVALID_VALUE_TYPE"
                 elif target["kind"] not in allowed or (ty=="parent_structure" and target["lane"]!="outer"):
                     reason="WRONG_TARGET_KIND_OR_SCOPE"
-                elif relation in ("hierarchy_parent","hierarchy_witness") and (
-                     target["available_at"]>self.candles[e["at"]]["payload"][O] or
-                     target["available_at"]>=e["at"]):
-                    reason="HIERARCHY_NOT_KNOWN_AT_OPEN"
+                elif (hierarchy_error:=self._hierarchy_reference_error(e,relation,target)):
+                    reason=hierarchy_error
                 elif relation=="candidate_prior" and (
                       target["object_id"]!=e["object_id"] or target["available_at"]>=e["at"]):
                     reason="INVALID_FRACTAL_TRANSITION"

@@ -1280,7 +1280,7 @@ Alcance exclusivo de laboratorio EUR/USD H4: 2024 contexto, 2025 desarrollo; A/B
 - [x] J3. Probar contención causal con extremos confirmados, referencia padre conocida al abrir, inclusión estricta y linaje inmutable. Distinguir contacto, expansión por cierre, retroceso contenido, invalidación y ausencia de evidencia. Sin ascenso por tamaño ni por ruptura interna.
 - [x] J4. Integrar los hechos al MSG V2 existente con referencias tipadas, vista y archivo de replay; conservar BOS/CHoCH como líneas y FVG como áreas.
 - [x] J5. Comparar A/B/C/D: conteos, motivos de abstención, potencial de autoridad, desacuerdos y referencias no resueltas. Verificar que el estado en cada prefijo coincida, no se modifique el pasado y no se exponga información futura. Conservar regresión D1.
-- [ ] J6. Revisión técnica independiente de relaciones y casos límite. No autocompletar la casilla; mantener pendiente de dictamen.
+- [ ] J6. Revisión técnica independiente de relaciones y casos límite. Dictamen recibido con J6-F01; pendiente comprobación separada de la corrección.
 
 
 **Límites heredados.** Graphify anterior a este paquete estaba anclado en `7c470c5c`; el índice se refrescó offline con código rastreado de `9df3d4b` antes de implementar (174 fuentes, 2.964 nodos, 7.727 aristas). D5 anterior fue revisión separada de 14 pruebas focales y dos contrapruebas, no reproducción independiente de los 6.216 prefijos históricos. Los 16/16 siguen limitados al ciclo de vida; la jerarquía D1 sigue pendiente y no es una entrada para esta regla H4. El antiguo recibo de Chromium H4 no verificaba el cambio de modo: el script inició ambos casos en histórico. Las nuevas pruebas cambian explícitamente a activo y de vuelta al histórico, con recibos diferenciados; esto corrige cobertura, no un defecto demostrado del motor.
@@ -1303,3 +1303,27 @@ Alcance exclusivo de laboratorio EUR/USD H4: 2024 contexto, 2025 desarrollo; A/B
 Desacuerdos de tipo de hechos emitidos por corte: `A/B` 0, `A/C` 721, `A/D` 702, `B/C` 721, `B/D` 702, `C/D` 148. No equivalen a un error, ni el número de relaciones a calidad estructural. Cada variante registró abstenciones por motivo (incluidos toque, padre posterior al origen, solapamiento no demostrado o extremo contrario ausente tras invalidación). Cero referencias técnicas sin resolver, cero autoridad concedida y 6.216 prefijos H4 reconstruidos sin diferencias. Se reabrió SQLite y coincidieron los 12.448 cortes completos. Ciclo H4 de Fase 1 idéntico en sus 12.448 cortes; HSI D1 idéntico en sus 518 cierres, sin modificar su metodología. Regresión: 259 pruebas. Chromium: 17 comprobaciones por modo H4 y 25 D1; histórico y activo ejercitados por separado, sin dar autoridad a un candidato. Sin modificación de segmentos BOS/CHoCH ni de la geometría FVG.
 
 Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/replay_fractal_h4.py --hierarchy GRAFO_DESARROLLO_SELLADO DIRECTORIO_LOCAL_NUEVO`. Recibo privado SHA-256 `9ab68617fecd92452bc0407da7ac9796df595732d0621440cbe2f62e2a07860b`. Sin velas privadas en GitHub. **J6 pendiente de una revisión independiente específica de esta jerarquía.** No se eligió variante ni se inició otro objetivo. Reservas 2019–2023 y 2026 selladas; sin órdenes ni producción.
+
+### J6 — Dictamen del Espía y corrección de MSG V2
+
+El ChatGPT temporal sin personalización confirmó la huella SHA-256
+`f2d92aeb3eedc6d424b8437c204a4dbc288db0f5c37f61d9db4c035c08942a76` del
+paquete público de `6209018`: 22 pruebas aprobadas y siete prefijos sintéticos
+idénticos. Su caso J6-F01 mostró que un evento con origen alterado conservaba
+una arista padre: el proyector cotejaba la apertura de la vela de emisión,
+no el inicio del tramo. El productor nominal no generó ese enlace incorrecto.
+
+Corrección local: MSG V2 coteja la identidad y el origen con el pivote final
+y la disponibilidad del padre con el origen del pivote inicial. Conserva la
+apertura de la vela para las fases y valida el testigo de expansión por separado.
+La regresión cubre ambas direcciones, origen alterado y padre tardío.
+Pasaron **260 pruebas locales** y los **12.448 fotogramas** de proyección
+2024–2025 (A/B/C/D, 3.112 por variante) coincidieron exactamente con el replay
+previo; esta última es una comprobación local, no un nuevo dictamen independiente.
+No se cambió D1, el detector H4 ni la política de autoridad.
+
+**J6 sigue abierta**: falta verificar la corrección en una revisión separada
+y demostrar allí el flujo detector–grafo–replay con OHLC sintético consistente,
+reapertura real de SQLite y paridad del visor. El Espía no ejecutó esos controles
+ni los 6.216 prefijos históricos en su entorno. Reservas cerradas; sin órdenes
+ni activación.

@@ -144,3 +144,35 @@ class H4HierarchyControls(unittest.TestCase):
             self.assertIn(expected,kinds)
             self.assertNotIn("EXPANSION",kinds)
             self.assertFalse(any(x["payload"]["authority"] for x in out))
+
+    def test_projector_rejects_manipulated_origin_and_late_parent(self):
+        from copy import deepcopy
+        from memoria_jerarquica_hsi import hierarchy_h4
+        from proyectar_msg_v2 import Resolver
+        for mirror in (False,True):
+            events=self.stream(mirror)
+            hierarchy=hierarchy_h4(events)
+            child=next(e for e in hierarchy if e["payload"]["classification"]=="NESTED_INTERNAL")
+            start_id=child["references"]["hierarchy_start"]
+            parent=next(e for e in hierarchy if e["id"]==child["references"]["hierarchy_parent"])
+            for alteration,expected in (
+                ("nominal",None),
+                ("child_origin","HIERARCHY_LEG_MISMATCHED_PIVOTS"),
+                ("late_parent","HIERARCHY_PARENT_NOT_KNOWN_AT_LEG_ORIGIN"),
+            ):
+                with self.subTest(mirror=mirror,alteration=alteration):
+                    stream=deepcopy(sorted(events+hierarchy,key=lambda e:e["at"]))
+                    resolve=Resolver()
+                    for event in stream:
+                        if alteration=="child_origin" and event["id"]==child["id"]:
+                            event["origin"]=parent["at"]-1
+                        elif alteration=="late_parent" and event["id"]==start_id:
+                            event["origin"]=parent["at"]-1
+                        _,edges,unresolved,_,_=resolve.project(event)
+                        if event["id"]==child["id"]:
+                            self.assertEqual(
+                                [u["reason"] for u in unresolved if u["relation"]=="hierarchy_parent"],
+                                [expected] if expected else [],
+                            )
+                            self.assertEqual(any(e["relation"]=="hierarchy_parent" for e in edges),expected is None)
+                            break
