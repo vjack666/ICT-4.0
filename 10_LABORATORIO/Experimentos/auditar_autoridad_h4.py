@@ -747,7 +747,8 @@ def trace_authority(frames):
             probes.append(dict(target=target,witnesses=sorted(n["id"] for n in witnesses),
                               leg=geom[0]["id"] if geom else None,eligible_legs=sorted(n["id"] for n,_,_ in viable),
                               direction=direction, blockers=sorted(tags),external=bool(external),large=big,
-                              witness_labels=sorted({n["payload"]["classification"] for n in witnesses})))
+                              witness_labels=sorted({n["payload"]["classification"] for n in witnesses}),
+                              only_protection=all(n["payload"].get("role")=="PROTECTION" for n in witnesses)))
         for n in now:
             if n["kind"]=="HIERARCHY_LEG" and n["payload"].get("batch_decision")=="UNRESOLVED":
                 r=edge_map[n["id"]]
@@ -775,6 +776,9 @@ def trace_authority(frames):
                          status=current["outer"]["status"],conflict=current["conflict"],
                          protector=current["outer"]["protection"]["id"] if current["outer"]["protection"] else None,
                          outer=current["outer"]["authority"],protection_status=protect, probes=probes,
+                         open_bias=prior_outer["direction"] if prior_protect else "UNKNOWN",
+                         open_protector=prior_protect["id"] if prior_protect else None,
+                         open_protection_status=old_protect,
                          competing=conflicts,persists_without_grant=persistence))
         prev=raw; prior_state=current
     return history
@@ -805,6 +809,10 @@ def ablation_rates(states):
         for p in x["probes"]:
             blockers=set(p["blockers"]); ok=allowed_after_removal(blockers)
             tallies["opportunities"]+=1
+            if p.get("only_protection",False):
+                tallies["protection_only_opportunities"]+=1
+                tallies["protection_only_if_remove_external_bos"]+=int(
+                    bool(blockers) and allowed_after_removal(blockers,("BOS_EXTERNO",)))
             tallies["accredited"]+=ok
             patterns["+".join(sorted(blockers)) or "NONE"]+=1
             by_direction[p["direction"]]["opportunities"]+=1
@@ -885,10 +893,21 @@ def compare_authority_rules(reference,atomic,out):
                               old_authority=initial[x["cut"]][1]["outer"]["authority"],new_authority=x["outer"])
                          for x in series if x["cut"]>=SPLIT and x["bias"]!=initial[x["cut"]][1]["bias"]]
         demand(rates["A"]==rates["B"],"A/B ablation differs; cannot collapse")
-        opposed=[]
+        opposed=[]; opening_opposed=[]
         for t in state["A"]:
             if t<SPLIT: continue
             reads={m:state[m][t] for m in PATHS}
+            opening_pairs=tuple(a+b for a,b in combinations(PATHS,2) if {reads[a]["open_bias"],reads[b]["open_bias"]}==DIR)
+            if opening_pairs:
+                breach=set()
+                for a,b in opening_pairs:
+                    for loser,kept in ((a,b),(b,a)):
+                        if (reads[loser]["open_protection_status"]=="CONTINUOUS_BREACH" and
+                                reads[kept]["open_protection_status"]=="INTACT_THIS_CUT"):
+                            breach.add((loser,kept))
+                opening_opposed.append(dict(cut=t,pairs=opening_pairs,refutations=sorted(breach),
+                                          reading={m:{k:v[k] for k in ("reading","open_bias","open_protector",
+                                                       "open_protection_status","status","bias")} for m,v in reads.items()}))
             pairs=tuple(a+b for a,b in combinations(PATHS,2) if {reads[a]["bias"],reads[b]["bias"]}==DIR)
             if not pairs: continue
             exact=set()
@@ -915,7 +934,7 @@ def compare_authority_rules(reference,atomic,out):
                      material_episodes=fold_episodes(opposed,material,step=STEP),changed=changes,
                      changed_episodes=fold_episodes(changes,lambda x:(x["before"],x["after"]),step=STEP),
                      material_changed_episodes=fold_episodes(changes,diff_material,step=STEP),batches=batches,
-                     ablation_witnesses=ledger)
+                     ablation_witnesses=ledger,opening_opposition_posthoc=opening_opposed)
         dump(out/(sym+"_E07_E08_PRIVADO.json"),private)
         report[sym]=dict(opposed=len(opposed),episodes=len(private["episodes"]),changes=len(changes),
                          changed_episodes=len(private["changed_episodes"]),batches=len(batches),
@@ -926,6 +945,9 @@ def compare_authority_rules(reference,atomic,out):
                              for k,y in x["alternative_readings"].items() if any(k in pair for pair in x["signature"]))
                              for x in opposed),
                          decisions=dict(Counter(x["decision"] for x in opposed)),
+                         opening_opposed_posthoc=len(opening_opposed),
+                         opening_refuted_posthoc=sum(bool(x["refutations"]) for x in opening_opposed),
+                         opening_refuted_pairs_posthoc=sum(len(x["refutations"]) for x in opening_opposed),
                          rival_protection=dict(Counter(x["alternative_readings"][m]["protection_status"]
                            for x in opposed for m in PATHS if x["alternative_readings"][m]["bias"] in DIR)),
                          rates=rates,prefix_checks=test,reciprocal_mismatches=rec,source_sha256=inputs)
