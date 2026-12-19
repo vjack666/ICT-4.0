@@ -1598,14 +1598,86 @@ La evidencia sintética puede salir a GitHub con instrucciones; la histórica y 
 
 Base visual y de motor: `971e0f9`; 2024 aporta contexto y sólo 2025 integra los denominadores. Cinco pares, A/B/C/D congelados; A/B+E01 se informa aparte, no se mezcla para inflar el recuento. Cada fila es una vista-cierre o un evento; no equivale a observaciones independientes. No se abren reservas.
 
-- [ ] H1. Verificar primer otorgamiento: no hay autoridad anterior, ruptura por cierre continuo de objetivo previamente conocido, pierna y protector disponibles a la apertura, sin compromiso de protección. Reportar también corte exacto de apertura como clase separada.
-- [ ] H2. Persistencia: la misma identidad permanece activa entre cierres, sin nueva concesión. Contraejemplo: una invalidación o suspensión no se contabiliza como persistencia.
-- [ ] H3. Reemplazo: referencia anterior activa, misma dirección, objetivo nuevo de mayor alcance y protector nuevo; separar viejo nivel sin toque durante la vela de reemplazo de viejo nivel sin ruptura de cierre desde la concesión.
-- [ ] H4. BOS interno: confirmar objetivo a la apertura, preservación de autoridad externa en controles válidos y exclusión de coincidencias con un BOS externo por causa distinta.
-- [ ] H5. CHoCH: una ruptura continua del protector invalida, no autoriza sentido opuesto en el mismo cierre sin otro testigo independiente; distinguir salto y suspensión. Rearme opuesto: fecha posterior y BOS propio, no la pérdida anterior.
-- [ ] H6. Propuestas incompatibles: conservar ambas sin elegir por amplitud, edad u orden; no atribuir esta regla a variantes congeladas que no implementan E01.
-- [ ] H7. Reconciliar 7 ramas × 6 vistas con primera diferencia de evidencia y los dos protectores antiguos vigentes. Veredicto previo no es verdad de referencia.
-- [ ] H8. Confirmar paridad SQLite/prefijos y navegador mediante cortes pre/evento/post. Visualizaciones con velas reales sólo en el espacio privado autorizado.
-- [ ] H9. Ejecutar pruebas disponibles, publicar agregados y registrar límite metodológico. Rechazar cualquier transición causalmente inconsistente, no certificar por mero acuerdo.
+- [x] H1. Verificar primer otorgamiento: no hay autoridad anterior, ruptura por cierre continuo de objetivo previamente conocido, pierna y protector disponibles a la apertura, sin compromiso de protección. Reportar también corte exacto de apertura como clase separada.
+- [x] H2. Persistencia: la misma identidad permanece activa entre cierres, sin nueva concesión. Contraejemplo: una invalidación o suspensión no se contabiliza como persistencia.
+- [x] H3. Reemplazo: referencia anterior activa, misma dirección, objetivo nuevo de mayor alcance y protector nuevo; separar viejo nivel sin toque durante la vela de reemplazo de viejo nivel sin ruptura de cierre desde la concesión.
+- [x] H4. BOS interno: confirmar objetivo a la apertura, preservación de autoridad externa en controles válidos y exclusión de coincidencias con un BOS externo por causa distinta.
+- [x] H5. CHoCH: una ruptura continua del protector invalida, no autoriza sentido opuesto en el mismo cierre sin otro testigo independiente; distinguir salto y suspensión. Rearme opuesto: fecha posterior y BOS propio, no la pérdida anterior.
+- [x] H6. Propuestas incompatibles: conservar ambas sin elegir por amplitud, edad u orden; no atribuir esta regla a variantes congeladas que no implementan E01.
+- [x] H7. Reconciliar 7 ramas × 6 vistas con primera diferencia de evidencia y los dos protectores antiguos vigentes. Veredicto previo no es verdad de referencia.
+- [x] H8. Confirmar paridad SQLite/prefijos y navegador mediante cortes pre/evento/post. Visualizaciones con velas reales sólo en el espacio privado autorizado.
+- [x] H9. Ejecutar pruebas disponibles, publicar agregados y registrar límite metodológico. Rechazar cualquier transición causalmente inconsistente, no certificar por mero acuerdo.
 
 Para primera adquisición, basta como **hipótesis comprobable** una pierna causal elegible con ruptura continua por cierre y un posible protector anterior a la apertura; no basta la geometría sola. Para sustituir autoridad previa, además debe explicarse cuál gobernaba a la apertura y por qué un nuevo testigo tiene alcance. La suspensión conserva historia pero no concede dirección. Estas reglas son falsables mediante casos espejo, controles negativos, y contraste de linaje y causa contra OHLC. No son criterios de verdad por concordancia con la implementación ni licencia para abrir reservas.
+
+
+#### Resultado histórico y conciliación del ciclo H4
+
+**Dictamen: comportamiento causal reproducido en desarrollo; aceptación metodológica independiente pendiente.** Base inicial sincronizada `971e0f9`; prerregistro `652a95d`. Se releyeron el plan, el índice HSI/H4, la bitácora, Engram, el inventario de Graphify, los seis dictámenes originales y los 14 replays / 42 PNG sintéticos. Las huellas coinciden y la conciliación conserva los originales sellados. El detector, la autoridad, el visor, D1, H1 y producción no se modificaron.
+
+##### Cinco pares, variantes congeladas A/B/C/D
+
+Cada par aporta **1.554 cierres únicos de 2025 × cuatro vistas**. Los números se contabilizan por vista y no constituyen muestras independientes. P = misma autoridad al abrir y cerrar sin nueva asignación; R = sustitución en la misma dirección sin toque del protector previo en la vela del reemplazo; I = BOS interno sin cambio externo / de esos, con un protector externo que sigue activo. C = CHoCH externo con invalidación sin alta opuesta en ese cierre; S = suspensión externa; O = alta en sentido contrario posterior a C / a S.
+
+| Par | Cierres × vista | P | R alcista / bajista | I | C | S | O |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| EUR/USD | 6.216 | 4.021 | 55 / 22 | 47 / 32 | 42 | 2 | 26 / 2 |
+| GBP/USD | 6.216 | 3.248 | 32 / 49 | 15 / 9 | 54 | 5 | 31 / 3 |
+| USD/JPY | 6.216 | 3.902 | 22 / 20 | 28 / 22 | 44 | 3 | 18 / 2 |
+| AUD/USD | 6.216 | 3.472 | 33 / 30 | 18 / 6 | 53 | 4 | 22 / 2 |
+| EUR/GBP | 6.216 | 3.941 | 44 / 29 | 42 / 20 | 59 | 0 | 32 / 0 |
+| **Total** | **31.080** | **18.584** | **186 / 150** | **150 / 89** | **252** | **14** | **129 / 9** |
+
+- **Nacimiento:** las primeras 20 asignaciones congeladas y las 10 de A/B+E01 nacieron sin autoridad previa en el contexto de 2024. En las 30, objetivo, protector y pierna ya se conocían estrictamente antes de abrir. Ninguna se atribuye a los denominadores de 2025 ni a una certificación.
+- **Reemplazo e integridad:** en las 336 sustituciones congeladas cambió la identidad del protector, hubo BOS propio y no se tocó el protector anterior en la vela del cambio. En **334/336** tampoco se observó un cierre del lado comprometido mientras protegía, según OHLC. Las otras dos comparaciones son **un episodio GBP/USD repetido en A/B**, también visible en A/B+E01. Un salto de precio cruzó la protección pese a que el reloj marcaba continuidad. El motor registró `OPEN_JUMP` / `OPEN_ALREADY_BEYOND`, no CHoCH, y conservó la autoridad y dirección alcista; el siguiente cierre regresó al lado protegido. Distinguir autoridad activa, precio intacto y continuidad del reloj. La conducta es reproducible; queda como límite metodológico y no se cambia sin decidir el tratamiento de estos saltos.
+- **Separación interno/externo:** 150 de 161 BOS internos no tuvieron cambio externo en su vela. Los otros 11 coincidieron con un evento externo trazable por separado; la coincidencia no demuestra ascenso automático. Las 252 invalidaciones externas tuvieron CHoCH acreditado sin nueva autoridad en ese cierre. Las 129 adquisiciones opuestas posteriores tuvieron su propio BOS; no se retrodató el cambio.
+- **Comparación E01 separada:** 15.540 cierres-vista; 8.280 persistencias, 170 reemplazos sin toque en esa vela (94 alcistas / 76 bajistas; 168 sin un cierre previo del lado comprometido), 84 BOS internos sin transferencia de 94, 148 invalidaciones sin giro inmediato y 8 suspensiones. Posteriormente hubo 66 altas opuestas tras invalidación y 6 tras suspensión. Cuatro lotes-vista incompatibles quedaron sin selección ni cambio exterior (EUR/USD 2, EUR/GBP 2); A/B pueden repetir el mismo episodio. No declarar que la política congelada se abstiene porque E01 lo haga, ni promover E01 por ese recuento.
+
+##### Las siete propuestas de la ronda ciega: por qué no coinciden
+
+| Par | Ramas | Comparaciones | Ambos pivotes disponibles | Falta objetivo | Falta protector, objetivo presente | Referencia anterior activa |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| EUR/USD | 0 | 0 | 0 | 0 | 0 | 0 |
+| GBP/USD | 2 | 12 | 12 | 0 | 0 | 2 |
+| USD/JPY | 1 | 6 | 4 | 2 | 0 | 0 |
+| AUD/USD | 2 | 12 | 8 | 0 | 4 | 0 |
+| EUR/GBP | 2 | 12 | 0 | 4 | 8 | 0 |
+| **Total** | **7** | **42** | **24** | **6** | **12** | **2** |
+
+- **Primera diferencia causal:** en 18 vistas faltaba confirmar al menos una identidad exacta al abrir la vela. En las otras **24**, ambos pivotes sí estaban disponibles, pero el orden de los dos pivotes no permite la pierna congelada. Las siete lecturas ponen primero el objetivo y entre 6 y 54 velas H4 después el protector (todavía antes de la ruptura). La pierna congelada requiere protector como inicio y objetivo como final posterior, con ese mismo linaje para la asignación. Por tanto, **0/42 coincide en objetivo + protector exactos**; el desacuerdo comienza por disponibilidad u orden de linaje, no por una votación de autoridad al cierre.
+- **Qué se ejecutó realmente:** 6/42 tuvieron CHoCH en el nivel exacto propuesto, porque ese nivel era el protector vigente, no un objetivo ganable mediante BOS. Las otras 36 no tuvieron evento estructural sobre ese objetivo exacto. Ni la alternativa del revisor ni el motor congelado son por sí solos verdad de referencia.
+- **Referencias anteriores:** 66 comparaciones tenían una referencia que había sido protector, pero sólo 2 seguían activas al abrir. Ambas son el mismo protector de **una rama GBP/USD en C/D**. Se acreditó en una extensión bajista antes de formarse el objetivo del revisor; conservó identidad activa al abrir y cerrar, sin toque ni nueva concesión. No confundir estas dos vistas con dos episodios ni con el distinto ejemplo del salto GBP/USD.
+- **Clasificación:** no se encontró un error de ejecución del motor frente a su contrato actual en los 42 contrastes. Sí se confirmó un defecto documental, la guía visual ausente del índice, corregido y probado. El orden protector–objetivo es una discrepancia metodológica verificable; la retención ante el salto con reloj continuo queda abierta. No se retocó el candidato.
+
+##### Criterios, reprocesamiento y siguiente orden
+
+- **Respaldado técnicamente:** nacimiento causal sin autoridad anterior; continuidad de identidad; sustitución del mismo sentido por BOS propio incluso si el nivel viejo no se toca; BOS interno sin transferencia automática; CHoCH sin giro retroactivo; adquisición posterior con nuevo testigo; abstención en los lotes E01 observados.
+- **Rechazado:** que un nivel intacto necesariamente siga gobernando, que todo CHoCH acredite el sentido contrario, que las siete ramas queden descartadas sólo por no coincidir con el motor, o que las 42 comparaciones sean independientes.
+- **No resuelto:** si un protector formado **después** del objetivo puede gobernar; cuándo un salto de precio con reloj continuo debe dejar la lectura indeterminada o suspendida; y qué método es mejor fuera de muestra. No se elige por cobertura, mayoría, magnitud ni rentabilidad.
+- **Próxima orden, sin ejecutar en esta fase:** preparar un contraste neutral de hipótesis protector-antes vs protector-después, cruzado con autoridad anterior activa/ausente y con casos donde el objetivo es realmente un protector. Fijar cortes y etiquetas antes de seleccionar; incluir espejo alcista/bajista, salto vs cruce, suspensión sin reversión y empate sin señal. No dispensar guardas causales ni enviar respuestas ni casos solapados al revisor. La aceptación necesita el dictamen independiente; no contactar a nadie sin autorización.
+
+**Comandos desde la raíz:** `BASE` es la carpeta privada del replay original; `CICLO` la carpeta nueva excluida por Git; usar ruta real, no un enlace público.
+
+```powershell
+python -B -X utf8 10_LABORATORIO/Experimentos/auditar_ciclo_autoridad_h4.py BASE CICLO
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/capturar_ciclo_h4_privado.py BASE CICLO/INDICE_CASOS_PRIVADO.json CICLO/VISUAL_PRIVADO
+python -B -X utf8 PRIVADO/REPRODUCIR_CONCILIACION_RAMAS_H4.py
+```
+
+La reconciliación privada conserva la ruta custodiada de los dictámenes y key; no copia OHLC, ID, fecha de caso ni precios a GitHub. Recibo de 42 comparaciones SHA-256 `12d0180fca72637c5a40032fca5b277bccfbb5277ce48520a315caf744f17e5c`. La réplica abre 30 SQLite en solo lectura inmutable y comprueba sus límites. **131 prefijos** recalculados desde OHLC y contrastados también con reconstrucción SQLite; **93.360 cuadros 2024–2025** reflejados sobre los hechos históricos para verificar simetría del auditor, no la calidad predictiva de los detectores. Los 93.360 son 3.112 cuadros × 30 vistas, no un segundo conjunto de mercado. [Agregado por variante y par](Evidencias/H4_CICLO_HISTORICO_AGREGADO.json).
+
+**Regresión nueva:** la ejecución sin dependencias falló al importar; se recuperó el entorno autorizado del proyecto, con `MetaTrader5 5.0.6231`, `mcp 1.30.0`, `httpx 0.29.0` y `tzdata 2026.6` existentes. Tras corregir el índice, **290/290 pasaron, 0 omitidas**. Se ejecutó `ejecutar_pruebas.py` en modo aislado con auditoría Python que bloquea sockets y reemplaza `MetaTrader5.initialize/login/order_send` por funciones que fallan; no hubo ningún intento. Las cifras anteriores a este hito no se presentan como nuevas pruebas. Las pruebas de documentación `test_documentacion.py` también pasaron 3/3 en la comprobación enfocada.
+
+**Para Rubén, en simple:** un protector puede seguir siempre por encima o por debajo del precio y, aun así, dejar de ser el que manda. También puede suceder que el precio salte al otro lado sin que exista una vela cruzándolo con el cuerpo; por eso ese caso no es un giro confirmado. La discusión de las siete fichas es más concreta: el Espía y el motor colocan el principio de esa pierna en sitios distintos. El motor no está aprobado por tener más respuestas; falta comprobar qué lectura estructural merece gobernar.
+
+**Control operativo:** `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`. Sin tocar motor, D1, H1, reserva 2019–2023 y 2026, producción, órdenes, Grok ni Actions.
+
+
+**Índice visual privado en Eva:** `CICLO_AUTORIDAD_H4_20261219/VISUAL_PRIVADO/LEEME_PRIVADO.txt` e `INDICE_VISUAL_PRIVADO.json` documentan **49 fichas** (incluidas las siete ramas y el protector anterior) y 147 capturas. El control adicional del salto se conserva en `CICLO_AUTORIDAD_H4_20261219/VISUAL_SALTO_PRIVADO/` (una ficha y tres capturas). Total **50 fichas / 150 capturas**. Cada ficha tiene tres cierres contiguos en el replay, no necesariamente contiguos en reloj; se verificaron las huellas del replay y de los PNG, corte en pantalla, OHLC de la última vela, membresía del grafo y líneas de los protectores activos. Abrir el HTML local, cargar el JSON de la vista y usar los cortes del índice. No es un paquete ciego: reúnen prefijos del mismo par y no deben entregarse así al revisor.
+
+- Índice principal SHA-256: `fc5af0c1f0eea6a39b899b8aaaeb794ec0c76b361f618c30ea1b851a447bab33`.
+- Índice del salto SHA-256: `910a3ca9a02c63a18d20742596c80605f2d35443dbd77d4a5e448b8d61e88295`.
+- Agregado de auditoría SHA-256: `2ba1df606d367c5e38da4384f18ce853665c978094c16aad4fa9c0c04a7bd19f`.
+- Graphify offline: **3.186 nodos, 8.516 enlaces, 182 fuentes de código**, SHA-256 `13a15d9cdf9b09c04d88378c30f5779c417e98784b2d8e4b459f5db7d0a87a6b`; conserva los 3.168 nodos anteriores, y el refresco sustituyó tres enlaces inferidos, no pruebas causales de mercado. Graphify es un índice de código, distinto del grafo privado MSG V2.
+
+**Estado antes / después:** H1–H9 pasan de pendientes a verificados para el contraste técnico en desarrollo. Sigue pendiente la casilla de aceptación metodológica independiente en HSI y la validación reservada. La guía sintética anterior es material didáctico; las nuevas fichas históricas contrastadas pueden sustentar un capítulo de lectura estructural, pero no una regla aprobada de trading.

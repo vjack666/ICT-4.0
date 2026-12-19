@@ -1753,3 +1753,12 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] Galería de desarrollo: 14 replays sintéticos espejo, 42 capturas y 42 comprobaciones por prefijo y reconstrucción SQLite; [galería y replay sintético](Evidencias/H4_AUTORIDAD_VISUAL/README.md).
 - [ ] Cruzar casos visuales históricos autorizados de los cinco pares y resolver las discrepancias de alcance/protección. Separar validación de mercado de ejemplos de software.
 - [ ] Aceptación metodológica independiente con rúbrica neutral de nacimiento, persistencia, reemplazo e invalidación; sin entregar al revisor la galería comentada.
+
+### Ciclo de autoridad H4: contraste histórico tras la guía visual
+
+- [x] Insumos sellados: baseline remoto, cuatro variantes congeladas, A/B+E01 separados, cinco pares sin reservas, seis dictámenes originales, 14 replays y 42 capturas sintéticas.
+- [x] Reconstrucción causal 2024–2025: 131 prefijos desde OHLC y SQLite; 93.360 cuadros espejo del auditor. Matriz por par y vista en [el agregado](Evidencias/H4_CICLO_HISTORICO_AGREGADO.json).
+- [x] Conciliación de siete ramas × seis vistas: 24 con ambos niveles ya disponibles pero orden de pierna incompatible; 18 con identidad no disponible. Los dos protectores previos activos son el mismo episodio GBP/USD en dos vistas.
+- [x] Separar reemplazo sin toque, cierre al otro lado durante la vigencia, CHoCH, suspensión y nueva adquisición. El salto GBP/USD con reloj continuo no se convierte en reversión.
+- [x] Verificación histórica del visor en Eva: 50 fichas, 150 capturas, replay con OHLC al corte, líneas activas y grafo; el índice y las capturas permanecen privados.
+- [ ] Aceptación metodológica independiente: protector antes/después del objetivo, autoridad previa, saltos con reloj regular y abstención de lotes rivales. No fijar ganador ni abrir reservas.

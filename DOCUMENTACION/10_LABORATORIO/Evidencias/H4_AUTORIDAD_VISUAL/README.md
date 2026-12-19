@@ -109,3 +109,5 @@ Abre `visor_msg_v2.html` en la salida y carga el JSON de la ficha. Usa «−1 ve
 **Pendiente:** validar en casos históricos de desarrollo de cinco pares, adjudicar las discrepancias de autoridad y aplicar una rúbrica neutral a un paquete distinto. No se abrió 2019–2023 ni 2026. No se tocaron D1, el detector H4, H1 ni producción. No hay órdenes.
 
 [Recibo de capturas y replay](recibo.json) · [Recibo de la prueba de navegador](recibo_paridad_replay_h4_completo.json)
+
+**Continuación de la investigación:** el [contraste histórico de cinco pares](../../PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-histórico-y-conciliación-del-ciclo-h4) distingue lo que estas gráficas ilustran de lo que se reprodujo en desarrollo. Las capturas históricas no se publican.
