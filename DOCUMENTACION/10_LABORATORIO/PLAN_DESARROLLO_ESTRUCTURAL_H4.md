@@ -1991,3 +1991,22 @@ De los 14 tardíos, uno fue elegible en el corte del desenlace y 13 después; en
 4. **Linaje conjunto:** aplicar 2 y 3. En 3 y 4 se exige además conocimiento previo del protector (criterio 1). El testigo pertenece a una vela anterior, nunca a la ruptura que se quiere explicar.
 
 **Falsación.** Contar positivos nuevos conservados y falsos nuevos respecto del control C estricto, y diferencia emparejada contra C con origen previo, separando pérdidas, latencia y casos ya cubiertos. No escoger un ganador por la tasa aislada: para recomendar validación ulterior debe conservar todos los aciertos de C estricto, aportar positivos adicionales en ambos sentidos, recuperar al menos la mitad de los 36 adicionales del control ampliado, reducir al menos a la mitad sus 26 falsas adicionales y no demorar la mediana en los positivos compartidos con el control ampliado. Si ningún filtro cumple, registrar qué evidencia aporta y qué falsos sobreviven. Lo que supere este ensayo seguirá siendo candidato de desarrollo y no acreditará por sí mismo el nacimiento externo. Sin reservas, D1/H1, producción ni cambios al motor.
+
+#### Resultado: ningún filtro de protector previo pasó el umbral
+
+Base `1abaa83`; prerregistro `cc0983f`. Cinco lotes paralelos sobre los mismos 218 episodios externos resueltos (48 positivos de extensión y 170 negativos de reingreso). Se reprodujeron exactamente ambos controles antes de interpretar las diferencias. El conteo califica extensión observada, no autoridad verdadera ni rentabilidad.
+
+| Filtro sobre el mismo candidato | Positivos anticipados | Falsas propuestas | Positivos / falsas añadidos frente al estricto |
+| --- | ---: | ---: | ---: |
+| C estricto, origen posterior o en la ruptura | 3 | 3 | 0 / 0 |
+| C con origen previo permitido | 39 | 29 | 36 / 26 |
+| Conocido antes de abrir la ruptura | 31 | 23 | 28 / 20 |
+| Identidad común A y C antes de la ruptura | 18 | 19 | 15 / 16 |
+| Ruptura previa trazable, con protector preconocido | 30 | 23 | 27 / 20 |
+| Identidad común más ruptura previa trazable | 18 | 19 | 15 / 16 |
+
+Los cuatro filtros conservan los tres aciertos estrictos y no incrementan la mediana de demora frente al control ampliado en los positivos que comparten. Pero ninguno conserva al menos 18 positivos añadidos y deja a lo sumo 13 falsas añadidas, según el corte fijado antes de ver resultados. **El testigo de ruptura previa casi no mejora por sí solo la disponibilidad anticipada; combinado con A/C no cambia ninguna clasificación de resultado agregada**. Que dos detectores conozcan el mismo mínimo o máximo y que éste preceda a otro cruce local no demuestra que gobierne la estructura externa.
+
+**Verificación:** 275 prefijos causales, inversión recíproca de los 218 casos sin cambio en selección del predicado. Primer intento: la prueba de prefijo intentó consultar la vela excluida del desenlace al comprobar continuidad; se acotó esa comprobación a los datos entregados y se repitieron los lotes sin tocar filtros ni clasificación. Regresión protegida 290/290 sin intentos de red/MT5. Reproducir con Python `-I -B` y `SELECCIONAR_PROTECTOR_PREVIO_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS`; conservar `RECIBO_SELECCION_PROTECTOR_PREVIO.json` y matriz privada en Eva. No publicar datos de velas. Motor, reservas, D1/H1 y producción intactos.
+
+**Decisión:** no promover ninguno. El siguiente contraste debe separar un cruce local del objetivo de un tramo externo ya trazable antes del evento, con una referencia de jerarquía que no exija usar la etiqueta que queremos demostrar. No repetir el mismo filtro de antigüedad, consenso de pivote o cruce previo. El nacimiento de autoridad sigue abierto.

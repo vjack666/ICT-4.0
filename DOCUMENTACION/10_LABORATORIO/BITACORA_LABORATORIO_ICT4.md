@@ -1249,3 +1249,7 @@ Prerregistro `186be00`. 536 episodios en 7.770 cierres de 2025. CUSUM descartado
 ### H4 | Diagnóstico de los 45 positivos omitidos
 
 Cinco lotes paralelos: 23 candidatos sin confirmación utilizable, 14 protectores tardíos, ocho sin candidato contrario. Con el protector congelado, distancia no descartó ningún positivo que tuviera protector válido a tiempo. Admitir orígenes anteriores recupera 36 positivos, pero añade 26 falsas propuestas; no aprobado. [Auditoría y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-paralela-de-los-45-positivos-no-anticipados). Motor sin cambios.
+
+### H4 | Selección de protectores previos
+
+Prerregistro `cc0983f`; cinco lotes, 218 episodios, 275 prefijos y espejo. Conocimiento previo 31 positivos/23 falsas; identidad A/C 18/19; ruptura previa trazable 30/23; combinación 18/19. Ninguno supera el criterio preregistrado. [Resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-ningún-filtro-de-protector-previo-pasó-el-umbral). Investigación abierta, sin cambios del motor.
