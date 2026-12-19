@@ -20,7 +20,7 @@ SCRIPT=r"""
 const verify=(x,why)=>{if(!x)throw Error(why)};
 const fixture=PAYLOAD, expected=EXPECTED;
 try{
-let checked=0, points=0, parentLinks=0, graphEdges=0, protectionChecks=0, segmentChecks=0, readingChecks=0;
+let checked=0, points=0, parentLinks=0, graphEdges=0, protectionChecks=0, segmentChecks=0, readingChecks=0, readingInspectorChecks=0;
 const initial=fixture.frames.C;
 window.loadMSG(fixture);
 verify(markers&&typeof markers.setMarkers==="function","chart_marker_API");
@@ -42,6 +42,18 @@ for(const i of [...initial.keys(),...initial.keys()].map((x,j)=>j<initial.length
      const key=values.find(el=>el.textContent===title);
      verify(!!key&&key.nextElementSibling?.textContent===expected,"reading "+title+" at "+label);
      readingChecks++;
+   }
+   if(e.newReading){
+     const audit=document.getElementById("jump-search");audit.value=e.newReading;audit.dispatchEvent(new Event("input"));
+     const hit=document.querySelector('#events [data-target-id="'+CSS.escape(e.newReading)+'"]');
+     verify(!!hit,"inspectable structural reading");hit.click();
+     const inspector=document.getElementById("inspector");
+     verify(inspector.textContent.includes(e.newReading)&&inspector.textContent.includes("Cierre de la lectura"),
+            "reading inspector cause");
+     if(e.edges.some(x=>x[0]===e.newReading&&x[2]==="h4_state_previous"))
+       verify(inspector.textContent.includes("Lectura anterior"),"reading predecessor inspector");
+     audit.value="";audit.dispatchEvent(new Event("input"));
+     readingInspectorChecks++;
    }
  }
  verify(eq(sort(cache.nodes.keys()),sort(e.ids)),"nodes at "+label);
@@ -86,7 +98,7 @@ mode("history");
 verify(eq(sort(observedMarks.map(x=>JSON.stringify(x))),sort(expected.at(-1).points.map(x=>JSON.stringify(x)))),"history restores points");
 verify(parentLinks>0&&graphEdges>0,"nonvacuous parent parity");
 const receipt=document.createElement("pre");receipt.id="j6-result";receipt.hidden=true;
-receipt.textContent=JSON.stringify({checked,points,parentLinks,graphEdges,protectionChecks,segmentChecks,...(readingChecks?{readingChecks}:{})});document.body.append(receipt);
+receipt.textContent=JSON.stringify({checked,points,parentLinks,graphEdges,protectionChecks,segmentChecks,...(readingChecks?{readingChecks,readingInspectorChecks}:{})});document.body.append(receipt);
 document.body.dataset.j6="pass";
 }catch(e){document.body.dataset.j6="fail";const n=document.createElement("pre");n.id="j6-error";n.textContent=e.stack;document.body.append(n);}
 })();
@@ -127,7 +139,8 @@ def collect(frames):
                  "Sesgo externo H4","Dirección externa recordada","Dirección interna H4",
                  "Momentum estructural H4","Fase estructural H4","Protector externo H4",
                  "Protector interno H4","Causa estructural H4"}}
-        yield dict(**({"reading":reading} if reading else {}),cut=fr["cut"],ids=list(nodes),edges=list(links),
+        yield dict(**({"reading":reading,"newReading":next((n["id"] for n in delta["nodes"] if n["kind"]=="H4_READING"),None)}
+                      if reading else {}),cut=fr["cut"],ids=list(nodes),edges=list(links),
                    points=[x for x in points if x[1] in candles],newParents=parents,
                    active=[(n["id"],n["price"],n["lane"]) for n in live.values()],
                    segments=[(n["id"],n["start_time"],n["end_time"],n["price"]) for n in structural[-10:]

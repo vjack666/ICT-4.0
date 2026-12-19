@@ -66,6 +66,9 @@ class Resolver:
         self.candles={}
         self.pivots={}
         self.summary=Counter()
+        self.h4_authority={}
+        self.h4_remembered={}
+        self.h4_previous_reading=None
 
     def _hierarchy_reference_error(self,e,relation,target):
         if relation not in ("hierarchy_parent","hierarchy_witness"):
@@ -90,6 +93,50 @@ class Resolver:
         if target["available_at"]>open_at or target["available_at"]>=e["at"]:
             return "HIERARCHY_NOT_KNOWN_AT_OPEN"
         return None
+
+    def _h4_reading_errors(self,e):
+        refs=e["references"]; p=e["payload"]; errors=[]
+        def record(relation,reason):
+            errors.append({"from":e["id"],"type":"event","relation":relation,
+                           "value":refs.get(relation),"reason":reason})
+        if refs.get("h4_state_candle")!=self.candles[e["at"]]["id"]:
+            record("h4_state_candle","H4_READING_MISSING_OWN_CANDLE")
+        if refs.get("h4_state_previous")!=self.h4_previous_reading:
+            record("h4_state_previous","H4_READING_NOT_LINKED_TO_LATEST_PRIOR")
+        for lane in ("outer","inner"):
+            relation="h4_state_"+lane
+            event=self.h4_authority.get(lane); eid=event["id"] if event else None
+            got=refs.get(relation)
+            if got!=eid:
+                # A wrong lane or a future event is already rejected by typed resolution.
+                if got is None or (type(got) is str and self.events.get(got,{}).get("lane")==lane):
+                    record(relation,"H4_READING_STALE_OR_UNLINKED_AUTHORITY")
+                continue
+            event_refs=event["references"] if event else {}
+            status=event["payload"]["validity"] if event else "UNKNOWN"
+            def level(label):
+                point=self.events.get(event_refs.get(label))
+                return (None if point is None else {"id":point["id"],"object_id":point["object_id"],
+                        "price":point["price"],"side":point["payload"]["side"],"known_at":point["available_at"]})
+            expected={"authority":eid,"status":status,"protection":level("h4_new_protection"),
+                      "previous_protection":level("h4_previous_protection"),
+                      "remembered":self.h4_remembered.get(lane,"UNKNOWN"),
+                      "target":level("h4_target") if status=="ACTIVE" else None,
+                      "direction":self.h4_remembered[lane] if status=="ACTIVE" else
+                      "TRANSITION" if status=="INVALIDATED" else "UNKNOWN"}
+            if p.get(lane)!=expected or (lane=="outer" and p.get("bias")!=expected["direction"]):
+                record(relation,"H4_READING_DISAGREES_WITH_AUTHORITY")
+        a,b=self.h4_authority.get("outer"),self.h4_authority.get("inner")
+        conflict=bool(a and b and a["payload"]["validity"]==b["payload"]["validity"]=="ACTIVE" and
+                      a["payload"]["direction"]!=b["payload"]["direction"])
+        if (p.get("momentum") not in ("BULLISH","BEARISH","NEUTRAL","UNKNOWN") or
+            p.get("classification") not in ("EXPANSION","RETRACEMENT","ALIGNED_INTERNAL","CONFLICT","TRANSITION",
+                                            "UNRESOLVED","NEUTRAL","PROTECTED_UNRESOLVED","INTERNAL_ONLY") or
+            p.get("conflict") is not conflict or not isinstance(p.get("reason"),str) or not p["reason"]):
+            record("h4_state_motion","H4_READING_INVALID_MOMENTUM_PHASE_OR_CONFLICT")
+        if p.get("entry_authorized") is not False:
+            record("h4_state_candle","H4_READING_MUST_BE_OBSERVE_ONLY")
+        return errors
 
     def project(self,e):
         if e["id"] in self.events or not e["origin"]<=e["available_at"]==e["at"]:
@@ -158,6 +205,16 @@ class Resolver:
                     continue
             unresolved.append({**base,"reason":reason})
             self.summary[("unresolved",ty,relation,reason)]+=1
+        if e["kind"]=="H4_AUTHORITY":
+            self.h4_authority[e["lane"]]=e
+            if p["validity"]=="ACTIVE": self.h4_remembered[e["lane"]]={"UP":"BULLISH","DOWN":"BEARISH"}[p["direction"]]
+        if e["kind"]=="H4_READING":
+            additional=self._h4_reading_errors(e)
+            for bad in additional: self.summary[("unresolved",bad["type"],bad["relation"],bad["reason"])]+=1
+            unresolved.extend(additional)
+            rejected={x["relation"] for x in additional}
+            edges=[x for x in edges if x["relation"] not in rejected]
+            if not unresolved: self.h4_previous_reading=e["id"]
         self.events[e["id"]]=e
         candle=None
         if e["kind"]=="CANDLE":
@@ -408,6 +465,26 @@ def persist_frames(path, frames):
 def reconstruct(cx,method,cut):
     return [json.loads(v) for v, in cx.execute(
         "SELECT payload FROM frames WHERE method=? AND cut<=? ORDER BY cut",(method,cut))]
+
+
+def fold_h4_readings(frames):
+    """Recover point-in-time readings from stored node/edge deltas, not the dashboard."""
+    state=None
+    for frame in frames:
+        changes=[n for n in frame["delta"]["nodes"] if n["kind"]=="H4_READING"]
+        if len(changes)>1 or frame["delta"]["unresolved"]:
+            raise ValueError("Invalid H4 reading history")
+        if not changes and (state is None or any(n["kind"]=="H4_AUTHORITY" for n in frame["delta"]["nodes"])):
+            raise ValueError("Missing H4 reading at authority change or start")
+        if changes:
+            n=changes[0]
+            if n["at"]!=frame["cut"]: raise ValueError("H4 reading outside its causal frame")
+            previous=[e["to"] for e in frame["delta"]["edges"]
+                      if e["from"]==n["id"] and e["relation"]=="h4_state_previous"]
+            if previous!=([state["id"]] if state else []):
+                raise ValueError("Broken H4 reading lineage")
+            state=n
+        yield frame["cut"],state
 
 
 def audit(bundle,dest,archive):

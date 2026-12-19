@@ -157,7 +157,9 @@ def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=Fal
     frames,summary=project(events,cuts,state,labels)
     if any(f["delta"]["unresolved"] for f in frames):
         raise ValueError("Unresolved lifecycle reference in MSG V2")
-    last=None; authority_state={}; reading_state=None
+    from proyectar_msg_v2 import fold_h4_readings
+    folded=dict(fold_h4_readings(frames)) if include_reading else {}
+    last=None; authority_state={}
     for f in frames:
         f["dashboard"]={"Marco":"H4","Modo":MODE,"Autoridad":"No evaluada; solo ciclo geométrico"}
         if include_authority:
@@ -176,9 +178,7 @@ def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=Fal
                                        "Evidencia H4":last["payload"]["reason"]})
 
         if include_reading:
-            reading_state=next((n["payload"] for n in reversed(f["delta"]["nodes"])
-                                if n["kind"]=="H4_READING"),reading_state)
-            f["dashboard"].update(reading_dashboard(reading_state))
+            f["dashboard"].update(reading_dashboard(folded[f["cut"]]["payload"]))
     return {"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":symbol,
             "mode":MODE,"entry_authorized":False,"frames":{method:frames}},breaks
 
@@ -515,7 +515,7 @@ def verify_reading(source, output, phase3):
     import sqlite3
     from ensayar_fractal_estructural import START,SPLIT,END
     from memoria_jerarquica_hsi import records
-    from proyectar_msg_v2 import render,persist_frames,reconstruct
+    from proyectar_msg_v2 import render,persist_frames,reconstruct,fold_h4_readings
     from revision_ciega_hsi04 import private_root
     source,output,phase3=map(private_root,(source,output,phase3))
     seal=json.loads((source/"recibo.json").read_bytes())
@@ -577,7 +577,11 @@ def verify_reading(source, output, phase3):
     persist_frames(db,all_frames)
     with closing(sqlite3.connect(db.as_uri()+"?mode=ro",uri=True)) as cx:
         for method,frames in all_frames.items():
-            assert reconstruct(cx,method,last)==frames
+            restored=reconstruct(cx,method,last)
+            assert restored==frames
+            for (cut,state),frame in zip(fold_h4_readings(restored),frames,strict=True):
+                assert cut==frame["cut"] and state is not None
+                assert all(frame["dashboard"][k]==v for k,v in reading_dashboard(state["payload"]).items())
     merged={"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":"EURUSD","mode":MODE,
             "entry_authorized":False,"frames":all_frames}
     (output/"H4_LECTURA_REPLAY_PRIVADO.json").write_text(json.dumps(merged,separators=(",",":"))+"\n",encoding="utf8")

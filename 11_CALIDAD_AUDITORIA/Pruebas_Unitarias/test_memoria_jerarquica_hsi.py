@@ -326,6 +326,7 @@ class H4ReadingControls(unittest.TestCase):
                     bad={**n,"references":{**n["references"],"h4_state_outer":n["references"]["h4_state_inner"]}}
                     self.assertEqual([u["reason"] for u in resolver.project(bad)[2]],["H4_WRONG_STATE_SCOPE"])
                     check=True
+                    break  # A rejected node cannot be the predecessor of any accepted reading.
                 else: self.assertEqual(resolver.project(n)[2],[])
             self.assertTrue(check)
 
@@ -342,3 +343,66 @@ class H4ReadingControls(unittest.TestCase):
             state=reading_h4(e,hh,aa)[-1]["payload"]
             self.assertEqual((state["bias"],state["inner"]["direction"],state["momentum"],state["classification"],state["conflict"]),
                              (expected,opposing,opposing,"CONFLICT",True))
+
+
+
+class H4ReadingGraphControls(unittest.TestCase):
+    def test_stale_authority_forged_bias_and_wrong_previous_are_rejected(self):
+        from copy import deepcopy
+        from memoria_jerarquica_hsi import reading_h4
+        from proyectar_msg_v2 import Resolver
+        for mirror in (False,True):
+            e,h,a=H4AuthorityControls.scenario(mirror)
+            source=sorted(e+h+a+reading_h4(e,h,a),key=lambda n:n["at"])
+            grant=next(n for n in a if n["kind"]=="H4_AUTHORITY" and n["lane"]=="outer" and n["payload"]["validity"]=="ACTIVE")
+            for mode,reason in (
+                ("stale","H4_READING_STALE_OR_UNLINKED_AUTHORITY"),
+                ("bias","H4_READING_DISAGREES_WITH_AUTHORITY"),
+                ("protection","H4_READING_DISAGREES_WITH_AUTHORITY"),
+                ("previous","H4_READING_NOT_LINKED_TO_LATEST_PRIOR"),
+                ("none","H4_READING_STALE_OR_UNLINKED_AUTHORITY"),
+                ("array","INVALID_VALUE_TYPE"),
+                ("momentum","H4_READING_INVALID_MOMENTUM_PHASE_OR_CONFLICT"),
+                ("conflict","H4_READING_INVALID_MOMENTUM_PHASE_OR_CONFLICT"),
+            ):
+                with self.subTest(mirror=mirror,mode=mode):
+                    events=deepcopy(source)
+                    resolver=Resolver()
+                    for n in events[:-1]: self.assertEqual(resolver.project(n)[2],[])
+                    n=events[-1]; self.assertEqual(n["kind"],"H4_READING")
+                    if mode=="stale": n["references"]["h4_state_outer"]=grant["id"]
+                    elif mode=="bias": n["payload"]["bias"]="BULLISH"
+                    elif mode=="protection": n["payload"]["outer"]["protection"]={"price":123}
+                    elif mode=="previous": n["references"]["h4_state_previous"]=None
+                    elif mode=="array": n["references"]["h4_state_outer"]=[]
+                    elif mode=="momentum": n["payload"]["momentum"]="INCORRECT"
+                    elif mode=="conflict": n["payload"]["conflict"]=True
+                    else: n["references"]["h4_state_outer"]=None
+                    self.assertIn(reason,[x["reason"] for x in resolver.project(n)[2]])
+
+    def test_reopened_sqlite_rebuilds_without_dashboard_and_detects_missing_chain(self):
+        from contextlib import closing
+        from copy import deepcopy
+        from pathlib import Path
+        import sqlite3,tempfile
+        from memoria_jerarquica_hsi import reading_h4
+        from proyectar_msg_v2 import project,persist_frames,reconstruct,fold_h4_readings
+        for mirror in (False,True):
+            e,h,a=H4AuthorityControls.scenario(mirror)
+            readings=reading_h4(e,h,a)
+            cuts=[n["at"] for n in e if n["kind"]=="CANDLE"]
+            states={lane:{c:"UNKNOWN" for c in cuts} for lane in ("outer","inner")}
+            frames,_=project(sorted(e+h+a+readings,key=lambda n:n["at"]),cuts,states,{c:"CONTINUOUS" for c in cuts})
+            with tempfile.TemporaryDirectory() as temp:
+                path=Path(temp)/"graph.sqlite3"
+                persist_frames(path,{"C":frames})
+                with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as cx:
+                    rebuilt=reconstruct(cx,"C",cuts[-1])
+                for f in rebuilt: f["dashboard"]={}
+                for cut,node in fold_h4_readings(rebuilt):
+                    self.assertEqual(node["payload"],next(n["payload"] for n in reversed(readings) if n["at"]<=cut))
+                bad=deepcopy(rebuilt)
+                bad[-1]["delta"]["edges"]=[x for x in bad[-1]["delta"]["edges"] if x["relation"]!="h4_state_previous"]
+                with self.assertRaisesRegex(ValueError,"lineage"): list(fold_h4_readings(bad))
+                bad[-1]["delta"]["nodes"]=[n for n in bad[-1]["delta"]["nodes"] if n["kind"]!="H4_READING"]
+                with self.assertRaisesRegex(ValueError,"Missing H4 reading"): list(fold_h4_readings(bad))
