@@ -1353,15 +1353,86 @@ Pruebas y datos: 282 acumuladas; 24 controles FVG internos; 15560 velas físicas
 
 Base `f3d49be`; candidato congelado `bbb9992`. Laboratorio únicamente. A/B no son votos independientes. Corpus permitido: 2024 contexto, 2025 desarrollo, cinco pares. D1, H1, producción y particiones reservadas quedan fuera.
 
-- [ ] E01. Reproducir los 92 cierres simultáneos documentados; evaluar propuestas sobre la misma geometría previa, registrar conflictos sin prioridad direccional y comparar permutaciones y prefijos exactos en MSG V2.
-- [ ] E02. Persistencia: refutar si un protector activo cambia sin ruptura, suspensión o sustitución respaldada.
-- [ ] E03. Contención: distinguir momentum interno opuesto de pérdida o cambio externo confirmado.
-- [ ] E04. Promoción: exigir ruptura externa causal con objetivo acreditado distinto; refutar si un BOS interno, un salto o el mero tamaño concede autoridad.
-- [ ] E05. Incomparabilidad: conservar evidencia de alternativas compatibles y no elegir entre propuestas materialmente incompatibles sin un testigo causal.
-- [ ] E06. Simetría: comparar identidades de pivote, padre, objetivo y protección bajo OHLC recíproco, incluida frontera 2024→2025; las diferencias de escala no son prueba de exactitud.
+- [x] E01. Reproducir los 92 cierres simultáneos documentados; evaluar propuestas sobre la misma geometría previa, registrar conflictos sin prioridad direccional y comparar permutaciones y prefijos exactos en MSG V2.
+- [x] E02. Persistencia: refutar si un protector activo cambia sin ruptura, suspensión o sustitución respaldada.
+- [x] E03. Contención: distinguir momentum interno opuesto de pérdida o cambio externo confirmado.
+- [x] E04. Promoción: exigir ruptura externa causal con objetivo acreditado distinto; refutar si un BOS interno, un salto o el mero tamaño concede autoridad.
+- [x] E05. Incomparabilidad: conservar evidencia de alternativas compatibles y no elegir entre propuestas materialmente incompatibles sin un testigo causal.
+- [x] E06. Simetría: comparar identidades de pivote, padre, objetivo y protección bajo OHLC recíproco, incluida frontera 2024→2025; las diferencias de escala no son prueba de exactitud.
 - [ ] E07. MSG V2: comprobar coexistencia de escalas y estados sin grafo paralelo; no forzar dominio entre métodos.
 - [ ] E08. Ablación: congelado frente a propuesta común, separar efecto geométrico, resolución de conflicto y resultado de autoridad; no elegir por cobertura.
-- [ ] E09. Replay: reusar genealogías de los 1.527 cierres opuestos, persistencia SQLite, prefijos, paridad y regresión acumulada.
-- [ ] E10. Controles adversariales: máximos/mínimos simultáneos, tolerancia de huecos, velas exteriores, empates, invalidación y recuperación legítima posterior.
+- [x] E09. Replay: reusar genealogías de los 1.527 cierres opuestos, persistencia SQLite, prefijos, paridad y regresión acumulada.
+- [x] E10. Controles adversariales: máximos/mínimos simultáneos, tolerancia de huecos, velas exteriores, empates, invalidación y recuperación legítima posterior.
 
 Referencias de diseño, no validación de la regla ICT: [Harel, Statecharts](https://doi.org/10.1016/0167-6423(87)90035-9) para estados concurrentes; [W3C SCXML](https://www.w3.org/TR/scxml/) y [documentación de Sismic](https://sismic.readthedocs.io/en/1.2.2/execution.html) para pasos y conflictos (no se heredan prioridades por orden); [Intrinsic Time](https://www.oreilly.com/library/view/handbook-of-exchange/9781118445778/c20_level1_2.xhtml) y [Multi-scale representation](https://journals.sagepub.com/doi/10.3233/AF-160054) para escala de desplazamiento separada de autoridad; [TradingView](https://www.tradingview.com/pine-script-docs/concepts/strategies/) para distinguir observaciones OHLC de supuestos sobre la secuencia intravela.
+
+### Resultado multiescala H4: cierre técnico e incertidumbre metodológica
+
+**Dictamen:** E01 supera el control técnico en desarrollo. La variante es de laboratorio y optativa (`atomic_hierarchy=True`); no sustituye la referencia, no decide qué detector interpreta mejor el mercado y no certifica H4. La versión congelada `bbb9992435117ebf4ee298c90db27107058e5d8c` y D1 quedan intactos. Estado operativo: `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`.
+
+#### Fuentes y piezas reutilizadas
+
+| Fuente | Decisión |
+|---|---|
+| [ICT2 y HSI-01](MINI_CHECKLIST_HSI_BOS_CHOCH.md): manifiesto local `hsi01-fuentes-v1`, 41 referencias fijadas | Contrato `docs/ict/02_MSS_CHOCH.md` en `f453bf2`: un aviso no confirma un giro y se comprueba el cierre contra un nivel conocido. El antiguo `choch.py.ref` usa medias 20/50 y extremos de 20; no se importó. |
+| ICT3 `e170b53f`: `ict.py`, `poi_history.py`; `C04_CAUSALITY_CHARTS.md.ref` | Reusar el principio de corte común, disponibilidad separada del origen y distinguir toque, mecha y cierre. No importar MT5 ni resúmenes retrospectivos de POI. |
+| ICT Enterprise `e3b6555`: `fractal_analyzer_enterprise.py`, `pattern_detector.py`, `choch_historical_memory.py` | Conservados como referencia negativa: origen retrodatado usado como conocimiento, reloj del equipo o recuerdos sin corte. No se importó código. |
+| ICT4: `memoria_jerarquica_hsi.py`, `evidencia_cruce_hsi.py`, `replay_fractal_h4.py`, `proyectar_msg_v2.py`, `auditar_autoridad_h4.py` | Mismo detector, replay, almacenamiento SQLite, visor y grafo. Recibos y genealogías previas en lectura; candado de 96 h, D1 y reglas FVG sin cambios. |
+| [Lamport: orden causal parcial](https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/) y las seis referencias de arriba | Separar precedencia demostrable de orden de almacenamiento. OHLC por sí sola no dice cuál extremo ocurrió primero. Desplazamiento y escala sirven para identificar movimientos; ninguna fuente demuestra autoridad ICT ni resuelve el empate del proyecto. |
+
+#### Qué corrige E01
+
+Primero se procesan los hechos del cierre contra niveles conocidos al abrir; después se evalúan todas las nuevas confirmaciones contra la misma geometría vigente, sin dejar que una mutación preliminar alimente la siguiente propuesta. Si compiten por los espacios que sostiene el grafo actual, las dos propuestas quedan `UNRESOLVED`, con su evidencia de precio, inicio, fin y relación tipada de parentesco propuesto. Esa relación no equivale a parentesco admitido ni concede autoridad. El orden canónico se usa para serializar, no para favorecer alcistas o bajistas. Una ruptura requiere un objetivo confirmado antes de la vela; el orden dentro de ella no se infiere.
+
+La revisión técnica interna reprodujo un fallo distinto: un enlace añadido al grafo podía usar un pivote del mismo cierre como inicio de otro. El resolvedor ahora rechaza ese enlace, valida la identidad del extremo final y conserva la causalidad de los padres propuestos sin cambiar el esquema del candidato por defecto. Se agregó prueba en ambos sentidos. No se contactó a un revisor externo.
+
+| Par | Cierres simultáneos 2024+2025 | Solo 2025 | Lecturas de sesgo distintas frente a referencia (por A o B) | Cierres previamente opuestos | Mantienen exactamente los mismos pares de oposición | Nuevos opuestos |
+|---|---:|---:|---:|---:|---:|---:|
+| EUR/USD | 21 | 8 | 0 | 279 | 279 | 0 |
+| GBP/USD | 17 | 7 | 44 | 141 | 135 | 0 |
+| USD/JPY | 15 | 7 | 0 | 509 | 509 | 0 |
+| AUD/USD | 21 | 14 | 215 | 356 | 294 | 53 |
+| EUR/GBP | 18 | 9 | 0 | 242 | 242 | 0 |
+| **Total** | **92** | **45** | **259** | **1.527** | **1.459** | **53** |
+
+A y B coinciden también en esta comparación; **259 cortes únicos**, no 518 casos independientes. De los 1.527 opositores originales, 68 dejaron de presentar oposición acreditada y 53 cierres nuevos la presentan: 1.512 en total. No se optimizó para reducirlas. C y D coincidieron cuadro por cuadro con las salidas congeladas en esta prueba. Por A o B, de 184 propuestas en cierres simultáneos, 26 se admitieron como geometría, 150 se rechazaron y ocho se conservaron como alternativas sin resolver en cuatro cierres. Ninguna recibió autoridad por confirmar junto a otra.
+
+#### Hipótesis y controles
+
+- **E02, persistencia:** compatible con lo observado y con la validación causal, no una regla universal probada. Cada alta verifica BOS propio, objetivo/protector/linaje antes de abrir y protector intacto. Los reemplazos activos conservan dirección y avanzan más allá del objetivo anterior; una invalidación exige CHoCH, y la suspensión no cuenta como giro confirmado. No se adoptó caducidad por edad.
+- **E03, contención:** una dirección interna opuesta puede coexistir con la externa y su protector. El grafo conserva ambos por separado; un aviso interno no invalida protección externa. Se rechaza la regla de «todo movimiento opuesto es reversión».
+- **E04, promoción:** además de la antigua métrica de «alguna vez protector interno», se verificó el estado interno a la apertura, la misma identidad, un objetivo externo distinto y el BOS externo acreditado con enlace a la autoridad externa previa. Quedaron dos casos distintos (EUR/USD y AUD/USD, repetidos en A/B), tanto antes como después de E01. No autorizan extrapolar la regla a todo BOS interno ni a cambios opuestos con una protección previa intacta.
+- **E05, conflicto:** se conservaron ambas propuestas incompatibles sin decidir por orden, amplitud, mayor cobertura o voto A/B/C/D. La geometría aceptada no concede autoridad.
+- **E06, simetría:** se invirtió OHLC preservando tiempos y relaciones. En A/B no cambió ninguna categoría/topología normalizada de los cortes ni el sesgo espejado de 2025; los vínculos conservan la identidad de origen/confirmación de los pivotes, padres, objetivos y protectores. El control de precio recíproco contrastó aparte los protectores vigentes. Simetría no es validez metodológica.
+- **E07, representación:** se usaron relaciones tipadas existentes y `hierarchy_proposed_parent` para no confundir posible parentesco con efectivo. Coexisten alcance, fase, dirección, protección y conflicto. No se inventó una autoridad única que compare o subordine linajes de detectores distintos.
+- **E08, ablación:** intercambiar sólo el orden en la referencia reproduce la sensibilidad; en la versión atómica deja idénticos nodos, enlaces, velas, estado y panel, normalizando sólo presentación de nodos/enlaces. El contraste congelado→atómico mide el cambio conjunto de evaluar desde el mismo estado y abstenerse ante propuestas incompatibles. El contraste de BOS internos, cruces locales y saltos audita qué excluirían las salvaguardas, pero no constituye una nueva recalibración ni un ensayo factorial completo de cada regla de autoridad.
+- **E09, replay:** se conservó el linaje antes/después de los 1.527 cortes mediante IDs de lectura, protección y estados, contra las bases existentes, y se reabrieron los cuadros de A/B desde SQLite. Efectos a partir del mismo contexto 2024, sin contaminar la frontera 2025. Sin defectos de FVG por geometría o ciclo de vida en la comparación; asociación a BOS es otro atributo que no se presume idéntico.
+- **E10, adversariales:** conservar los controles anteriores de huecos, toque y velas exteriores; añadir permutación de dos confirmaciones, mismo cierre sin inicio causal, conflicto de dos propuestas geométricas con referencias propuestas y movimiento posterior válido, así como el enlace alterado en ambos sentidos. No abrir particiones reservadas para suplir incertidumbre.
+
+**Límite de aceptación:** la ablación factorial de reglas de autoridad y una rúbrica independiente para relaciones de dominio entre escalas/detectores siguen pendientes. La geometría y el linaje hacen auditable cada discrepancia; no identifican por sí mismos qué variante «manda» en los 1.512 cortes aún opuestos. Mantener las variantes y los estados indeterminados. Antes de cambiar la política por defecto, contrastar en revisión independiente los episodios materiales de GBP/USD y AUD/USD, los cuatro conflictos preservados y controles simétricos. No activar H1 ni producción.
+
+| Variante | BOS/CHoCH verificados | Altas externas (adquisición / sustitución) | Invalidaciones / suspensiones externas | Altas opuestas (tras invalidación / suspensión) | Cortes con momentum contrario al sesgo |
+|---|---:|---:|---:|---:|---:|
+| A (B coincide) | 301 | 164 (79 / 85) | 74 / 4 | 36 (33 / 3) | 425 |
+| C | 230 | 136 (53 / 83) | 51 / 2 | 30 (30 / 0) | 361 |
+| D | 238 | 130 (55 / 75) | 53 / 2 | 28 (27 / 1) | 326 |
+
+En los tres caminos observables hubo **1.436 cruces locales**, **141 interacciones de salto de apertura** y **114 BOS internos** que no se convirtieron en BOS externo del mismo objetivo en el mismo corte. Son recuentos de eventos por camino, no ejemplos independientes ni aciertos de mercado.
+
+#### Reproducción
+
+```text
+python -B -X utf8 11_CALIDAD_AUDITORIA/ejecutar_pruebas.py
+python -B -X utf8 10_LABORATORIO/Experimentos/auditar_autoridad_h4.py DATOS_H4_PRE_RESERVA MATRIZ_PRIVADA SALIDA_NUEVA --atomico-desde BASE_SQLITE_CINCO_PARES
+python -B -X utf8 -c "import sys; from pathlib import Path; sys.path.insert(0,'10_LABORATORIO/Experimentos'); from auditar_autoridad_h4 import compare_recorded_lineage as f; f(*(Path(x).resolve() for x in sys.argv[1:]))" BASE_SQLITE_CINCO_PARES SALIDA_NUEVA LINAJE_PRIVADO_NUEVO.json
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py SALIDA_CHROME_NUEVA --private-smoke REPLAY_PRIVADO
+```
+
+Guardar las salidas sólo bajo `Backtesting/Local` ignorado por Git. `BASE_SQLITE_CINCO_PARES` es el recibo anterior por instrumento; no exige repetir el replay congelado. Para Chromium, empaquetar los cuadros de A/B de las SQLite experimentales y los de C/D de la referencia como `H4_LECTURA_REPLAY_PRIVADO.json` (el mismo contrato MSG V2). La prueba del navegador comprueba selección de detector/corte, conteos y dashboard; identidad y enlaces completos se verifican adicionalmente en el comprobador de grafo y en SQLite.
+
+- **285 pruebas** locales (282 anteriores y tres nuevas); **31.120** cuadros bajo permutación + reconstrucción SQLite; **194** prefijos truncados (184 simultáneos por método + 10 fronteras/probetas de desarrollo). **62.240** chequeos de estado y presencia del protector por carril para A/B y **22.754** comparaciones de precio recíproco no nulo en el control complementario, sin diferencias. Chromium: **16** cortes de EUR/USD por las cuatro variantes en el visor existente, sin diferencia de cuadro/panel.
+- Fuentes congeladas; 7.790 velas de contexto 2024 y 7.770 cierres de desarrollo 2025. El punto de arranque no se recalibró. Sin GitHub Actions, datos privados publicados, producción, órdenes, H1 o reservas.
+- Huellas privadas del control complementario: linaje `1b81bf918ead0fe8ec106d74bfa460a57acd1be19a26145fca77cb2c9700ed12`; precios recíprocos `a7878f5a9cd7c8ae5744907999c1f31ba5b95793b649718d03544ff303a45448`; diagnóstico de exclusiones `599f9fd1d2f9fc98378b0ef79c4bb8ac09fdaf7a35bfa118f65398d1d320dbc2`. Los recibos y las velas quedan en Eva.
+- Graphify actualizado offline: 3.124 nodos / 8.041 aristas, código `e2675629765b66419fce1f1d4c16bfe04fd72b33`, grafo `1a29156ea34190fde2c68e9af81b31fce2421e2e2f24a52a7db7d3c6ab38b6ae`. Engram registra el dictamen de alcance y los criterios pendientes.
+
+- Dos ejecuciones (antes y después de reforzar el resolvedor) produjeron el mismo agregado `8aac376b45958181d4cc4fa1e820193a575b6315717d418b766191b9c38e14a3` y el mismo linaje de 1.527 cortes; las diez bases de A/B coincidieron byte por byte. El caso adulterado sí cambió de aceptado a rechazado.

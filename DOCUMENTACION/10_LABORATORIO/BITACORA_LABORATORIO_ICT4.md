@@ -1186,3 +1186,9 @@ externa, reservas cerradas, sin H1.
 ### 19-dic-2026 · Autoridad H4, cinco pares
 
 Base f146a18, hipótesis b9371c7, auditor db579605ef2e2f51db2636f4ee3224717c25625e. 7770 cierres de 2025, 1527 con sesgos acreditados opuestos; 260 prefijos, 62240 cortes SQLite, 80 comprobaciones visuales históricas y 282 pruebas. Identificado y aislado el defecto de orden simultáneo en A/B. El motor congelado y D1 no se tocaron. Las 16 diferencias FVG corresponden al registro del contacto o a continuidad, no a autoridad. Hipótesis automatismo de promoción y simetría plena A/B rechazadas. Seguimiento privado en Eva; documentación pública y respuestas Q01–Q40 en plan H4. Evidencia metodológica todavía insuficiente; sin H1, producción, órdenes o reservas.
+
+### 19-dic-2026 | H4 multiescala E01–E10
+
+Base `f3d49be`; código aislado `37a08d6`, validación MSG V2 `bcc20b7`, lectura canónica del linaje `e267562`. Primera ejecución y repetición coinciden en datos válidos; la revisión interna reprodujo un enlace indebido del mismo cierre y la regresión nueva lo rechaza. 285 pruebas, 92 cierres simultáneos, 194 prefijos y 31.120 cuadros A/B permutados y reabiertos. Los resultados cambiaron 44 cortes de GBP/USD y 215 de AUD/USD por camino fijo; permanecen 1.512 cierres con oposición. Dos evidencias de ascenso no duplicadas sobreviven a la prueba estricta de identidad, vigencia a la apertura y objetivo externo distinto. Se descartan voto duplicado A/B, prioridad por orden y ascenso por BOS interno o amplitud. Pendientes: jerarquía entre escalas y validación externa. Reservas cerradas, sin H1 ni producción.
+
+[Informe y comandos reproducibles](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-multiescala-h4-cierre-t%C3%A9cnico-e-incertidumbre-metodol%C3%B3gica).

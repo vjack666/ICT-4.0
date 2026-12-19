@@ -1720,3 +1720,11 @@ Siguiente acción fuera de ejecución autónoma: un revisor no expuesto recibe *
 - [ ] Corregir y revalidar tratamiento de confirmaciones simultáneas en A/B sin modificar el candidato de referencia.
 - [ ] Certificar desempate de autoridad y validez histórica con evidencia independiente autorizada.
 Sin H1. Ver respuestas Q01–Q40 en [el plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#autoridad-fractal-h4--resultado-y-auditoría-q01q40-19-dic-2026).
+
+### H4 multiescala: continuidad de la autoridad y empates A/B
+
+- [x] E01: evaluación simultánea contra el estado previo, cinco pares, 92 cierres con dos confirmaciones y 31.120 cuadros A/B sin diferencias por permutación; MSG V2 rechaza el enlace del mismo cierre.
+- [x] Controles de desarrollo E02–E06/E09–E10: 1.527 genealogías contrastadas, dos ascensos estrictos no duplicados, simetría y causalidad verificadas; 285 pruebas. Los V2 FVG conservan geometría y ciclo de vida.
+- [ ] E07/E08 (parciales): representación en MSG V2 y contraste congelado/experimental comprobados; siguen abiertos dominio entre escalas, ablación factorial y dictamen independiente. **No se certifica H4 ni se cambia el candidato congelado.**
+
+Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-multiescala-h4-cierre-t%C3%A9cnico-e-incertidumbre-metodol%C3%B3gica).
