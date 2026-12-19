@@ -224,9 +224,45 @@ def zones_h4(events, hierarchy, authority):
     return result
 
 
-def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False, include_reading=False, include_zones=False):
+def attach_d1_context(events, readings, snapshots, symbol, provenance):
+    """Observation-only cross-timeframe link to sealed D1 C2 snapshots."""
+    from bisect import bisect_right
+    from proyectar_msg_v2 import valid_d1_source,valid_d1_snapshot,d1_h4_relation
+    if not valid_d1_source(provenance,symbol):
+        raise ValueError("D1 provenance does not match H4 context request")
+    if any(type(x) is not int for x in snapshots): raise ValueError("Invalid D1 cutoff")
+    keys=sorted(snapshots); nodes=[]; j=0; reading=None
+    def at(cut):
+        i=bisect_right(keys,cut)-1
+        if i<0:return None
+        t=keys[i]; ref,s=snapshots[t]
+        state=dict(id=ref,known_at=t,bias=s["bias"],last_choch=s.get("last_choch"),
+                    established_structure=s.get("parent"),protection=s.get("anchor"),
+                    external_target=s.get("cap"),boundary=s.get("boundary"),momentum=None)
+        if not valid_d1_snapshot(state,cut):
+            raise ValueError("Future, malformed, or wrong-frame D1 context")
+        return state
+
+    for c in events:
+        if c["kind"]!="CANDLE":continue
+        while j<len(readings) and readings[j]["at"]<=c["at"]:
+            reading=readings[j];j+=1
+        closing=at(c["at"]); opening=at(c["origin"])
+        external=reading["payload"]["bias"]
+        b=closing["bias"] if closing else None
+        comparison=d1_h4_relation(b,external)
+        node=c["id"]+":d1_context"
+        nodes.append(dict(id=node,kind="H4_D1_CONTEXT",lane="data",at=c["at"],available_at=c["at"],
+                          origin=c["origin"],price=c["price"],object_id=node,
+                          references=dict(h4_d1_candle=c["id"],h4_d1_reading=reading["id"]),
+                          payload=dict(classification=comparison,at_open=opening,at_close=closing,
+                                       source=dict(provenance),validation="PROVISIONAL",entry_authorized=False)))
+    return nodes
+
+
+def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False, include_reading=False, include_zones=False, d1_context=None):
     events,points,source=trajectory(rows,method,scale,symbol,closed_through=closed_through)
-    include_reading=include_reading or include_zones
+    include_reading=include_reading or include_zones or d1_context is not None
     include_authority=include_authority or include_reading
     if include_authority or include_hierarchy:
         from memoria_jerarquica_hsi import hierarchy_h4, authority_h4, reading_h4
@@ -234,7 +270,8 @@ def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=Fal
         overlay=authority_h4(events,hierarchy) if include_authority else []
         reading=reading_h4(events,hierarchy,overlay) if include_reading else []
         zones=zones_h4(events,hierarchy,overlay) if include_zones else []
-        events=sorted(events+hierarchy+overlay+reading+zones,key=lambda e:e["at"])
+        context=attach_d1_context(events,reading,d1_context[0],symbol,d1_context[1]) if d1_context is not None else []
+        events=sorted(events+hierarchy+overlay+reading+zones+context,key=lambda e:e["at"])
     closed=[r for r in rows if r[T]<=closed_through]
     breaks=eligible_breaks(closed,points,source)
     cuts=[b[T] for b in closed]; state={s:{c:"UNKNOWN" for c in cuts} for s in ("outer","inner")}
@@ -264,6 +301,14 @@ def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=Fal
 
         if include_reading:
             f["dashboard"].update(reading_dashboard(folded[f["cut"]]["payload"]))
+        if d1_context is not None:
+            link=next(n["payload"] for n in f["delta"]["nodes"] if n["kind"]=="H4_D1_CONTEXT")
+            words={"BULLISH":"Alcista","BEARISH":"Bajista","NEUTRAL":"Neutral","UNKNOWN":"Indeterminado","TRANSITION":"En transición",
+                   "ALIGNED":"Alineado","OPPOSED":"Opuesto","MISSING_D1":"Falta D1",
+                   "INDETERMINATE_D1":"D1 sin dirección","INDETERMINATE_H4":"H4 sin dirección"}
+            f["dashboard"]["D1 provisional al abrir H4"]=words[link["at_open"]["bias"]] if link["at_open"] else "Sin contexto"
+            f["dashboard"]["D1 provisional al cerrar H4"]=words[link["at_close"]["bias"]] if link["at_close"] else "Sin contexto"
+            f["dashboard"]["Relación D1/H4"]=words[link["classification"]]
     return {"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":symbol,
             "mode":MODE,"entry_authorized":False,"frames":{method:frames}},breaks
 
@@ -590,7 +635,7 @@ def verify_authority(source, output):
     return report
 
 
-def verify_reading(source, output, phase3, *, zones=False):
+def verify_reading(source, output, phase3, *, zones=False, use_d1=False):
     """Reproduce Phase 4 on the exact Phase 3 development source; compare its frozen output."""
     from collections import Counter
     from contextlib import closing
@@ -615,6 +660,15 @@ def verify_reading(source, output, phase3, *, zones=False):
         lo,hi=cx.execute("SELECT min(t),max(t) FROM nodes WHERE frame='H4'").fetchone()
         if not START<=lo<=hi<END: raise ValueError("Unexpected development partition")
         rows,_=records(cx,"H4")
+        context=None
+        if use_d1:
+            lo_d1,hi_d1=cx.execute("SELECT min(t),max(t) FROM nodes WHERE frame='D1' AND method='C2'").fetchone()
+            if not START<=lo_d1<=hi_d1<END: raise ValueError("Unexpected D1 partition")
+            _, snapshots=records(cx,"D1")
+            ids=dict(cx.execute("SELECT t,id FROM nodes WHERE frame='D1' AND method='C2' AND kind='BIAS' AND t>=? AND t<?",(START,END)))
+            assert set(ids)==set(snapshots)
+            context=({t:(ids[t],value) for t,value in snapshots.items()},
+                     dict(method="C2",symbol="EURUSD",source_sha256=sha))
     if not all(START<=r[O]<r[T]<END for r in rows): raise ValueError("Out-of-partition candle")
     dev=[r[T] for r in rows if r[T]>=SPLIT]; last=rows[-1][T]
     assert len(dev)==1554
@@ -624,18 +678,18 @@ def verify_reading(source, output, phase3, *, zones=False):
         raise ValueError("Unexpected Phase 3 receipt")
     baseline_db=phase3/"MSG_V2_H4_AUTORIDAD.sqlite3"
     methods={}; all_frames={}
-    by_method={}; zone_counts={}
+    by_method={}; zone_counts={}; d1_counts={}
     with closing(sqlite3.connect(baseline_db.as_uri()+"?mode=ro&immutable=1",uri=True)) as cx:
         for method in "ABCD":
-            frames=packet(rows,method,scale,"EURUSD",closed_through=last,include_reading=True,include_zones=zones)[0]["frames"][method]
+            frames=packet(rows,method,scale,"EURUSD",closed_through=last,include_reading=True,include_zones=zones,d1_context=context)[0]["frames"][method]
             old=reconstruct(cx,method,last)
             assert len(frames)==len(old)==len(rows)
             sample=sorted(set(dev[::57]+dev[-1:]))
             for cut in sample:
-                fresh=packet(rows,method,scale,"EURUSD",closed_through=cut,include_reading=True,include_zones=zones)[0]["frames"][method]
+                fresh=packet(rows,method,scale,"EURUSD",closed_through=cut,include_reading=True,include_zones=zones,d1_context=context)[0]["frames"][method]
                 assert fresh==[f for f in frames if f["cut"]<=cut],(method,cut)
             totals={k:Counter() for k in ("bias","momentum","classification")}
-            readings=0; state=None; bias_by_cut={}; states_z=Counter(); scope_z=Counter()
+            readings=0; state=None; bias_by_cut={}; states_z=Counter(); scope_z=Counter(); align=Counter(); simultaneous=0
             for new, prev in zip(frames,old,strict=True):
                 d=new["delta"]; assert new["cut"]==prev["cut"]
                 nodes=[n for n in d["nodes"] if n["kind"]=="H4_READING"]
@@ -644,10 +698,18 @@ def verify_reading(source, output, phase3, *, zones=False):
                     readings+=1; state=nodes[0]["payload"]
                 assert state is not None
                 assert {k:new["dashboard"][k] for k in prev["dashboard"]}==prev["dashboard"]
-                assert [n for n in d["nodes"] if n["kind"] not in {"H4_READING","H4_FVG"}]==prev["delta"]["nodes"]
+                assert [n for n in d["nodes"] if n["kind"] not in {"H4_READING","H4_FVG","H4_D1_CONTEXT"}]==prev["delta"]["nodes"]
                 for k in ("edges","unknown"):
-                    assert [x for x in d[k] if not x["relation"].startswith(("h4_state_","h4_zone_"))]==prev["delta"][k]
+                    assert [x for x in d[k] if not x["relation"].startswith(("h4_state_","h4_zone_","h4_d1_"))]==prev["delta"][k]
                 for n in d["nodes"]:
+                    if n["kind"]=="H4_D1_CONTEXT":
+                        x=n["payload"]; left=x["at_open"]; right=x["at_close"]
+                        assert left is None or left["known_at"]<=n["origin"]
+                        assert right is None or right["known_at"]<=n["at"]
+                        if right and right["known_at"]==n["at"]:
+                            assert not left or left["id"]!=right["id"]
+                            simultaneous+=1
+                        if n["at"]>=SPLIT:align[x["classification"]]+=1
                     if n["kind"]!="H4_FVG":continue
                     zone=n["payload"]
                     assert zone["low"]<zone["high"] and zone["birth_at"]<=n["at"]==new["cut"]
@@ -662,6 +724,16 @@ def verify_reading(source, output, phase3, *, zones=False):
                     bias_by_cut[new["cut"]]=state["bias"]
             by_method[method]=bias_by_cut
             methods[method]=dict(cortes=len(frames),prefijos=len(sample),cambios=readings,**totals)
+            if use_d1:
+                baseline=packet(rows,method,scale,"EURUSD",closed_through=last,include_zones=True)[0]["frames"][method]
+                for d1_frame,without in zip(frames,baseline,strict=True):
+                    assert d1_frame["cut"]==without["cut"]
+                    assert [n for n in d1_frame["delta"]["nodes"] if n["kind"]!="H4_D1_CONTEXT"]==without["delta"]["nodes"]
+                    for k in ("edges","unknown","unresolved"):
+                        assert [x for x in d1_frame["delta"][k] if not x["relation"].startswith("h4_d1_")]==without["delta"][k]
+                    assert d1_frame["delta"]["candles"]==without["delta"]["candles"]
+                    assert all(d1_frame["dashboard"][k]==v for k,v in without["dashboard"].items())
+            d1_counts[method]={"relacion":align,"cierres_simultaneos":simultaneous}
             zone_counts[method]={"estados":states_z,"nacimientos_por_alcance":scope_z}
             all_frames[method]=frames
     assert all_frames["A"]!=[] and by_method["A"]==by_method["B"]
@@ -687,7 +759,10 @@ def verify_reading(source, output, phase3, *, zones=False):
     if zones:
         report["fvg"]=zone_counts
         assert all(v["nacimientos_por_alcance"] for v in zone_counts.values())
-    (output/("RECIBO_H4_FVG.json" if zones else "RECIBO_H4_LECTURA.json")).write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf8")
+    if use_d1:
+        report["d1_contexto"]=d1_counts
+        assert all(v["cierres_simultaneos"]==518 for v in d1_counts.values())
+    (output/("RECIBO_H4_D1_CONTEXT.json" if use_d1 else "RECIBO_H4_FVG.json" if zones else "RECIBO_H4_LECTURA.json")).write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf8")
     print(json.dumps(report,sort_keys=True))
     return report
 
@@ -703,7 +778,11 @@ if __name__=="__main__":
     group.add_argument("--authority",action="store_true")
     group.add_argument("--reading",type=Path,metavar="PHASE3_DIR")
     group.add_argument("--zones",type=Path,metavar="PHASE3_DIR")
+    group.add_argument("--context-d1",type=Path,metavar="PHASE3_DIR")
     args=parser.parse_args()
+    if args.context_d1:
+        verify_reading(args.source,args.output,args.context_d1,zones=True,use_d1=True)
+        raise SystemExit(0)
     if args.zones:
         verify_reading(args.source,args.output,args.zones,zones=True)
         raise SystemExit(0)

@@ -147,7 +147,8 @@ def collect(frames, *, with_zones=False):
         reading={k:v for k,v in fr["dashboard"].items() if k in {
                  "Sesgo externo H4","Dirección externa recordada","Dirección interna H4",
                  "Momentum estructural H4","Fase estructural H4","Protector externo H4",
-                 "Protector interno H4","Causa estructural H4"}}
+                 "Protector interno H4","Causa estructural H4","D1 provisional al abrir H4",
+                 "D1 provisional al cerrar H4","Relación D1/H4"}}
         yield dict(**({"zones":list(zones)} if with_zones else {}),**({"reading":reading,"newReading":next((n["id"] for n in delta["nodes"] if n["kind"]=="H4_READING"),None)}
                       if reading else {}),cut=fr["cut"],ids=list(nodes),edges=list(links),
                    points=[x for x in points if x[1] in candles],newParents=parents,
@@ -155,11 +156,19 @@ def collect(frames, *, with_zones=False):
                    segments=[(n["id"],n["start_time"],n["end_time"],n["price"]) for n in structural[-10:]
                              if n["start_time"] in candles and n["end_time"] in candles and n["start_time"]<n["end_time"]])
 
-def run(dest, chrome, *, authority=False, reading=False, zones=False):
+def run(dest, chrome, *, authority=False, reading=False, zones=False, d1=False):
+    zones=zones or d1
     reading=reading or zones
     authority=authority or reading
     dest.mkdir(parents=True,exist_ok=True)
-    test=lambda rows: packet(rows,"C",.015,"SYN",closed_through=rows[-1][T],include_hierarchy=True,include_authority=authority,include_reading=reading,include_zones=zones)[0]
+    def test(rows):
+        context=None
+        if d1:
+            snapshots={rows[i][T]:(f"C2:D1:BIAS:{rows[i][T]}:0",{"bias":side})
+                       for i,side in ((4,"BULLISH"),(11,"BEARISH"))}
+            context=(snapshots,{"method":"C2","symbol":"SYN","source_sha256":"f"*64})
+        return packet(rows,"C",.015,"SYN",closed_through=rows[-1][T],include_hierarchy=True,
+                      include_authority=authority,include_reading=reading,include_zones=zones,d1_context=context)[0]
     def has_parent(result):
         frames=list(collect(result["frames"]["C"],with_zones=zones))
         return (not zones or any(c["zones"] for c in frames)) and any(c["newParents"] for c in frames) and (not authority or any(c["active"] and c["segments"] for c in frames))
@@ -194,7 +203,7 @@ def run(dest, chrome, *, authority=False, reading=False, zones=False):
             if zones: assert out[direction].get("zoneCuts",0)>0
             out[direction]["viewer_sha256"]=file_digest(__import__("io").BytesIO(viewer.encode("utf8")),"sha256").hexdigest()
         result={"browser":chrome.name,"synthetic":True,"seed":seed,"results":out}
-        (dest/("recibo_paridad_fvg_h4.json" if zones else "recibo_paridad_lectura_h4.json" if reading else "recibo_paridad_j6.json")).write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
+        (dest/("recibo_paridad_contexto_d1_h4.json" if d1 else "recibo_paridad_fvg_h4.json" if zones else "recibo_paridad_lectura_h4.json" if reading else "recibo_paridad_j6.json")).write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
         return result
 
 if __name__=="__main__":
@@ -204,6 +213,7 @@ if __name__=="__main__":
     p.add_argument("--authority",action="store_true")
     p.add_argument('--reading',action='store_true')
     p.add_argument('--zones',action='store_true')
+    p.add_argument('--context-d1',action='store_true')
     a=p.parse_args()
     if a.chrome is None: p.error("Use --chrome")
-    print(json.dumps(run(a.output,a.chrome,authority=a.authority,reading=a.reading,zones=a.zones),indent=2))
+    print(json.dumps(run(a.output,a.chrome,authority=a.authority,reading=a.reading,zones=a.zones,d1=a.context_d1),indent=2))

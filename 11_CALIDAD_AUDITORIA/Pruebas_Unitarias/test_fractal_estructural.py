@@ -284,3 +284,70 @@ class H4ZoneControls(unittest.TestCase):
                     if mode=="price": mutated["payload"]["low"]+=.001
                     self.assertEqual([x["reason"] for x in r.project(mutated)[2]],expect)
                     break
+
+
+
+class H4ContextControls(unittest.TestCase):
+    def test_context_available_at_close_but_not_open_and_never_modifies_h4(self):
+        from replay_fractal_h4 import packet,STEP
+        from copy import deepcopy
+        rows,_=H4ZoneControls.source()
+        cut=4*STEP
+        dates={cut:(f"C2:D1:BIAS:{cut}:0",{"bias":"BEARISH","cap":None,"anchor":None,"parent":None}),
+               6*STEP:(f"C2:D1:BIAS:{6*STEP}:0",{"bias":"NEUTRAL","cap":None,"anchor":None,"parent":None})}
+        provenance={"method":"C2","symbol":"SYN","source_sha256":"a"*64}
+        render=lambda cutoff,data:packet(rows,"C",.02,"SYN",closed_through=cutoff,
+                                           include_zones=True,d1_context=data)[0]["frames"]["C"]
+        bare=render(rows[-1][T],None)
+        actual=render(rows[-1][T],(dates,provenance))
+        changed=deepcopy(dates); changed[cut][1]["bias"]="BULLISH"
+        opposite=render(rows[-1][T],(changed,provenance))
+        for x,y,z in zip(actual,bare,opposite,strict=True):
+            link=next(n for n in x["delta"]["nodes"] if n["kind"]=="H4_D1_CONTEXT")["payload"]
+            if x["cut"]<cut: self.assertIsNone(link["at_close"])
+            if x["cut"]==cut:
+                self.assertIsNone(link["at_open"])
+                self.assertEqual(link["at_close"]["bias"],"BEARISH")
+            if x["cut"]==cut+STEP: self.assertEqual(link["at_open"]["known_at"],cut)
+            for over in (x,z):
+                self.assertEqual([n for n in over["delta"]["nodes"] if n["kind"]!="H4_D1_CONTEXT"],y["delta"]["nodes"])
+                self.assertEqual(over["delta"]["unresolved"],[])
+            assert render(x["cut"],({k:v for k,v in dates.items() if k<=x["cut"]},provenance))==[
+                   f for f in actual if f["cut"]<=x["cut"]]
+
+    def test_d1_reference_known_in_future_is_rejected(self):
+        from replay_fractal_h4 import packet,STEP
+        rows,_=H4ZoneControls.source()
+        cut=3*STEP
+        dates={cut:(f"C2:D1:BIAS:{cut}:0",{"bias":"BEARISH",
+               "anchor":{"id":"C2:D1:EXTREME:1:0","known":cut+1}})}
+        provenance={"method":"C2","symbol":"SYN","source_sha256":"a"*64}
+        with self.assertRaisesRegex(ValueError,"Future"):
+            packet(rows,"C",.02,"SYN",closed_through=cut,d1_context=(dates,provenance))
+
+
+
+    def test_context_graph_rejects_unsourced_malformed_or_postdated_claims(self):
+        from copy import deepcopy
+        from replay_fractal_h4 import trajectory,attach_d1_context,STEP
+        from memoria_jerarquica_hsi import hierarchy_h4,authority_h4,reading_h4
+        from proyectar_msg_v2 import Resolver
+        rows,_=H4ZoneControls.source()
+        e,_,_=trajectory(rows,"C",.02,"SYN",closed_through=rows[-1][T])
+        h=hierarchy_h4(e); a=authority_h4(e,h); readings=reading_h4(e,h,a)
+        t=STEP
+        valid={t:(f"C2:D1:BIAS:{t}:0",{"bias":"BEARISH"})}
+        provenance={"method":"C2","symbol":"SYN","source_sha256":"b"*64}
+        links=attach_d1_context(e,readings,valid,"SYN",provenance)
+        for mode in ("source","empty_ref","malformed","future_choch","false_alignment"):
+            r=Resolver()
+            for n in sorted(e+h+a+readings,key=lambda n:n["at"]):
+                if n["at"]>t:break
+                self.assertEqual(r.project(n)[2],[])
+            n=deepcopy(links[0])
+            if mode=="source": n["payload"]["source"]["source_sha256"]="?"*64
+            if mode=="empty_ref": n["references"]={}
+            if mode=="malformed": n["payload"]["at_close"]=[]
+            if mode=="future_choch": n["payload"]["at_close"]["last_choch"]=f"C2:D1:CHoCH:{t+1}:0"
+            if mode=="false_alignment": n["payload"]["classification"]="ALIGNED"
+            self.assertIn("H4_D1_CONTEXT_INADMISSIBLE",[x["reason"] for x in r.project(n)[2]])

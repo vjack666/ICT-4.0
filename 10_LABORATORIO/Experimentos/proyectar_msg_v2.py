@@ -4,6 +4,7 @@ from collections import Counter
 from contextlib import closing
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import sqlite3
 
@@ -37,6 +38,8 @@ REFS={
     "h4_zone_leg":("event",{"HIERARCHY_LEG"}),
     "h4_zone_start":("event",{"FRACTAL_CONFIRMED"}),
     "h4_zone_end":("event",{"FRACTAL_CONFIRMED"}),
+    "h4_d1_candle":("candle_event",{"CANDLE"}),
+    "h4_d1_reading":("event",{"H4_READING"}),
     "h4_leg":("event",{"HIERARCHY_LEG"}),
     "h4_structural_cause":("event",{"BOS","CHOCH"}),
     "hierarchy_candle":("candle_event",{"CANDLE"}),
@@ -62,9 +65,45 @@ REFS={
     "parent":("parent_structure",{"BOS"}),
     "previous_allocation":("previous_authority_allocation",{"BOS"}),
 }
-LABEL={"H4_FVG":"Zona FVG H4","H4_READING":"Lectura estructural H4","H4_AUTHORITY":"Autoridad H4","H4_INTERACTION":"Interacción H4","HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
+LABEL={"H4_D1_CONTEXT":"Contexto superior provisional","H4_FVG":"Zona FVG H4","H4_READING":"Lectura estructural H4","H4_AUTHORITY":"Autoridad H4","H4_INTERACTION":"Interacción H4","HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
        "ACQUIRED":"Autoridad adquirida","AUTHORITY_UNKNOWN":"Autoridad indeterminada","SUSPENDED":"Suspendido",
        "RESUMED":"Reanudado","REPLACED":"Reemplazado","INVALIDATED":"Invalidado"}
+
+
+def valid_d1_source(source,symbol):
+    return (isinstance(source,dict) and source.get("method")=="C2" and source.get("symbol")==symbol and
+            isinstance(source.get("source_sha256"),str) and re.fullmatch("[0-9a-f]{64}",source["source_sha256"]) is not None)
+
+
+def d1_ref_cut(ref,kind):
+    if not isinstance(ref,str):return None
+    pieces=ref.split(":")
+    if len(pieces)!=5 or pieces[:3]!=["C2","D1",kind] or not pieces[3].isdigit():return None
+    return int(pieces[3])
+
+
+def valid_d1_snapshot(state,cut):
+    if state is None:return True
+    if (not isinstance(state,dict) or type(state.get("known_at")) is not int or state["known_at"]>cut or
+        d1_ref_cut(state.get("id"),"BIAS")!=state["known_at"] or
+        state.get("bias") not in ("UNKNOWN","NEUTRAL","TRANSITION","BULLISH","BEARISH")):return False
+    for key,kind in (("established_structure","BOS"),("protection","EXTREME"),("external_target","EXTREME")):
+        n=state.get(key)
+        if n is not None and (not isinstance(n,dict) or type(n.get("known")) is not int or
+                               type(n.get("origin",n["known"])) is not int or
+                               not n.get("origin",n["known"])<=n["known"]<=state["known_at"] or
+                               d1_ref_cut(n.get("id"),kind)!=n["known"]):return False
+    choch=state.get("last_choch")
+    known=d1_ref_cut(choch,"CHoCH")
+    return choch is None or (known is not None and known<=state["known_at"])
+
+
+def d1_h4_relation(d1,h4):
+    if d1 is None:return "MISSING_D1"
+    values=("BULLISH","BEARISH")
+    if d1 not in values:return "INDETERMINATE_D1"
+    if h4 not in values:return "INDETERMINATE_H4"
+    return "ALIGNED" if d1==h4 else "OPPOSED"
 
 
 class Resolver:
@@ -77,6 +116,7 @@ class Resolver:
         self.h4_authority={}
         self.h4_remembered={}
         self.h4_previous_reading=None
+        self.d1_source=None
 
     def _hierarchy_reference_error(self,e,relation,target):
         if relation not in ("hierarchy_parent","hierarchy_witness"):
@@ -224,6 +264,8 @@ class Resolver:
                     reason="H4_WRONG_STATE_SCOPE"
                 elif relation.startswith("h4_state_cause.") and target["at"]!=e["at"]:
                     reason="H4_STATE_CAUSE_WRONG_CUT"
+                elif relation=="h4_d1_reading" and target["id"]!=self.h4_previous_reading:
+                    reason="H4_D1_CONTEXT_WRONG_READING"
                 elif relation=="h4_zone_previous" and (target["object_id"]!=e["object_id"] or target["at"]>=e["at"]):
                     reason="H4_ZONE_WRONG_PREVIOUS"
                 elif relation in {"h4_zone_first","h4_zone_middle"} and (
@@ -232,7 +274,7 @@ class Resolver:
                     reason="H4_ZONE_WRONG_BIRTH_CANDLE"
                 elif relation=="h4_state_previous" and target["at"]>=e["at"]:
                     reason="H4_PREVIOUS_READING_NOT_EARLIER"
-                elif relation in {"h4_crossing_candle","h4_state_candle","h4_zone_candle","h4_zone_bos"} and target["at"]!=e["at"]:
+                elif relation in {"h4_crossing_candle","h4_state_candle","h4_zone_candle","h4_zone_bos","h4_d1_candle"} and target["at"]!=e["at"]:
                     reason="H4_WRONG_CROSSING_CANDLE"
                 elif relation in H4_AT_OPEN and target["available_at"]>self.candles[e["at"]]["payload"][O]:
                     reason="H4_REFERENCE_NOT_KNOWN_AT_OPEN"
@@ -273,6 +315,22 @@ class Resolver:
             unresolved.append({"from":e["id"],"type":"event","relation":"h4_zone_candle",
                                "value":e["references"].get("h4_zone_candle"),"reason":issue})
             self.summary[("unresolved","event","h4_zone_candle",issue)]+=1
+        if e["kind"]=="H4_D1_CONTEXT":
+            a,b=p.get("at_open"),p.get("at_close"); source=p.get("source")
+            previous=self.events.get(self.h4_previous_reading)
+            current=self.candles[e["at"]]
+            acceptable=(valid_d1_source(source,current["id"].split(":")[0]) and
+                (self.d1_source is None or source==self.d1_source) and
+                valid_d1_snapshot(a,e["origin"]) and valid_d1_snapshot(b,e["at"]) and
+                not (a is not None and (b is None or a["known_at"]>b["known_at"])) and
+                e["references"].get("h4_d1_candle")==current["id"] and previous is not None and
+                e["references"].get("h4_d1_reading")==previous["id"] and
+                p.get("classification")==d1_h4_relation(b["bias"] if b else None,previous["payload"]["bias"]) and
+                p.get("entry_authorized") is False and p.get("validation")=="PROVISIONAL")
+            if acceptable:self.d1_source=source
+            else:
+                unresolved.append({"from":e["id"],"type":"event","relation":"h4_d1_reading",
+                    "value":e["references"].get("h4_d1_reading"),"reason":"H4_D1_CONTEXT_INADMISSIBLE"})
         self.events[e["id"]]=e
         candle=None
         if e["kind"]=="CANDLE":
