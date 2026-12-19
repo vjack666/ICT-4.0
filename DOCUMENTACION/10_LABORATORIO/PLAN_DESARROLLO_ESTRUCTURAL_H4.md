@@ -2383,3 +2383,30 @@ Sólo presentación: no se modificaron motor, SQLite, proyección de eventos, es
 2. En las **22 pérdidas** de NZD/JPY, medir CUSUM en sentido opuesto al movimiento original frente al primer cruce del extremo en seis H4. Conservar los huecos y comparar con el único candidato +6 y los siete controles de recobro de la ablación. No equiparar una alerta, coincidencia o extensión local con testigo externo.
 3. Aplicar por separado la envolvente de 30 velas conocida antes de la asignación inicial como contraste geométrico de los **22 recruces**; decir si CUSUM adelanta alguno que la cruce por cierre, sin atribuirle nivel de autoridad ni cambiar el marcador de empate. Un cruce posterior no valida el anterior.
 4. Reunir la evidencia y decisiones previas sobre CUSUM, cambio direccional, jerarquía multiescala, memoria de niveles y estados, eventos simultáneos, retesteo, distancia, continuidad y ticks. Conservar teoremas/hipótesis, lo verificado y las preguntas abiertas en el mismo plan. Verificar prefijos y espejo, censura y resultados negativos. Sin reajustar parámetros, abrir reservas, tocar motor o añadir infraestructura.
+
+#### Resultado acumulativo: CUSUM avisa en algunos deterioros, no anticipa el recruce
+
+Base `bad3c62`, protocolo `c92a2f4`. Se conservaron los mismos episodios, ventanas, guardas, marcadores del reloj y fórmula original. Los umbrales no se eligieron mirando los resultados.
+
+| Experimento ya hecho | Qué añadió CUSUM al conservarlo al lado de la evidencia |
+| --- | --- |
+| 22 recruces nuevos de 79 casos de empate | **0 antes**, 1 en el mismo cierre y 21 sin alerta hasta el tramo evaluable. En otros 41 casos observables sin recruce hubo 3 alertas; 16 censurados se reportaron aparte (2 con alerta). |
+| Frontera de 30 H4 congelada antes del cruce original | 12 de 22 recruces cruzaron esa frontera al cierre, 10 no. CUSUM no anticipó ninguno de los 12: coincidió con uno y no se observó en 11. Cruzar esa referencia de precio no demuestra un nuevo vínculo externo. |
+| 22 pérdidas de NZD/JPY, primer extremo en 6 H4 | Avisó antes de **3 de 16** avances en contra (2 avisos bajistas y 1 alcista), sin aviso previo en 13. El único desenlace a favor no tuvo aviso contrario. De cinco censurados, dos tuvieron aviso y tres no. |
+| Genealogía del caso +6 contra los siete recobros | Sin alerta coincidente o anterior a +6 en el candidato ni en cinco controles evaluables; dos controles censurados. No cambia la lectura en transición. |
+
+**Decisión:** mantener CUSUM a la vista como alarma experimental en el seguimiento de deterioro, no como requisito ni como prueba de giro o autoridad externa. No usar el silencio para descartar un evento: a esas escalas se perdieron cruces claros. No retocar el umbral para rescatar esta cohorte. El dato positivo es acotado: tres avisos tempranos en deterioros observados, no tres giros acertados.
+
+**Trazabilidad de hipótesis que pasan al siguiente contraste.** Cada nuevo estudio debe indicar qué reutiliza, qué compara con/sin, qué evidencia negativa conserva y qué pregunta no puede contestar; no debe disparar una repetición automática ni mezclar todas las variables.
+
+| Línea | Estado que se mantiene |
+| --- | --- |
+| Memoria de niveles y dependencias, pérdida por escalones | Base demostrada de trazabilidad: qué nivel cayó y qué seguía activo. No pronóstico de giro. |
+| Cambio direccional, geometría de varias escalas y distinción tramo interno/externo | Candidatas para construir un testigo externo. El tamaño, dos cruces o un extremo intacto no conceden autoridad por sí solos. No seleccionar A/B/C/D por cobertura. |
+| Estados de deterioro, transición, recobro y nueva autoridad | Separarlos explícitamente. Hora igual sin orden probado, eventos simultáneos y secuencia intravela desconocida van anotados, nunca se completan con inferencia. |
+| CUSUM / cambio secuencial | Mantener como alarma experimental. BOCPD es alternativa teórica, no verificada en este lote. |
+| Distancia, permanencia, vela anterior, retesteo y ticks | Conservar resultados negativos y efectos parciales como contexto. No hacerlos necesarios, ni darles autoridad. |
+| Segmentación jerárquica, Dow y persistencia topológica | Referencias conceptuales para generar hipótesis; no han otorgado una regla acreditada. |
+| Continuidad conservadora y tolerancia de 96 h | Mantener separados. Los huecos censuran los contrastes definidos para continuidad estricta; no se imputan velas ni se convierten en fallos. |
+
+**Reproducción:** `python -I -B -X utf8 CONTRASTAR_CUSUM_ACUMULATIVO_H4.py RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY` desde Eva con los recibos sellados. SHA-256 `211c1234095009310d66b53ac612e782711b1ab139e7378bbffe37c0d49dbb75`. 109 prefijos y espejo de 23.609 velas con contexto; tres controles de orden de aviso. Se reutilizaron función y continuidad originales (incluido el primer retorno sin vela anterior); se corrigieron sólo el enlace en el adaptador y el escritor de recibo, sin alterar método. Ningún cambio de motor, visor, reservas ni producción.

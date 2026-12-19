@@ -1313,3 +1313,7 @@ Base `9e4607f`, protocolos `fdb7747` y `030ddb8`. 3.409 registros, incluidos 143
 ### 19-dic-2026 — Inspector temporal MSG V2
 
 Base `f8b6fc1`. Anotación de sólo lectura por objetivo, tramo y protector; 1.084 casos proyectados y 143 empates/79 firmas reproducidos. 290 regresiones y paridad visual completa. [Capturas sintéticas y método](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditor%C3%ADa-de-disponibilidad-en-el-inspector-msg-v2). Sin modificación de motor, reservas o producción.
+
+### 19-dic-2026 — CUSUM acumulado sobre reloj y deterioro H4
+
+Base `bad3c62`, protocolo `c92a2f4`. Alarma congelada: cero avisos anticipados en 22 recruces, tres en 16 deterioros; no acredita autoridad. Se mantienen las hipótesis anteriores registradas como resultados, contextos o preguntas abiertas. 109 prefijos y 23.609 velas espejo. [Recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-acumulativo-cusum-avisa-en-algunos-deterioros-no-anticipa-el-recruce).

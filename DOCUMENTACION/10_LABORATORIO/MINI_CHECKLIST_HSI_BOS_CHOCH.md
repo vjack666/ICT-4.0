@@ -1819,3 +1819,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 **H4, reloj de apertura (desarrollo):** 143/1.084 activaciones externas tienen empate del objetivo/pierna; 22/79 firmas dan un nuevo cruce posterior, no rehabilitan el cruce original. [Auditoría](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-el-empate-de-apertura-es-recurrente). Conservada la transición independiente y la puerta metodológica.
 
 **H4, anotación temporal en MSG V2:** verificada en navegador y SQLite, con 143 empates reproducidos en 79 firmas. La advertencia no cambia autoridad, fuerza histórica ni replay. [Demostración y comprobantes](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditor%C3%ADa-de-disponibilidad-en-el-inspector-msg-v2).
+
+**H4, CUSUM acumulado (desarrollo):** 0/22 recruces anticipados; 3/16 avisos tempranos de deterioro, no de giro. Se conserva como alarma experimental y se registra el estado de las hipótesis comparadas. [Detalle](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-acumulativo-cusum-avisa-en-algunos-deterioros-no-anticipa-el-recruce).
