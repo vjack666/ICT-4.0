@@ -2543,3 +2543,32 @@ recibo agregado: `c2c52f0f6507f0bdbf2c32ca8848f6f0e2ecf8f2e990fcb8b3c86c722e0002
 No se publican velas, sellos de casos ni el visor privado.
 H4 permanece sin certificar; D1, H1, reservas y producción no cambiaron.
 OBSERVE_ONLY_NO_ORDER; entry_authorized=false.
+## Barrido previo de la frontera gruesa H4
+
+### Protocolo para todos los cierres autorizados
+
+Se conserva el contraste focal de 79 casos y sus resultados negativos. Para
+evitar sesgo de selección por recruce local, se aplica el mismo testigo
+Direccional 4× a todos los cierres de desarrollo de los seis replays congelados,
+sin ajustar escalas, umbrales ni ventanas. Cada corte usa el último giro 4×
+conocido estrictamente antes de abrir y el giro opuesto inmediatamente anterior
+del mismo segmento continuo. El ancla de cierre del último giro es el apoyo;
+el ancla de cierre del anterior es la frontera. Ninguno es automáticamente
+un protector externo de MSG V2.
+
+1. Contar primer cruce por cuerpo hacia la frontera y primer cruce por cuerpo
+   contra el apoyo de cada pareja de giros. Separar saltos; una mecha o un
+   empate a la apertura nunca se contabilizan como ruptura acreditada.
+2. Abrir una transición sólo al romper el apoyo de una pareja que ya mostró
+   un cruce válido de frontera. Conservar esa pérdida en su corte; no
+   recalificarla con información posterior.
+3. En las seis velas H4 continuas siguientes, buscar un testigo independiente
+   en sentido contrario que use ancla de apoyo nacida no antes del corte de
+   pérdida (vela siguiente o posterior), confirmada antes de su propio cruce,
+   y sin pérdida de su propio apoyo. Clasificar sin testigo observado, hueco
+   o fin de muestra por separado. Repetir el conteo descriptivo para pérdidas
+   sin el antecedente de un cruce propio, sin promoverlas a transiciones.
+4. La concordancia de la etiqueta congelada MSG V2 se calcula al final,
+   nunca se usa para elegir los cortes. Control recíproco al invertir precios,
+   truncamiento de prefijos y causalidad estricta. No se estima rendimiento,
+   no se modifica el motor y no se abren 2019–2023 ni 2026.
