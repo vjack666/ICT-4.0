@@ -1540,17 +1540,55 @@ ni se abren reservas, modifica D1, toca producción o ejecutan órdenes.
 
 ### Controles internos numerados (Fase 4)
 
-- [ ] B01 — Reproducir la regresión de A09 y registrar base, fuente sellada y reutilización.
-- [ ] B02 — Proyectar por carril autoridad, protector, dirección vigente y dirección recordada independiente. Probar alcista y bajista.
-- [ ] B03 — Derivar momentum estructural de expansión acreditada y fractales internos confirmados con ascendencia vigente, no de una media fija de velas. Un cambio geométrico no convierte el bias.
-- [ ] B04 — Separar retroceso, expansión, conflicto, neutralidad e indeterminación; definir neutralidad por evidencia, no como relleno cuando falten evidencias.
-- [ ] B05 — Persistir bias mientras conserve protección; CHoCH y discontinuidad detienen la acreditación, sin dar señal contraria. Probar reemplazo, suspensión, e inicio de autoridad por un BOS nuevo, nunca por simple regreso del precio.
-- [ ] B06 — Registrar el estado y sus causas como eventos tipados en MSG V2; reconstruir exactamente cada corte desde SQLite y comprobar que el overlay no cambie fases 1–3 ni D1.
-- [ ] B07 — Comparar A/B/C/D para EUR/USD usando 2024 de contexto y 2025 de desarrollo: prefijos OHLC recalculados, casos espejo, recuentos sin seleccionar variantes. Guardar recibos y hashes.
-- [ ] B08 — Verificación interna separada, regresión acumulada y publicación de evidencia reproducible. Las dudas metodológicas pasan a la auditoría consolidada; no se marca aceptación externa.
+- [x] B01 — Reproducir la regresión de A09 y registrar base, fuente sellada y reutilización.
+- [x] B02 — Proyectar por carril autoridad, protector, dirección vigente y dirección recordada independiente. Probar alcista y bajista.
+- [x] B03 — Derivar momentum estructural de expansión acreditada y fractales internos confirmados con ascendencia vigente, no de una media fija de velas. Un cambio geométrico no convierte el bias.
+- [x] B04 — Separar retroceso, expansión, conflicto, neutralidad e indeterminación; definir neutralidad por evidencia, no como relleno cuando falten evidencias.
+- [x] B05 — Persistir bias mientras conserve protección; CHoCH y discontinuidad detienen la acreditación, sin dar señal contraria. Probar reemplazo, suspensión, e inicio de autoridad por un BOS nuevo, nunca por simple regreso del precio.
+- [x] B06 — Registrar el estado y sus causas como eventos tipados en MSG V2; reconstruir exactamente cada corte desde SQLite y comprobar que el overlay no cambie fases 1–3 ni D1.
+- [x] B07 — Comparar A/B/C/D para EUR/USD usando 2024 de contexto y 2025 de desarrollo: prefijos OHLC recalculados, casos espejo, recuentos sin seleccionar variantes. Guardar recibos y hashes.
+- [x] B08 — Verificación interna separada, regresión acumulada y publicación de evidencia reproducible. Las dudas metodológicas pasan a la auditoría consolidada; no se marca aceptación externa.
 
 ### Cadena continua de H4 (decisión del propietario, 19-dic-2026)
 
 Desde A09 (base `d7cba2ac30d5b9ea54e7a5b1d1a301062b6f90b9`), cada fase 4–9 que pase sus controles internos entrega su salida a la siguiente sin esperar un dictamen externo. Cada fase conserva pruebas unitarias, integración, regresión, reconstrucción por prefijos, paridad y resultados de verificación interna del Espía. La Fase 10 reúne un solo paquete de revisión independiente. Las casillas de aceptación externa aplazadas se mantienen pendientes; ningún dictamen ni validación histórica se declara por anticipado. Sin consultas intermedias a Grok, sin cambios D1, sin abrir reservas, sin datos privados en GitHub y sin producción ni órdenes.
 
 Reutilización preliminar: `authority_h4` de Fase 3 como fuente de acreditación y protección, `hierarchy_h4` como fuente de hechos geométricos, replay y resolución tipada MSG V2 como medios de reconstrucción. No se reutiliza el momentum de tres velas de `estado_mercado.py`: responde al precio reciente, no a un cambio de autoridad o una relación jerárquica. Graphify auditado en la revisión de código `36c54f1`; los commits posteriores al código son documentales.
+
+### Fase 4 — Cierre técnico interno (19-dic-2026)
+
+Candidato de código `9719c2fa84ec81912a14bf0584f41a5eb9a38200`; base A09 `d7cba2ac30d5b9ea54e7a5b1d1a301062b6f90b9`. **B01–B08: 8/8 internos. Aceptación metodológica independiente pendiente**, acumulada para Fase 10.
+
+- Regresión base: 265/265. Regresión acumulada: 270/270. Los 12.448 cuadros de Fase 3 se conservaron al separar la nueva lectura. No se cambiaron el árbol operativo ni los flujos D1; `H4_READING` es explícitamente optativo.
+- EUR/USD H4: 1.558 cortes de contexto 2024 y 1.554 de desarrollo 2025 por variante; 116 prefijos recreados desde OHLC (29 por variante), 12.448 cortes recuperados tras reapertura SQLite; cero referencias no resueltas. Chrome: 44 cortes sintéticos entre ambos sentidos, 88 visitas hacia delante/atrás y 704 comprobaciones de texto del tablero.
+- Verificación interna del Espía: encontró y se corrigieron dos defectos. Un reemplazo externo nuevo no hereda el estado geométrico cerrado de su antecesor; un regreso dentro del objetivo extingue la expansión anterior sin retirar el sesgo ni reactivarse por otro cruce de precio sin BOS acreditado. Contrapruebas en alcista y bajista. La prueba espejo del estado no implica invariancia matemática de los detectores C/D a una reflexión aditiva del precio.
+- La autoridad activa acredita sesgo; una suspensión lo deja indeterminado; CHoCH invalida el protector y lleva a transición, no a reversión acreditada. Impulsos opuestos se muestran como retroceso solo con anidamiento confirmado; conflicto y momentum desconocido son salidas válidas. Neutral es un tramo confirmado sin dirección acreditada, no un relleno para huecos.
+- Duda metodológica abierta: alta frecuencia de autoridad vigente sin fase/momentum concluyentes. No ampliar cobertura ni elegir A/B/C/D por recuento. El Espía también detectó un fallo en el resolver ante una referencia de autoridad anterior pero existente; el replay generado no contiene ese caso, y **la prueba adversarial es obligatoria en Fase 5**.
+- Recibo histórico SHA-256 `63ad95af9c67a1885d1ce9606cb167482f902400c2496ee89915a22bd635ccbf`; navegador `77e20007dc3eb7590f0bc1754269fc332b072116a2c37f36c223d62ba310dd33`. Graphify offline: 1631 nodos y 5034 enlaces en el JSON, SHA-256 `88452a717f4f1dd38537b8de05870ba36f6f1ff62b72949b22ac490a290497ac`, incluyendo `reading_h4`. No se publicaron velas ni recibos privados.
+
+| Variante | Alcista | Bajista | Transición | Indeterminado | Momentum indeterminado |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 924 | 103 | 499 | 28 | 1113 |
+| B | 924 | 103 | 499 | 28 | 1113 |
+| C | 635 | 371 | 548 | 0 | 1156 |
+| D | 567 | 517 | 470 | 0 | 1225 |
+
+Reproducción en laboratorio, con destinos nuevos fuera de Git:
+
+```sh
+python -B -X utf8 11_CALIDAD_AUDITORIA/ejecutar_pruebas.py
+python -B -X utf8 10_LABORATORIO/Experimentos/replay_fractal_h4.py --reading RECIBO_FASE3_DIR FUENTE_SELLADA_2024_2025 SALIDA_PRIVADA_NUEVA
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py SALIDA_NAVEGADOR --reading
+```
+
+Reservas cerradas; sin GitHub Actions, despliegue ni órdenes. Se habilita solo la Fase 5 en laboratorio.
+
+## H4 — Fase 5: integración MSG V2
+
+### Controles internos de integración (Fase 5)
+
+- [ ] G01 — Auditar esquema, visor y almacén existentes; conservar identificadores de Fases 1–4.
+- [ ] G02 — Validar referencias de lectura a autoridad vigente, protector y lectura anterior. Rechazar referencias válidas pero obsoletas, así como un sesgo alterado, sin cambiar la evidencia aceptada.
+- [ ] G03 — Reconstruir la lectura usando únicamente los eventos inmutables recuperados de SQLite; comprobar equivalencia contra el tablero y el motor, incluso hacia atrás.
+- [ ] G04 — En el mismo visor, mostrar los enlaces de causa, autoridad interna/externa, fase y protección. El navegador muestra el resultado; no deduce estructura.
+- [ ] G05 — Control interno del Espía, regresión, reconstrucción por prefijos, verificación histórica y visual con recibos reproducibles. La referencia multitemporal D1 se registra como dependencia de Fase 7; se conserva su metodología y nunca se inventa ese enlace. Aceptación externa diferida.

@@ -1077,3 +1077,31 @@ ni se abren reservas, modifica D1, toca producción o ejecutan órdenes.
 ## 2026-12-19 — Apertura de Fase 4 H4 y ejecución continua
 
 Rubén autoriza encadenar fases 4–9 al pasar sus controles internos. Las revisiones independientes restantes quedan pendientes hasta el paquete consolidado de Fase 10. Base A09: `d7cba2a`. Se reutiliza Fase 3 para autoridad y MSG V2 para evidencia. No se modifican D1, reservas ni producción.
+
+### Fase 4 — Cierre técnico interno (19-dic-2026)
+
+Candidato de código `9719c2fa84ec81912a14bf0584f41a5eb9a38200`; base A09 `d7cba2ac30d5b9ea54e7a5b1d1a301062b6f90b9`. **B01–B08: 8/8 internos. Aceptación metodológica independiente pendiente**, acumulada para Fase 10.
+
+- Regresión base: 265/265. Regresión acumulada: 270/270. Los 12.448 cuadros de Fase 3 se conservaron al separar la nueva lectura. No se cambiaron el árbol operativo ni los flujos D1; `H4_READING` es explícitamente optativo.
+- EUR/USD H4: 1.558 cortes de contexto 2024 y 1.554 de desarrollo 2025 por variante; 116 prefijos recreados desde OHLC (29 por variante), 12.448 cortes recuperados tras reapertura SQLite; cero referencias no resueltas. Chrome: 44 cortes sintéticos entre ambos sentidos, 88 visitas hacia delante/atrás y 704 comprobaciones de texto del tablero.
+- Verificación interna del Espía: encontró y se corrigieron dos defectos. Un reemplazo externo nuevo no hereda el estado geométrico cerrado de su antecesor; un regreso dentro del objetivo extingue la expansión anterior sin retirar el sesgo ni reactivarse por otro cruce de precio sin BOS acreditado. Contrapruebas en alcista y bajista. La prueba espejo del estado no implica invariancia matemática de los detectores C/D a una reflexión aditiva del precio.
+- La autoridad activa acredita sesgo; una suspensión lo deja indeterminado; CHoCH invalida el protector y lleva a transición, no a reversión acreditada. Impulsos opuestos se muestran como retroceso solo con anidamiento confirmado; conflicto y momentum desconocido son salidas válidas. Neutral es un tramo confirmado sin dirección acreditada, no un relleno para huecos.
+- Duda metodológica abierta: alta frecuencia de autoridad vigente sin fase/momentum concluyentes. No ampliar cobertura ni elegir A/B/C/D por recuento. El Espía también detectó un fallo en el resolver ante una referencia de autoridad anterior pero existente; el replay generado no contiene ese caso, y **la prueba adversarial es obligatoria en Fase 5**.
+- Recibo histórico SHA-256 `63ad95af9c67a1885d1ce9606cb167482f902400c2496ee89915a22bd635ccbf`; navegador `77e20007dc3eb7590f0bc1754269fc332b072116a2c37f36c223d62ba310dd33`. Graphify offline: 1631 nodos y 5034 enlaces en el JSON, SHA-256 `88452a717f4f1dd38537b8de05870ba36f6f1ff62b72949b22ac490a290497ac`, incluyendo `reading_h4`. No se publicaron velas ni recibos privados.
+
+| Variante | Alcista | Bajista | Transición | Indeterminado | Momentum indeterminado |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 924 | 103 | 499 | 28 | 1113 |
+| B | 924 | 103 | 499 | 28 | 1113 |
+| C | 635 | 371 | 548 | 0 | 1156 |
+| D | 567 | 517 | 470 | 0 | 1225 |
+
+Reproducción en laboratorio, con destinos nuevos fuera de Git:
+
+```sh
+python -B -X utf8 11_CALIDAD_AUDITORIA/ejecutar_pruebas.py
+python -B -X utf8 10_LABORATORIO/Experimentos/replay_fractal_h4.py --reading RECIBO_FASE3_DIR FUENTE_SELLADA_2024_2025 SALIDA_PRIVADA_NUEVA
+python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py SALIDA_NAVEGADOR --reading
+```
+
+Reservas cerradas; sin GitHub Actions, despliegue ni órdenes. Se habilita solo la Fase 5 en laboratorio.
