@@ -20,7 +20,7 @@ SCRIPT=r"""
 const verify=(x,why)=>{if(!x)throw Error(why)};
 const fixture=PAYLOAD, expected=EXPECTED;
 try{
-let checked=0, points=0, parentLinks=0, graphEdges=0, protectionChecks=0, segmentChecks=0, readingChecks=0, readingInspectorChecks=0;
+let checked=0, points=0, parentLinks=0, graphEdges=0, protectionChecks=0, segmentChecks=0, readingChecks=0, readingInspectorChecks=0,zoneCuts=0;
 const initial=fixture.frames.C;
 window.loadMSG(fixture);
 verify(markers&&typeof markers.setMarkers==="function","chart_marker_API");
@@ -59,6 +59,14 @@ for(const i of [...initial.keys(),...initial.keys()].map((x,j)=>j<initial.length
  verify(eq(sort(cache.nodes.keys()),sort(e.ids)),"nodes at "+label);
  verify(eq(sort(cache.edges.map(x=>key(x.from,x.to,x.relation))),sort(e.edges.map(x=>key(...x)))),"edges at "+label);
  verify(eq(sort(observedMarks.map(x=>JSON.stringify(x))),sort(e.points.map(x=>JSON.stringify(x)))),"chart marker identity, origin and price at "+label);
+ if(e.zones){
+   const stage=document.querySelector("#chart [data-ict-geometry]");
+   verify(!!stage,"reused SVG geometry");
+   const rectangles=[...stage.querySelectorAll("rect[data-tool=FVG]")];
+   for(const r of rectangles)verify(Number(r.getAttribute("width"))>0&&Number(r.getAttribute("height"))>0,"bounded rectangle");
+   if(!e.zones.length)verify(rectangles.length===0,"no zones before birth");
+   if(rectangles.length)zoneCuts++;
+ }
  const live=sort([...active.values()].map(n=>key(n.id,n.price,n.lane)));
  verify(eq(live,sort(e.active.map(x=>key(...x)))),"active authority at "+label);
  verify(eq(sort(chartHits.filter(h=>h.start===null).map(h=>key(h.id,h.price))),sort(e.active.map(x=>key(x[0],x[1])))),"active protection lines");
@@ -98,7 +106,7 @@ mode("history");
 verify(eq(sort(observedMarks.map(x=>JSON.stringify(x))),sort(expected.at(-1).points.map(x=>JSON.stringify(x)))),"history restores points");
 verify(parentLinks>0&&graphEdges>0,"nonvacuous parent parity");
 const receipt=document.createElement("pre");receipt.id="j6-result";receipt.hidden=true;
-receipt.textContent=JSON.stringify({checked,points,parentLinks,graphEdges,protectionChecks,segmentChecks,...(readingChecks?{readingChecks,readingInspectorChecks}:{})});document.body.append(receipt);
+receipt.textContent=JSON.stringify({checked,points,parentLinks,graphEdges,protectionChecks,segmentChecks,...(readingChecks?{readingChecks,readingInspectorChecks}:{}),...(zoneCuts?{zoneCuts}:{})});document.body.append(receipt);
 document.body.dataset.j6="pass";
 }catch(e){document.body.dataset.j6="fail";const n=document.createElement("pre");n.id="j6-error";n.textContent=e.stack;document.body.append(n);}
 })();
@@ -117,13 +125,14 @@ def series(seed, mirror=False):
         prior=end
     return out
 
-def collect(frames):
-    nodes={}; prices={}; links=[]; candles=set(); live={}; structural=[]
+def collect(frames, *, with_zones=False):
+    nodes={}; prices={}; links=[]; candles=set(); live={}; structural=[]; zones={}
     for fr in frames:
         delta=fr["delta"]
         for c in delta["candles"]: candles.add(c["time"])
         for n in delta["nodes"]:
             nodes[n["id"]]=n
+            if n["kind"]=="H4_FVG": zones[n["object_id"]]=n
             if n["kind"]=="H4_AUTHORITY":
                 if n["payload"]["validity"]=="ACTIVE": live[n["lane"]]=n
                 else: live.pop(n["lane"],None)
@@ -139,20 +148,21 @@ def collect(frames):
                  "Sesgo externo H4","Dirección externa recordada","Dirección interna H4",
                  "Momentum estructural H4","Fase estructural H4","Protector externo H4",
                  "Protector interno H4","Causa estructural H4"}}
-        yield dict(**({"reading":reading,"newReading":next((n["id"] for n in delta["nodes"] if n["kind"]=="H4_READING"),None)}
+        yield dict(**({"zones":list(zones)} if with_zones else {}),**({"reading":reading,"newReading":next((n["id"] for n in delta["nodes"] if n["kind"]=="H4_READING"),None)}
                       if reading else {}),cut=fr["cut"],ids=list(nodes),edges=list(links),
                    points=[x for x in points if x[1] in candles],newParents=parents,
                    active=[(n["id"],n["price"],n["lane"]) for n in live.values()],
                    segments=[(n["id"],n["start_time"],n["end_time"],n["price"]) for n in structural[-10:]
                              if n["start_time"] in candles and n["end_time"] in candles and n["start_time"]<n["end_time"]])
 
-def run(dest, chrome, *, authority=False, reading=False):
+def run(dest, chrome, *, authority=False, reading=False, zones=False):
+    reading=reading or zones
     authority=authority or reading
     dest.mkdir(parents=True,exist_ok=True)
-    test=lambda rows: packet(rows,"C",.015,"SYN",closed_through=rows[-1][T],include_hierarchy=True,include_authority=authority,include_reading=reading)[0]
+    test=lambda rows: packet(rows,"C",.015,"SYN",closed_through=rows[-1][T],include_hierarchy=True,include_authority=authority,include_reading=reading,include_zones=zones)[0]
     def has_parent(result):
-        frames=list(collect(result["frames"]["C"]))
-        return any(c["newParents"] for c in frames) and (not authority or any(c["active"] and c["segments"] for c in frames))
+        frames=list(collect(result["frames"]["C"],with_zones=zones))
+        return (not zones or any(c["zones"] for c in frames)) and any(c["newParents"] for c in frames) and (not authority or any(c["active"] and c["segments"] for c in frames))
     seed=next(i for i in range(256) if has_parent(test(series(i))) and has_parent(test(series(i,True))))
     viewer=render().decode("utf8")
     out={}
@@ -170,7 +180,7 @@ def run(dest, chrome, *, authority=False, reading=False):
             replay["frames"]["C"]=restored
             dump=lambda x:json.dumps(x,ensure_ascii=True).replace("<",r"\u003c")
             html=work/f"{direction}.html"
-            src=SCRIPT.replace("PAYLOAD",dump(replay),1).replace("EXPECTED",dump(list(collect(restored))),1)
+            src=SCRIPT.replace("PAYLOAD",dump(replay),1).replace("EXPECTED",dump(list(collect(restored,with_zones=zones))),1)
             html.write_text(viewer.replace("</body>","<script>"+src+"</script></body>"),encoding="utf8")
             dom=invoke(chrome,work/f"profile-{direction}",html,"--dump-dom")
             match=re.search(r'<pre id="j6-result"[^>]*>(.*?)</pre>',dom,re.S)
@@ -181,9 +191,10 @@ def run(dest, chrome, *, authority=False, reading=False):
             out[direction]["sqlite_cuts"]=len(restored)
             if authority:
                 assert out[direction]["protectionChecks"]>0 and out[direction]["segmentChecks"]>0
+            if zones: assert out[direction].get("zoneCuts",0)>0
             out[direction]["viewer_sha256"]=file_digest(__import__("io").BytesIO(viewer.encode("utf8")),"sha256").hexdigest()
         result={"browser":chrome.name,"synthetic":True,"seed":seed,"results":out}
-        (dest/("recibo_paridad_lectura_h4.json" if reading else "recibo_paridad_j6.json")).write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
+        (dest/("recibo_paridad_fvg_h4.json" if zones else "recibo_paridad_lectura_h4.json" if reading else "recibo_paridad_j6.json")).write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
         return result
 
 if __name__=="__main__":
@@ -192,6 +203,7 @@ if __name__=="__main__":
     p.add_argument("--chrome",type=Path,default=default_browser())
     p.add_argument("--authority",action="store_true")
     p.add_argument('--reading',action='store_true')
+    p.add_argument('--zones',action='store_true')
     a=p.parse_args()
     if a.chrome is None: p.error("Use --chrome")
-    print(json.dumps(run(a.output,a.chrome,authority=a.authority,reading=a.reading),indent=2))
+    print(json.dumps(run(a.output,a.chrome,authority=a.authority,reading=a.reading,zones=a.zones),indent=2))

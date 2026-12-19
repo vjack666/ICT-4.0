@@ -191,3 +191,96 @@ class H4LifecycleTests(unittest.TestCase):
             persist_frames(path,full["frames"]); persist_frames(path,full["frames"])
             with closing(sqlite3.connect(path)) as cx:
                 self.assertEqual(reconstruct(cx,"C",rows[4][T]),prefix["frames"]["C"])
+
+
+
+class H4ZoneControls(unittest.TestCase):
+    @staticmethod
+    def source(mirror=False, gap=0):
+        from replay_fractal_h4 import O,T,STEP,trajectory
+        prices=[(100,101,99,100),(100,105,99,104),(104,108,103,107),
+                (107,108,103,104),(104,106,102,104),(104,105,101,102),
+                (102,105,100,102),(102,103,99,99)]
+        if gap: prices[3]=(99,100,98,99)
+        rows=[]
+        for i,(o,h,l,c) in enumerate(prices):
+            if mirror:o,h,l,c=200-o,200-l,200-h,200-c
+            t=i*STEP+(gap if i>=3 else 0)
+            rows.append({O:t,T:t+STEP,"open":o,"high":h,"low":l,"close":c})
+        events,_,_=trajectory(rows,"A",.02,closed_through=rows[-1][T])
+        return rows,events
+
+    def test_exact_zone_lifecycle_and_prefix_mirror(self):
+        from replay_fractal_h4 import zones_h4,STEP,T
+        from proyectar_msg_v2 import Resolver
+        for mirror in (False,True):
+            rows,e=self.source(mirror)
+            z=zones_h4(e,[],[])
+            obj=next(n["object_id"] for n in z if n["at"]==3*STEP)
+            relevant=[n for n in z if n["object_id"]==obj]
+            self.assertEqual([n["payload"]["classification"] for n in relevant],
+                             ["ACTIVE","TOUCHED","HALF","MITIGATED","INVALIDATED"])
+            self.assertTrue(all(not n["payload"]["poi_candidate"] for n in relevant))
+            self.assertTrue(all((n["payload"]["low"],n["payload"]["high"])==
+                                ((97,99) if mirror else (101,103)) for n in relevant))
+            for row in rows:
+                cut=row[T]
+                self.assertEqual(zones_h4([n for n in e if n["at"]<=cut],[],[]),[n for n in z if n["at"]<=cut])
+            validator=Resolver()
+            for n in sorted(e+z,key=lambda n:n["at"]):
+                self.assertFalse(validator.project(n)[2])
+
+    def test_open_gap_is_not_mitigation_or_a_new_fvg(self):
+        from replay_fractal_h4 import zones_h4,STEP
+        for mirror in (False,True):
+            _,e=self.source(mirror,gap=97*3600)
+            z=zones_h4(e,[],[])
+            birth=next(n for n in z if n["at"]==3*STEP)
+            at_resume=3*STEP+97*3600+STEP
+            self.assertEqual([(n["object_id"],n["payload"]["classification"]) for n in z if n["at"]==at_resume],
+                             [(birth["object_id"],"SUSPENDED")])
+            self.assertTrue(all(n["payload"]["birth_at"]!=at_resume for n in z))
+
+
+
+    def test_price_jump_without_timestamp_gap_cannot_create_fvg(self):
+        from replay_fractal_h4 import O,T,STEP,trajectory,zones_h4
+        for mirror in (False,True):
+            for prices in (
+                [(100,101,99,100),(100,101,99,100),(105,107,104,106)],
+                [(100,101,99,100),(105,107,104,106),(106,107,104,106)],
+            ):
+                rows=[]
+                for i,(o,h,l,c) in enumerate(prices):
+                    if mirror:o,h,l,c=200-o,200-l,200-h,200-c
+                    rows.append({O:i*STEP,T:(i+1)*STEP,"open":o,"high":h,"low":l,"close":c})
+                e,_,_=trajectory(rows,"A",.02,closed_through=rows[-1][T])
+                self.assertEqual(zones_h4(e,[],[]),[])
+
+
+
+    def test_scoped_zone_requires_exact_birth_and_structural_lineage(self):
+        from copy import deepcopy
+        from importlib import import_module
+        from replay_fractal_h4 import trajectory,zones_h4
+        from memoria_jerarquica_hsi import hierarchy_h4,authority_h4
+        from proyectar_msg_v2 import Resolver
+        from unittest.mock import patch
+        with patch.object(sys,"path",[str(LAB/"MSG_V2"),*sys.path]):
+            synthetic=import_module("MSG_V2.autoprueba_paridad_h4").series
+        for mirror in (False,True):
+            rows=synthetic(0,mirror)
+            e,_,_=trajectory(rows,"C",.015,closed_through=rows[-1][T])
+            h=hierarchy_h4(e); a=authority_h4(e,h); z=zones_h4(e,h,a)
+            candidate=next(n for n in z if n["payload"]["scope"]=="EXTERNAL" and n["payload"]["birth_at"]==n["at"])
+            events=sorted(e+h+a+z,key=lambda n:n["at"])
+            for mode,expect in (("nominal",[]),("scope",["H4_ZONE_UNPROVEN_SCOPE"]),("price",["H4_ZONE_GEOMETRY_MISMATCH"])):
+                r=Resolver()
+                for n in events:
+                    if n["id"]!=candidate["id"]: self.assertFalse(r.project(n)[2]);continue
+                    mutated=deepcopy(n)
+                    if mode=="scope":
+                        mutated["references"].update(h4_zone_leg=None,h4_zone_bos=None)
+                    if mode=="price": mutated["payload"]["low"]+=.001
+                    self.assertEqual([x["reason"] for x in r.project(mutated)[2]],expect)
+                    break

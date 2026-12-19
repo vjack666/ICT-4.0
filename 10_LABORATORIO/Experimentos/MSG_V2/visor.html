@@ -72,7 +72,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}dt{font-size:.8r
 <details><summary id="problem-label">Referencias sin resolver y nulas</summary><div id="problems"></div></details>
 </section>
 </div></section></main>
-<script>__VENDOR__</script>
+<script>__VENDOR__</script><script>__GEOMETRY__</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -126,7 +126,7 @@ function validate(p){
  if(!ms.some(m=>p.frames[m].length))throw Error("Sin cortes para reproducir.");
 }
 function fresh(){return {method:currentMethod,index:-1,nodes:new Map(),edges:[],problems:[],unknown:[],candles:new Map(),states:new Map()};}
-function nodeName(n){if(n.kind==="H4_READING")return readingPhases[n.payload.classification]||n.label;if(n.kind==="H4_AUTHORITY")return "Autoridad "+(labels[n.payload.validity]||n.payload.validity);
+function nodeName(n){if(n.kind==="H4_FVG")return "FVG H4 · "+n.payload.classification;if(n.kind==="H4_READING")return readingPhases[n.payload.classification]||n.label;if(n.kind==="H4_AUTHORITY")return "Autoridad "+(labels[n.payload.validity]||n.payload.validity);
  if(n.kind==="H4_INTERACTION")return "Interacción: "+n.payload.classification;if(n.kind==="HIERARCHY_LEG"||n.kind==="HIERARCHY_PHASE")return h4Class[n.payload.classification]||n.label;return n.label||((labels[n.kind]||n.kind)+" · "+(labels[n.lane]||n.lane||""));}
 function title(n){return nodeName(n)+" · "+date(n.at)+(Number.isFinite(n.price)?" · "+price(n.price):"");}
 function materialize(){
@@ -261,6 +261,21 @@ $("plus").onclick=()=>setZoom(1.22);$("minus").onclick=()=>setZoom(1/1.22);
 $("center").onclick=()=>{cam={x:0,y:0,k:1};camera();};
 $("expand").onclick=()=>{expanded=expanded===16?30:16;$("expand").textContent=expanded===16?"Ampliar vecindad":"Reducir vecindad";graphRender();};
 for(const k of lanes)$(k).onclick=()=>{controls[k]=!controls[k];syncToggles();graphRender();};
+let zoneLayer=null;
+function updateZones(){
+ if(!zoneLayer||!cache)return;
+ const fresh=new Map(), last=[...cache.candles.keys()].at(-1);
+ for(const node of cache.nodes.values())if(node.kind==="H4_FVG")fresh.set(node.object_id,node);
+ const history=$("mode").value==="history";
+ const boxes=[...fresh.values()].filter(n=>controls[lane(n)]&&
+       (history||["ACTIVE","TOUCHED","HALF"].includes(n.payload.classification))).slice(-60).map(n=>{
+   const p=n.payload;
+   return {kind:"FVG",type:"FVG",dir:p.direction==="BULLISH"?"UP":"DOWN",low:p.low,high:p.high,from:p.birth_open,
+      to:["MITIGATED","INVALIDATED","SUSPENDED"].includes(p.classification)?n.end_time:last,
+      touched:["TOUCHED","HALF","MITIGATED"].includes(p.classification),half:p.classification==="HALF"};
+ });
+ ICTGeometry.draw(zoneLayer,chart,series,boxes);
+}
 function initChart(){
  if(chart)return;
  if(typeof LightweightCharts==="undefined")throw Error("Falta la biblioteca local de la gráfica.");
@@ -268,6 +283,8 @@ function initChart(){
  attributionLogo:false},grid:{vertLines:{color:"#24364a"},horzLines:{color:"#24364a"}},timeScale:{timeVisible:false},localization:{locale:"es"}});
  series=chart.addSeries(LightweightCharts.CandlestickSeries,{upColor:"#69d4ad",downColor:"#f29cae",wickUpColor:"#69d4ad",wickDownColor:"#f29cae",
  borderVisible:false,priceFormat:{type:"price",precision:5,minMove:.00001}});
+ zoneLayer=ICTGeometry.mount($("chart"),true);
+ chart.timeScale().subscribeVisibleLogicalRangeChange(()=>requestAnimationFrame(updateZones));
  if(typeof LightweightCharts.createSeriesMarkers==="function")markers=LightweightCharts.createSeriesMarkers(series,[],{zOrder:"aboveSeries"});
  chart.subscribeClick(param=>{
   if(!param.point)return;
@@ -334,6 +351,7 @@ function drawChart(force=false,bring=false){
  $("chart").dataset.segments=String(breaks.filter(e=>chartHits.some(h=>h.id===e.id&&h.start!==h.end)).length);
  $("chart").dataset.protections=String([...active.values()].filter(n=>Number.isFinite(n.price)&&allow(n)).length);
  $("chart").dataset.fractals=String(points.length);
+ updateZones();
 }
 function jumpButton(n){const b=textEl("button",title(n));b.type="button";b.dataset.targetId=n.id;b.onclick=()=>choose(n.id,true);return b;}
 function renderAudit(){

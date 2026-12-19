@@ -141,15 +141,100 @@ def eligible_breaks(rows,points,sources):
     return result
 
 
-def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False, include_reading=False):
+def zones_h4(events, hierarchy, authority):
+    """Reuse ICT4 three-candle FVG geometry; append evidence without inferring fills."""
+    from collections import defaultdict
+    from lectura_fvg import fvg_events
+    from evidencia_cruce_hsi import CONTINUOUS,UNRESOLVED
+    candles=[e for e in events if e["kind"]=="CANDLE"]
+    zones={z["confirmed_closed_by_broker_epoch"]:z for z in fvg_events([e["payload"] for e in candles],STEP)}
+    bos=defaultdict(list)
+    for e in authority:
+        if e["kind"]=="BOS": bos[e["at"]].append(e)
+    by_id={e["id"]:e for e in events+hierarchy+authority}
+    live={}; result=[]; previous=None
+
+    def emit(candle,record,state,reason,old=None,**refs):
+        z=record["zone"]; birth=record["birth"]
+        links={"h4_zone_candle":candle["id"],**refs}
+        if old: links["h4_zone_previous"]=old["id"]
+        node=dict(id=f'{record["id"]}:{candle["at"]}',kind="H4_FVG",lane=record["lane"],
+                  at=candle["at"],available_at=candle["at"],origin=birth["origin"],
+                  object_id=record["id"],price=z["low"],references=links,
+                  payload=dict(classification=state,reason=reason,direction=z["direction"],
+                               low=z["low"],high=z["high"],birth_at=birth["at"],
+                               birth_open=birth["origin"],scope=record["scope"],entry_authorized=False,
+                               geometry="RECTANGLE",poi_candidate=(record["scope"]!="UNKNOWN" and state in {"ACTIVE","TOUCHED","HALF"})))
+        result.append(node); record["latest"]=node
+        return node
+
+    ranks={"ACTIVE":0,"TOUCHED":1,"HALF":2,"MITIGATED":3}
+    for i,c in enumerate(candles):
+        bar=c["payload"]
+        continuity=boundary(previous,bar,STEP,tolerate_96h=True) if previous else None
+        for code,r in list(live.items()):
+            z=r["zone"]; low,high=z["low"],z["high"]
+            up=z["direction"]=="BULLISH"; old=r["latest"]; state=old["payload"]["classification"]
+            beyond=lambda x: x<low if up else x>high
+            jump=beyond(bar["open"]) and not beyond(previous["close"])
+            if continuity==UNRESOLVED or jump or (continuity!=CONTINUOUS and beyond(bar["close"])):
+                if state!="SUSPENDED": emit(c,r,"SUSPENDED","GAP_WITHOUT_CONTINUOUS_EVIDENCE",old)
+                continue
+            if continuity==CONTINUOUS and beyond(bar["close"]):
+                emit(c,r,"INVALIDATED","CONTINUOUS_CLOSE_BEYOND_FAR_EDGE",old)
+                del live[code]; continue
+            overlaps=bar["low"]<=high and bar["high"]>=low
+            if not overlaps: continue
+            if continuity!=CONTINUOUS or (state=="SUSPENDED" and beyond(bar["open"])): continue
+            mid=(low+high)/2
+            covered=bar["low"] if up else bar["high"]
+            depth=("MITIGATED" if covered<=low else "HALF" if covered<=mid else "TOUCHED") if up else (
+                    "MITIGATED" if covered>=high else "HALF" if covered>=mid else "TOUCHED")
+            if state=="SUSPENDED" or ranks[depth]>r["depth"]:
+                next_state=depth if ranks[depth]>=r["depth"] else next(k for k,v in ranks.items() if v==r["depth"])
+                r["depth"]=max(r["depth"],ranks[depth])
+                emit(c,r,next_state,"NEW_CONTINUOUS_CONTACT_AFTER_SUSPENSION" if state=="SUSPENDED"
+                     else "OBSERVED_RANGE_CONTACT_NOT_TRADE_FILL",old)
+        if c["at"] in zones:
+            z=zones[c["at"]]
+            side="UP" if z["direction"]=="BULLISH" else "DOWN"
+            a,b,_=(x["payload"] for x in candles[i-2:i+1])
+            def skipped(left,right):
+                return (left["close"]<=z["low"] and right["open"]>=z["high"] if side=="UP" else
+                        left["close"]>=z["high"] and right["open"]<=z["low"])
+            if skipped(a,b) or skipped(b,bar):
+                previous=bar
+                continue
+            # Same-close BOS and matching side establish a graph association, not a universal FVG definition.
+            matches=[(e,by_id[e["references"]["h4_leg"]]) for e in bos[c["at"]]
+                     if by_id[e["references"]["h4_target"]]["payload"]["side"]==side]
+            link={"h4_zone_first":candles[i-2]["id"],"h4_zone_middle":candles[i-1]["id"]}
+            if len(matches)==1:
+                event,leg=matches[0]; lane=event["lane"];scope=event["payload"]["scope"]
+                link.update(h4_zone_bos=event["id"],h4_zone_leg=leg["id"],
+                            h4_zone_start=leg["references"]["hierarchy_start"],h4_zone_end=leg["references"]["hierarchy_end"])
+            else:
+                lane="data";scope="UNKNOWN"
+                link.update(h4_zone_bos=None,h4_zone_leg=None,h4_zone_start=None,h4_zone_end=None)
+            key=c["id"]+":fvg"
+            record=dict(id=key,zone=z,birth=c,lane=lane,scope=scope,depth=0)
+            emit(c,record,"ACTIVE","THREE_CONTINUOUS_CLOSED_CANDLES",**link)
+            live[key]=record
+        previous=bar
+    return result
+
+
+def packet(rows, method, scale, symbol, *, closed_through, include_hierarchy=False, include_authority=False, include_reading=False, include_zones=False):
     events,points,source=trajectory(rows,method,scale,symbol,closed_through=closed_through)
+    include_reading=include_reading or include_zones
     include_authority=include_authority or include_reading
     if include_authority or include_hierarchy:
         from memoria_jerarquica_hsi import hierarchy_h4, authority_h4, reading_h4
         hierarchy=hierarchy_h4(events)
         overlay=authority_h4(events,hierarchy) if include_authority else []
         reading=reading_h4(events,hierarchy,overlay) if include_reading else []
-        events=sorted(events+hierarchy+overlay+reading,key=lambda e:e["at"])
+        zones=zones_h4(events,hierarchy,overlay) if include_zones else []
+        events=sorted(events+hierarchy+overlay+reading+zones,key=lambda e:e["at"])
     closed=[r for r in rows if r[T]<=closed_through]
     breaks=eligible_breaks(closed,points,source)
     cuts=[b[T] for b in closed]; state={s:{c:"UNKNOWN" for c in cuts} for s in ("outer","inner")}
@@ -505,7 +590,7 @@ def verify_authority(source, output):
     return report
 
 
-def verify_reading(source, output, phase3):
+def verify_reading(source, output, phase3, *, zones=False):
     """Reproduce Phase 4 on the exact Phase 3 development source; compare its frozen output."""
     from collections import Counter
     from contextlib import closing
@@ -539,18 +624,18 @@ def verify_reading(source, output, phase3):
         raise ValueError("Unexpected Phase 3 receipt")
     baseline_db=phase3/"MSG_V2_H4_AUTORIDAD.sqlite3"
     methods={}; all_frames={}
-    by_method={}
+    by_method={}; zone_counts={}
     with closing(sqlite3.connect(baseline_db.as_uri()+"?mode=ro&immutable=1",uri=True)) as cx:
         for method in "ABCD":
-            frames=packet(rows,method,scale,"EURUSD",closed_through=last,include_reading=True)[0]["frames"][method]
+            frames=packet(rows,method,scale,"EURUSD",closed_through=last,include_reading=True,include_zones=zones)[0]["frames"][method]
             old=reconstruct(cx,method,last)
             assert len(frames)==len(old)==len(rows)
             sample=sorted(set(dev[::57]+dev[-1:]))
             for cut in sample:
-                fresh=packet(rows,method,scale,"EURUSD",closed_through=cut,include_reading=True)[0]["frames"][method]
+                fresh=packet(rows,method,scale,"EURUSD",closed_through=cut,include_reading=True,include_zones=zones)[0]["frames"][method]
                 assert fresh==[f for f in frames if f["cut"]<=cut],(method,cut)
             totals={k:Counter() for k in ("bias","momentum","classification")}
-            readings=0; state=None; bias_by_cut={}
+            readings=0; state=None; bias_by_cut={}; states_z=Counter(); scope_z=Counter()
             for new, prev in zip(frames,old,strict=True):
                 d=new["delta"]; assert new["cut"]==prev["cut"]
                 nodes=[n for n in d["nodes"] if n["kind"]=="H4_READING"]
@@ -559,9 +644,16 @@ def verify_reading(source, output, phase3):
                     readings+=1; state=nodes[0]["payload"]
                 assert state is not None
                 assert {k:new["dashboard"][k] for k in prev["dashboard"]}==prev["dashboard"]
-                assert [n for n in d["nodes"] if n["kind"]!="H4_READING"]==prev["delta"]["nodes"]
+                assert [n for n in d["nodes"] if n["kind"] not in {"H4_READING","H4_FVG"}]==prev["delta"]["nodes"]
                 for k in ("edges","unknown"):
-                    assert [x for x in d[k] if not x["relation"].startswith("h4_state_")]==prev["delta"][k]
+                    assert [x for x in d[k] if not x["relation"].startswith(("h4_state_","h4_zone_"))]==prev["delta"][k]
+                for n in d["nodes"]:
+                    if n["kind"]!="H4_FVG":continue
+                    zone=n["payload"]
+                    assert zone["low"]<zone["high"] and zone["birth_at"]<=n["at"]==new["cut"]
+                    if n["at"]>=SPLIT:
+                        states_z[zone["classification"]]+=1
+                        if zone["birth_at"]==n["at"]: scope_z[zone["scope"]]+=1
                 assert d["candles"]==prev["delta"]["candles"] and not d["unresolved"]
                 assert (state["bias"] in {"BULLISH","BEARISH"})==(state["outer"]["protection"] is not None)
                 assert state["entry_authorized"] is False
@@ -570,6 +662,7 @@ def verify_reading(source, output, phase3):
                     bias_by_cut[new["cut"]]=state["bias"]
             by_method[method]=bias_by_cut
             methods[method]=dict(cortes=len(frames),prefijos=len(sample),cambios=readings,**totals)
+            zone_counts[method]={"estados":states_z,"nacimientos_por_alcance":scope_z}
             all_frames[method]=frames
     assert all_frames["A"]!=[] and by_method["A"]==by_method["B"]
     output.mkdir(parents=True,exist_ok=False)
@@ -591,7 +684,10 @@ def verify_reading(source, output, phase3):
                 variantes=methods,sqlite_sha256=checksum(db),sqlite_reabierto=True,
                 cortes_sesgo_distinto={a+"/"+b:sum(by_method[a][t]!=by_method[b][t] for t in dev)
                                           for a,b in (("A","C"),("A","D"),("C","D"))})
-    (output/"RECIBO_H4_LECTURA.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf8")
+    if zones:
+        report["fvg"]=zone_counts
+        assert all(v["nacimientos_por_alcance"] for v in zone_counts.values())
+    (output/("RECIBO_H4_FVG.json" if zones else "RECIBO_H4_LECTURA.json")).write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf8")
     print(json.dumps(report,sort_keys=True))
     return report
 
@@ -606,7 +702,11 @@ if __name__=="__main__":
     group.add_argument("--hierarchy",action="store_true")
     group.add_argument("--authority",action="store_true")
     group.add_argument("--reading",type=Path,metavar="PHASE3_DIR")
+    group.add_argument("--zones",type=Path,metavar="PHASE3_DIR")
     args=parser.parse_args()
+    if args.zones:
+        verify_reading(args.source,args.output,args.zones,zones=True)
+        raise SystemExit(0)
     if args.reading:
         verify_reading(args.source,args.output,args.reading)
         raise SystemExit(0)

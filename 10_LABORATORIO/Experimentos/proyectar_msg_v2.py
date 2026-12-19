@@ -29,6 +29,14 @@ REFS={
     "h4_state_motion":("event",{"BOS","H4_AUTHORITY","HIERARCHY_LEG"}),
     "h4_state_previous":("event",{"H4_READING"}),
     "h4_state_cause":("event",{"H4_AUTHORITY","HIERARCHY_PHASE"}),
+    "h4_zone_candle":("candle_event",{"CANDLE"}),
+    "h4_zone_first":("candle_event",{"CANDLE"}),
+    "h4_zone_middle":("candle_event",{"CANDLE"}),
+    "h4_zone_previous":("event",{"H4_FVG"}),
+    "h4_zone_bos":("event",{"BOS"}),
+    "h4_zone_leg":("event",{"HIERARCHY_LEG"}),
+    "h4_zone_start":("event",{"FRACTAL_CONFIRMED"}),
+    "h4_zone_end":("event",{"FRACTAL_CONFIRMED"}),
     "h4_leg":("event",{"HIERARCHY_LEG"}),
     "h4_structural_cause":("event",{"BOS","CHOCH"}),
     "hierarchy_candle":("candle_event",{"CANDLE"}),
@@ -54,7 +62,7 @@ REFS={
     "parent":("parent_structure",{"BOS"}),
     "previous_allocation":("previous_authority_allocation",{"BOS"}),
 }
-LABEL={"H4_READING":"Lectura estructural H4","H4_AUTHORITY":"Autoridad H4","H4_INTERACTION":"Interacción H4","HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
+LABEL={"H4_FVG":"Zona FVG H4","H4_READING":"Lectura estructural H4","H4_AUTHORITY":"Autoridad H4","H4_INTERACTION":"Interacción H4","HIERARCHY_LEG":"Relación fractal","HIERARCHY_PHASE":"Fase geométrica","FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
        "ACQUIRED":"Autoridad adquirida","AUTHORITY_UNKNOWN":"Autoridad indeterminada","SUSPENDED":"Suspendido",
        "RESUMED":"Reanudado","REPLACED":"Reemplazado","INVALIDATED":"Invalidado"}
 
@@ -138,6 +146,46 @@ class Resolver:
             record("h4_state_candle","H4_READING_MUST_BE_OBSERVE_ONLY")
         return errors
 
+    def _h4_zone_error(self,e):
+        r=e["references"]; p=e["payload"]
+        def find(k):
+            key=r.get(k)
+            return self.events.get(key) if type(key) is str else None
+        prior=find("h4_zone_previous")
+        first,middle,candle=(find("h4_zone_"+k) for k in ("first","middle","candle"))
+        if candle is None or candle["at"]!=e["at"]:
+            return "H4_ZONE_MISSING_OWN_CANDLE"
+        anchors=("geometry","direction","low","high","birth_at","birth_open","scope")
+        if prior:
+            q=prior["payload"]
+            if any(q.get(k)!=p.get(k) for k in anchors) or q.get("classification")=="INVALIDATED":
+                return "H4_ZONE_CHANGED_IMMUTABLE_GEOMETRY"
+        elif not first or not middle or p.get("birth_at")!=e["at"] or p.get("classification")!="ACTIVE":
+            return "H4_ZONE_BIRTH_INCOMPLETE"
+        else:
+            side=p.get("direction")
+            a,c=first["payload"],candle["payload"]
+            bounds=(a["high"],c["low"]) if side=="BULLISH" else (c["high"],a["low"])
+            if (side not in {"BULLISH","BEARISH"} or (p.get("low"),p.get("high"))!=bounds or
+                bounds[0]>=bounds[1] or p.get("birth_open")!=candle["origin"]):
+                return "H4_ZONE_GEOMETRY_MISMATCH"
+            bos,leg,start,end=(find("h4_zone_"+k) for k in ("bos","leg","start","end"))
+            if p.get("scope")=="UNKNOWN":
+                if any(r.get("h4_zone_"+k) is not None for k in ("bos","leg","start","end")) or e["lane"]!="data":
+                    return "H4_ZONE_UNPROVEN_SCOPE"
+            elif not (bos and leg and start and end and bos["at"]==e["at"] and
+                      bos["lane"]==e["lane"] and bos["payload"].get("scope")==p.get("scope") and
+                      bos["references"].get("h4_leg")==leg["id"] and
+                      leg["references"].get("hierarchy_start")==start["id"] and
+                      leg["references"].get("hierarchy_end")==end["id"] and
+                      end["payload"].get("side")==("UP" if side=="BULLISH" else "DOWN")):
+                return "H4_ZONE_UNPROVEN_SCOPE"
+        if (p.get("entry_authorized") is not False or
+            p.get("poi_candidate") is not (p.get("scope")!="UNKNOWN" and
+                                          p.get("classification") in {"ACTIVE","TOUCHED","HALF"})):
+            return "H4_ZONE_WRONG_POI_STATUS"
+        return None
+
     def project(self,e):
         if e["id"] in self.events or not e["origin"]<=e["available_at"]==e["at"]:
             raise ValueError("Duplicate event or impossible availability")
@@ -176,9 +224,15 @@ class Resolver:
                     reason="H4_WRONG_STATE_SCOPE"
                 elif relation.startswith("h4_state_cause.") and target["at"]!=e["at"]:
                     reason="H4_STATE_CAUSE_WRONG_CUT"
+                elif relation=="h4_zone_previous" and (target["object_id"]!=e["object_id"] or target["at"]>=e["at"]):
+                    reason="H4_ZONE_WRONG_PREVIOUS"
+                elif relation in {"h4_zone_first","h4_zone_middle"} and (
+                    target["origin"]!=e["origin"]-(28800 if relation.endswith("first") else 14400)
+                    or target["at"]>e["origin"]):
+                    reason="H4_ZONE_WRONG_BIRTH_CANDLE"
                 elif relation=="h4_state_previous" and target["at"]>=e["at"]:
                     reason="H4_PREVIOUS_READING_NOT_EARLIER"
-                elif relation in {"h4_crossing_candle","h4_state_candle"} and target["at"]!=e["at"]:
+                elif relation in {"h4_crossing_candle","h4_state_candle","h4_zone_candle","h4_zone_bos"} and target["at"]!=e["at"]:
                     reason="H4_WRONG_CROSSING_CANDLE"
                 elif relation in H4_AT_OPEN and target["available_at"]>self.candles[e["at"]]["payload"][O]:
                     reason="H4_REFERENCE_NOT_KNOWN_AT_OPEN"
@@ -215,6 +269,10 @@ class Resolver:
             rejected={x["relation"] for x in additional}
             edges=[x for x in edges if x["relation"] not in rejected]
             if not unresolved: self.h4_previous_reading=e["id"]
+        if e["kind"]=="H4_FVG" and (issue:=self._h4_zone_error(e)):
+            unresolved.append({"from":e["id"],"type":"event","relation":"h4_zone_candle",
+                               "value":e["references"].get("h4_zone_candle"),"reason":issue})
+            self.summary[("unresolved","event","h4_zone_candle",issue)]+=1
         self.events[e["id"]]=e
         candle=None
         if e["kind"]=="CANDLE":
@@ -594,7 +652,10 @@ def demo():
 def render():
     template=(HERE/"MSG_V2"/"visor.html").read_text(encoding="utf8")
     if template.count("__VENDOR__")!=1: raise ValueError("Unexpected viewer template")
-    return template.replace("__VENDOR__",VENDOR.read_text(encoding="utf8").replace("</script","<\\/script")).encode("utf8")
+    geometry=HERE.parents[1]/"04_MOTOR_TECNICO/Graficos/capas_geometricas.js"
+    assert template.count("__GEOMETRY__")==1
+    return (template.replace("__VENDOR__",VENDOR.read_text(encoding="utf8").replace("</script","<\\/script"))
+            .replace("__GEOMETRY__",geometry.read_text(encoding="utf8").replace("</script","<\\/script")).encode("utf8"))
 
 
 if __name__=="__main__":
