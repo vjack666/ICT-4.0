@@ -1476,3 +1476,32 @@ o de conflicto padre/hijo, y devolver salida, versión, hash y límites.
 **Puerta A09 abierta**; ni la reproducción técnica ni la aceptación
 metodológica histórica se han declarado. No se inicia bias ni momentum.
 `OBSERVE_ONLY_NO_ORDER`, `entry_authorized=false`, reservas cerradas.
+
+### A09 — Primer dictamen separado: núcleo conforme, visor pendiente
+
+Espía, en ChatGPT temporal sin personalización, verificó en Python 3.13.5
+la huella del ZIP público `270716516a79bd59093625a4c6005cb31c64a4be87128715f19d5062a7394cbf`
+y la revisión declarada `36c54f114b82c8e96ab28b4f919e61891f4a99a4`.
+Reprodujo las **14/14 pruebas focales**, ejecutó **8 casos propios** (cuatro
+variantes con reflejo alcista/bajista) y obtuvo **16/16 prefijos exactos**,
+sin referencias pendientes en la proyección tipada.
+
+El cierre continuo acreditó la ruptura; el salto de apertura no emitió BOS
+ni protección en el mismo cierre. Un objetivo confirmado al cierre no se usó
+para esa vela, pero pudo usarse desde la apertura de la siguiente. La pérdida
+simultánea de los dos protectores emitió CHoCH interno y externo con invalidación,
+sin confirmar giro ni otorgar protección contraria. Los pivotes de estos casos
+se inyectaron como eventos confirmados: no es una reproducción independiente
+del detector con velas históricas. El caso adicional de transferencia entre
+dos autoridades activas no se ensayó en este dictamen.
+
+**Dictamen del Espía: aceptación técnica con reserva.** Su Chromium falló
+al iniciar hasta agotar el tiempo (segundo intento código 124; error EGL y bus
+no disponible); no llegó a ejecutar la prueba del visor. Esa limitación no
+demuestra fallo del visor. **A09 sigue pendiente de reproducción del visor
+por separado**, no de volver a ejecutar las 14 pruebas del núcleo.
+Sin cambios al motor, D1 o producción; reservas cerradas.
+
+Evidencia original conservada en Eva:
+- `a09_fixture.py` · SHA-256 `7d442109832d1c1b782ac83d25bb6d70922d20b14590f33e2f5cd9d47dd853db`.
+- `a09_results.txt` · SHA-256 `4f033992756b4d89b7d9702f1aea54fde354ec7ef2cbe91f65710c9eb8a73dac`.

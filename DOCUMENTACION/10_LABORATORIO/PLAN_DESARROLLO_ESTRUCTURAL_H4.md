@@ -314,7 +314,7 @@ No todo máximo superado es un BOS. No todo mínimo roto es un CHoCH.
 - [x] **A06 · Integración (A05):** registrar referencias tipadas inmutables; verificar motor, grafo, SQLite, replay y navegador.
 - [x] **A07 · Replay (A06):** 2024 contexto y 2025 desarrollo EUR/USD H4 en A/B/C/D; contrastar desacuerdos y prefijos sin seleccionar por cantidad.
 - [x] **A08 · Regresión (A07):** mantener D1 idéntico, reproducir desde Git y publicar solo código y evidencia agregada.
-- [ ] **A09 · Puerta (A08):** detenerse en reproducción técnica independiente; no inferir aceptación histórica del ensayo sintético.
+- [ ] **A09 · Puerta (A08):** núcleo reproducido por el Espía; falta paridad del visor en un navegador independiente. No es aceptación histórica.
 
 **Reglas previas a la implementación:** reutilizar HSI-02 para geometría,
 los fractales confirmados y su linaje H4 para proponer referencias, y el replay,
@@ -882,3 +882,32 @@ externa, no adjudicación ciega histórica.
 el rechazo de J6-F01, las dos suites separadas y la recuperación SQLite del
 Espía. No certifica metodología histórica, no otorga autoridad productiva,
 no aprueba D1 y no abre reservas. Sin órdenes ni cambios productivos.
+
+### A09 — Primer dictamen separado: núcleo conforme, visor pendiente
+
+Espía, en ChatGPT temporal sin personalización, verificó en Python 3.13.5
+la huella del ZIP público `270716516a79bd59093625a4c6005cb31c64a4be87128715f19d5062a7394cbf`
+y la revisión declarada `36c54f114b82c8e96ab28b4f919e61891f4a99a4`.
+Reprodujo las **14/14 pruebas focales**, ejecutó **8 casos propios** (cuatro
+variantes con reflejo alcista/bajista) y obtuvo **16/16 prefijos exactos**,
+sin referencias pendientes en la proyección tipada.
+
+El cierre continuo acreditó la ruptura; el salto de apertura no emitió BOS
+ni protección en el mismo cierre. Un objetivo confirmado al cierre no se usó
+para esa vela, pero pudo usarse desde la apertura de la siguiente. La pérdida
+simultánea de los dos protectores emitió CHoCH interno y externo con invalidación,
+sin confirmar giro ni otorgar protección contraria. Los pivotes de estos casos
+se inyectaron como eventos confirmados: no es una reproducción independiente
+del detector con velas históricas. El caso adicional de transferencia entre
+dos autoridades activas no se ensayó en este dictamen.
+
+**Dictamen del Espía: aceptación técnica con reserva.** Su Chromium falló
+al iniciar hasta agotar el tiempo (segundo intento código 124; error EGL y bus
+no disponible); no llegó a ejecutar la prueba del visor. Esa limitación no
+demuestra fallo del visor. **A09 sigue pendiente de reproducción del visor
+por separado**, no de volver a ejecutar las 14 pruebas del núcleo.
+Sin cambios al motor, D1 o producción; reservas cerradas.
+
+Evidencia original conservada en Eva:
+- `a09_fixture.py` · SHA-256 `7d442109832d1c1b782ac83d25bb6d70922d20b14590f33e2f5cd9d47dd853db`.
+- `a09_results.txt` · SHA-256 `4f033992756b4d89b7d9702f1aea54fde354ec7ef2cbe91f65710c9eb8a73dac`.
