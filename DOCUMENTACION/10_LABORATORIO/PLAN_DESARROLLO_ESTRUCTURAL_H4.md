@@ -1182,3 +1182,13 @@ Resumen de la conciliación guardado en Engram; sin compartir el dictamen ni la 
 
 Solo OBSERVE_ONLY_NO_ORDER, entry_authorized=false. Sin modificar D1, contactar
 Grok, publicar OHLC privado, ejecutar órdenes, activar producción ni abrir 2019–2023 o 2026.
+
+### Autoridad fractal H4 · Hipótesis y controles registrados antes del replay (19-dic-2026)
+
+Responsable: Dot. Base documental `f146a186b47a4bb307b3277fe5f32e91e3d8f337`. Motor congelado intacto. Usar H4 de EURUSD, GBPUSD, USDJPY, AUDUSD y EURGBP, con 2024 de contexto y 2025 de desarrollo en el eje del bróker. El importador materializa solo ese intervalo; los valores OHLC fuera de él no se interpretan ni se incorporan. No abrir paquetes reservados.
+
+1. **AD1 · Linaje causal:** una asignación o sustitución externa necesita un BOS externo continuo y una referencia conocida antes de abrir la vela; buscar como contraejemplo cualquier autoridad sin causa, nivel tardío o protector comprometido. Auditar perder, suspender y recuperar autoridad por separado. Umbral técnico: cero infracciones.
+2. **AD2 · Ascenso verificable:** buscar un fractal usado como protección interna antes de asumir protección externa. Exigir mismo pivote por identidad, BOS externo propio y objetivo acreditado distinto de la ruptura interna. Una coincidencia de precio o un lead/lag de cruces no prueba promoción. Informar el denominador y casos negativos, incluido BOS interno sin ascenso inmediato.
+3. **AD3 · Autoridad en desacuerdo:** agrupar cierres consecutivos por pareja y direcciones de A/B/C/D. Reconstruir el linaje y enumerar todos los cambios de protector/estado en cada episodio, no atribuir autoridad a amplitud ni momentum. No elegir variante por cobertura. Comprobar simetría factual con transformación recíproca de OHLC y consignar diferencias de los métodos, sin exigir igualdad de precios.
+4. **AD4 · FVG:** comprobar si las 16 diferencias ya auditadas se reproducen sin introducir autoridad, separando contacto, profundidad, cierre distal y continuidad. Rechazar la hipótesis de causa por jerarquía si las transiciones de zona resultan idénticas sin BOS asociados.
+5. **AD5 · Controles de entrega:** validar hashes y cobertura, reconstruir episodios desde MSG V2, cotejar prefijos reconstruidos, persistencia SQLite y representación en visor existente; preservar 282 pruebas. Publicar solo datos agregados y comandos; genealogías detalladas y velas quedan privadas. Si hay ambigüedad no se fuerza dirección, no se modifica D1 ni se abre H1.
