@@ -596,11 +596,26 @@ Un FVG no debe aparecer únicamente porque tres velas forman un desequilibrio. P
 
 ### Controles internos de zonas (Fase 6)
 
-- [ ] Z01 — Reusar `lectura_fvg.fvg_events` y el renderizador `ICTGeometry`; no crear otro detector ni otra forma. Solo tres velas consecutivas cerradas.
-- [ ] Z02 — Identidad inmutable y dos límites exactos. Enlazar la vela inicial, intermedia y de confirmación. Relevancia estructural y elegibilidad de POI separadas: vincular a BOS compatible con evidencia directa en el mismo cierre, a su movimiento y pivotes cuando estén acreditados, o dejar alcance indeterminado explícitamente.
-- [ ] Z03 — Ciclo incremental de toque, mitad, mitigación, invalidación y discontinuidad no resuelta. No deducir un recorrido intravela sobre un salto. Casos espejo y exactitud en toques de borde.
-- [ ] Z04 — MSG V2 y replay preservan la geometría, la historia y los rectángulos desde el cierre de nacimiento; verificación en navegador y almacenamiento.
-- [ ] Z05 — Comparación A/B/C/D en el mismo periodo autorizado, prefijos, regresión y contrapruebas internas. Sin señales operativas; dictamen externo diferido.
+- [x] Z01 — Reusar `lectura_fvg.fvg_events` y el renderizador `ICTGeometry`; no crear otro detector ni otra forma. Solo tres velas consecutivas cerradas.
+- [x] Z02 — Identidad inmutable y dos límites exactos. Enlazar la vela inicial, intermedia y de confirmación. Relevancia estructural y elegibilidad de POI separadas: vincular a BOS compatible con evidencia directa en el mismo cierre, a su movimiento y pivotes cuando estén acreditados, o dejar alcance indeterminado explícitamente.
+- [x] Z03 — Ciclo incremental de toque, mitad, mitigación, invalidación y discontinuidad no resuelta. No deducir un recorrido intravela sobre un salto. Casos espejo y exactitud en toques de borde.
+- [x] Z04 — MSG V2 y replay preservan la geometría, la historia y los rectángulos desde el cierre de nacimiento; verificación en navegador y almacenamiento.
+- [x] Z05 — Comparación A/B/C/D en el mismo periodo autorizado, prefijos, regresión y contrapruebas internas. Sin señales operativas; dictamen externo diferido.
+
+### Fase 6 — Cierre técnico interno de FVG/POI (19-dic-2026)
+
+**Z01–Z05 verificados internamente.** Base `06337c5d04060dd96ab1105f8a90eb6991077cf1`; código `83d64d0acc924ef1f2cbeb727c1e6c52875a392e`. Se conservan el detector de tres velas y la geometría rectangular del proyecto; la capa H4 no interpreta un salto de precio como desequilibrio continuo ni declara ejecución de una orden. Se registran nacimiento, toque, mitad, mitigación, invalidación y suspensión, sin alterar las rupturas, jerarquías o protección existentes. La condición de POI candidato requiere alcance acreditado por un BOS compatible en el mismo cierre, con tramo y pivotes identificables; sin evidencia el alcance queda indeterminado. No hay requisito de forzar vínculos.
+
+276 regresiones, 116 prefijos de OHLC y 12.448 cortes privados recuperados desde SQLite. Chrome: 44 cortes sintéticos de dos sentidos, 88 visitas, 80 visitas con rectángulos positivos, sin zona antes del nacimiento. Verificación interna del Espía: 48 prefijos espejo, recuperación tras tres duraciones de interrupción, cierres previos de duración variable y controles con precio o vínculo al BOS manipulado. Detectó y se corrigieron el salto puro de precio con hora continua y la pérdida de referencia estructural conservando falso POI.
+
+| Variante | Nace sin alcance probado | Interno | Externo |
+| --- | ---: | ---: | ---: |
+| A | 298 | 4 | 7 |
+| B | 298 | 4 | 7 |
+| C | 302 | 1 | 6 |
+| D | 300 | 1 | 8 |
+
+Recibos histórico `edf39f968b722d7f98c3496832d746f174a5dd942be9dc37fc8c58d2f4a74d3e` y Chrome `76e51dca8df287db6d4171623384ba10208052f0fa20513705adc9414fa8874c`; Graphify offline `9ab8f7f7ebcf517a1d1ebdda08e3061422ef081449d12eab80dcba4337d25045`. Reproducción: `replay_fractal_h4.py --zones FASE3_DIR FUENTE_SELLADA SALIDA_NUEVA` y `MSG_V2/autoprueba_paridad_h4.py SALIDA_NAVEGADOR --zones`. Sin datos privados publicados. Las zonas son observaciones, no señales de entrada. Se abre solo Fase 7; D1 y las reservas siguen intactos.
 
 ---
 
@@ -637,6 +652,14 @@ Los tres pueden ser correctos simultáneamente.
 **Aceptación:** eliminar o cambiar el contexto D1 en una prueba controlada no debe alterar la estructura geométrica ni los eventos propios de H4.
 
 La interpretación de alineación multitemporal sí podrá cambiar.
+
+### Controles internos del contexto superior (Fase 7)
+
+- [ ] C01 — Consumir la memoria D1 C2 ya sellada, por símbolo, identidad, método, disponibilidad y fuente. Sin recalcular ni modificar D1; todos los valores se rotulan provisionales.
+- [ ] C02 — Elegir independientemente el D1 conocido al abrir H4 y el conocido al cerrar. Al cierre simultáneo, el D1 nuevo solamente pertenece al enlace de cierre. Si falta evidencia, conservar nulos y estado distinto de neutral.
+- [ ] C03 — Adjuntar al MSG V2 del mismo H4 una referencia con procedencia y lectura de alineación/oposición. No copiar toda la gráfica ni confundir la anotación D1 con la autoridad H4.
+- [ ] C04 — Comparar H4 con y sin contexto y con contexto modificado en pruebas sintéticas. Deben preservarse fractales, rupturas, niveles, zonas y lecturas H4. Validar prefijos, replay, SQLite, navegador y regresión.
+- [ ] C05 — Verificación interna, evidencia versionada y dudas pendientes. No resolver ni certificar la jerarquía de D1 en esta fase.
 
 ---
 

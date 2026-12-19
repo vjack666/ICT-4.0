@@ -1113,3 +1113,18 @@ Reservas cerradas; sin GitHub Actions, despliegue ni órdenes. Se habilita solo 
 272/272 regresiones. Verificación interna del Espía: 30 cortes sintéticos en dos sentidos; encontró y confirmó correcciones para referencias con tipo no válido, momentum o fase inválida, conflicto inconsistente y lectura ausente al iniciar o cambiar autoridad. Se rechaza apuntar a un protector desactualizado o falsear la dirección acreditada. La paridad valida datos, no la exactitud metodológica del momentum. La conexión real a D1 queda en su fase existente (7); no se inventó un enlace ni se cambió D1.
 
 Recibos histórico `63ad95af9c67a1885d1ce9606cb167482f902400c2496ee89915a22bd635ccbf` y Chrome `165962be3dbf343056f2d244d3d6029ea21dc24ad3f29710d8eac99a4d18d66d`. Graphify offline de código: 1639 nodos, 5058 enlaces en JSON, SHA-256 `5e34384a016d63cc19e885579319c1095e0270be3c9d8a7c73378fa22f70b902`. Reproducción con los comandos `--reading` de Fase 4 en directorios nuevos. Sigue Fase 6. La aceptación independiente sigue diferida al paquete final. Reservas cerradas. Sin producción, órdenes ni publicación de datos privados.
+
+### Fase 6 — Cierre técnico interno de FVG/POI (19-dic-2026)
+
+**Z01–Z05 verificados internamente.** Base `06337c5d04060dd96ab1105f8a90eb6991077cf1`; código `83d64d0acc924ef1f2cbeb727c1e6c52875a392e`. Se conservan el detector de tres velas y la geometría rectangular del proyecto; la capa H4 no interpreta un salto de precio como desequilibrio continuo ni declara ejecución de una orden. Se registran nacimiento, toque, mitad, mitigación, invalidación y suspensión, sin alterar las rupturas, jerarquías o protección existentes. La condición de POI candidato requiere alcance acreditado por un BOS compatible en el mismo cierre, con tramo y pivotes identificables; sin evidencia el alcance queda indeterminado. No hay requisito de forzar vínculos.
+
+276 regresiones, 116 prefijos de OHLC y 12.448 cortes privados recuperados desde SQLite. Chrome: 44 cortes sintéticos de dos sentidos, 88 visitas, 80 visitas con rectángulos positivos, sin zona antes del nacimiento. Verificación interna del Espía: 48 prefijos espejo, recuperación tras tres duraciones de interrupción, cierres previos de duración variable y controles con precio o vínculo al BOS manipulado. Detectó y se corrigieron el salto puro de precio con hora continua y la pérdida de referencia estructural conservando falso POI.
+
+| Variante | Nace sin alcance probado | Interno | Externo |
+| --- | ---: | ---: | ---: |
+| A | 298 | 4 | 7 |
+| B | 298 | 4 | 7 |
+| C | 302 | 1 | 6 |
+| D | 300 | 1 | 8 |
+
+Recibos histórico `edf39f968b722d7f98c3496832d746f174a5dd942be9dc37fc8c58d2f4a74d3e` y Chrome `76e51dca8df287db6d4171623384ba10208052f0fa20513705adc9414fa8874c`; Graphify offline `9ab8f7f7ebcf517a1d1ebdda08e3061422ef081449d12eab80dcba4337d25045`. Reproducción: `replay_fractal_h4.py --zones FASE3_DIR FUENTE_SELLADA SALIDA_NUEVA` y `MSG_V2/autoprueba_paridad_h4.py SALIDA_NAVEGADOR --zones`. Sin datos privados publicados. Las zonas son observaciones, no señales de entrada. Se abre solo Fase 7; D1 y las reservas siguen intactos.
