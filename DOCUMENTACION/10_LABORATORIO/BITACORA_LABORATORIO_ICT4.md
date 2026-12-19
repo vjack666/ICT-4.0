@@ -1301,3 +1301,7 @@ Base `618d20e`, protocolo `19002cb`. NZD/JPY ganó la criba 2014 de 12 cruces Du
 ### 19-dic-2026 — NZD/JPY: anatomía del deterioro H4
 
 Base `683c76a`, protocolo `0cb266a`. 22 pérdidas confirmadas por cierre, 15 segundas referencias alcanzadas, ocho recobros y una asignación opuesta con protector distinto. 15 recorridos censurados a 12 H4. 308 prefijos y 22 espejos. No se equipara pérdida a giro. [Detalle y evidencia reproducible](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-deterioro-no-equivale-a-giro-externo).
+
+### 19-dic-2026 — NZD/JPY +6 sin etiquetas de autoridad
+
+Base `9c9519e`, protocolo `d7a6635`. Un candidato y siete controles (dos censurados). El cruce de la envolvente y el nuevo protector son observables; faltó una pierna previa independiente. Objetivo y pierna del motor disponibles en la apertura, no estrictamente antes. Se conserva transición independiente. 39 cortes en SQLite, cinco pasos del visor y 290 regresiones. [Informe y recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-el-cruce-existe-el-alcance-externo-no-queda-acreditado).

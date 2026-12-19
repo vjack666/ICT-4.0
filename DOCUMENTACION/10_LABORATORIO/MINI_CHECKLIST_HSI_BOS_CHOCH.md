@@ -1813,3 +1813,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 **H4, réplica en par nuevo (2015–2018):** NZD/JPY, cuatro años, 36 contactos únicos y 14 defensas (7 por sentido), sin ninguna ruptura adicional que completara la cadena. Sigue sin acreditarse la regla. [Evidencia reproducible](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-r%C3%A9plica-de-cuatro-a%C3%B1os-en-nzdjpy).
 
 **H4, deterioro en NZD/JPY (desarrollo):** auditadas 22 pérdidas, 15 alcanzaron otra referencia antigua y sólo una mostró nueva autoridad opuesta causal en su variante. No promover giro por pérdida. [Desglose y recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-deterioro-no-equivale-a-giro-externo).
+
+**H4, genealogía del caso NZD/JPY +6:** ablación técnica completada. Sobreviven cruce y nuevo pivote; no se acredita una pierna externa preconocida. Sin promoción de autoridad. [Evidencia](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-el-cruce-existe-el-alcance-externo-no-queda-acreditado).
