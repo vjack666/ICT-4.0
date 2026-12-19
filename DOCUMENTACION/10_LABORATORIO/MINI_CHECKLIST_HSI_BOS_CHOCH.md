@@ -1671,6 +1671,23 @@ Recibos privados `b809e56a6f8b37c3562487d5217d54daf37e9c66042ef25f8c171b19ef1701
 
 ### Controles internos de entrega H4 a H1 (Fase 9)
 
-- [ ] H01 — Extender el contrato existente de proyección con una entrega únicamente informativa de H4, identificada por símbolo, variante, corte H1, tipo de consulta y versión experimental.
-- [ ] H02 — Recuperar el último cierre H4 disponible desde MSG V2; incluir sesgo, estructura interna, momentum, protección, objetivos, zonas vigentes, contexto D1 provisional e identidades de evidencia. Sin deducir un sesgo H1 ni órdenes.
-- [ ] H03 — Verificar nulos y referencias causales antes/al/después de un cierre H4, cortes H1 históricos autorizados, recomputación de prefijos, paridad con replay y regresión. Verificación interna; aceptación independiente diferida.
+- [x] H01 — Extender el contrato existente de proyección con una entrega únicamente informativa de H4, identificada por símbolo, variante, corte H1, tipo de consulta y versión experimental.
+- [x] H02 — Recuperar el último cierre H4 disponible desde MSG V2; incluir sesgo, estructura interna, momentum, protección, objetivos, zonas vigentes, contexto D1 provisional e identidades de evidencia. Sin deducir un sesgo H1 ni órdenes.
+- [x] H03 — Verificar nulos y referencias causales antes/al/después de un cierre H4, cortes H1 históricos autorizados, recomputación de prefijos, paridad con replay y regresión. Verificación interna; aceptación independiente diferida.
+
+### Fase 9 — Cierre técnico interno de la entrega H4 → H1 (19-dic-2026)
+
+**H01–H03 verificados internamente.** Base `7d638fbfd4fb325ea88e74454fe054bb2e3c3781`, código `d10fde8f728cce9780ec6ae9bfb5a0d58bde0cd5`. H1 recibe únicamente la foto más reciente de H4 a su momento de consulta, sin modificar el detector de H1. El contrato indica símbolo, variante, fuente, corte, consulta de apertura/cierre, sesgo y momentum H4, protección, objetivos, POI vigentes y D1 provisional. El contexto todavía no conocido permanece nulo. Sin ejecución de órdenes.
+
+Se probaron 12.428 consultas H1 de desarrollo 2025 (apertura y cierre de 6.214 velas H1) por variante: 49.712 devoluciones totales, 84 reconstrucciones de prefijo; tiempos y objetos coinciden con SQLite. Verificación interna del Espía: 704 consultas sintéticas, control de zona inválida retirada al cierre, símbolo y variante ajenos rechazados, y defecto de lista H4 desordenada corregido y reproducido en ambos sentidos. 282 regresiones acumuladas. No se modifica la estrategia ni se infiere un sesgo H1.
+
+Recibo SHA-256 `8b8a3518c38a3d1735c5da20ba26258f4b1d609e3bc2f29f5df6d61645511739`; Graphify offline `3b8de7f9963d047078f80eed527804cfd87e96e2de187b981e78feff108975f0`. Reproducción: `replay_fractal_h4.py --handoff REPLAY_SELLADO_DIR FUENTE_SELLADA_2024_2025 SALIDA_LOCAL_NUEVA`. Se prepara el paquete único de Fase 10, sin contactar al revisor. Reservas y producción intactas.
+
+## H4 — Fase 10: preparar auditoría consolidada
+
+### Controles de preparación del dictamen único (Fase 10)
+
+- [ ] Q01 — Congelar el candidato técnico: revisión, huellas por fuente, periodos permitidos, metodología y criterios de aceptación. Dejar A/B/C/D separadas.
+- [ ] Q02 — Entregar paquete neutral con casos sintéticos reproducibles, plantilla de dictamen y manifiesto SHA-256. Sin veredictos, claves, datos privados ni horizontes posteriores al corte.
+- [ ] Q03 — Asentar en el paquete técnico separado los comandos, recibos y alcance verificable de fractales, jerarquía, autoridad, sesgo/momentum, FVG, contexto D1, entrega H1 y replay. Distinguir paridad técnica de aceptación histórica.
+- [ ] Q04 — Registrar diferencias metodológicas y controles pendientes. Detener ejecución autónoma al dejar el paquete listo; no contactar revisores ni marcar aprobación externa.
