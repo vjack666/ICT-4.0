@@ -2138,3 +2138,20 @@ Base `1ae3c9a`, prerregistro `5f288f9`. Cinco lotes independientes sobre 270 epi
 - Registrar tiempos y orden por cierre, también cuando las lecturas cambien después. No usar máximos/mínimos intravela para ordenar eventos. Separar primer avance sin apoyo, apoyo confirmado tarde, censura por hueco/fin y ausencia de continuación.
 - Principal: mismo final del episodio anterior. Sensibilidad: doce nuevas velas H4 desde la pérdida, hasta el primer hueco/fin. No elegir parámetros ni tratar la sensibilidad como muestra independiente.
 - Verificar por prefijo, espejo, geometría y casos sintéticos de continuación con/sin apoyo, recobro, toque, salto, empate temporal e interrupción. Publicar sólo conteos y reglas. Sin cambios de autoridad, detector ni producción; ninguna reserva abierta.
+
+#### Resultado: el único avance con apoyo volvió a cruzar el origen
+
+Base `f716b6a`, prerregistro `52f1f91`. Reutilizados el cruce continuo, los pivotes del grafo MSG V2 y los cinco sellos de la prueba anterior. Se verificaron huellas y se filtraron 270 episodios ya estudiados; sólo entraron las cinco pérdidas comprobadas de un origen I. No se consultaron otras particiones.
+
+| Evidencia | Horizonte original | Hasta 12 H4 después de perder I |
+| --- | ---: | ---: |
+| Avance contrario por cierre con apoyo nuevo previamente confirmado | 1/5 | 1/5 |
+| Avance contrario por cierre sin pivote preconocido | 3/5 | 3/5 |
+| Recobro por cierre del precio del origen anterior | 1/5 | 2/5 |
+| Seguimiento extendido cortado por discontinuidad | — | 3/5 |
+
+Las filas pueden coincidir en un caso. La sensibilidad no aporta más casos con protector. Sí revela que el único avance con apoyo, GBP/USD, ocurrió en la quinta vela H4 posterior a la pérdida; la séptima vela cerró cruzando de vuelta el precio del origen anterior. Este recobro **no prueba** que se reactivó la autoridad anterior ni que el pivote nuevo se invalidó en ese cierre: acredita un recobro de precio. Es un contraejemplo a tratar la primera secuencia como cambio externo consolidado. Tres discontinuidades se registraron como censura del experimento, no como pérdida de autoridad ni como rechazo del calendario de 96 horas.
+
+**Decisión:** mantener por separado pérdida del apoyo anterior, avance opuesto con/sin apoyo y recobro de precio. No ascender a sesgo ni a CHoCH externo por esta evidencia. Próxima hipótesis: comparar, sobre episodios de desarrollo no usados para proponer la regla, si una defensa verificable de un protector nuevo tras un retesteo añade información frente al primer avance con protector; si no hay retesteo, mantenerlo sin evaluar y medir cuánto tarda el criterio y qué casos deja fuera. No añadir una vela de espera arbitraria para salvar GBP/USD.
+
+**Reproducción:** en Eva, `python -I -B -X utf8 CONTRASTAR_TRANSICION_POST_ORIGEN_H4.py RAIZ_REPLAYS DIRECTORIO_RESULTADOS`, desde el checkout y con los recibos y sellos previos. SHA-256 del script: `07b77dacef4947a65f982b0e75d73d6d4c40029d555496f0d813c506b2a1f244`; del recibo agregado determinista: `a7e21bcbe0d6507cdf9fd978e451088e80c7b5f18e0c8ad02479e1e138565f54`. 65 prefijos, cinco espejos, 5/5 paridad con el resultado previo, siete controles sintéticos, 290 regresiones offline sin intentos de red o MT5. Se corrigió la expectativa sintética que omitía una mecha simultánea; no se modificó ninguna regla tras consultar los resultados. Sin cambios de código al motor, visor o grafo; sin datos privados publicados, reservas, D1, H1, producción ni órdenes.
