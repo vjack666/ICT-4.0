@@ -910,3 +910,29 @@ Es un bloqueo del entorno externo, no una discrepancia funcional. **J6
 sigue abierta** hasta reproducir la prueba en un navegador funcional operado
 por el revisor separado. J6-F01 sigue cerrado. No se usaron datos reales ni
 se modificaron el visor, D1 o producción.
+
+### J6 — Cierre de la revisión técnica sintética
+
+Grok, en un chat privado nuevo, descargó el commit público
+`90f013187193eedf42b86f6231a56bc520951f6f`, obtuvo el SHA-256 del guion
+`a5ef46d67caa55dd00d8a1c6a565718320840d3100aad61f024796c12fc156b2`
+y reportó código de salida 0 en Google Chrome 148.0.7778.167:
+
+```sh
+python -B 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py /tmp/ict4-j6-grok --chrome /usr/bin/google-chrome
+```
+
+El JSON devuelto coincidió con Eva salvo el nombre del ejecutable.
+Semilla 2: en UP y DOWN, por separado, 22 cortes recuperados desde SQLite,
+44 visitas al recorrer ambos sentidos, 300 comprobaciones de marcadores,
+32 de flechas SVG, incluidas 8 flechas padre. El visor compilado coincidió
+por SHA-256 `e6ce5e4806e85b85fe697d75d5cfde3e0485ab7f046652e4e8e534f15794126f`.
+No se comunicaron conteos de Eva ni datos privados al revisor. Se observó
+la ejecución de comandos y el recibo en el chat; no se verificó de forma
+separada el aislamiento de la memoria de Grok. Es reproducción técnica
+externa, no adjudicación ciega histórica.
+
+**J6 cerrada (6/6 de este paquete de jerarquía provisional H4).** Complementa
+el rechazo de J6-F01, las dos suites separadas y la recuperación SQLite del
+Espía. No certifica metodología histórica, no otorga autoridad productiva,
+no aprueba D1 y no abre reservas. Sin órdenes ni cambios productivos.
