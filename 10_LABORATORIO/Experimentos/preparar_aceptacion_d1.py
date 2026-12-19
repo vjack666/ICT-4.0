@@ -143,7 +143,110 @@ def build(manifest,root,out):
         "cases":len(public),"key_sha256":checksum,"extras":dict(Counter(q.get("sample_role") for q in key.values() if "sample_role" in q))}))
 
 
+def geometria_neutral(bars):
+    """Facts only: 3+3 strict extrema, then price interactions after confirmation."""
+    out = []
+    for end in range(6, len(bars)):
+        j = end - 3
+        for side, compare in (("high", max), ("low", min)):
+            p = bars[j][side]
+            if p != compare(b[side] for b in bars[j-3:j+4]) or sum(
+                b[side] == p for b in bars[j-3:j+4]
+            ) != 1:
+                continue
+            ident = f"P{len(out)+1:04d}"
+            level = {"id":ident,"lado":side,"precio":p,"origen":bars[j][O],
+                     "disponible":bars[end][T],"hechos":[]}
+            for i in range(end+1, len(bars)):
+                b = bars[i]
+                if b[O] < level["disponible"]:
+                    continue
+                prev = bars[i-1]["close"]
+                op,cl = b["open"],b["close"]
+                cross=lambda a,c: "sube" if a<=p<c else "baja" if a>=p>c else None
+                close,body,gap = cross(prev,cl),cross(op,cl),cross(prev,op)
+                contact=b["low"]<=p<=b["high"]
+                wick=b["low"]<=p<min(op,cl) or max(op,cl)<p<=b["high"]
+                if contact or gap or close:
+                    level["hechos"].append({O:b[O],T:b[T],**{k:b[k] for k in FIELDS},
+                       "cierre_previo":prev,"contacto":contact,"mecha":wick,"cuerpo":body,
+                       "cruce_entre_cierres":close,"salto_apertura":gap})
+            out.append(level)
+    return out
+
+
+def neutral_focal(source, target):
+    """Extend the existing four-case private ZIP; no route/key/engine dependency."""
+    source, target = private_root(source), private_root(target)
+    names={"FICHAS.html","EVIDENCIA_OHLC.json","RUBRICA.md","MANIFIESTO.json","RESPUESTA.json"}
+    with ZipFile(source) as z:
+        if len(z.namelist())!=len(names) or set(z.namelist())!=names or z.testzip() is not None:
+            raise ValueError("Unexpected focal archive")
+        raw={name:z.read(name) for name in names}
+    old=json.loads(raw["MANIFIESTO.json"])
+    if set(old)!={"EVIDENCIA_OHLC.json","FICHAS.html","RUBRICA.md"} or any(
+        sha256(raw[k]).hexdigest()!=v for k,v in old.items()
+    ):
+        raise ValueError("Focal manifest mismatch")
+    evidence=json.loads(raw["EVIDENCIA_OHLC.json"]); template=json.loads(raw["RESPUESTA.json"])
+    if len(evidence)!=4 or set(evidence)!=set(template["casos"]) or template["manifest_sha256"]!=sha256(raw["MANIFIESTO.json"]).hexdigest():
+        raise ValueError("Focal template mismatch")
+    audit={}; neutral={}
+    page=["<!doctype html><html lang='es'><meta charset='utf-8'><title>Geometria neutral D1</title>",
+          "<style>body{margin:2rem auto;max-width:1000px;font:16px system-ui;background:#17212d;color:white}svg{width:100%}table{text-align:left}td,th{padding:.25rem .8rem}</style>",
+          "<h1>Fichas D1: geometria observable</h1><p>Todos los candidatos 3+3 estrictos reciben el mismo estilo; son referencias auxiliares, no una clasificacion. Eje del proveedor.</p>"]
+    for k,item in sorted(evidence.items()):
+        answer=template["casos"][k]
+        expected={"corte_evaluado_epoch_broker","disposicion_protector_anterior","origen_autoridad_nueva",
+                  "protector_externo_anterior","pivote_interno_previo","objetivo_externo_previo",
+                  "protector_nuevo","cierre_evento_epoch_broker","justificacion"}
+        if set(answer)!=expected or any(answer[n] not in (None,"") for n in expected-{"corte_evaluado_epoch_broker"}):
+            raise ValueError("Review template contains answers or extra fields")
+        if set(item) not in ({"candles"}, {"candles","cut"}) or any(set(x)!={O,T,*FIELDS} for x in item["candles"]):
+            raise ValueError("Focal evidence is not pure OHLC")
+        b=item["candles"]; ct=template["casos"][k]["corte_evaluado_epoch_broker"]
+        if not k.startswith("K-") or len(k)!=10 or not b or b[-1][T]!=ct or any(
+            a[T]>=c[T] for a,c in zip(b,b[1:])) or not all(
+            x[O]<x[T]<=ct and x["low"]<=min(x["open"],x["close"])<=max(x["open"],x["close"])<=x["high"] for x in b):
+            raise ValueError("Invalid case cut or OHLC")
+        seq=geometria_neutral(b)
+        audit[k]={"velas":len(b),"pivotes":len(seq),"hechos":sum(len(p["hechos"]) for p in seq)}
+        neutral[k]={"corte":ct,"pivotes":seq}
+        page.extend([f"<section><h2>{escape(k)} | {axis(ct)}</h2>",
+                     svg({"candles":b[-120:],"cut":ct,"focus_level":None,"neutral_levels":seq}),
+                     "<details><summary>Contexto completo</summary>",
+                     svg({"candles":b,"cut":ct,"focus_level":None,"neutral_levels":seq}),"</details>",
+                     "<details><summary>Tabla de candidatos</summary><table><thead><tr><th>ID</th><th>Lado</th><th>Precio</th><th>Origen</th><th>Disponible</th></tr></thead><tbody>"])
+        for p in seq:
+            page.append(f"<tr><td>{p['id']}</td><td>{p['lado']}</td><td>{p['precio']}</td><td>{axis(p['origen'])}</td><td>{axis(p['disponible'])}</td></tr>")
+        page.append("</tbody></table></details></section>")
+    guide=raw["RUBRICA.md"]+("\n## Geometria auxiliar\n"
+        "El anexo incluye todos los extremos 3+3 estrictos sin desempate: el nivel se conoce al cierre de la tercera vela a la derecha. "
+        "Luego registra contactos, mechas y cruces: cuerpo usa apertura y cierre de la misma vela; salto usa cierre previo y apertura; cruce entre cierres usa ambos cierres. "
+        "Pueden coexistir; ninguno acredita autoridad, continuidad, ni causa de un hueco. El catalogo no sustituye tu propio metodo. "
+        "Justifica la identidad, disponibilidad previa y alcance de cada nivel; una confirmacion de pivote no es una asignacion de autoridad.\n").encode()
+    files={"EVIDENCIA_OHLC.json":raw["EVIDENCIA_OHLC.json"],"FICHAS.html":"".join(page+["</html>"]).encode(),
+           "RUBRICA.md":guide,"GEOMETRIA_NEUTRAL.json":encode(neutral)}
+    files["MANIFIESTO.json"]=encode({k:sha256(v).hexdigest() for k,v in files.items()})
+    template["manifest_sha256"]=sha256(files["MANIFIESTO.json"]).hexdigest()
+    files["RESPUESTA.json"]=encode(template)
+    if target.exists():
+        raise FileExistsError(target)
+    from zipfile import ZipInfo
+    with ZipFile(target,"x") as z:
+        for name,v in sorted(files.items()):
+            z.writestr(ZipInfo(name,date_time=(1980,1,1,0,0,0)),v,compress_type=ZIP_DEFLATED)
+    with ZipFile(target) as z:
+        if z.testzip() or set(z.namelist())!=set(files) or any(z.read(k)!=v for k,v in files.items()):
+            raise ValueError("Neutral archive failed verification")
+    return {"casos":audit,"sha256":digest(target),"manifiesto_sha256":template["manifest_sha256"]}
+
+
 if __name__=="__main__":
+    import sys
+    if len(sys.argv)==4 and sys.argv[1]=="--neutral-focal":
+        print(json.dumps(neutral_focal(Path(sys.argv[2]),Path(sys.argv[3])),sort_keys=True))
+        raise SystemExit(0)
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("manifest",type=Path);cli.add_argument("root",type=Path);cli.add_argument("output",type=Path)
     a=cli.parse_args()

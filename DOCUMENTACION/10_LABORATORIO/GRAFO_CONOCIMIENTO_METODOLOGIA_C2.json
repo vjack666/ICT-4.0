@@ -241,6 +241,11 @@
       "id": "msg-d1-promotion-research-closed",
       "type": "evidence",
       "summary": "Four-case research closed, strict promotion not certified; existing D1 freeze gate remains blocked."
+    },
+    {
+      "id": "msg-d1-neutral-geometry-export",
+      "type": "evidence",
+      "summary": "Cuatro fichas focales con geometria causal neutral reproducible; no acredita autoridad ni cierra aceptacion independiente."
     }
   ],
   "edges": [
@@ -518,6 +523,11 @@
       "from": "msg-d1-external-clarification",
       "to": "msg-d1-promotion-research-closed",
       "relation": "separates_experimental_closure_from_acceptance"
+    },
+    {
+      "from": "msg-d1-independent-acceptance",
+      "to": "msg-d1-neutral-geometry-export",
+      "relation": "requires_independent_reconstruction_after_neutral_export"
     }
   ]
 }

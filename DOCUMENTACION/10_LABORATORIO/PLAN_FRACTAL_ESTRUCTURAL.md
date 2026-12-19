@@ -1028,3 +1028,8 @@ Resuelta la causalidad de los fechados y normalizada la terminología. Falta adj
 
 ## Cierre experimental: ascenso D1
 Se cierra el contraste de cuatro fichas como investigación, con testigos de laboratorio y sin certificar el ascenso. D1 no puede congelarse bajo su alcance vigente sin aceptación independiente de la jerarquía. Revisar el checklist existente.
+
+
+### 2026-12-19: evidencia auxiliar para la revisión focal D1
+
+Evidencia neutral preparada y verificada. La metodología D1 no se congela hasta resolver de forma independiente la identidad del pivote, el alcance y el cierre decisivo. Sin replay general, órdenes ni producción.

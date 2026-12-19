@@ -782,3 +782,10 @@ Cuatro fichas respondidas. No se compartieron salidas del motor. Se registraron 
 
 ## 18-dic-2026 | Cierre experimental de ascenso
 Reproducción dirigida de cuatro fichas sin defecto de implementación demostrado. Dos ascensos estrictos de laboratorio y dos controles. No se registra dictamen favorable, no se cambia el candidato y siguen cerradas ambas particiones.
+
+
+### 2026-12-19: evidencia auxiliar para la revisión focal D1
+
+El dictamen focal de Grok dejó cuatro casos indeterminados; sus rangos coinciden con la ventana visual de 120 velas, no con el histórico completo. El nuevo ZIP privado añade 741 candidatos geométricos 3+3 y 12.246 interacciones, sobre 4.027 velas de desarrollo. Se verificaron 32 prefijos de la exportación completa, igualdad byte a byte y 254 pruebas. No incluye roles, claves ni conclusiones del motor. No se modificó D1 ni se contactó a Grok otra vez. Aceptación independiente pendiente; 2019–2023 y 2026 sellados.
+
+Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/preparar_aceptacion_d1.py --neutral-focal ZIP_FOCAL_PRIVADO ZIP_NUEVO_PRIVADO`.

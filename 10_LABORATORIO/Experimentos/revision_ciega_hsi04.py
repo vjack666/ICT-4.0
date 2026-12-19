@@ -59,6 +59,12 @@ def svg(case):
         top=min(h(b["open"]),h(b["close"]))
         height=max(1,abs(h(b["open"])-h(b["close"])))
         body.append(f"<rect x='{cx-dx*.32:.3f}' y='{top:.3f}' width='{dx*.64:.3f}' height='{height:.3f}' fill='{col}'/>")
+    positions={b[O]: i for i,b in enumerate(bars)}
+    for level in case.get("neutral_levels", ()):
+        if level["origen"] in positions and level["disponible"]<=cut:
+            x=20+dx*(positions[level["origen"]]+.5)
+            y=h(level["precio"])
+            body.append(f"<circle cx='{x:.3f}' cy='{y:.3f}' r='2.8' fill='#e8eef9'/>")
     if pivot:
         py=h(pivot["level"])
         start=next((i for i,b in enumerate(bars) if b[O]>=pivot["known"]),len(bars)-1)

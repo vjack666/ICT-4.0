@@ -1179,3 +1179,9 @@ Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion
 - **Ascenso estricto: no certificado**, sin activar cambios. No se reprodujo un defecto del motor en las cuatro fichas; queda descartado usar una ruptura interna aislada como evidencia suficiente de ascenso. Los hallazgos positivos de laboratorio permanecen registrados.
 - **Congelamiento D1: bloqueado.** La revisión independiente sobre identidad del protector, alcance y corte decisivo sigue siendo un criterio vigente. No puede quedar cumplido solo cerrando la investigación ni excluyendo informalmente el ascenso; cualquier reducción del alcance exige una decisión metodológica explícita y no sustituye la validación posterior. Sin acceso a 2019–2023 ni 2026.
 - **Reproducción:** `python -B -X utf8 10_LABORATORIO/Experimentos/cerrar_contraste_ascenso_d1.py MANIFIESTO_PRIVADO INFORME_PRIVADO_NUEVO.json`. Sin replay general, órdenes, producción ni una ronda adicional de Grok.
+
+
+### 2026-12-19: evidencia auxiliar para la revisión focal D1
+
+- [x] Exportación geométrica neutral y recibo verificados. El dictamen focal de Grok dejó cuatro casos indeterminados; sus rangos coinciden con la ventana visual de 120 velas, no con el histórico completo. El nuevo ZIP privado añade 741 candidatos geométricos 3+3 y 12.246 interacciones, sobre 4.027 velas de desarrollo. Se verificaron 32 prefijos de la exportación completa, igualdad byte a byte y 254 pruebas. No incluye roles, claves ni conclusiones del motor. No se modificó D1 ni se contactó a Grok otra vez. Aceptación independiente pendiente; 2019–2023 y 2026 sellados.
+- [ ] Obtener reconstrucción de un revisor elegible: protector previo, objetivo conocido, cierre exacto e identidad del pivote. Un dictamen indeterminado no cierra la casilla.
