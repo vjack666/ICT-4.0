@@ -1793,3 +1793,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] Marcado de tramo grueso e interno antes de romper: 218 prefijos sellados, sin mejora estable en ambos sentidos. [Resultado y contraste visual](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-un-mismo-quiebre-del-tramo-principal-dos-desenlaces). Autoridad inicial sigue abierta.
 
 - [x] Vela H4 anterior: rechazo y cierre opuesto medidos en 218 episodios. [Resultados](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-vela-anterior-avisa-pero-no-basta-para-descartar). Útil como aviso de un intento local fallido, no validado como descarte automático ni cambio de autoridad.
+
+- [x] Híbrido de memoria y filtros, comparación completa: 771 cortes adicionales con memoria persistente; los vínculos permiten atribuir pérdidas de apoyo, no anticiparon las 68 vueltas al rango con vínculo. [Resultados, validación y límites](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-híbrido-más-memoria-y-trazabilidad-no-autoridad-acreditada). No integrado al motor.

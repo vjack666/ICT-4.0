@@ -1261,3 +1261,7 @@ Prerregistro `329cfcd`. Cinco procesos, 218 prefijos sellados y espejo. Escala 3
 ### H4 | Nivel alto/bajo de la vela anterior
 
 Prerregistro `839bff9`. Una vela previa: 68/170 fracasos anticipados y 29/48 expansiones que habría descartado mal. 3 velas: 68/33; 30: 66/33. En 63 fracasos compartidos por 1 y 30 velas, la primera avisó antes en uno y empató en 59. [Contraste y casos EUR/GBP](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-la-vela-anterior-avisa-pero-no-basta-para-descartar). No se aprueba como descarte duro; motor y reservas intactos.
+
+### H4 | Lote completo de memoria vinculada y filtros
+
+Prerregistro local `a149543`. Memoria persistente pasó de 3.350 a 4.121 cortes con rupturas; los vínculos añadieron trazabilidad, no autoridad ni predicción de reingresos. Rechazo se deja como aviso; distancia 8/1 entre vínculos en 218 episodios de desarrollo, no certificación. 55 prefijos, 6.690 verificaciones de geometría, 290 regresiones y cuatro pasos de visor. [Matriz y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-híbrido-más-memoria-y-trazabilidad-no-autoridad-acreditada). Sin motor, reservas ni producción.
