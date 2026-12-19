@@ -1789,3 +1789,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [x] 45/45 omisiones H4 auditadas en cinco lotes. [Cuello de botella: disponibilidad del protector](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-paralela-de-los-45-positivos-no-anticipados). No se acredita autoridad a un nivel anterior por defecto.
 
 - [x] Selección de protector previo: cuatro filtros ejecutados en paralelo, ninguno supera aceptación de desarrollo. [Matriz](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-ningún-filtro-de-protector-previo-pasó-el-umbral). No resuelve la autoridad inicial.
+
+- [x] Marcado de tramo grueso e interno antes de romper: 218 prefijos sellados, sin mejora estable en ambos sentidos. [Resultado y contraste visual](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-un-mismo-quiebre-del-tramo-principal-dos-desenlaces). Autoridad inicial sigue abierta.

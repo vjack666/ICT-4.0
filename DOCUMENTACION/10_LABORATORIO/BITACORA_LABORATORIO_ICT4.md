@@ -1253,3 +1253,7 @@ Cinco lotes paralelos: 23 candidatos sin confirmación utilizable, 14 protectore
 ### H4 | Selección de protectores previos
 
 Prerregistro `cc0983f`; cinco lotes, 218 episodios, 275 prefijos y espejo. Conocimiento previo 31 positivos/23 falsas; identidad A/C 18/19; ruptura previa trazable 30/23; combinación 18/19. Ninguno supera el criterio preregistrado. [Resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-ningún-filtro-de-protector-previo-pasó-el-umbral). Investigación abierta, sin cambios del motor.
+
+### H4 | Marcado previo del tramo principal
+
+Prerregistro `329cfcd`. Cinco procesos, 218 prefijos sellados y espejo. Escala 3×: 11/37 extensiones entre quiebres gruesos, 4/19 entre internos; no mejora en ambos sentidos y es sensible a escala. Dos casos alcistas EUR/GBP rompen protectores gruesos con la misma firma y terminan distinto. Se rechaza suficiencia de este criterio, no la investigación. [Resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-un-mismo-quiebre-del-tramo-principal-dos-desenlaces). Motor y reservas intactos.
