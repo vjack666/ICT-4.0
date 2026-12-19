@@ -1277,3 +1277,7 @@ Base `f716b6a`, protocolo fijado en `52f1f91`. 270 episodios previos inspecciona
 ### 19-dic-2026 — H4: contraste del volumen de ticks
 
 Base `f1231a9`, prerregistro `60d76dd`. Conciliadas 15.560 velas H4 de desarrollo con cinco replays C. En 218 casos, el filtro anterior pasó de 3 extensiones/3 regresos a 1/0 al exigir ticks altos: se rechaza como puerta por pérdida de cobertura. Se conserva como contexto. 224 prefijos. [Resultado y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-m%C3%A1s-actividad-no-un-filtro-de-autoridad). Sin cambios de motor, reservas o producción.
+
+### 19-dic-2026 — H4: defensa después de un quiebre
+
+Desde `d960469`, prerregistro `ff8740a`, 46 quiebres elegibles y cuatro avances con apoyo: ninguno retesteó. Dos extendieron y dos quedaron censurados al puntuar el avance. No se impone una espera al motor ni se modifica la definición de retesteo. [Reproducción y comprobaciones](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-no-hubo-retesteo-en-los-cuatro-avances-con-apoyo).
