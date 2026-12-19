@@ -1817,3 +1817,5 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 **H4, genealogía del caso NZD/JPY +6:** ablación técnica completada. Sobreviven cruce y nuevo pivote; no se acredita una pierna externa preconocida. Sin promoción de autoridad. [Evidencia](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dictamen-el-cruce-existe-el-alcance-externo-no-queda-acreditado).
 
 **H4, reloj de apertura (desarrollo):** 143/1.084 activaciones externas tienen empate del objetivo/pierna; 22/79 firmas dan un nuevo cruce posterior, no rehabilitan el cruce original. [Auditoría](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-el-empate-de-apertura-es-recurrente). Conservada la transición independiente y la puerta metodológica.
+
+**H4, anotación temporal en MSG V2:** verificada en navegador y SQLite, con 143 empates reproducidos en 79 firmas. La advertencia no cambia autoridad, fuerza histórica ni replay. [Demostración y comprobantes](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditor%C3%ADa-de-disponibilidad-en-el-inspector-msg-v2).

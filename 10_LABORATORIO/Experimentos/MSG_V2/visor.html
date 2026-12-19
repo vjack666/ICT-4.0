@@ -35,11 +35,20 @@ button[aria-pressed=true]{border-color:var(--blue);background:#24465e}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}dt{font-size:.8rem;color:var(--muted)}dd{margin:2px 0 7px;overflow-wrap:anywhere}
 .actions{margin:8px 0 0}#data-status[data-error=true]{color:#ffb9a7}
 @media(max-width:850px){main{padding:12px}.layout,.lower{grid-template-columns:1fr}#graph,#chart{height:350px}}
+.temporal-audit{padding:9px 11px;margin:10px 0;border:1px solid #46647b;border-radius:8px;background:#172838}
+.temporal-audit h4,.temporal-audit ul,.temporal-audit p{margin:5px 0}
+.temporal-audit ul{padding-left:20px}
+.temporal-audit .temporal-badge{display:inline-block;border-radius:5px;padding:3px 8px;background:#243c50}
+.temporal-audit [data-timing="prior"]{color:#a5efd2}
+.temporal-audit [data-timing="tie"]{color:#ffdb90}
+.temporal-audit [data-timing="after"]{color:#ffb4b5}
+.temporal-audit [data-timing="missing"],.temporal-audit [data-timing="unresolved"]{color:#d1dded}
+
 </style>
 </head>
 <body><main>
 <header>
-<div class="tag">ICT 4.0 · Laboratorio</div><div class="tag">D1 · Solo observación</div>
+<div class="tag">ICT 4.0 · Laboratorio</div><div id="frame-tag" class="tag">D1 · Solo observación</div>
 <h1>Grafo de estructura del mercado</h1>
 <p>Reproducción causal: solo se aplican las velas, los nodos y las relaciones disponibles en el corte elegido. Hora del bróker.</p>
 <div class="toolbar"><label for="replay-file">Abrir datos del replay:</label><input type="file" id="replay-file" accept=".json,application/json"><output id="data-status" aria-live="polite">Selecciona el JSON de reproducción, no el archivo histórico.</output></div>
@@ -365,10 +374,66 @@ function renderAudit(){
   if(cache.nodes.has(row.from))box.append(jumpButton(cache.nodes.get(row.from)));p.append(box);
  }
 }
+const temporalLabels={
+ prior:"Conocido antes de abrir",
+ tie:"Empate: orden no demostrado",
+ after:"Conocido después de abrir",
+ missing:"Referencia ausente",
+ unresolved:"Referencia no resuelta"
+};
+function temporalEvidence(n,context){
+ if(!["BOS","CHOCH","H4_AUTHORITY"].includes(n.kind)||!n.payload?.scope)return null;
+ const edges=context.edges.filter(x=>x.from===n.id);
+ const issues=[...context.problems,...context.unknown].filter(x=>x.from===n.id);
+ const links=(r)=>edges.filter(x=>x.relation===r);
+ const has=(r)=>links(r).length||issues.some(x=>x.relation===r);
+ const cross=links("h4_crossing_candle");
+ const candle=cross.length===1?context.nodes.get(cross[0].to):null;
+ const opened=candle?.payload?.open_broker_epoch;
+ const opener=candle?.kind==="CANDLE"&&candle.at===n.at&&Number.isSafeInteger(opened)&&opened<n.at?opened:null;
+ const guard=n.kind==="H4_AUTHORITY"&&validity(n)==="ACTIVE"?"h4_new_protection":
+    has("h4_reference_protection")?"h4_reference_protection":"h4_previous_protection";
+ const roles=[["Objetivo","h4_target","FRACTAL_CONFIRMED"],
+              ["Tramo","h4_leg","HIERARCHY_LEG"],
+              ["Protector",guard,"FRACTAL_CONFIRMED"]];
+ const refs=roles.map(([label,relation,kind])=>{
+  const matches=links(relation), listed=issues.find(x=>x.relation===relation);
+  const x=matches.length===1?context.nodes.get(matches[0].to):null;
+  if(!matches.length)return {label,relation,status:listed?.value!=null?"unresolved":"missing"};
+  if(!x||x.kind!==kind||!Number.isSafeInteger(x.at)||x.at>n.at||opener===null)
+   return {label,relation,status:"unresolved"};
+  return {label,relation,status:x.at<opener?"prior":x.at===opener?"tie":"after",at:x.at};
+ });
+ const statuses=refs.map(r=>r.status);
+ const result=opener===null?"unresolved":
+  ["after","unresolved","missing","tie"].find(k=>statuses.includes(k))??"prior";
+ return {opener,result,refs};
+}
+function renderTemporalEvidence(parent,n){
+ if(packet?.frame!=="H4")return;
+ const a=temporalEvidence(n,cache);
+ if(!a)return;
+ const el=textEl("section","");
+ el.className="temporal-audit";
+ el.dataset.temporalStatus=a.result;
+ el.setAttribute("aria-label","Auditoría de disponibilidad H4");
+ const heading=textEl("h4","Disponibilidad temporal · solo auditoría");
+ const line=textEl("strong",temporalLabels[a.result]);line.className="temporal-badge";line.dataset.timing=a.result;
+ el.append(heading,line,textEl("p",a.opener===null?"No consta una vela de cruce válida.":"Apertura de la vela evaluada: "+date(a.opener)));
+ const list=textEl("ul","");
+ for(const ref of a.refs){
+  const item=textEl("li",ref.label+" · "+temporalLabels[ref.status]+(Number.isSafeInteger(ref.at)?" · "+date(ref.at):""));
+  item.dataset.role=ref.label;item.dataset.timing=ref.status;list.append(item);
+ }
+ el.append(list,textEl("p","Un empate no prueba el orden de llegada. Pasar este control no acredita autoridad. Un cruce posterior cuenta solo en su propio cierre."));
+ parent.append(el);
+}
+
 function renderInspector(){
  const e=$("inspector");e.replaceChildren();const n=cache.nodes.get(selected);
  if(!n){e.append(textEl("p","Selecciona un nodo, una línea de precio o un evento al corte."));return;}
  e.append(textEl("h3",title(n)));
+ renderTemporalEvidence(e,n);
  const dl=textEl("dl","");
  function pair(k,v){dl.append(textEl("dt",k),textEl("dd",asText(v)));}
  pair("Identificador",n.id);pair("Objeto",n.object_id);pair("Origen",date(n.origin));pair("Disponible al cierre",date(n.at));pair("Precio",price(n.price));
@@ -411,7 +476,7 @@ $("method").onchange=()=>{
  $("data-status").textContent=packet.synthetic?"Demostración sintética cargada.":"Reproducción privada cargada.";
 };
 window.loadMSG=function loadMSG(p){
- validate(p);stop();packet=p;cache=null;selected=null;lastChartCut=null;controls={outer:true,inner:true,data:true};cam={x:0,y:0,k:1};syncToggles();
+ validate(p);stop();packet=p;$("frame-tag").textContent=(p.frame==="H4"?"H4":"D1")+" · Solo observación";cache=null;selected=null;lastChartCut=null;controls={outer:true,inner:true,data:true};cam={x:0,y:0,k:1};syncToggles();
  const names={fixed:"Ventanas fijas",displacement:"Desplazamiento",A:"A · Ventanas",B:"B · Ventanas (control)",C:"C · Desplazamiento",D:"D · Adaptativo"};
  const supported=packetMethods(p).filter(m=>p.frames[m].length);
  $("method").replaceChildren(...supported.map(m=>{const o=textEl("option",names[m]);o.value=m;return o;}));

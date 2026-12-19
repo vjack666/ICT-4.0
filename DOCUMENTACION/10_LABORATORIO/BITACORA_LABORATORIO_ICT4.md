@@ -1309,3 +1309,7 @@ Base `9c9519e`, protocolo `d7a6635`. Un candidato y siete controles (dos censura
 ### 19-dic-2026 — Disponibilidad de referencias H4
 
 Base `9e4607f`, protocolos `fdb7747` y `030ddb8`. 3.409 registros, incluidos 143 empates sobre 1.084 activaciones externas. 22 de 79 firmas muestran posterior cruce verificable en seis H4; no se retrofecha evidencia. 290 regresiones. Sin cambios de motor ni de arquitectura. [Recibos y decisión](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-el-empate-de-apertura-es-recurrente).
+
+### 19-dic-2026 — Inspector temporal MSG V2
+
+Base `f8b6fc1`. Anotación de sólo lectura por objetivo, tramo y protector; 1.084 casos proyectados y 143 empates/79 firmas reproducidos. 290 regresiones y paridad visual completa. [Capturas sintéticas y método](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditor%C3%ADa-de-disponibilidad-en-el-inspector-msg-v2). Sin modificación de motor, reservas o producción.

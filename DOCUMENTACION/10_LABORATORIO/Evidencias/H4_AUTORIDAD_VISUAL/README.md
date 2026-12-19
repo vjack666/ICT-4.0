@@ -128,3 +128,12 @@ Para explicarlo a Rubén, comparar sólo dos capturas a la vez y señalar qué p
 ### Dos cruces no siempre hacen nacer una autoridad
 
 Control construido: primer cierre más allá de la referencia, retroceso confirmado y segundo cierre más allá de la extensión. El visor conserva el grafo congelado; el criterio experimental no añade una autoridad dibujada. [Antes](doble_cruce_original_antes.png) · [Segundo cruce](doble_cruce_original_evento.png) · [Después](doble_cruce_original_despues.png). Como contraste, [invalidación sin giro](invalida_sin_giro_original_evento.png): una secuencia de precios que satisface la prueba de dos pasos no acredita por sí sola una nueva estructura principal. [Hallazgos y límites](../../PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-nacimiento-de-autoridad-sin-padre).
+
+### Auditoría de disponibilidad al abrir
+
+Demostración **sintética**, sin cotizaciones históricas. El inspector sólo comenta cuándo estaban disponibles el objetivo, el tramo y el protector; no cambia la autoridad que trae el replay.
+
+1. [Antes](reloj-h4-antes.png): no aparece una asignación futura.
+2. [Empate](reloj-h4-empate.png): objetivo y tramo coinciden con la apertura; el protector sí era previo.
+3. [Control previo](reloj-h4-previo.png): las tres referencias se conocen antes de abrir; esto aprueba sólo tiempo, no autoridad.
+4. [Recruce posterior](reloj-h4-recruce.png): aparece como evento propio y al retroceder no cambia la anotación anterior.
