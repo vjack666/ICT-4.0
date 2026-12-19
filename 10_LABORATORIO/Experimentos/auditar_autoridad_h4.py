@@ -637,6 +637,305 @@ def atomic_comparison(source, manifest, reference, output):
     return aggregate
 
 
+# E07/E08: diagnostic overlays on immutable, already verified MSG V2.
+GATES=("PERSISTENCIA","CONTENCION","PROMOCION","BOS_EXTERNO","LINAJE")
+PATHS="ACD"  # A/B are both checked, but aggregated once.
+
+def allowed_after_removal(blockers, removed=()):
+    if blockers-set(GATES) or set(removed)-set(GATES):
+        raise ValueError("Unregistered authority gate")
+    return not blockers.difference(removed)
+
+def causal_level(node, opened):
+    return bool(node and node["kind"]=="FRACTAL_CONFIRMED"
+                and node["origin"]<node["at"]<=opened)
+
+def trace_authority(frames):
+    from evidencia_cruce_hsi import classify
+    catalog={}; edge_map=defaultdict(dict); linked_leg={}
+    prev=None; prior_state=None; retired=set(); inactive_legs=set(); history=[]
+    warm_lengths=[]; scale=None; calibrated=False
+    for f,(t,reading) in zip(frames,fold_h4_readings(frames),strict=True):
+        if not START<=t<END: raise ValueError("Cut outside approved period")
+        now=f["delta"]["nodes"]
+        for n in now:
+            if n["at"]!=t: raise ValueError("Noncausal delta")
+            catalog[n["id"]]=n
+        for edge in f["delta"]["edges"]:
+            if edge["from"] not in catalog or edge["to"] not in catalog:
+                raise ValueError("Unavailable reference")
+            edge_map[edge["from"]][edge["relation"]]=edge["to"]
+        candle=next(n for n in now if n["kind"]=="CANDLE")
+        raw=candle["payload"]; op=raw[O]
+        if t>=SPLIT and not calibrated:
+            scale=median(warm_lengths) if warm_lengths else None
+            calibrated=True
+        for n in now:
+            if n["kind"]!="HIERARCHY_LEG": continue
+            r=edge_map[n["id"]]; d=n["payload"]
+            if "hierarchy_start" not in r: continue
+            lo,hi=d.get("lower"),d.get("upper")
+            if lo and hi and 0<lo<hi:
+                span=log(hi/lo)
+                if t<SPLIT: warm_lengths.append(span)
+                linked_leg.setdefault(r["hierarchy_end"],[]).append((n,span))
+        prior_outer=prior_state["outer"] if prior_state else None
+        prior_protect=prior_outer["protection"] if prior_outer else None
+        current=reading["payload"]
+        cal=boundary(prev,raw,STEP,tolerate_96h=True) if prev else "START"
+        def crossing(node):
+            if not prev or not causal_level(node,op): return "NOT_PREKNOWN"
+            return classify(prev,raw,dict(id=node["id"],origin=node["origin"],known=node["at"],
+                          side=node["payload"]["side"],level=node["price"]),cal,STEP)["classification"]
+        def protection_state(p):
+            if not p: return "NO_PROTECTION"
+            n=catalog[p["id"]]; tag=crossing(n)
+            if tag=="CLOSE_CROSS": return "CONTINUOUS_BREACH"
+            if tag=="NOT_PREKNOWN": return tag
+            beyond=(raw["close"]<n["price"] if n["payload"]["side"]=="DOWN"
+                    else raw["close"]>n["price"])
+            if tag=="OPEN_JUMP" or beyond: return "COMPROMISED_NOT_CERTIFIED"
+            if cal!="CONTINUOUS": return "GAP_NO_DECISION"
+            return "INTACT_THIS_CUT"
+        protect=protection_state(current["outer"]["protection"])
+        old_protect=protection_state(prior_protect)
+        bos={(n["lane"],edge_map[n["id"]].get("h4_target")):n for n in now if n["kind"]=="BOS"}
+        candidates=defaultdict(list)
+        for n in now:
+            r=edge_map[n["id"]]; k=n["kind"]
+            if (k=="H4_INTERACTION" and n["payload"].get("evidence")=="CLOSE_CROSS") or k=="BOS":
+                if n["payload"].get("classification")!="REPEATED_CROSS" and "h4_target" in r:
+                    candidates[r["h4_target"]].append(n)
+        probes=[]; conflicts=[]
+        for target, witnesses in sorted(candidates.items()):
+            pivot=catalog[target]
+            if crossing(pivot)!="CLOSE_CROSS": raise ValueError("Unreproducible claimed crossing")
+            side=pivot["payload"]["side"]; direction="BULLISH" if side=="UP" else "BEARISH"
+            external=bos.get(("outer",target))
+            inner=bos.get(("inner",target))
+            available=linked_leg.get(target,[])
+            viable=[]
+            for leg,span in available:
+                d=leg["payload"]; refs=edge_map[leg["id"]]; pp=catalog[refs["hierarchy_start"]]
+                if not d["classification"].startswith("EXTERNAL") or not leg["at"]<=op or leg["id"] in inactive_legs: continue
+                if not causal_level(pp,op) or pp["payload"]["side"]==side or pp["object_id"] in retired: continue
+                clean=min(raw["open"],raw["close"])>=pp["price"] if side=="UP" else max(raw["open"],raw["close"])<=pp["price"]
+                if clean: viable.append((leg,span,pp))
+            # An official witness is stronger than a merely admissible geometry.
+            # Alone, such geometry is not an authority grant.
+            if external:
+                e_refs=edge_map[external["id"]]
+                pp=catalog[e_refs["h4_new_protection"]]
+                lg=catalog[e_refs["h4_leg"]]
+                if not (causal_level(pp,op) and lg["at"]<=op and pp["object_id"] not in retired
+                        and edge_map[lg["id"]].get("hierarchy_end")==target
+                        and edge_map[lg["id"]].get("hierarchy_start")==pp["id"]):
+                    raise ValueError("Published BOS missing exact opening lineage")
+            tags=set()
+            if prior_protect and prior_outer["direction"]!=direction and old_protect!="CONTINUOUS_BREACH":
+                tags.add("PERSISTENCIA")
+            internal_seen=bool(inner or any(n["lane"]=="inner" for n in witnesses))
+            if internal_seen and not external: tags.add("CONTENCION")
+            if inner and not external: tags.add("PROMOCION")
+            if not external: tags.add("BOS_EXTERNO")
+            if not (viable or external): tags.add("LINAJE")
+            if external and tags: raise ValueError("Recorded grant contradicts immutable guard")
+            # Target identity joins an exact causal leg if one exists. 2025 cannot
+            # change the frozen 2024 threshold. Earliest prior evidence only.
+            geom=next(((leg,span) for leg,span in available if leg["at"]<=op),None)
+            big=None if not geom or scale is None else (geom[1]>=scale or isclose(geom[1],scale,rel_tol=1e-12))
+            probes.append(dict(target=target,witnesses=sorted(n["id"] for n in witnesses),
+                              leg=geom[0]["id"] if geom else None,eligible_legs=sorted(n["id"] for n,_,_ in viable),
+                              direction=direction, blockers=sorted(tags),external=bool(external),large=big,
+                              witness_labels=sorted({n["payload"]["classification"] for n in witnesses})))
+        for n in now:
+            if n["kind"]=="HIERARCHY_LEG" and n["payload"].get("batch_decision")=="UNRESOLVED":
+                r=edge_map[n["id"]]
+                end=catalog[r["hierarchy_end"]]
+                if end["at"]!=t or end["at"]<=op: raise ValueError("Ambiguous batch must start at close")
+                conflicts.append(dict(proposal=n["id"], target=end["id"], known=end["at"],
+                                      prior_parent=r.get("hierarchy_proposed_parent"),
+                                      opposite_start=r.get("hierarchy_start"),
+                                      proposed_classification=n["payload"]["batch_proposed_classification"]))
+            if n["kind"]=="HIERARCHY_PHASE":
+                tag=n["payload"]["classification"]
+                if tag in {"INVALIDATED","REOPEN_COMPROMISED","REFERENCE_REPLACED"}:
+                    inactive_legs.add(edge_map[n["id"]].get("hierarchy_parent"))
+                elif tag=="DISCONTINUITY":
+                    inactive_legs.update(k for k,v in catalog.items()
+                                         if v["kind"]=="HIERARCHY_LEG" and v["at"]<t)
+            if n["kind"]=="H4_AUTHORITY" and n["lane"]=="outer" and n["payload"]["validity"]=="INVALIDATED":
+                ptr=edge_map[n["id"]]["h4_previous_protection"]
+                retired.add(catalog[ptr]["object_id"])
+        persistence=bool(prior_protect and current["outer"]["protection"] and
+                         prior_outer["authority"]==current["outer"]["authority"]
+                         and old_protect!="CONTINUOUS_BREACH")
+        history.append(dict(cut=t,op=op,index=len(history),continuity=cal,reading=reading["id"],bias=current["bias"],
+                         phase=current["classification"],momentum=current["momentum"],inner=current["inner"]["direction"],
+                         status=current["outer"]["status"],conflict=current["conflict"],
+                         protector=current["outer"]["protection"]["id"] if current["outer"]["protection"] else None,
+                         outer=current["outer"]["authority"],protection_status=protect, probes=probes,
+                         competing=conflicts,persists_without_grant=persistence))
+        prev=raw; prior_state=current
+    return history
+
+def fold_episodes(rows,key, *, step=None):
+    episodes=[]; last=None
+    for x in rows:
+        label=key(x)
+        contiguous=bool(last and (x["op"]-last["op"]==step and x["index"]==last["index"]+1
+                                  if step is not None else last["cut"]==x["op"]))
+        if contiguous and episodes[-1]["signature"]==label:
+            episodes[-1]["end"]=x["cut"]; episodes[-1]["closes"]+=1
+        else:
+            episodes.append(dict(start=x["cut"],end=x["cut"],signature=label,closes=1))
+        last=x
+    return episodes
+
+def ablation_rates(states):
+    tallies=Counter(); removal=Counter(); pair_additional=Counter(); patterns=Counter()
+    by_direction=defaultdict(Counter)
+    tests=[a for order in range(1, len(GATES)+1) for a in combinations(GATES,order)]
+    for x in states:
+        if x["cut"]<SPLIT: continue
+        tallies["retired_if_requires_fresh_grant_every_close"]+=x["persists_without_grant"]
+        if x["competing"]:
+            tallies["conflicting_batches"]+=1
+            tallies["ambiguous_candidates_if_admitted_without_abstention"]+=len(x["competing"])
+        for p in x["probes"]:
+            blockers=set(p["blockers"]); ok=allowed_after_removal(blockers)
+            tallies["opportunities"]+=1
+            tallies["accredited"]+=ok
+            patterns["+".join(sorted(blockers)) or "NONE"]+=1
+            by_direction[p["direction"]]["opportunities"]+=1
+            if p["large"] is not None:
+                tallies["above_cutoff_"+("accredited" if ok else "unaccredited") if p["large"]
+                        else "below_cutoff_"+("accredited" if ok else "unaccredited")]+=1
+            else: tallies["size_unavailable"]+=1
+            if ok: continue
+            for a in tests:
+                if allowed_after_removal(blockers,a):
+                    k="+".join(a); removal[k]+=1; by_direction[p["direction"]][k]+=1
+                    if len(a)==2 and all(not allowed_after_removal(blockers,(g,)) for g in a):
+                        pair_additional[k]+=1
+    return dict(counts=dict(tallies),blocker_patterns=dict(patterns),
+                extra_unsupported_if_removed={"+".join(a):removal["+".join(a)] for a in tests},
+                unique_pair_interactions=dict(pair_additional),by_direction={k:dict(v) for k,v in by_direction.items()})
+
+def reflect_authority_frames(frames):
+    """Reciprocal prices, mirrored sides, same typed evidence and clocks."""
+    from copy import deepcopy
+    flip={**MIRROR,"UP":"DOWN","DOWN":"UP"}
+    def side(item):
+        if isinstance(item,dict):
+            if isinstance(item.get("price"),(float,int)): item["price"]=1/item["price"]
+            if all(isinstance(item.get(k),(float,int)) for k in ("lower","upper")):
+                item["lower"],item["upper"]=1/item["upper"],1/item["lower"]
+            if all(k in item for k in ("open","high","low","close")):
+                item["open"],item["high"],item["low"],item["close"]=(
+                    1/item["open"],1/item["low"],1/item["high"],1/item["close"])
+            for k,v in item.items():
+                if k in {"side","direction","bias","momentum","remembered"} and isinstance(v,str):
+                    item[k]=flip.get(v,v)
+                elif isinstance(v,dict):
+                    side(v)
+    for f in frames:
+        copied={**f,"delta":{**f["delta"],"nodes":deepcopy(f["delta"]["nodes"])}}
+        for n in copied["delta"]["nodes"]: side(n)
+        yield copied
+
+def symmetry_probe(frames,normal):
+    inverse=trace_authority(list(reflect_authority_frames(frames)))
+    def key(x,mirror=False):
+        d=lambda v:MIRROR.get(v,v) if mirror else v
+        return (x["cut"],d(x["bias"]),d(x["momentum"]),d(x["inner"]),x["protector"],
+                x["protection_status"],x["competing"],x["persists_without_grant"],
+                [(p["target"],d(p["direction"]),p["blockers"],p["external"],p["large"]) for p in x["probes"]])
+    return sum(key(a)!=key(b,True) for a,b in zip(normal,inverse,strict=True))
+
+def compare_authority_rules(reference,atomic,out):
+    def opened(path,method):
+        with closing(sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+            earliest,latest=db.execute("SELECT min(cut),max(cut) FROM frames WHERE method=?",(method,)).fetchone()
+            demand(earliest is not None and START<=earliest<SPLIT<=latest<END,"SQLite outside authorized dates")
+            return reconstruct(db,method,END-1)
+    report={}
+    for sym in SYMBOLS:
+        ref=reference/sym/"MSG_V2_AUTORIDAD_H4.sqlite3"
+        rates={}; state={}; test={}; rec={}; inputs={}; changes=[]
+        for m in "ABCD":
+            path=atomic/(sym+"_"+m+"_E01.sqlite3") if m in "AB" else ref
+            inputs[m]=digest(path)
+            frames=opened(path,m)
+            series=trace_authority(frames)
+            for at in (len(frames)//2+1, len(frames)-17):
+                demand(trace_authority(frames[:at])==series[:at],"E07/E08 prefix changed")
+            test[m]=2
+            rec[m]=symmetry_probe(frames,series)
+            rates[m]=ablation_rates(series)
+            state[m]={x["cut"]:x for x in series}
+            if m=="A":
+                initial=read_states(opened(ref,m))
+                changes=[dict(cut=x["cut"],op=x["op"],index=x["index"],before=initial[x["cut"]][1]["bias"],after=x["bias"],
+                              old_reading=initial[x["cut"]][0],new_reading=x["reading"],
+                              new_protector=x["protector"],phase=x["phase"],momentum=x["momentum"],
+                              old_status=initial[x["cut"]][1]["outer"]["status"],new_status=x["status"],
+                              old_phase=initial[x["cut"]][1]["classification"],old_momentum=initial[x["cut"]][1]["momentum"],
+                              old_conflict=initial[x["cut"]][1]["conflict"],new_conflict=x["conflict"],
+                              old_authority=initial[x["cut"]][1]["outer"]["authority"],new_authority=x["outer"])
+                         for x in series if x["cut"]>=SPLIT and x["bias"]!=initial[x["cut"]][1]["bias"]]
+        demand(rates["A"]==rates["B"],"A/B ablation differs; cannot collapse")
+        opposed=[]
+        for t in state["A"]:
+            if t<SPLIT: continue
+            reads={m:state[m][t] for m in PATHS}
+            pairs=tuple(a+b for a,b in combinations(PATHS,2) if {reads[a]["bias"],reads[b]["bias"]}==DIR)
+            if not pairs: continue
+            exact=set()
+            for a,b in pairs:
+                for breached,intact in ((a,b),(b,a)):
+                    if reads[breached]["protection_status"]=="CONTINUOUS_BREACH" and reads[intact]["protection_status"]=="INTACT_THIS_CUT":
+                        exact.add((breached,intact))
+            conclusion="DIRECT_COMPARATIVE_REFUTATION" if exact else "UNRESOLVED_FOR_COMMON_AUTHORITY"
+            opposed.append(dict(cut=t,op=reads["A"]["op"],index=reads["A"]["index"],signature=pairs,decision=conclusion,
+                                refutations=sorted(exact),alternative_readings={m:{k:x[k] for k in
+                                ("reading","bias","phase","momentum","outer","protector","protection_status","status","conflict")} for m,x in reads.items()}))
+        batches=[dict(cut=x["cut"],open=x["op"],proposals=x["competing"]) for x in state["A"].values() if x["competing"]]
+        def simple(x):
+            return (x["signature"],x["decision"],tuple(v["bias"] for v in x["alternative_readings"].values()))
+        def material(x):
+            return (simple(x),tuple((v["phase"],v["momentum"],v["outer"],v["status"],v["conflict"])
+                                    for v in x["alternative_readings"].values()))
+        def diff_material(x):
+            return tuple(x[k] for k in ("before","after","old_status","new_status","old_phase","phase",
+                                        "old_momentum","momentum","old_authority","new_authority","old_conflict","new_conflict"))
+        ledger={m:[dict(cut=t,reading=x["reading"],probes=x["probes"],continues_without_grant=x["persists_without_grant"])
+                   for t,x in state[m].items() if t>=SPLIT and (x["probes"] or x["persists_without_grant"])] for m in PATHS}
+        private=dict(opposition=opposed,episodes=fold_episodes(opposed,simple,step=STEP),
+                     material_episodes=fold_episodes(opposed,material,step=STEP),changed=changes,
+                     changed_episodes=fold_episodes(changes,lambda x:(x["before"],x["after"]),step=STEP),
+                     material_changed_episodes=fold_episodes(changes,diff_material,step=STEP),batches=batches,
+                     ablation_witnesses=ledger)
+        dump(out/(sym+"_E07_E08_PRIVADO.json"),private)
+        report[sym]=dict(opposed=len(opposed),episodes=len(private["episodes"]),changes=len(changes),
+                         changed_episodes=len(private["changed_episodes"]),batches=len(batches),
+                         material_episodes=len(private["material_episodes"]),
+                         material_changed_episodes=len(private["material_changed_episodes"]),
+                         changes_by_status=dict(Counter(x["old_status"]+"->"+x["new_status"] for x in changes)),
+                         opponents_protected_unresolved=sum(any(y["phase"]=="PROTECTED_UNRESOLVED"
+                             for k,y in x["alternative_readings"].items() if any(k in pair for pair in x["signature"]))
+                             for x in opposed),
+                         decisions=dict(Counter(x["decision"] for x in opposed)),
+                         rival_protection=dict(Counter(x["alternative_readings"][m]["protection_status"]
+                           for x in opposed for m in PATHS if x["alternative_readings"][m]["bias"] in DIR)),
+                         rates=rates,prefix_checks=test,reciprocal_mismatches=rec,source_sha256=inputs)
+        dump(out/"RESUMEN_E07_E08_PRIVADO.json",report)
+        print(sym,{k:v for k,v in report[sym].items() if k not in {"rates","source_sha256"}},flush=True)
+    demand(sum(r["opposed"] for r in report.values())==1512,"Unexpected opposition cohort")
+    demand(sum(r["changes"] for r in report.values())==259,"Unexpected E01 changes cohort")
+    demand(sum(r["batches"] for r in report.values())==4,"Unexpected simultaneous conflicts")
+    return report
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source",type=Path)
@@ -645,10 +944,16 @@ def main():
     cli.add_argument("--verificar-sqlite",action="store_true",help="Contrastar la autoridad y FVG desde SQLite existente.")
     cli.add_argument("--browser",action="store_true",help="Exportar la película privada al visor local existente.")
     cli.add_argument("--atomico-desde",type=Path,help="Comparar experimento E01 con SQLite congelado.")
+    cli.add_argument("--reglas-desde",type=Path,help="E07/E08 desde SQLite E01; source es la referencia SQLite original.")
     args=cli.parse_args()
     source=private_root(args.source)
     matrix=private_root(args.audit_matrix)
     out=private_root(args.output)
+    if args.reglas_desde:
+        atomic=private_root(args.reglas_desde)
+        out.mkdir()
+        compare_authority_rules(source,atomic,out)
+        return
     demand(source.name=="ForexClub_5Pares_PreReserva_20261218","Única fuente histórica autorizada")
     receipt=source/"MANIFIESTO_5_PARES_RECUPERACION.json"
     manifest=json.loads(receipt.read_bytes())

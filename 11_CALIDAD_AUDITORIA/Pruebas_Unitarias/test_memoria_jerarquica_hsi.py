@@ -91,6 +91,50 @@ class HsiNestedState(unittest.TestCase):
                 self.assertIsNone(as_of(events,3*step)["internal"]["direction"])
 
 
+class H4AuthorityAblationControls(unittest.TestCase):
+    def test_single_gate_and_interaction_admit_different_opportunities(self):
+        from auditar_autoridad_h4 import ablation_rates,SPLIT,allowed_after_removal
+        def witness(*flags,direction="BULLISH",large=True):
+            return dict(blockers=list(flags),direction=direction,large=large)
+        for side in ("BULLISH","BEARISH"):
+            row=dict(cut=SPLIT,persists_without_grant=True,competing=[{"id":"a"},{"id":"b"}],
+                     probes=[witness(direction=side,large=False),witness("BOS_EXTERNO",direction=side),
+                             witness("BOS_EXTERNO","LINAJE",direction=side)])
+            r=ablation_rates([row])
+            self.assertEqual(r["extra_unsupported_if_removed"]["BOS_EXTERNO"],1)
+            self.assertEqual(r["extra_unsupported_if_removed"]["LINAJE"],0)
+            self.assertEqual(r["extra_unsupported_if_removed"]["BOS_EXTERNO+LINAJE"],2)
+            self.assertEqual(r["unique_pair_interactions"],{"BOS_EXTERNO+LINAJE":1})
+            self.assertEqual(r["counts"]["below_cutoff_accredited"],1)
+            self.assertEqual(r["counts"]["above_cutoff_unaccredited"],2)
+            self.assertEqual(r["counts"]["retired_if_requires_fresh_grant_every_close"],1)
+            self.assertEqual(r["counts"]["ambiguous_candidates_if_admitted_without_abstention"],2)
+        with self.assertRaises(ValueError):
+            allowed_after_removal({"USE_FUTURE"},("USE_FUTURE",))
+
+    def test_episode_splits_on_gap_or_changed_signature(self):
+        from auditar_autoridad_h4 import fold_episodes
+        r=fold_episodes([dict(op=a,cut=b,sig=c) for a,b,c in
+                         ((0,4,"AD"),(4,8,"AD"),(12,16,"AD"),(16,20,"AC"))],lambda x:x["sig"])
+        self.assertEqual([(x["start"],x["end"],x["closes"]) for x in r],[(4,8,2),(16,16,1),(20,20,1)])
+
+    def test_causal_level_and_reciprocal_are_not_directional_priorities(self):
+        from auditar_autoridad_h4 import causal_level,reflect_authority_frames
+        n=dict(kind="FRACTAL_CONFIRMED",origin=5,at=10,price=2.0,payload={"side":"UP"})
+        self.assertFalse(causal_level(n,9))
+        self.assertTrue(causal_level(n,10))
+        self.assertFalse(causal_level(dict(n,kind="FRACTAL_CANDIDATE"),10))
+        candle=dict(price=8.0,payload=dict(open=4.0,close=8.0,high=16.0,low=2.0))
+        reading=dict(payload=dict(bias="BEARISH",outer={"protection":{"price":4.0,"side":"UP"}}))
+        frames=[dict(cut=20,delta=dict(nodes=[n,candle,reading],edges=[]))]
+        rev=list(reflect_authority_frames(frames))
+        a,b,c=rev[0]["delta"]["nodes"]
+        self.assertEqual((a["payload"]["side"],a["price"]),("DOWN",0.5))
+        self.assertEqual((b["payload"]["high"],b["payload"]["low"]),(0.5,0.0625))
+        self.assertEqual((c["payload"]["bias"],c["payload"]["outer"]["protection"]["price"]),("BULLISH",0.25))
+        self.assertEqual(list(reflect_authority_frames(rev)),frames)
+
+
 class H4HierarchyControls(unittest.TestCase):
     @staticmethod
     def stream(mirror=False, gap=0):
