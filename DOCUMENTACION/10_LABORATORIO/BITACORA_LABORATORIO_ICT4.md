@@ -774,3 +774,7 @@ Original intacto, hash verificado. 43 fichas y cuatro variantes contrastadas. Se
 
 ## 18-dic-2026 | Adjudicación de aclaración D1
 43 explicaciones revisadas, etiquetas conservadas. 21 confirmaciones verificadas; 20 cruces de cuerpo y un salto. Definición del revisor de «reversión» normalizada como pérdida sin nueva autoridad. Trece ascensos auditados sin prueba estricta al nivel y momento alegados. 253 pruebas; no se congela ni se abre validación.
+
+
+## Contraste ciego acotado tras la aclaración
+Cuatro fichas respondidas. No se compartieron salidas del motor. Se registraron diferencias de identidad, escala y fecha del evento. No se abrió la ventana de validación ni se cambió el motor.

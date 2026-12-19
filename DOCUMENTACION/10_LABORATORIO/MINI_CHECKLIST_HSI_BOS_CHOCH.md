@@ -1166,3 +1166,8 @@ Reproducción local: `auditar_veredicto_d1.py CARPETA_PRIVADA PAQUETE VEREDICTO_
 - [ ] Último contraste ciego enfocado: cuatro fichas ya emitidas, ambos sentidos, casos y controles. Acreditar por separado protector anterior, pivote interno previamente activo, objetivo externo y cierre que transfiere autoridad. No congelar mientras falte ese vínculo independiente. Validación 2019–2023 y reserva 2026 cerradas.
 
 Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion_d1.py CARPETA_PRIVADA MANIFIESTO_FUENTE REVISION_ACLARATORIA_D1.json`. Emite un diagnóstico privado sin modificar retornos ni motor.
+
+
+### Resultado de las cuatro fichas adicionales
+- [x] Recibido el contraste ciego acotado: tres ascensos declarados y un caso indeterminado. La auditoría encontró confusión entre el nivel roto, la protección anterior y la nueva; también un caso comparado con un cierre distinto al decisivo. La evidencia no sostiene la aceptación independiente de jerarquía.
+- [ ] Acreditar la identidad del protector en ambos lados del traspaso y el cierre exacto de alcance externo antes de decidir el congelamiento. No se reitera el replay ni se abre ninguna reserva.
