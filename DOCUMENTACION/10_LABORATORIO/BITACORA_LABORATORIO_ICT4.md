@@ -1105,3 +1105,11 @@ python -B -X utf8 10_LABORATORIO/Experimentos/MSG_V2/autoprueba_paridad_h4.py SA
 ```
 
 Reservas cerradas; sin GitHub Actions, despliegue ni órdenes. Se habilita solo la Fase 5 en laboratorio.
+
+### Fase 5 — Cierre técnico interno de MSG V2 (19-dic-2026)
+
+**G01–G05 verificados internamente.** Base de Fase 4 `36dba1a505b74cf71224b27ba3df4cfdf36b68aa`; código `fcc5bbc2de2c9a006a1e97b7feb6ee08215cb997`. Se reutilizan visor, esquema y SQLite, sin alterar los 12.448 cuadros históricos de Fase 4: mismo SHA-256 de la base `20ed13922a6a5a24ab619e999f3626ee93f50790c09d611dd0e37264b370a86e`. Se reconstruyó la lectura desde nodos y enlaces sin confiar en el tablero; 116 prefijos OHLC recalculados. El navegador dibujó los dos sentidos: 44 cortes, 88 visitas, 704 comprobaciones de tablero y 28 comprobaciones del inspector (vela causal o lectura previa).
+
+272/272 regresiones. Verificación interna del Espía: 30 cortes sintéticos en dos sentidos; encontró y confirmó correcciones para referencias con tipo no válido, momentum o fase inválida, conflicto inconsistente y lectura ausente al iniciar o cambiar autoridad. Se rechaza apuntar a un protector desactualizado o falsear la dirección acreditada. La paridad valida datos, no la exactitud metodológica del momentum. La conexión real a D1 queda en su fase existente (7); no se inventó un enlace ni se cambió D1.
+
+Recibos histórico `63ad95af9c67a1885d1ce9606cb167482f902400c2496ee89915a22bd635ccbf` y Chrome `165962be3dbf343056f2d244d3d6029ea21dc24ad3f29710d8eac99a4d18d66d`. Graphify offline de código: 1639 nodos, 5058 enlaces en JSON, SHA-256 `5e34384a016d63cc19e885579319c1095e0270be3c9d8a7c73378fa22f70b902`. Reproducción con los comandos `--reading` de Fase 4 en directorios nuevos. Sigue Fase 6. La aceptación independiente sigue diferida al paquete final. Reservas cerradas. Sin producción, órdenes ni publicación de datos privados.

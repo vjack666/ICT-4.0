@@ -541,11 +541,19 @@ Fractal confirmado
 
 ### Controles internos de integración (Fase 5)
 
-- [ ] G01 — Auditar esquema, visor y almacén existentes; conservar identificadores de Fases 1–4.
-- [ ] G02 — Validar referencias de lectura a autoridad vigente, protector y lectura anterior. Rechazar referencias válidas pero obsoletas, así como un sesgo alterado, sin cambiar la evidencia aceptada.
-- [ ] G03 — Reconstruir la lectura usando únicamente los eventos inmutables recuperados de SQLite; comprobar equivalencia contra el tablero y el motor, incluso hacia atrás.
-- [ ] G04 — En el mismo visor, mostrar los enlaces de causa, autoridad interna/externa, fase y protección. El navegador muestra el resultado; no deduce estructura.
-- [ ] G05 — Control interno del Espía, regresión, reconstrucción por prefijos, verificación histórica y visual con recibos reproducibles. La referencia multitemporal D1 se registra como dependencia de Fase 7; se conserva su metodología y nunca se inventa ese enlace. Aceptación externa diferida.
+- [x] G01 — Auditar esquema, visor y almacén existentes; conservar identificadores de Fases 1–4.
+- [x] G02 — Validar referencias de lectura a autoridad vigente, protector y lectura anterior. Rechazar referencias válidas pero obsoletas, así como un sesgo alterado, sin cambiar la evidencia aceptada.
+- [x] G03 — Reconstruir la lectura usando únicamente los eventos inmutables recuperados de SQLite; comprobar equivalencia contra el tablero y el motor, incluso hacia atrás.
+- [x] G04 — En el mismo visor, mostrar los enlaces de causa, autoridad interna/externa, fase y protección. El navegador muestra el resultado; no deduce estructura.
+- [x] G05 — Control interno del Espía, regresión, reconstrucción por prefijos, verificación histórica y visual con recibos reproducibles. La referencia multitemporal D1 se registra como dependencia de Fase 7; se conserva su metodología y nunca se inventa ese enlace. Aceptación externa diferida.
+
+### Fase 5 — Cierre técnico interno de MSG V2 (19-dic-2026)
+
+**G01–G05 verificados internamente.** Base de Fase 4 `36dba1a505b74cf71224b27ba3df4cfdf36b68aa`; código `fcc5bbc2de2c9a006a1e97b7feb6ee08215cb997`. Se reutilizan visor, esquema y SQLite, sin alterar los 12.448 cuadros históricos de Fase 4: mismo SHA-256 de la base `20ed13922a6a5a24ab619e999f3626ee93f50790c09d611dd0e37264b370a86e`. Se reconstruyó la lectura desde nodos y enlaces sin confiar en el tablero; 116 prefijos OHLC recalculados. El navegador dibujó los dos sentidos: 44 cortes, 88 visitas, 704 comprobaciones de tablero y 28 comprobaciones del inspector (vela causal o lectura previa).
+
+272/272 regresiones. Verificación interna del Espía: 30 cortes sintéticos en dos sentidos; encontró y confirmó correcciones para referencias con tipo no válido, momentum o fase inválida, conflicto inconsistente y lectura ausente al iniciar o cambiar autoridad. Se rechaza apuntar a un protector desactualizado o falsear la dirección acreditada. La paridad valida datos, no la exactitud metodológica del momentum. La conexión real a D1 queda en su fase existente (7); no se inventó un enlace ni se cambió D1.
+
+Recibos histórico `63ad95af9c67a1885d1ce9606cb167482f902400c2496ee89915a22bd635ccbf` y Chrome `165962be3dbf343056f2d244d3d6029ea21dc24ad3f29710d8eac99a4d18d66d`. Graphify offline de código: 1639 nodos, 5058 enlaces en JSON, SHA-256 `5e34384a016d63cc19e885579319c1095e0270be3c9d8a7c73378fa22f70b902`. Reproducción con los comandos `--reading` de Fase 4 en directorios nuevos. Sigue Fase 6. La aceptación independiente sigue diferida al paquete final. Reservas cerradas. Sin producción, órdenes ni publicación de datos privados.
 
 ---
 
@@ -585,6 +593,14 @@ Un FVG no debe aparecer únicamente porque tres velas forman un desequilibrio. P
 **Dependencia:** fases 3 y 5.
 
 **Aceptación:** cada zona tiene identidad, geometría, vigencia e historia reproducible. No se convierte automáticamente en una oportunidad operativa.
+
+### Controles internos de zonas (Fase 6)
+
+- [ ] Z01 — Reusar `lectura_fvg.fvg_events` y el renderizador `ICTGeometry`; no crear otro detector ni otra forma. Solo tres velas consecutivas cerradas.
+- [ ] Z02 — Identidad inmutable y dos límites exactos. Enlazar la vela inicial, intermedia y de confirmación. Relevancia estructural y elegibilidad de POI separadas: vincular a BOS compatible con evidencia directa en el mismo cierre, a su movimiento y pivotes cuando estén acreditados, o dejar alcance indeterminado explícitamente.
+- [ ] Z03 — Ciclo incremental de toque, mitad, mitigación, invalidación y discontinuidad no resuelta. No deducir un recorrido intravela sobre un salto. Casos espejo y exactitud en toques de borde.
+- [ ] Z04 — MSG V2 y replay preservan la geometría, la historia y los rectángulos desde el cierre de nacimiento; verificación en navegador y almacenamiento.
+- [ ] Z05 — Comparación A/B/C/D en el mismo periodo autorizado, prefijos, regresión y contrapruebas internas. Sin señales operativas; dictamen externo diferido.
 
 ---
 
