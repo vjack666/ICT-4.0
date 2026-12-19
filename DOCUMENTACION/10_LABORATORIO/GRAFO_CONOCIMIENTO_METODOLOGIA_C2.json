@@ -231,6 +231,11 @@
       "id": "msg-d1-external-attested-diagnostic",
       "type": "evidence",
       "summary": "Attested review locked and causally audited: availability and phase disagreement block freeze; comparison is diagnostic only."
+    },
+    {
+      "id": "msg-d1-external-clarification",
+      "type": "evidence",
+      "summary": "Clarified causal dates verified; local break alone does not prove external scope or strict promotion."
     }
   ],
   "edges": [
@@ -498,6 +503,11 @@
       "from": "msg-d1-independent-acceptance",
       "to": "msg-d1-external-attested-diagnostic",
       "relation": "requires_neutral_clarification_before_certification"
+    },
+    {
+      "from": "msg-d1-external-attested-diagnostic",
+      "to": "msg-d1-external-clarification",
+      "relation": "resolves_causal_timestamps_without_accepting_external_hierarchy"
     }
   ]
 }

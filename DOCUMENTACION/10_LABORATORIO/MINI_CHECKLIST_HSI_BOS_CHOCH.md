@@ -1154,3 +1154,15 @@ Recepción local: `python -B -X utf8 10_LABORATORIO/Experimentos/revision_ciega_
 - [ ] Congelamiento y certificación D1 **bloqueados**. Validación 2019–2023 y reserva 2026 siguen selladas. No órdenes ni producción.
 
 Reproducción local: `auditar_veredicto_d1.py CARPETA_PRIVADA PAQUETE VEREDICTO_ORIGINAL SHA256`; `comparar_veredicto_d1.py CARPETA_PRIVADA MANIFIESTO_FUENTE`. El segundo paso exige el recibo causal y la clave de esa emisión. No publicar los archivos privados.
+
+
+## Aclaración externa: causalidad resuelta, jerarquía pendiente
+
+- [x] Aclaración registrada por separado; 43 IDs, cortes y etiquetas intactos. Se actualizaron las 43 justificaciones. Se conservaron ambos SHA-256 y la recepción original.
+- [x] Recalculados 172 swings, 21 confirmaciones de protección y 21 primeros cruces con precio exacto y objetivo conocido al abrir: 20 cruces de cuerpo y un salto de apertura. Los ocho cruces antes no reproducidos se conciliaron. En tres de los 13 casos de ascenso el nuevo protector citado aún no estaba confirmado al abrir.
+- [x] Ocho reversiones del revisor fueron mapeadas a pérdida del nivel evaluado sin acreditar una nueva autoridad externa. Se mantienen intactas las etiquetas de origen; no confundir dirección recordada y sesgo vigente.
+- [x] Rehecho el contraste dirigido del grafo: seis BOS externos en alguna variante, seis rupturas locales o internas y un salto en las 13 etiquetas de ascenso. Sin prueba de ascenso estricto en el nivel y la vela alegados. No se adopta la regla «romper un pivote interno concede autoridad externa».
+- [x] Verificada paridad del grafo/replay en las fichas adjudicadas; 253 pruebas aprobadas (251 preservadas), incluidas precisión de precios de prosa y simetría de la clasificación de brechas. No se rehízo el replay general.
+- [ ] Último contraste ciego enfocado: cuatro fichas ya emitidas, ambos sentidos, casos y controles. Acreditar por separado protector anterior, pivote interno previamente activo, objetivo externo y cierre que transfiere autoridad. No congelar mientras falte ese vínculo independiente. Validación 2019–2023 y reserva 2026 cerradas.
+
+Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion_d1.py CARPETA_PRIVADA MANIFIESTO_FUENTE REVISION_ACLARATORIA_D1.json`. Emite un diagnóstico privado sin modificar retornos ni motor.

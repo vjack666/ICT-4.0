@@ -56,3 +56,7 @@ Paquete ciego privado emitido y validado. Pendiente el dictamen independiente an
 
 ## Objetivo 01 · dictamen recibido
 Aceptación D1 pendiente de aclaración causal y estructural. No se congela ni se abre validación.
+
+
+## Objetivo 01 · aclaración recibida
+La causalidad del dictamen aclaratorio quedó verificada. La decisión D1 sigue pendiente de probar jerarquía externa, no de corregir fechas. Reservas cerradas.

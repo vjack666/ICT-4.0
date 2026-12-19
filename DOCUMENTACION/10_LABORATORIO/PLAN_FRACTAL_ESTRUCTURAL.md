@@ -1020,3 +1020,7 @@ Unificado el paquete neutro de desarrollo. La recepción externa requiere un rev
 
 ## Aceptación D1 tras el primer dictamen
 Recepción y contraste técnico completados. Las confirmaciones anticipadas y el uso de reversión sin protección nueva impiden congelar. Ver checklist HSI. No se modifica el candidato.
+
+
+## Aceptación tras aclaración externa
+Resuelta la causalidad de los fechados y normalizada la terminología. Falta adjudicar de modo independiente y específico el vínculo entre pivote interno y autoridad externa; el criterio de cruce aislado no se admite. Contraste de cuatro fichas preparado en el checklist HSI. No se cambia el motor.

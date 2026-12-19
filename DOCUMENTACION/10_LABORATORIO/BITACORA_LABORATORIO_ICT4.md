@@ -770,3 +770,7 @@ Base 02a8e69. 43 fichas con OHLC causal, 35 originales y 8 adicionales no usados
 
 ## 18-dic-2026 | Primer dictamen externo D1
 Original intacto, hash verificado. 43 fichas y cuatro variantes contrastadas. Se documentan discrepancias de causalidad y de alcance, se conservan resultados privados y se prepara aclaración neutra. 251 pruebas; reservas cerradas.
+
+
+## 18-dic-2026 | Adjudicación de aclaración D1
+43 explicaciones revisadas, etiquetas conservadas. 21 confirmaciones verificadas; 20 cruces de cuerpo y un salto. Definición del revisor de «reversión» normalizada como pérdida sin nueva autoridad. Trece ascensos auditados sin prueba estricta al nivel y momento alegados. 253 pruebas; no se congela ni se abre validación.
