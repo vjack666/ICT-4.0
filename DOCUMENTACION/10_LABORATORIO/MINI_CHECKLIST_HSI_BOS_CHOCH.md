@@ -1185,3 +1185,16 @@ Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion
 
 - [x] Exportación geométrica neutral y recibo verificados. El dictamen focal de Grok dejó cuatro casos indeterminados; sus rangos coinciden con la ventana visual de 120 velas, no con el histórico completo. El nuevo ZIP privado añade 741 candidatos geométricos 3+3 y 12.246 interacciones, sobre 4.027 velas de desarrollo. Se verificaron 32 prefijos de la exportación completa, igualdad byte a byte y 254 pruebas. No incluye roles, claves ni conclusiones del motor. No se modificó D1 ni se contactó a Grok otra vez. Aceptación independiente pendiente; 2019–2023 y 2026 sellados.
 - [ ] Obtener reconstrucción de un revisor elegible: protector previo, objetivo conocido, cierre exacto e identidad del pivote. Un dictamen indeterminado no cierra la casilla.
+
+
+### 2026-12-19: procedencia del dictamen focal D1
+
+- [x] Procedencia auditada: el manifiesto comunicado corresponde al ZIP focal anterior, no al exportador geométrico.
+- [x] Verificados ambos ZIP, sus manifiestos y sus miembros; cotejadas las cuatro correspondencias privadas.
+- [ ] Aceptación D1: `REVIEW_NOT_ACCEPTABLE — PACKAGE_PROVENANCE_MISMATCH`. El dictamen no demuestra acceso al anexo geométrico (741 pivotes, 12.246 interacciones). No atribuir al motor los cuatro indeterminados.
+
+### H4: Fases 0 y 1
+
+- [x] Baseline D1 sin cambios e inventario contrastado en Eva.
+- [x] Cuatro variantes H4 contrastadas en desarrollo: 100 prefijos sin cambios retrospectivos; 2024 solo calibración.
+- [ ] Resolver contención y expansión/retroceso sin otorgar autoridad por tamaño. Ver [Plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md).
