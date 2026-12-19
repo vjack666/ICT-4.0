@@ -766,3 +766,7 @@ Base dce418f. Seis sustituciones en el mismo sentido con ancla anterior intacta 
 
 ## 18-dic-2026 | Emisión ciega unificada
 Base 02a8e69. 43 fichas con OHLC causal, 35 originales y 8 adicionales no usados en los paquetes originales. Clave externa al ZIP; predicciones excluidas. 248 pruebas, incluidas las 246 anteriores. No se genera dictamen ni se abre la validación.
+
+
+## 18-dic-2026 | Primer dictamen externo D1
+Original intacto, hash verificado. 43 fichas y cuatro variantes contrastadas. Se documentan discrepancias de causalidad y de alcance, se conservan resultados privados y se prepara aclaración neutra. 251 pruebas; reservas cerradas.

@@ -52,3 +52,7 @@ Reemplazar protección durante una continuación no equivale a cambiar de sesgo.
 
 ## Objetivo 01 · puerta de aceptación
 Paquete ciego privado emitido y validado. Pendiente el dictamen independiente antes de adjudicar, congelar o abrir validación. Sin cambios de producción.
+
+
+## Objetivo 01 · dictamen recibido
+Aceptación D1 pendiente de aclaración causal y estructural. No se congela ni se abre validación.

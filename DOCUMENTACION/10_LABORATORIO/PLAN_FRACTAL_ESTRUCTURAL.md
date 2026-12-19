@@ -1016,3 +1016,7 @@ El contraste dirigido discrimina sustitución en continuidad de un cambio de sen
 
 ## Aceptación D1 · revisión externa
 Unificado el paquete neutro de desarrollo. La recepción externa requiere un revisor no expuesto; solo tras bloquear su dictamen corresponde comparar la clave, dirimir discrepancias y decidir si procede el congelamiento. No se abren validación ni reserva.
+
+
+## Aceptación D1 tras el primer dictamen
+Recepción y contraste técnico completados. Las confirmaciones anticipadas y el uso de reversión sin protección nueva impiden congelar. Ver checklist HSI. No se modifica el candidato.

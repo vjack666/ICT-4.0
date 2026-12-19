@@ -1143,3 +1143,14 @@ Reproducción dirigida en Eva: `python -B -X utf8 10_LABORATORIO/Experimentos/co
 - [ ] Congelar únicamente si se cumplen las puertas existentes. Mantener cerrados 2019–2023 y la reserva 2026. Sin cambios al motor, activación de producción u órdenes.
 
 Recepción local: `python -B -X utf8 10_LABORATORIO/Experimentos/revision_ciega_hsi04.py lock-episodes CARPETA_PRIVADA --packet PAQUETE_EMITIDO --submission DICTAMEN_JSON --reviewer-scope external_attested`. La recepción verifica el paquete y bloquea el dictamen, pero no abre la clave ni autoriza un congelamiento.
+
+
+## Dictamen externo D1: registrado, pero no apto para congelar
+
+- [x] Recibido y preservado el original sin normalizar; verificados hash, 43 fichas, esquema y manifiesto. La ceguera fue declarada por el revisor; la sesión externa de origen no se verificó independientemente.
+- [x] Auditados los 43 prefijos. Las 21 protecciones con fecha corresponden a swings 3+3 reproducibles, pero sus sellos de disponibilidad preceden al tercer cierre derecho. De 21 rupturas alegadas explícitamente, 13 tienen un cruce posterior a la confirmación y 8 no se reprodujeron con el criterio declarado. Ocho reversiones no demuestran nueva protección; una invalidación no basta para acreditar el giro.
+- [x] Abierta la clave de desarrollo solo tras conservar original y recibo. Contrastadas 43 fichas × 4 variantes y verificada la paridad con el grafo y los estados de replay; separadas la disposición del protector anterior y la adquisición del nuevo. Verificadas cuatro simetrías de los dos casos previamente adjudicados. 251 pruebas aprobadas (248 preservadas).
+- [ ] Obtener aclaración neutral del revisor o un dictamen equivalente no expuesto, conservar versiones y resolver discrepancias materiales. El informe comparativo es diagnóstico; no se usa como verdad para ajustar el motor ni se entrega al revisor antes de bloquear su aclaración.
+- [ ] Congelamiento y certificación D1 **bloqueados**. Validación 2019–2023 y reserva 2026 siguen selladas. No órdenes ni producción.
+
+Reproducción local: `auditar_veredicto_d1.py CARPETA_PRIVADA PAQUETE VEREDICTO_ORIGINAL SHA256`; `comparar_veredicto_d1.py CARPETA_PRIVADA MANIFIESTO_FUENTE`. El segundo paso exige el recibo causal y la clave de esa emisión. No publicar los archivos privados.

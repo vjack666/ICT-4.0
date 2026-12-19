@@ -226,6 +226,11 @@
       "id": "msg-d1-independent-acceptance",
       "type": "evidence",
       "summary": "Unified 43-case causal neutral blind packet issued to owner; acceptance requires locked and genuinely unexposed independent review."
+    },
+    {
+      "id": "msg-d1-external-attested-diagnostic",
+      "type": "evidence",
+      "summary": "Attested review locked and causally audited: availability and phase disagreement block freeze; comparison is diagnostic only."
     }
   ],
   "edges": [
@@ -488,6 +493,11 @@
       "from": "msg-d1-intact-protection-transfer",
       "to": "msg-d1-independent-acceptance",
       "relation": "requires_blind_adjudication_before_methodology_freeze"
+    },
+    {
+      "from": "msg-d1-independent-acceptance",
+      "to": "msg-d1-external-attested-diagnostic",
+      "relation": "requires_neutral_clarification_before_certification"
     }
   ]
 }
