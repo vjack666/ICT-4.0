@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Proyección incremental MSG V2 D1",
+  "title": "Proyección incremental MSG V2",
   "type": "object",
   "properties": {
     "schema": {
@@ -23,13 +23,45 @@
           "items": {
             "$ref": "#/$defs/frame"
           }
+        },
+        "A": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          }
+        },
+        "B": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          }
+        },
+        "C": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          }
+        },
+        "D": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          }
         }
       },
-      "required": [
-        "fixed",
-        "displacement"
-      ],
       "additionalProperties": false
+    },
+    "frame": {
+      "const": "H4"
+    },
+    "symbol": {
+      "type": "string"
+    },
+    "mode": {
+      "const": "OBSERVE_ONLY_NO_ORDER"
+    },
+    "entry_authorized": {
+      "const": false
     }
   },
   "required": [
@@ -148,7 +180,9 @@
             "SUSPENDED",
             "RESUMED",
             "REPLACED",
-            "INVALIDATED"
+            "INVALIDATED",
+            "FRACTAL_CANDIDATE",
+            "FRACTAL_DISCARDED"
           ]
         },
         "lane": {
@@ -324,5 +358,50 @@
       ],
       "additionalProperties": false
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "frame"
+        ]
+      },
+      "then": {
+        "required": [
+          "symbol",
+          "mode",
+          "entry_authorized"
+        ],
+        "properties": {
+          "frames": {
+            "minProperties": 1,
+            "propertyNames": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "frames": {
+            "required": [
+              "fixed",
+              "displacement"
+            ],
+            "propertyNames": {
+              "enum": [
+                "fixed",
+                "displacement"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
 }

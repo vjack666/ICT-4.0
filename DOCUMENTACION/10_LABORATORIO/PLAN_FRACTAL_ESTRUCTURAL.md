@@ -1033,3 +1033,13 @@ Se cierra el contraste de cuatro fichas como investigación, con testigos de lab
 ### 2026-12-19: evidencia auxiliar para la revisión focal D1
 
 Evidencia neutral preparada y verificada. La metodología D1 no se congela hasta resolver de forma independiente la identidad del pivote, el alcance y el cierre decisivo. Sin replay general, órdenes ni producción.
+
+
+### 2026-12-19: preparación técnica D1 → H4
+
+- [x] Reutilización: `fractal_estructural.detect/run_frame` recibe cadencia y escala; comprobado con D1 (86.400 s) y H4 (14.400 s) en 32 prefijos sintéticos. El grafo anterior registra escalas separadas por marco; no constituyen parámetros H4 aprobados.
+- [x] En el grafo multitemporal existente de EUR/USD 2024–2025, cotejado con su recibo, se verificaron 3.107 enlaces H4→D1 por variante C/C2 (6.214). Ninguna referencia futura u obsoleta al cierre. En 518 casos por variante ambos marcos cierran juntos: la nueva foto D1 está disponible al cerrar H4, no al abrir esa vela. No usar el enlace de cierre para simular decisiones al abrir.
+- [x] Ruta del simulador identificada: reutilizar `Fase8/expectativas.contexto_diario` para diferenciar referencia y sesgo acreditado, y `replay_paridad_hsi05.projection` para mostrar solo marcas conocidas al corte. No trasplantar etiquetas ni recalcular el sesgo en el visor.
+- [ ] MSG V2 actual: `audit()` carga D1 y `persist_frames` separa por método y corte, no por temporalidad. Antes de juntar las dos historias en un visor, separar la identidad por símbolo, marco, método y corte, y demostrar convivencia en un corte compartido sin mezclar estados. El grafo histórico multitemporal no certifica esta función de MSG V2.
+- [ ] En laboratorio, integrar un punto de consulta explícito (apertura o cierre) y un contrato con sesgo acreditado, impulso, protección, objetivo, BOS/CHoCH, transición y referencias causales; estado sin evidencia cuando falte un campo. No usar el contexto D1 para forzar la dirección de H4.
+- [ ] Activación y certificación H4: fuera de alcance. No promover la metodología D1 ni usar su autoridad como requisito operativo mientras falte la aceptación independiente. Reservas 2019–2023 y 2026 selladas. Sin órdenes ni producción.

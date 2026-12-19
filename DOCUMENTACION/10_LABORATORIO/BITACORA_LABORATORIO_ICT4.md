@@ -789,3 +789,29 @@ Reproducción dirigida de cuatro fichas sin defecto de implementación demostrad
 El dictamen focal de Grok dejó cuatro casos indeterminados; sus rangos coinciden con la ventana visual de 120 velas, no con el histórico completo. El nuevo ZIP privado añade 741 candidatos geométricos 3+3 y 12.246 interacciones, sobre 4.027 velas de desarrollo. Se verificaron 32 prefijos de la exportación completa, igualdad byte a byte y 254 pruebas. No incluye roles, claves ni conclusiones del motor. No se modificó D1 ni se contactó a Grok otra vez. Aceptación independiente pendiente; 2019–2023 y 2026 sellados.
 
 Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/preparar_aceptacion_d1.py --neutral-focal ZIP_FOCAL_PRIVADO ZIP_NUEVO_PRIVADO`.
+
+
+### 2026-12-19: procedencia del dictamen focal D1
+
+`REVIEW_NOT_ACCEPTABLE — PACKAGE_PROVENANCE_MISMATCH`. Copia de recepción preservada byte a byte en Eva (5.732 bytes; SHA-256 `9ec86e7711392c123079bbd64bc18cbbc4ceabdda78d2668543a07dbcbda2a5e`). El hash comunicado, ausente del TXT recibido, `fae03c8492988e07b4a8acd6874a7978f0e2c99718f885998e6a79bc581618d3`, coincide con el manifiesto del ZIP focal anterior; no con `b205f63fe1af3416bd1463fcf7a166e57c910f592f51934632bdff2f945b2cdb` del export neutral. Ambos ZIP y los hashes por miembro son válidos. Las cuatro fichas y sus cortes se conciliaron con la clave privada y el paquete original; los cuatro rangos citados coinciden con la vista de 120 velas de ambos paquetes, no permiten distinguirlos solos. El dictamen no contiene evidencia verificable de acceso a los 741 pivotes y 12.246 interacciones; no se acredita un defecto de empaquetado ni del motor. Recibo en la carpeta privada del dictamen. Sin nueva llamada a Grok, regeneración, replay ni apertura de reservas.
+
+
+### 2026-12-19: preparación técnica D1 → H4
+
+- [x] Reutilización: `fractal_estructural.detect/run_frame` recibe cadencia y escala; comprobado con D1 (86.400 s) y H4 (14.400 s) en 32 prefijos sintéticos. El grafo anterior registra escalas separadas por marco; no constituyen parámetros H4 aprobados.
+- [x] En el grafo multitemporal existente de EUR/USD 2024–2025, cotejado con su recibo, se verificaron 3.107 enlaces H4→D1 por variante C/C2 (6.214). Ninguna referencia futura u obsoleta al cierre. En 518 casos por variante ambos marcos cierran juntos: la nueva foto D1 está disponible al cerrar H4, no al abrir esa vela. No usar el enlace de cierre para simular decisiones al abrir.
+- [x] Ruta del simulador identificada: reutilizar `Fase8/expectativas.contexto_diario` para diferenciar referencia y sesgo acreditado, y `replay_paridad_hsi05.projection` para mostrar solo marcas conocidas al corte. No trasplantar etiquetas ni recalcular el sesgo en el visor.
+- [ ] MSG V2 actual: `audit()` carga D1 y `persist_frames` separa por método y corte, no por temporalidad. Antes de juntar las dos historias en un visor, separar la identidad por símbolo, marco, método y corte, y demostrar convivencia en un corte compartido sin mezclar estados. El grafo histórico multitemporal no certifica esta función de MSG V2.
+- [ ] En laboratorio, integrar un punto de consulta explícito (apertura o cierre) y un contrato con sesgo acreditado, impulso, protección, objetivo, BOS/CHoCH, transición y referencias causales; estado sin evidencia cuando falte un campo. No usar el contexto D1 para forzar la dirección de H4.
+- [ ] Activación y certificación H4: fuera de alcance. No promover la metodología D1 ni usar su autoridad como requisito operativo mientras falte la aceptación independiente. Reservas 2019–2023 y 2026 selladas. Sin órdenes ni producción.
+
+### 2026-12-19: Fases 0 y 1 de H4
+
+Inventario y baseline D1 verificados. En H4, 1.558 cierres de 2024 para la escala, 1.554 de 2025 para desarrollo, 100 prefijos A/B/C/D reproducibles. En C y D todos los movimientos cruzaron el umbral de candidato externo: no convierte esos movimientos en autoridad. Quedan contención y fase estructural. Recibo privado sin órdenes, activación ni reservas abiertas.
+
+
+### 2026-12-19: ciclo causal de fractales H4
+
+**Recibo local final:** 1.558 cierres de contexto 2024 y 1.554 de desarrollo 2025; 6.216 comparaciones exhaustivas de prefijo en las cuatro variantes, cero diferencias. SQLite MSG V2 reabierto y comparado en sus 12.448 cortes; sin referencias sin resolver. 257 pruebas locales; Chromium 9 H4 y 25 D1. Salidas D1 A/B/C/D/C2/C3 idénticas al baseline. Replay privado SHA-256: `064d62daa8dc44dcb339dffd8fb43b165083280f5e13fa3e84f94a0948683b78`. D5 sigue abierta; no se inició otro objetivo H4.
+
+Se preservan las velas, el replay y el SQLite en Eva. Fallos de desarrollo corregidos: cierre explícito de la conexión SQLite del fixture Windows y extensión del enum del esquema MSG V2; no se ajustaron detectores por cantidad de señales. El paquete se detiene en la revisión independiente D5.

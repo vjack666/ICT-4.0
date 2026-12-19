@@ -110,6 +110,42 @@ receipt.textContent=JSON.stringify(checks);document.body.append(receipt);
 """
 
 
+SELF_TEST_H4 = r'''
+(()=>{
+try{
+const checks=[], data=PAYLOAD;
+const check=(ok,label)=>{if(!ok)throw Error(label);checks.push(label)};
+window.loadMSG(data);
+const methods=Object.keys(data.frames), m=methods[0], frames=data.frames[m];
+const idx=i=>{const s=document.getElementById("cut");s.value=String(i);s.dispatchEvent(new Event("change"));};
+const confirmed=frames.findIndex(f=>f.delta.nodes.some(n=>n.kind==="FRACTAL_CONFIRMED"));
+check(confirmed>0,"h4_fixture_has_later_confirmation");
+const n=frames[confirmed].delta.nodes.find(n=>n.kind==="FRACTAL_CONFIRMED");
+const c=frames.slice(0,confirmed).flatMap(f=>f.delta.nodes).find(e=>e.object_id===n.object_id&&e.kind==="FRACTAL_CANDIDATE");
+idx(confirmed-1);
+check(c&&cache.nodes.has(c.id)&&!cache.nodes.has(n.id),"candidate_visible_before_confirmation");
+check(chartHits.some(x=>x.id===c.id)&&!chartHits.some(x=>x.id===n.id),"only_provisional_chart_mark");
+idx(confirmed);
+check(cache.nodes.has(n.id)&&chartHits.some(x=>x.id===n.id)&&!chartHits.some(x=>x.id===c.id),"same_object_confirmed_marker_replaces_candidate");
+idx(confirmed-1);
+check(cache.nodes.has(c.id)&&!cache.nodes.has(n.id),"backwards_hides_confirmation");
+const discarded=frames.findIndex(f=>f.delta.nodes.some(e=>e.kind==="FRACTAL_DISCARDED"));
+check(discarded>=0,"fixture_has_discard");
+idx(discarded);
+const gone=frames[discarded].delta.nodes.find(e=>e.kind==="FRACTAL_DISCARDED");
+const search=document.getElementById("jump-search");
+search.value=gone.id;search.dispatchEvent(new Event("input"));
+check(document.querySelector("#events [data-target-id='"+CSS.escape(gone.id)+"']"),"discard_can_be_inspected");
+check([...active.values()].length===0,"no_structural_protection");
+if(methods.length>1){const sel=document.getElementById("method");sel.value=methods[1];sel.dispatchEvent(new Event("change"));
+check(cache.method===methods[1]&&!cache.nodes.has(c.id),"h4_variant_isolation");}
+document.body.dataset.browserResult="passed";
+const receipt=document.createElement("pre");receipt.id="browser-results";receipt.hidden=true;receipt.textContent=JSON.stringify(checks);document.body.append(receipt);
+}catch(e){document.body.dataset.browserResult="failed";const r=document.createElement("pre");r.id="browser-error";r.textContent=e.stack;document.body.append(r);}
+})();
+'''
+
+
 def default_browser():
     candidates = [
         shutil.which("chrome"), shutil.which("chromium"), shutil.which("msedge"),
@@ -147,7 +183,7 @@ def run(compiled: Path, replay: Path, output: Path, chrome: Path) -> dict:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
         base = Path(temp).resolve()
         for view in ("history", "active"):
-            src = SELF_TEST.replace("PAYLOAD", payload, 1).replace('SCREEN_VIEW', json.dumps(view))
+            src = (SELF_TEST_H4 if p.get("frame")=="H4" else SELF_TEST).replace("PAYLOAD", payload, 1).replace('SCREEN_VIEW', json.dumps(view))
             test_html = base / f"test-{view}.html"
             test_html.write_text(template.replace("</body>", "<script>"+src+"</script></body>"),
                                  encoding="utf-8")

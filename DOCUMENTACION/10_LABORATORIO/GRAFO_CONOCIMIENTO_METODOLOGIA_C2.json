@@ -246,6 +246,11 @@
       "id": "msg-d1-neutral-geometry-export",
       "type": "evidence",
       "summary": "Cuatro fichas focales con geometria causal neutral reproducible; no acredita autoridad ni cierra aceptacion independiente."
+    },
+    {
+      "id": "msg-h4-causal-fractal-lifecycle",
+      "type": "evidence",
+      "summary": "H4: ciclo observacional candidato, confirmado y descartado en MSG V2, separado de autoridad y sesgo. No modifica D1; aceptación independiente pendiente."
     }
   ],
   "edges": [
@@ -528,6 +533,11 @@
       "from": "msg-d1-independent-acceptance",
       "to": "msg-d1-neutral-geometry-export",
       "relation": "requires_independent_reconstruction_after_neutral_export"
+    },
+    {
+      "from": "msg-d1-neutral-geometry-export",
+      "to": "msg-h4-causal-fractal-lifecycle",
+      "relation": "reuses_auditable_projection_without_inheriting_d1_authority"
     }
   ]
 }

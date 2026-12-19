@@ -1,0 +1,253 @@
+"""H4 lab lifecycle extension of the existing fractal detector and MSG V2."""
+from collections import Counter, deque
+from math import isfinite
+from hashlib import sha256
+from fractal_estructural import O,T,PO,PT,boundary,displacement
+from bos_observacion import structure, WINDOW
+from estructura_activa import confirmed_structure
+from proyectar_msg_v2 import project
+from grafo_estructural_msg import MODE
+
+STEP=14400
+SIDES={"UP":"high","DOWN":"low"}
+CANDIDATE="FRACTAL_CANDIDATE"
+CONFIRMED="FRACTAL_CONFIRMED"
+DISCARDED="FRACTAL_DISCARDED"
+MOVES={CANDIDATE,CONFIRMED,DISCARDED}
+
+
+def trajectory(bars, method, scale, symbol="EURUSD", *, closed_through):
+    """Consume each closed bar once; no unconfirmed point leaves the authority gate."""
+    if method not in {"A","B","C","D"} or not isfinite(scale) or not 0<scale<1:
+        raise ValueError("Invalid laboratory variant or frozen scale.")
+    if type(closed_through) is not int or not symbol.isascii() or not symbol.isalnum():
+        raise ValueError("Explicit closed cutoff and neutral symbol required.")
+    events=[]; candles={}; pending={}; points=[]; source={}; finished=set()
+    previous=None; reset_after_hit=False; recent=deque(maxlen=2*WINDOW+1); last_fixed={}
+    fixed=method in {"A","B"}
+    def id_for(side,b):
+        return f"{symbol}:H4:{method}:{side}:{b[O]}"
+    def emit(kind, at, origin, price, obj, refs, data):
+        ref=f"{obj}:{kind}"
+        events.append(dict(id=ref,kind=kind,lane="data",at=at,available_at=at,origin=origin,
+                           price=price,object_id=obj,references=refs,payload=data))
+        return ref
+    def begin(side,b,row, replaces=None):
+        obj=id_for(side,b)
+        if obj in pending or obj in finished:
+            raise ValueError("Duplicate candidate identity")
+        price=b[SIDES[side]]
+        refs={"candidate_origin":candles[b[O]],"candidate_evidence":candles[row[O]]}
+        if replaces:
+            refs["candidate_replaces"]=replaces
+        ref=emit(CANDIDATE,row[T],b[O],price,obj,refs,dict(
+            side=side,state="CANDIDATE",symbol=symbol,frame="H4",method=method,
+            first_observed=row[T],confirmation_at=None,authority=False,entry_authorized=False))
+        pending[obj]=(ref,b,side,row[T])
+    def end(obj,row,reason,confirmed=False):
+        ref,b,side,first=pending.pop(obj)
+        finished.add(obj)
+        price=b[SIDES[side]]
+        kind=CONFIRMED if confirmed else DISCARDED
+        node=emit(kind,row[T],b[O],price,obj,
+                  {"candidate_prior":ref,"candidate_evidence":candles[row[O]]},
+                  dict(side=side,state="CONFIRMED" if confirmed else "DISCARDED",reason=reason,
+                  symbol=symbol,frame="H4",method=method,first_observed=first,
+                  confirmation_at=row[T] if confirmed else None,authority=False,entry_authorized=False))
+        if confirmed:
+            point=dict(direction=side,level=price,**{PO:b[O],PT:row[T]})
+            points.append(point); source[(side,b[O],row[T])]=node
+        return node
+    def feed():
+        nonlocal previous
+        for row in bars:
+            if row[T]>closed_through:
+                break
+            if (type(row[O]) is not int or type(row[T]) is not int or row[O]>=row[T] or
+                previous and (row[O]<previous[T] or row[T]<=previous[T]) or
+                not all(isfinite(row[k]) and row[k]>0 for k in ("open","high","low","close")) or
+                not row["low"]<=min(row["open"],row["close"])<=max(row["open"],row["close"])<=row["high"]):
+                raise ValueError("Invalid, duplicated or overlapping closed H4 candle.")
+            candles[row[O]]=emit("CANDLE",row[T],row[O],row["close"],f"{symbol}:H4:{method}:bar:{row[O]}",{},row)
+            cal=boundary(previous,row,STEP,tolerate_96h=True) if previous else "START"
+            normal=cal in {"START","CONTINUOUS"}
+            if not normal:
+                for obj in list(pending):
+                    end(obj,row,cal)
+                recent.clear()
+            if fixed:
+                recent.append(row)
+                replaced={}
+                for obj,(_,b,side,_) in list(pending.items()):
+                    edge=SIDES[side]
+                    if (row[edge]>=b[edge] if side=="UP" else row[edge]<=b[edge]):
+                        equal=row[edge]==b[edge]
+                        previous_ref=end(obj,row,"TIED_EXTREME" if equal else "NEW_EXTREME")
+                        if not equal:replaced[side]=previous_ref
+                    elif len(recent)==2*WINDOW+1 and recent[WINDOW][O]==b[O]:
+                        legacy=structure(list(recent),STEP)["pivots"]
+                        eligible=any(v["direction"]==side and v[PO]==b[O] for v in legacy)
+                        eligible=eligible and last_fixed.get(side)!=b[edge]
+                        end(obj,row,"WINDOW_CONFIRMED" if eligible else "WINDOW_NOT_ELIGIBLE",eligible)
+                        if eligible:last_fixed[side]=b[edge]
+                if len(recent)>WINDOW:
+                    left=list(recent)[-(WINDOW+1):-1]
+                    for side,edge in SIDES.items():
+                        if all(row[edge]>v[edge] if side=="UP" else row[edge]<v[edge] for v in left):
+                            begin(side,row,row,replaced.get(side))
+            previous=row
+            yield row
+    def trace(row, high, low, hit, stage):
+        nonlocal reset_after_hit
+        if fixed or stage is not None:
+            if hit:
+                reset_after_hit=True
+                side,point=hit; obj=id_for(side,point)
+                if obj not in pending:
+                    raise ValueError("Detector attempted to confirm unseen candidate")
+                end(obj,row,"DISPLACEMENT_CONFIRMED",True)
+            return
+        for side,point in (("UP",high),("DOWN",low)):
+            obj=id_for(side,point); before=None
+            for other,(_,_,s,_) in list(pending.items()):
+                if s==side and other!=obj:
+                    before=end(other,row,"RESET_AFTER_CONFIRMATION" if reset_after_hit else "NEW_EXTREME")
+            if obj not in pending and obj not in finished:
+                begin(side,point,row,before)
+        reset_after_hit=False
+    if fixed:
+        for _ in feed():
+            pass
+    else:
+        original=displacement(feed(),STEP,scale,adaptive=method=="D",observe=trace)
+        if original!=points:
+            raise ValueError("H4 lifecycle geometry diverged from the reused detector")
+    return events,points,source
+
+
+def eligible_breaks(rows,points,sources):
+    """Only confirmed points previously available can feed the existing observer."""
+    for p in points:
+        if (p["direction"],p[PO],p[PT]) not in sources:
+            raise ValueError("Unconfirmed point blocked before structural observer")
+    by_cut={x[T]:x for x in rows}
+    result=[]
+    for event in confirmed_structure(rows,STEP,points):
+        t, _, target, _, protector=event
+        if any((v["direction"],v[PO],v[PT]) not in sources or v[PT]>by_cut[t][O] or v[PT]>=t
+               for v in (target,protector) if v):
+            raise ValueError("Structural reference unavailable at opening")
+        result.append(event)
+    return result
+
+
+def packet(rows, method, scale, symbol, *, closed_through):
+    events,points,source=trajectory(rows,method,scale,symbol,closed_through=closed_through)
+    closed=[r for r in rows if r[T]<=closed_through]
+    breaks=eligible_breaks(closed,points,source)
+    cuts=[b[T] for b in closed]; state={s:{c:"UNKNOWN" for c in cuts} for s in ("outer","inner")}
+    labels={c:"CONTINUOUS" for c in cuts}
+    frames,summary=project(events,cuts,state,labels)
+    if any(f["delta"]["unresolved"] for f in frames):
+        raise ValueError("Unresolved lifecycle reference in MSG V2")
+    for f in frames:
+        f["dashboard"]={"Marco":"H4","Modo":MODE,"Autoridad":"No evaluada; solo ciclo geométrico"}
+    return {"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":symbol,
+            "mode":MODE,"entry_authorized":False,"frames":{method:frames}},breaks
+
+
+def verify_development(source, output):
+    """Reproduce the decision record using only the previously sealed 2024–25 graph."""
+    import datetime as dt
+    from contextlib import closing
+    from math import log,isclose
+    from pathlib import Path
+    from statistics import median
+    import json,sqlite3,subprocess
+    from fractal_estructural import detect
+    from proyectar_msg_v2 import render,persist_frames,reconstruct
+    from revision_ciega_hsi04 import private_root
+    source,output=private_root(source),private_root(output)
+    if not source.name.startswith("fractal-C-reapertura-"):
+        raise ValueError("Only the frozen 2024–2025 development archive is permitted")
+    db_file=source/"estructura.sqlite3"
+    seal=json.loads((source/"recibo.json").read_bytes())
+    with db_file.open("rb") as raw:
+        from hashlib import file_digest
+        if file_digest(raw,"sha256").hexdigest()!=seal["sqlite_sha256"] or seal["entry_authorized"] is not False:
+            raise ValueError("Development archive does not match its observation-only receipt")
+    start,split,end=(int(dt.datetime(y,1,1,tzinfo=dt.timezone.utc).timestamp()) for y in (2024,2025,2026))
+    with closing(sqlite3.connect(db_file.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
+        def read(frame):
+            return [json.loads(x[0]) for x in db.execute(
+                "SELECT data FROM nodes WHERE method='C' AND frame=? AND kind='CANDLE' AND t>? AND t<? ORDER BY t",
+                (frame,start,end))]
+        rows,d1=read("H4"),read("D1")
+    if not rows or not d1 or any(not start<=r[O]<r[T]<end for r in rows+d1):
+        raise ValueError("Development boundaries failed")
+    scale=median(log(r["high"]/r["low"]) for r in rows if r[T]<split)
+    if not isclose(scale,seal["scales"]["H4"],rel_tol=1e-13):
+        raise ValueError("H4 scale differs from frozen 2024 context")
+    exp=Path(__file__).with_name("fractal_estructural.py")
+    baseline=subprocess.check_output(["git","show","ed5f242:10_LABORATORIO/Experimentos/fractal_estructural.py"],
+                                     cwd=exp.parents[2])
+    scope={"__file__":str(exp),"__name__":"d1_frozen_baseline"}
+    exec(compile(baseline,str(exp),"exec"),scope)
+    hashes={}
+    merged={"schema":"MSG_V2","synthetic":False,"frame":"H4","symbol":"EURUSD",
+            "mode":MODE,"entry_authorized":False,"frames":{}}
+    results={}
+    for m in ("C2","C3"):
+        old=scope["detect"](d1,86400,seal["scales"]["D1"],m)
+        if old!=detect(d1,86400,seal["scales"]["D1"],m):
+            raise ValueError("D1 frozen control output changed")
+        hashes[m]=sha256(json.dumps(old,sort_keys=True).encode()).hexdigest()
+    for m in ("A","B","C","D"):
+        old=scope["detect"](d1,86400,seal["scales"]["D1"],m)
+        if old!=detect(d1,86400,seal["scales"]["D1"],m):
+            raise ValueError("D1 frozen output changed")
+        hashes[m]=sha256(json.dumps(old,sort_keys=True).encode()).hexdigest()
+        trace,points,refs=trajectory(rows,m,scale,closed_through=rows[-1][T])
+        chart,breaks=packet(rows,m,scale,"EURUSD",closed_through=rows[-1][T])
+        merged["frames"].update(chart["frames"])
+        counts=Counter((x["kind"],x["payload"].get("reason","OBSERVED")) for x in trace
+                       if x["kind"] in MOVES and x["at"]>=split)
+        events_at=Counter(x["at"] for x in trace); stop=0; n=0
+        for i,row in enumerate(rows):
+            cutoff=row[T]; stop+=events_at[cutoff]
+            if cutoff<split:continue
+            history,now,auth=trajectory(rows[:i+1],m,scale,closed_through=cutoff)
+            if history!=trace[:stop] or now!=[p for p in points if p[PT]<=cutoff] or (
+                eligible_breaks(rows[:i+1],now,auth)!=[b for b in breaks if b[0]<=cutoff]
+            ):
+                raise ValueError((m,cutoff,"History, pivots or structure changed at prefix"))
+            n+=1
+        last={e["object_id"]:e["kind"] for e in trace if e["kind"] in MOVES}
+        results[m]={"prefijos":n,"bos_choch_elegibles":sum(b[0]>=split for b in breaks),
+                    "pendientes":sum(v==CANDIDATE for v in last.values()),
+                    "transiciones_2025":{":".join(k):v for k,v in sorted(counts.items())}}
+        print(m,json.dumps(results[m],sort_keys=True),flush=True)
+    receipt={"variantes":results,"sha_d1_salidas":hashes,"escala_h4":scale,"origen_sha256":seal["sqlite_sha256"],
+             "contexto":sum(x[T]<split for x in rows),"desarrollo":sum(x[T]>=split for x in rows),
+             "reservas_abiertas":False,"entry_authorized":False,"mode":MODE,"revisor_independiente":None}
+    output.mkdir(exist_ok=False)
+    (output/"H4_CICLO_VIDA_REPLAY_PRIVADO.json").write_text(json.dumps(merged,separators=(",",":"))+"\n",encoding="utf8")
+    db=output/"MSG_V2_H4_Fractales.sqlite3"
+    persist_frames(db,merged["frames"])
+    with closing(sqlite3.connect(db.as_uri()+"?mode=ro",uri=True)) as cx:
+        for method,frames in merged["frames"].items():
+            if reconstruct(cx,method,frames[-1]["cut"])!=frames:
+                raise ValueError("MSG V2 historical storage differs after restart")
+    (output/"H4_CICLO_VIDA_VISOR_PRIVADO.html").write_bytes(render())
+    (output/"RECIBO_H4_CICLO_VIDA_PRIVADO.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf8")
+    return receipt
+
+
+if __name__=="__main__":
+    import argparse
+    from pathlib import Path
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source",type=Path)
+    parser.add_argument("output",type=Path)
+    args=parser.parse_args()
+    verify_development(args.source,args.output)

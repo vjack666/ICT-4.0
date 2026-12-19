@@ -64,7 +64,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}dt{font-size:.8r
 <svg id="graph" viewBox="0 0 960 400" role="group" aria-label="Grafo navegable"></svg>
 <small id="graphMsg" aria-live="polite"></small></section>
 <section class="panel"><h2>Gráfica al corte</h2><div id="chart" aria-label="Velas y niveles del corte"></div>
-<small>Segmentos: <b style="color:var(--green)">BOS</b> y <b style="color:var(--yellow)">CHoCH</b> de pivote a confirmación. Azul: protección activa. Puntos: fractales confirmados.</small>
+<small>Segmentos: <b style="color:var(--green)">BOS</b> y <b style="color:var(--yellow)">CHoCH</b> de pivote a confirmación. Azul: protección activa. Puntos violetas: confirmados. Grises: candidatos. Descartes en el historial.</small>
 </section></div>
 <div class="lower">
 <section class="panel"><h2>Inspector de evidencia</h2><div id="inspector"></div></section>
@@ -78,15 +78,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}dt{font-size:.8r
 const $=id=>document.getElementById(id);
 const svgNS="http://www.w3.org/2000/svg";
 const labels={BOS:"BOS",CHOCH:"CHoCH",ACQUIRED:"Adquirida",RESUMED:"Reanudada",SUSPENDED:"Suspendida",REPLACED:"Reemplazada",INVALIDATED:"Invalidada",AUTHORITY_UNKNOWN:"Autoridad indeterminada",FRACTAL_CONFIRMED:"Fractal confirmado",MOVEMENT:"Movimiento",CANDLE:"Vela",outer:"Externa",inner:"Interna",data:"Evidencia",ACTIVE:"Activa",UNKNOWN:"Indeterminada"};
-const relations={level:"Nivel",evidence:"Evidencia",parent:"Padre estructural",movement:"Movimiento",close:"Vela de cierre",target:"Nivel cruzado",protection:"Protección",previous_allocation:"Asignación anterior",confirmation_candle:"Vela de confirmación",origin_candle_cut:"Vela de origen",start:"Origen",structure_object:"Objeto estructural","lifecycle.point":"Nivel registrado","lifecycle.parent":"Padre de la protección","lifecycle.suspended_at":"Cierre de suspensión","hypothesis.swing_origin":"Origen del swing","hypothesis.displacement_origin":"Origen del desplazamiento","hypothesis.break_confirmed":"Protección respaldada",post_obstacle_confirmed_pivots:"Pivote posterior",prior_wick_breach:"Mecha previa"};
+const relations={candidate_origin:"Vela del extremo",candidate_evidence:"Cierre decisivo",candidate_prior:"Candidato previo",candidate_replaces:"Sustituye a",level:"Nivel",evidence:"Evidencia",parent:"Padre estructural",movement:"Movimiento",close:"Vela de cierre",target:"Nivel cruzado",protection:"Protección",previous_allocation:"Asignación anterior",confirmation_candle:"Vela de confirmación",origin_candle_cut:"Vela de origen",start:"Origen",structure_object:"Objeto estructural","lifecycle.point":"Nivel registrado","lifecycle.parent":"Padre de la protección","lifecycle.suspended_at":"Cierre de suspensión","hypothesis.swing_origin":"Origen del swing","hypothesis.displacement_origin":"Origen del desplazamiento","hypothesis.break_confirmed":"Protección respaldada",post_obstacle_confirmed_pivots:"Pivote posterior",prior_wick_breach:"Mecha previa"};
 const lifecycle=new Set(["ACQUIRED","RESUMED","SUSPENDED","REPLACED","INVALIDATED","AUTHORITY_UNKNOWN"]);
 const colors={BOS:"#75dfbc",CHOCH:"#ffd184",selected:"#9bc7ff",fractal:"#c0aafa",protection:"#78b0fc"};
-const date=x=>Number.isFinite(x)?new Date(x*1000).toISOString().slice(0,10):"—";
+const date=x=>Number.isFinite(x)?new Date(x*1000).toISOString().slice(0,packet?.frame==="H4"?16:10).replace("T"," "):"—";
 const price=x=>Number.isFinite(x)?x.toFixed(5):"—";
 const lanes=["outer","inner","data"];
 const lane=n=>n.lane==="outer"||n.lane==="inner"?n.lane:"data";
 const asText=x=>typeof x==="string"?x:(x==null?"—":JSON.stringify(x));
-const validity=n=>n?.payload?.validity||n?.payload?.status||"";
+const validity=n=>n?.payload?.validity||n?.payload?.status||n?.payload?.state||"";
 const short=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
 let packet=null,currentMethod="fixed",currentIndex=0,selected=null,cache=null,active=new Map();
 let expanded=16, controls={outer:true,inner:true,data:true}, cam={x:0,y:0,k:1}, timer=null, drag=null;
@@ -94,9 +94,14 @@ let chart=null,series=null,markers=null,graphicLines=[],chartHits=[],lastChartCu
 
 function textEl(tag,s){const e=document.createElement(tag);e.textContent=s;return e;}
 function vector(tag,a={},s=null){const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);if(s!==null)e.textContent=s;return e;}
+function packetMethods(p){
+ if(p?.frame==="H4")return ["A","B","C","D"].filter(m=>Object.hasOwn(p.frames??{},m));
+ return ["fixed","displacement"];
+}
 function validate(p){
- if(p?.schema!=="MSG_V2"||!p.frames||!Array.isArray(p.frames.fixed)||!Array.isArray(p.frames.displacement))throw Error("Formato de replay no reconocido.");
- for(const m of ["fixed","displacement"]){
+ const ms=packetMethods(p);
+ if(p?.schema!=="MSG_V2"||!p.frames||!ms.length||ms.some(m=>!Array.isArray(p.frames[m])))throw Error("Formato de replay no reconocido.");
+ for(const m of ms){
   let cut=-Infinity;const known=new Set();
   for(const f of p.frames[m]){
    if(!Number.isSafeInteger(f.cut)||f.cut<=cut||!f.delta||!["candles","nodes","edges","unresolved"].every(k=>Array.isArray(f.delta[k]))||
@@ -108,7 +113,7 @@ function validate(p){
    for(const e of f.delta.edges)if(!known.has(e.from)||!known.has(e.to))throw Error("Una relación marcada como resuelta no está disponible en el corte.");
   }
  }
- if(!p.frames.fixed.length&&!p.frames.displacement.length)throw Error("Sin cortes para reproducir.");
+ if(!ms.some(m=>p.frames[m].length))throw Error("Sin cortes para reproducir.");
 }
 function fresh(){return {method:currentMethod,index:-1,nodes:new Map(),edges:[],problems:[],unknown:[],candles:new Map(),states:new Map()};}
 function nodeName(n){return n.label||((labels[n.kind]||n.kind)+" · "+(labels[n.lane]||n.lane||""));}
@@ -291,12 +296,15 @@ function drawChart(force=false,bring=false){
   graphicLines.push({l});chartHits.push({id:n.id,price:n.price,start:null,end:null});
  }
  if($("mode").value==="history"){
-  const fs=shown.filter(n=>n.kind==="FRACTAL_CONFIRMED").slice(-30);
-  if(selectedNode?.kind==="FRACTAL_CONFIRMED"&&allow(selectedNode)&&!fs.includes(selectedNode))fs.push(selectedNode);
+  const types=new Set(["FRACTAL_CANDIDATE","FRACTAL_CONFIRMED","FRACTAL_DISCARDED"]);
+  const last=new Map();
+  for(const n of shown)if(types.has(n.kind))last.set(n.object_id??n.id,n);
+  const fs=[...last.values()].filter(n=>n.kind!=="FRACTAL_DISCARDED").slice(-30);
+  if(selectedNode&&types.has(selectedNode.kind)&&allow(selectedNode)&&!fs.includes(selectedNode))fs.push(selectedNode);
   for(const e of fs){
    const t=e.start_time??e.origin;
    if(!look.has(t)||!Number.isFinite(e.price))continue;
-   points.push({time:t,position:"atPriceMiddle",price:e.price,shape:"circle",color:e.id===selected?colors.selected:colors.fractal,
+   points.push({time:t,position:"atPriceMiddle",price:e.price,shape:"circle",color:e.id===selected?colors.selected:e.kind==="FRACTAL_CANDIDATE"?"#9ca3af":e.kind==="FRACTAL_DISCARDED"?"#f29cae":colors.fractal,
     size:e.id===selected?1.7:.7,id:e.id});
    chartHits.push({id:e.id,price:e.price,start:t,end:t});
   }
@@ -360,7 +368,10 @@ $("method").onchange=()=>{
 };
 window.loadMSG=function loadMSG(p){
  validate(p);stop();packet=p;cache=null;selected=null;lastChartCut=null;controls={outer:true,inner:true,data:true};cam={x:0,y:0,k:1};syncToggles();
- currentMethod=packet.frames.fixed.length?"fixed":"displacement";
+ const names={fixed:"Ventanas fijas",displacement:"Desplazamiento",A:"A · Ventanas",B:"B · Ventanas (control)",C:"C · Desplazamiento",D:"D · Adaptativo"};
+ const supported=packetMethods(p).filter(m=>p.frames[m].length);
+ $("method").replaceChildren(...supported.map(m=>{const o=textEl("option",names[m]);o.value=m;return o;}));
+ currentMethod=supported[0];
  $("method").value=currentMethod;$("mode").value="history";$("jump-search").value="";
  $("workspace").hidden=false;dateOptions();applyCut(0,true);
  $("data-status").textContent=p.synthetic?"Demostración sintética cargada.":"Reproducción privada cargada.";

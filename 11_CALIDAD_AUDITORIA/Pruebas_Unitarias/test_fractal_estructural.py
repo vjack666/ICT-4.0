@@ -124,3 +124,70 @@ class ReopeningTests(unittest.TestCase):
         rows,pivots=reopen_fixture(1.23,1.24)
         result=confirmed_structure_consumption(rows,1,pivots,{5})
         self.assertEqual([(e[0],e[1]) for e in result],[(6,"REOPEN_JUMP"),(8,"BOS")])
+
+
+class H4LifecycleTests(unittest.TestCase):
+    @staticmethod
+    def candles(prices, step=14400):
+        return [{O:i*step,T:(i+1)*step,"open":v,"close":v,"low":v/1.001,"high":v*1.001}
+                for i,v in enumerate(prices)]
+
+    def test_h4_reconstruction_all_cuts_and_variant_controls(self):
+        from replay_fractal_h4 import trajectory,eligible_breaks,CONFIRMED,CANDIDATE,DISCARDED
+        values=[1,1.01,1.02,1.03,1.04,1.01,1.008,1.03,1.03,1.016,1.055,1.044,1.031]
+        rows=self.candles(values)
+        inverse=self.candles([1/x for x in values])
+        for m in "ABCD":
+            a,points,refs=trajectory(rows,m,.012,closed_through=rows[-1][T])
+            b,_,_=trajectory(inverse,m,.012,closed_through=inverse[-1][T])
+            life=lambda ev,flip=False:sorted((x["kind"],x["at"],x["origin"],
+                ("UP" if x["payload"]["side"]=="DOWN" else "DOWN") if flip else x["payload"]["side"])
+                for x in ev if x["kind"]!="CANDLE")
+            self.assertEqual(life(a),life(b,True))
+            self.assertTrue(any(x["kind"]==DISCARDED for x in a))
+            for i,row in enumerate(rows):
+                actual,ps,src=trajectory(rows,m,.012,closed_through=row[T])
+                self.assertEqual(actual,[x for x in a if x["at"]<=row[T]])
+                self.assertEqual(ps,[x for x in points if x[PT]<=row[T]])
+                self.assertEqual(eligible_breaks(rows[:i+1],ps,src),
+                                 [x for x in eligible_breaks(rows,points,refs) if x[0]<=row[T]])
+            by_id={e["id"]:e for e in a}
+            for e in a:
+                if e["kind"]==CONFIRMED:
+                    candidate=by_id[e["references"]["candidate_prior"]]
+                    self.assertEqual(candidate["object_id"],e["object_id"])
+                    self.assertLess(candidate["at"],e["at"])
+                    self.assertIsNone(candidate["payload"]["confirmation_at"])
+                    self.assertFalse(e["payload"]["authority"])
+            self.assertTrue(any(x["kind"]==CANDIDATE for x in a))
+
+    def test_h4_open_gap_no_authority_and_duplicate(self):
+        from replay_fractal_h4 import trajectory,eligible_breaks,CANDIDATE,DISCARDED,CONFIRMED
+        rows=self.candles([1,1.01,1.02,1.03,1.01,.99])
+        e,p,src=trajectory(rows,"A",.012,closed_through=rows[3][T])
+        self.assertFalse(p)
+        self.assertFalse(any(x["origin"]>=rows[4][O] for x in e))
+        candidate=next(x for x in e if x["kind"]==CANDIDATE)
+        with self.assertRaises(ValueError):
+            eligible_breaks(rows,[dict(direction="UP",level=candidate["price"],**{PO:candidate["origin"],PT:candidate["at"]})],src)
+        for hours,reason in ((96,"TOLERATED_INTERRUPTION_UNVERIFIED"),(97,"UNRESOLVED_GAP")):
+            tail=[dict(x,**{O:x[O]+3600*hours,T:x[T]+3600*hours}) for x in rows[4:]]
+            result,_,_=trajectory(rows[:4]+tail,"A",.012,closed_through=tail[-1][T])
+            self.assertTrue(any(x["kind"]==DISCARDED and x["payload"]["reason"]==reason for x in result))
+            self.assertFalse(any(x["kind"]==CONFIRMED and x["origin"]<tail[0][O] for x in result))
+        with self.assertRaises(ValueError):
+            trajectory(rows[:4]+[rows[3]],"C",.012,closed_through=rows[-1][T])
+
+    def test_h4_msg_storage_restart(self):
+        import sqlite3,tempfile
+        from contextlib import closing
+        from replay_fractal_h4 import packet
+        from proyectar_msg_v2 import persist_frames,reconstruct
+        rows=self.candles([1,1.02,1.04,1.06,1.02,1.01,1.035,1.06,1.04,1.015])
+        full,_=packet(rows,"C",.012,"EURUSD",closed_through=rows[-1][T])
+        prefix,_=packet(rows,"C",.012,"EURUSD",closed_through=rows[4][T])
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"msg.sqlite3"
+            persist_frames(path,full["frames"]); persist_frames(path,full["frames"])
+            with closing(sqlite3.connect(path)) as cx:
+                self.assertEqual(reconstruct(cx,"C",rows[4][T]),prefix["frames"]["C"])

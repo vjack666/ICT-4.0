@@ -16,6 +16,10 @@ SCHEMA="MSG_V2"
 HERE=Path(__file__).resolve().parent
 LIFECYCLE={"ACQUIRED","AUTHORITY_UNKNOWN","SUSPENDED","RESUMED","REPLACED","INVALIDATED"}
 REFS={
+    "candidate_origin":("candle_event",{"CANDLE"}),
+    "candidate_evidence":("candle_event",{"CANDLE"}),
+    "candidate_prior":("event",{"FRACTAL_CANDIDATE"}),
+    "candidate_replaces":("event",{"FRACTAL_DISCARDED"}),
     "confirmation_candle":("candle_event",{"CANDLE"}),
     "origin_candle_cut":("candle_timestamp",{"CANDLE"}),
     "close":("candle_event",{"CANDLE"}),
@@ -29,7 +33,7 @@ REFS={
     "parent":("parent_structure",{"BOS"}),
     "previous_allocation":("previous_authority_allocation",{"BOS"}),
 }
-LABEL={"CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
+LABEL={"FRACTAL_CANDIDATE":"Fractal candidato","FRACTAL_DISCARDED":"Candidato descartado","CALENDAR_EVIDENCE":"Evidencia de calendario","CANDLE":"Vela","FRACTAL_CONFIRMED":"Fractal confirmado","BOS":"BOS","CHOCH":"CHoCH","MOVEMENT":"Movimiento",
        "ACQUIRED":"Autoridad adquirida","AUTHORITY_UNKNOWN":"Autoridad indeterminada","SUSPENDED":"Suspendido",
        "RESUMED":"Reanudado","REPLACED":"Reemplazado","INVALIDATED":"Invalidado"}
 
@@ -76,6 +80,13 @@ class Resolver:
                     reason="ABSENT_AT_CUTOFF" if type(val) is (int if ty=="candle_timestamp" else str) else "INVALID_VALUE_TYPE"
                 elif target["kind"] not in allowed or (ty=="parent_structure" and target["lane"]!="outer"):
                     reason="WRONG_TARGET_KIND_OR_SCOPE"
+                elif relation=="candidate_prior" and (
+                      target["object_id"]!=e["object_id"] or target["available_at"]>=e["at"]):
+                    reason="INVALID_FRACTAL_TRANSITION"
+                elif relation=="candidate_replaces" and (
+                      target["object_id"]==e["object_id"] or target["available_at"]!=e["at"] or
+                      target["payload"].get("side")!=p.get("side")):
+                    reason="INVALID_FRACTAL_REPLACEMENT"
                 elif (ty in ("previous_authority_allocation","parent_structure") and
                       target["available_at"]>self.candles[e["at"]]["payload"][O]):
                     reason="ALLOCATION_NOT_KNOWN_AT_OPEN"
@@ -324,7 +335,7 @@ def persist_frames(path, frames):
           WHEN EXISTS(SELECT 1 FROM frames WHERE method=NEW.method AND cut=NEW.cut)
           BEGIN SELECT RAISE(ABORT,'Immutable frame'); END;
         """)
-        for m in METHODS:
+        for m in frames:
             for f in frames[m]:
                 data=encode(f).decode("utf-8")
                 prior=cx.execute("SELECT payload FROM frames WHERE method=? AND cut=?",(m,f["cut"])).fetchone()

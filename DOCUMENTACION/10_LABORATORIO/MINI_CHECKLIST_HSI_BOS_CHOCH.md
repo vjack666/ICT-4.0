@@ -1189,31 +1189,76 @@ Reproducción: `python -B -X utf8 10_LABORATORIO/Experimentos/auditar_aclaracion
 
 ## H4 — Fase 1: separar fractales candidatos de confirmados (19-dic-2026)
 
-**Estado: 0/16 tareas aceptadas.** Subplan de HSI existente; no constituye otro motor, laboratorio ni plan maestro. Baseline de referencia ed5f242 (254 pruebas documentadas, no reejecutadas). Alcance exclusivo H4. D1 permanece intacto, pendiente de aceptación independiente.
+**Estado: 15/16 casillas verificadas en laboratorio. D5 pendiente de revisión independiente.** Subplan de HSI existente; no constituye otro motor, laboratorio ni plan maestro. Baseline D1 ed5f242; regresión local actual: 257 pruebas aprobadas. Alcance exclusivo H4. D1 permanece intacto, pendiente de aceptación independiente.
 
 ### A. Auditoría de reutilización
-- [ ] A1. Leer bitácora, Engram, Graphify y código vigente; identificar por ruta, función, SHA y consumidores el detector de ventanas/desplazamiento, `estado_mercado.py`, `memoria_jerarquica_hsi.py`, `contrastar_fractales_sin_corredor_hsi.py`, MSG V2 y replay HSI-05. Verificar qué interfaces ya distinguen origen y disponibilidad.
-- [ ] A2. Fijar baseline de código, configuración y salidas D1; ejecutar regresión local y registrar manifiesto de datos permitido. No abrir 2019–2023 ni 2026. EUR/USD H4: contexto 2024, desarrollo 2025; comprobar cobertura antes de ejecutar.
-- [ ] A3. Documentar matriz reutilizar/adaptar/no usar, con dependencias y puntos de integración. No importar motores legados ni crear infraestructura paralela.
+- [x] A1. Leer bitácora, Engram, Graphify y código vigente; identificar por ruta, función, SHA y consumidores el detector de ventanas/desplazamiento, `estado_mercado.py`, `memoria_jerarquica_hsi.py`, `contrastar_fractales_sin_corredor_hsi.py`, MSG V2 y replay HSI-05. Verificar qué interfaces ya distinguen origen y disponibilidad.
+- [x] A2. Fijar baseline de código, configuración y salidas D1; ejecutar regresión local y registrar manifiesto de datos permitido. No abrir 2019–2023 ni 2026. EUR/USD H4: contexto 2024, desarrollo 2025; comprobar cobertura antes de ejecutar.
+- [x] A3. Documentar matriz reutilizar/adaptar/no usar, con dependencias y puntos de integración. No importar motores legados ni crear infraestructura paralela.
 
 ### B. Contrato causal y ciclo de vida
-- [ ] B1. Definir candidato como extremo provisional observable al cierre actual, sin autoridad; confirmar solo al cumplirse la regla geométrica vigente de la variante H4. No imponer 3+3 ni otra ventana por defecto: conservar parámetros existentes y documentar variantes.
-- [ ] B2. Reutilizar identidad estable y campos existentes: símbolo, marco H4, lado, precio, origin_time, momento de primera observación, available_at de confirmación, variante y evidencia. Un candidato no tiene fecha de confirmación anticipada. Identidad no cambia al confirmar; reemplazos se vinculan sin borrar historia.
-- [ ] B3. Definir transiciones candidato → confirmado o descartado/reemplazado; registrar motivo y cierre decisivo. La confirmación geométrica no concede autoridad interna/externa ni protección por sí sola.
-- [ ] B4. Precisar empates, nuevos extremos, velas incompletas, huecos y continuidad; no imputar velas. Hasta 96h registrar presunto cierre de causa no verificada; >96h marcar grave. No acreditar confirmación que requiera continuidad no demostrada.
+- [x] B1. Definir candidato como extremo provisional observable al cierre actual, sin autoridad; confirmar solo al cumplirse la regla geométrica vigente de la variante H4. No imponer 3+3 ni otra ventana por defecto: conservar parámetros existentes y documentar variantes.
+- [x] B2. Reutilizar identidad estable y campos existentes: símbolo, marco H4, lado, precio, origin_time, momento de primera observación, available_at de confirmación, variante y evidencia. Un candidato no tiene fecha de confirmación anticipada. Identidad no cambia al confirmar; reemplazos se vinculan sin borrar historia.
+- [x] B3. Definir transiciones candidato → confirmado o descartado/reemplazado; registrar motivo y cierre decisivo. La confirmación geométrica no concede autoridad interna/externa ni protección por sí sola.
+- [x] B4. Precisar empates, nuevos extremos, velas incompletas, huecos y continuidad; no imputar velas. Hasta 96h registrar presunto cierre de causa no verificada; >96h marcar grave. No acreditar confirmación que requiera continuidad no demostrada.
 
 ### C. Adaptación y memoria
-- [ ] C1. Adaptar detector existente en laboratorio con configuración H4 aislada. Emitir candidatos y confirmaciones al cierre que los hace conocibles, nunca retrospectivamente al origen.
-- [ ] C2. Integrar ciclo de vida en MSG V2 existente mediante eventos/referencias tipadas; conservar historia de descartes y reemplazos, sin grafo nuevo. Verificar identidad, causalidad e integridad referencial.
-- [ ] C3. Adaptar consumidores H4 para que únicamente fractales confirmados y conocidos antes de la apertura de la vela evaluada puedan optar a autoridad/BOS/CHoCH. Candidatos solo informativos; no cambiar reglas D1 ni implementar nueva jerarquía en esta tarea.
-- [ ] C4. Ampliar visor/replay existente: candidato con estilo provisional, confirmado con estilo distinto desde available_at, descartado consultable en historia; no mostrar confirmaciones futuras al retroceder.
+- [x] C1. Adaptar detector existente en laboratorio con configuración H4 aislada. Emitir candidatos y confirmaciones al cierre que los hace conocibles, nunca retrospectivamente al origen.
+- [x] C2. Integrar ciclo de vida en MSG V2 existente mediante eventos/referencias tipadas; conservar historia de descartes y reemplazos, sin grafo nuevo. Verificar identidad, causalidad e integridad referencial.
+- [x] C3. Adaptar consumidores H4 para que únicamente fractales confirmados y conocidos antes de la apertura de la vela evaluada puedan optar a autoridad/BOS/CHoCH. Candidatos solo informativos; no cambiar reglas D1 ni implementar nueva jerarquía en esta tarea.
+- [x] C4. Ampliar visor/replay existente: candidato con estilo provisional, confirmado con estilo distinto desde available_at, descartado consultable en historia; no mostrar confirmaciones futuras al retroceder.
 
 ### D. Pruebas y aceptación
-- [ ] D1. Pruebas sintéticas simétricas: máximo/mínimo, confirmación tardía, extremo reemplazado, empate, último extremo sin confirmar, vela abierta, hueco, reinicio y duplicados. Cada caso tiene salida esperada y evidencia.
-- [ ] D2. Probar que un candidato no puede generar BOS/CHoCH, protección ni autoridad; confirmar en una vela no autoriza usarlo retrospectivamente en esa misma vela.
-- [ ] D3. Replay causal de todos los cierres H4 disponibles del desarrollo 2025 con contexto 2024; comparar estado incremental con reconstrucción por prefijos en cada cierre (o equivalencia exhaustiva demostrada). Cero diferencias en IDs, precios, estados y tiempos; paridad MSG V2/replay y verificación visual de casos límite.
-- [ ] D4. Ejecutar regresión completa local; preservar salidas y configuración D1 byte a byte donde sean deterministas; documentar conteos de candidatos, confirmados, descartados, pendientes, motivos y discrepancias por variante. No optimizar por cantidad de señales.
+- [x] D1. Pruebas sintéticas simétricas: máximo/mínimo, confirmación tardía, extremo reemplazado, empate, último extremo sin confirmar, vela abierta, hueco, reinicio y duplicados. Cada caso tiene salida esperada y evidencia.
+- [x] D2. Probar que un candidato no puede generar BOS/CHoCH, protección ni autoridad; confirmar en una vela no autoriza usarlo retrospectivamente en esa misma vela.
+- [x] D3. Replay causal de todos los cierres H4 disponibles del desarrollo 2025 con contexto 2024; comparar estado incremental con reconstrucción por prefijos en cada cierre (o equivalencia exhaustiva demostrada). Cero diferencias en IDs, precios, estados y tiempos; paridad MSG V2/replay y verificación visual de casos límite.
+- [x] D4. Ejecutar regresión completa local; preservar salidas y configuración D1 byte a byte donde sean deterministas; documentar conteos de candidatos, confirmados, descartados, pendientes, motivos y discrepancias por variante. No optimizar por cantidad de señales.
 - [ ] D5. Revisión técnica independiente de causalidad y casos límite; registrar dictamen, comandos, SHA, hashes y evidencias agregadas en checklist/bitácora/Engram/Graphify. Cerrar únicamente con evidencia; no confundir aceptación técnica de esta tarea con certificación de jerarquía H4.
 
 **Dependencias:** A → B → C → D; pruebas sintéticas pueden prepararse desde B. D1 definitivo no es dependencia. **Puerta de salida:** 16/16 con evidencia, cero referencias futuras, cero uso estructural de candidatos, paridad causal, regresión sin cambios D1 y reservas intactas. Si hay discrepancias, mantener abierta la tarea y registrar causa, reparación y nueva prueba. No producción, órdenes, GitHub Actions ni publicación de OHLC privados. No avanzar a otra tarea H4 hasta registrar el resultado de esta.
 
+#### Evidencia técnica del ciclo H4
+
+- Verificación local: 257 pruebas y Chromium (9 verificaciones H4, 25 D1), con retroceso, descarte inspeccionable y cambio de variante. La primera comprobación formal del esquema detectó que faltaban las dos etiquetas H4; se incorporaron y se validaron D1 y las cuatro variantes H4.
+
+| Base auditada | Objeto Git basal | Decisión |
+| --- | --- | --- |
+| `04_MOTOR_TECNICO/Estructura/BOS/bos_observacion.py::structure` | `b274fb7c` | Reutilizar la confirmación por ventana 2+2; no modificar el código operativo. |
+| `10_LABORATORIO/Experimentos/fractal_estructural.py::displacement` | `bf467484` | Reutilizar el cálculo fijo/adaptativo; el observador opcional solo registra extremos, sin cambiar la salida D1. |
+| `04_MOTOR_TECNICO/Memoria/estado_mercado.py` y `10_LABORATORIO/Experimentos/memoria_jerarquica_hsi.py` | `54f55442`, `247426c4` | Conservar consumidores; la fase no acredita jerarquía ni reescribe memoria. |
+| `10_LABORATORIO/Experimentos/contrastar_fractales_sin_corredor_hsi.py` | `61a010f5` | Conservar para futura comparación de escalas, no usarlo para otorgar autoridad aquí. |
+| `10_LABORATORIO/Experimentos/proyectar_msg_v2.py::project/Resolver` y replay HSI-05 | `8813d1d4`, `a877de68` | Ampliar el mismo visor, esquema, reconstrucción y persistencia; no crear otro grafo. |
+
+- Fuentes revisadas: Engram D1/H4, bitácora y checklist local, código de main `63d2e08`. Graphify consultado (índice de `7c470c5c`, desactualizado); la matriz se contrastó con los archivos y objetos Git vigentes, no con el índice antiguo.
+- Protocolo H4: el origen identifica la vela del extremo; la primera observación y la confirmación son cierres distintos. C/D conservan el primer extremo ante empate; A/B exigen extremo estrictamente superior/inferior en 2+2, y descartan el empate derecho. Vela todavía abierta no entra. Después de una interrupción no probada no se confirma atravesándola; se conserva el evento anterior y se descarta solo el candidato pendiente, con causa tipada y sin velas imputadas. Hasta 96 h: tolerado, causa no verificada; más de 96 h: discontinuidad. A/B coinciden en este carril mientras no haya continuidad verificada para B; no cambia el control histórico B.
+- Cada evento conserva el ID de objeto símbolo/H4/variante/lado/origen. Al sustituir se registra un evento nuevo y, cuando nace el reemplazo, una relación al descarte anterior. Las confirmaciones permanecen geométricas; únicamente una confirmación de un cierre anterior, ya disponible al abrir la vela evaluada, puede alimentar el observador estructural. El visor de este paso no activa protecciones.
+- Primer ensayo de reinicio en Windows: falló al limpiar el SQLite temporal con una conexión todavía abierta. Se cerró explícitamente y se repitieron la prueba y la regresión. Es un fallo de limpieza del fixture, no del detector.
+- Reproducción local: `python -B -X utf8 10_LABORATORIO/Experimentos/replay_fractal_h4.py ARCHIVO_DESARROLLO_C2 PRIVADO_NUEVO`. El comando verifica el SHA-256 del SQLite autorizado y lee exclusivamente el grafo EUR/USD 2024–2025. Para el navegador se reutiliza `MSG_V2/autoprueba_chromium.py` con un fixture sintético de confirmación tardía, descartes y cambio de variante. No publicar OHLC, replay privado ni claves.
+
+
+
+**Recibo local final:** 1.558 cierres de contexto 2024 y 1.554 de desarrollo 2025; 6.216 comparaciones exhaustivas de prefijo en las cuatro variantes, cero diferencias. SQLite MSG V2 reabierto y comparado en sus 12.448 cortes; sin referencias sin resolver. 257 pruebas locales; Chromium 9 H4 y 25 D1. Salidas D1 A/B/C/D/C2/C3 idénticas al baseline. Replay privado SHA-256: `064d62daa8dc44dcb339dffd8fb43b165083280f5e13fa3e84f94a0948683b78`. D5 sigue abierta; no se inició otro objetivo H4.
+
+##### Lectura de los conteos (no son señales ni resultados económicos)
+
+| Variante | Nacimientos de candidatos 2025 | Confirmaciones 2025 | Descartes 2025 | Pendientes al último corte | Observaciones BOS/CHoCH elegibles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 1.085 | 359 | 726 | 1 | 50 |
+| B | 1.085 | 359 | 726 | 1 | 50 |
+| C | 1.823 | 414 | 1.409 | 2 | 61 |
+| D | 1.751 | 386 | 1.365 | 2 | 57 |
+
+Se verificaron las salidas D1 A/B/C/D/C2/C3 contra el código basal y se preservó el motor operativo. Los descartes incluyen nuevos extremos, empates (ventanas), interrupción tolerada sin continuidad acreditada y reinicio del extremo opuesto tras confirmar (desplazamiento). A y B coinciden porque este protocolo no confirma una ventana a través de un hueco sin evidencia. Las cifras no seleccionan una variante ganadora.
+
+
+### 2026-12-19: procedencia del dictamen focal D1
+
+- [x] Procedencia auditada: el manifiesto comunicado corresponde al ZIP focal anterior, no al exportador geométrico.
+- [x] Verificados ambos ZIP, sus manifiestos y sus miembros; cotejadas las cuatro correspondencias privadas.
+- [ ] Aceptación D1: `REVIEW_NOT_ACCEPTABLE — PACKAGE_PROVENANCE_MISMATCH`. El dictamen no demuestra acceso al anexo geométrico (741 pivotes, 12.246 interacciones). No atribuir al motor los cuatro indeterminados.
+
+### H4: Fases 0 y 1
+
+- [x] Baseline D1 sin cambios e inventario contrastado en Eva.
+- [x] Cuatro variantes H4 contrastadas en desarrollo: 100 prefijos sin cambios retrospectivos; 2024 solo calibración.
+- [ ] Resolver contención y expansión/retroceso sin otorgar autoridad por tamaño. Ver [Plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md).

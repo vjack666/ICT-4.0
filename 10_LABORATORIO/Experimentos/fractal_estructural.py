@@ -62,7 +62,7 @@ def mapping(rows, step, alternative, *, tolerate_96h=False):
     return norm, inv_o, inv_t, segment, labels
 
 
-def displacement(rows, step, scale, adaptive=False):
+def displacement(rows, step, scale, adaptive=False, *, observe=None):
     """Adapt the existing directional change detector; scale used is from prior closes."""
     result = []
     seed = high = low = previous = side = None
@@ -75,6 +75,8 @@ def displacement(rows, step, scale, adaptive=False):
             seed = high = low = bar
             side = None
             v = scale
+            if observe:
+                observe(bar, high, low, None, True)
         else:
             close = bar["close"]
             if side is None:
@@ -87,6 +89,8 @@ def displacement(rows, step, scale, adaptive=False):
                 hit = high, "high"
             if side == "DOWN" and bar["low"] >= low["low"] and close >= low["low"]*factor:
                 hit = low, "low"
+            if observe:
+                observe(bar, high, low, (side, hit[0]) if hit else None, False)
             if hit:
                 point, field = hit
                 result.append({"direction":side, "level":point[field], PO:point[O], PT:bar[T]})
@@ -97,6 +101,8 @@ def displacement(rows, step, scale, adaptive=False):
                     high = bar
                 if bar["low"] < low["low"]:
                     low = bar
+        if observe:
+            observe(bar, high, low, None, None)
         v += alpha*(log(bar["high"]/bar["low"])-v)
         previous = bar[O]
     return result

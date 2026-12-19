@@ -220,3 +220,4 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 - [Auditoría del sesgo D1, fractales y grafo](10_LABORATORIO/AUDITORIA_CONTEO_FRACTAL_D1.md)
 - [Investigación estructural A–D](10_LABORATORIO/PLAN_FRACTAL_ESTRUCTURAL.md)
+- [Desarrollo estructural H4](10_LABORATORIO/PLAN_DESARROLLO_ESTRUCTURAL_H4.md)
