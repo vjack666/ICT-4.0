@@ -1725,6 +1725,8 @@ Sin H1. Ver respuestas Q01–Q40 en [el plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.
 
 - [x] E01: evaluación simultánea contra el estado previo, cinco pares, 92 cierres con dos confirmaciones y 31.120 cuadros A/B sin diferencias por permutación; MSG V2 rechaza el enlace del mismo cierre.
 - [x] Controles de desarrollo E02–E06/E09–E10: 1.527 genealogías contrastadas, dos ascensos estrictos no duplicados, simetría y causalidad verificadas; 285 pruebas. Los V2 FVG conservan geometría y ciclo de vida.
-- [ ] E07/E08 (parciales): representación en MSG V2 y contraste congelado/experimental comprobados; siguen abiertos dominio entre escalas, ablación factorial y dictamen independiente. **No se certifica H4 ni se cambia el candidato congelado.**
 
 Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-multiescala-h4-cierre-t%C3%A9cnico-e-incertidumbre-metodol%C3%B3gica).
+
+- [x] E07/E08 (protocolo ejecutado): 1.512 cierres agrupados en 116 episodios direccionales y 241 materiales; 259 cambios en 31 episodios materiales. Cero refutaciones directas bajo el criterio fijado. La ablación aisló el valor contractual de persistencia, testigo y linaje sin cambiar el motor. [Resultados y reproducción](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-e07e08).
+- [ ] Aceptación H4: validar con revisor independiente la política de autoridad entre escalas; no promover ni elegir variante con estas pruebas de desarrollo.
