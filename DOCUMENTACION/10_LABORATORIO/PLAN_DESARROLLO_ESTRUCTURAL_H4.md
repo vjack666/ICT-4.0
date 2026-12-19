@@ -2423,3 +2423,5 @@ Base `bad3c62`, protocolo `c92a2f4`. Se conservaron los mismos episodios, ventan
 6. **Ambigüedad OHLC:** sobre aperturas dentro de los límites y máximos/mínimos que cruzan ambos, reconstruir los dos órdenes compatibles O→H→L→C y O→L→H→C sin preferir uno. Contar cuántos casos cambian el primer contacto y cuántos conservan un cierre direccional inequívoco. Mantener ambigüedad de recorrido aunque el cierre sea claro.
 
 Congelar preguntas y umbrales antes de mirar resultados. Mantener las pruebas y el registro acumulativo, sin promover filtros ni certificar H4.
+
+**Sensibilidad fijada después del primer lote, antes de mirar el resultado:** repetir sólo el conteo OHLC y las dos permutaciones con la referencia de 10 H4 ya usada por el laboratorio. Informar 10 y 30 en paralelo; no cambiar el estudio principal ni escoger la ventana por producir más casos. Se conserva apertura dentro, cierre continuo previo y cruces estrictos de ambos límites.
