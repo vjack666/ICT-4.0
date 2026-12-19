@@ -1,0 +1,1293 @@
+{
+  "scope": "SYNTHETIC_DIDACTIC_NOT_INDEPENDENT_ACCEPTANCE",
+  "selected": {
+    "bos_interno_sin_traspaso": {
+      "original": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          43,
+          44,
+          45
+        ],
+        "cut_seconds": [
+          633600,
+          648000,
+          662400
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+          "kind": "BOS",
+          "lane": "inner",
+          "origin": 604800,
+          "at": 648000,
+          "price": 120.75,
+          "object_id": "SYN:H4:C:DOWN:604800",
+          "payload": {
+            "classification": "INTERNAL_BOS",
+            "scope": "INTERNAL",
+            "entry_authorized": false,
+            "reason": "CONTINUOUS_CLOSE_BEYOND_PREKNOWN_TARGET",
+            "transition": "ACQUIRE",
+            "authority": false
+          },
+          "label": "BOS",
+          "start_time": 604800,
+          "end_time": 633600
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:633600:CANDLE",
+            "to": "SYN:H4:C:bar:633600:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:633600"
+          },
+          {
+            "from": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:619200:CANDLE:hierarchy:22",
+            "to": "SYN:H4:C:bar:619200:CANDLE:hierarchy:22",
+            "target_object_id": "SYN:H4:C:DOWN:604800"
+          },
+          {
+            "from": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:UP:576000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:576000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:576000"
+          },
+          {
+            "from": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:DOWN:604800:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:604800:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:604800"
+          }
+        ],
+        "open": 123,
+        "close": 118,
+        "replay": "bos_interno_sin_traspaso_original.json",
+        "capturas": [
+          "bos_interno_sin_traspaso_original_antes.png",
+          "bos_interno_sin_traspaso_original_evento.png",
+          "bos_interno_sin_traspaso_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          43,
+          44,
+          45
+        ],
+        "cut_seconds": [
+          633600,
+          648000,
+          662400
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+          "kind": "BOS",
+          "lane": "inner",
+          "origin": 604800,
+          "at": 648000,
+          "price": 79.25,
+          "object_id": "SYN:H4:C:UP:604800",
+          "payload": {
+            "classification": "INTERNAL_BOS",
+            "scope": "INTERNAL",
+            "entry_authorized": false,
+            "reason": "CONTINUOUS_CLOSE_BEYOND_PREKNOWN_TARGET",
+            "transition": "ACQUIRE",
+            "authority": false
+          },
+          "label": "BOS",
+          "start_time": 604800,
+          "end_time": 633600
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:633600:CANDLE",
+            "to": "SYN:H4:C:bar:633600:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:633600"
+          },
+          {
+            "from": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:619200:CANDLE:hierarchy:23",
+            "to": "SYN:H4:C:bar:619200:CANDLE:hierarchy:23",
+            "target_object_id": "SYN:H4:C:UP:604800"
+          },
+          {
+            "from": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:DOWN:576000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:576000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:576000"
+          },
+          {
+            "from": "SYN:H4:C:bar:633600:CANDLE:authority:19",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:UP:604800:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:604800:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:604800"
+          }
+        ],
+        "open": 77,
+        "close": 82,
+        "replay": "bos_interno_sin_traspaso_espejo.json",
+        "capturas": [
+          "bos_interno_sin_traspaso_espejo_antes.png",
+          "bos_interno_sin_traspaso_espejo_evento.png",
+          "bos_interno_sin_traspaso_espejo_despues.png"
+        ]
+      }
+    },
+    "invalida_sin_giro": {
+      "original": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          19,
+          20,
+          21
+        ],
+        "cut_seconds": [
+          288000,
+          302400,
+          316800
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 302400,
+          "price": 115.25,
+          "object_id": "SYN:H4:C:UP:144000",
+          "payload": {
+            "classification": "INVALIDATED",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "INVALIDATED",
+            "reason": "PROTECTION_BROKEN_ON_CONTINUOUS_CLOSE",
+            "direction": "DOWN",
+            "authority": false
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 288000
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:288000:CANDLE",
+            "to": "SYN:H4:C:bar:288000:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:288000"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "to": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "target_object_id": "SYN:H4:C:DOWN:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_previous_authority",
+            "value": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "to": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "target_object_id": "SYN:H4:C:UP:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_previous_protection",
+            "value": "SYN:H4:C:UP:144000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:144000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:288000:CANDLE:authority:9",
+            "to": "SYN:H4:C:bar:288000:CANDLE:authority:9",
+            "target_object_id": "SYN:H4:C:UP:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:DOWN:158400:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:158400:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:158400"
+          }
+        ],
+        "open": 114,
+        "close": 119,
+        "replay": "invalida_sin_giro_original.json",
+        "capturas": [
+          "invalida_sin_giro_original_antes.png",
+          "invalida_sin_giro_original_evento.png",
+          "invalida_sin_giro_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          19,
+          20,
+          21
+        ],
+        "cut_seconds": [
+          288000,
+          302400,
+          316800
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 302400,
+          "price": 84.75,
+          "object_id": "SYN:H4:C:DOWN:144000",
+          "payload": {
+            "classification": "INVALIDATED",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "INVALIDATED",
+            "reason": "PROTECTION_BROKEN_ON_CONTINUOUS_CLOSE",
+            "direction": "UP",
+            "authority": false
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 288000
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:288000:CANDLE",
+            "to": "SYN:H4:C:bar:288000:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:288000"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "to": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "target_object_id": "SYN:H4:C:UP:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_previous_authority",
+            "value": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "to": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "target_object_id": "SYN:H4:C:DOWN:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_previous_protection",
+            "value": "SYN:H4:C:DOWN:144000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:144000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:288000:CANDLE:authority:9",
+            "to": "SYN:H4:C:bar:288000:CANDLE:authority:9",
+            "target_object_id": "SYN:H4:C:DOWN:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:288000:CANDLE:authority:10",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:UP:158400:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:158400:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:158400"
+          }
+        ],
+        "open": 86,
+        "close": 81,
+        "replay": "invalida_sin_giro_espejo.json",
+        "capturas": [
+          "invalida_sin_giro_espejo_antes.png",
+          "invalida_sin_giro_espejo_evento.png",
+          "invalida_sin_giro_espejo_despues.png"
+        ]
+      }
+    },
+    "nacimiento": {
+      "original": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          14,
+          15,
+          16
+        ],
+        "cut_seconds": [
+          216000,
+          230400,
+          244800
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 230400,
+          "price": 115.25,
+          "object_id": "SYN:H4:C:UP:144000",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "DOWN",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 216000
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:216000:CANDLE",
+            "to": "SYN:H4:C:bar:216000:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:216000"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "to": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "target_object_id": "SYN:H4:C:DOWN:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:UP:144000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:144000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:216000:CANDLE:authority:6",
+            "to": "SYN:H4:C:bar:216000:CANDLE:authority:6",
+            "target_object_id": "SYN:H4:C:DOWN:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:DOWN:158400:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:158400:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:158400"
+          }
+        ],
+        "open": 113,
+        "close": 110,
+        "replay": "nacimiento_original.json",
+        "capturas": [
+          "nacimiento_original_antes.png",
+          "nacimiento_original_evento.png",
+          "nacimiento_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          14,
+          15,
+          16
+        ],
+        "cut_seconds": [
+          216000,
+          230400,
+          244800
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 230400,
+          "price": 84.75,
+          "object_id": "SYN:H4:C:DOWN:144000",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "UP",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 216000
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:216000:CANDLE",
+            "to": "SYN:H4:C:bar:216000:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:216000"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "to": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "target_object_id": "SYN:H4:C:UP:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:DOWN:144000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:144000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:216000:CANDLE:authority:6",
+            "to": "SYN:H4:C:bar:216000:CANDLE:authority:6",
+            "target_object_id": "SYN:H4:C:UP:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:UP:158400:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:158400:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:158400"
+          }
+        ],
+        "open": 87,
+        "close": 90,
+        "replay": "nacimiento_espejo.json",
+        "capturas": [
+          "nacimiento_espejo_antes.png",
+          "nacimiento_espejo_evento.png",
+          "nacimiento_espejo_despues.png"
+        ]
+      }
+    },
+    "opuesta_posterior": {
+      "original": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          31,
+          32,
+          33
+        ],
+        "cut_seconds": [
+          460800,
+          475200,
+          489600
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 345600,
+          "at": 475200,
+          "price": 106.75,
+          "object_id": "SYN:H4:C:DOWN:345600",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "UP",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 345600,
+          "end_time": 460800
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:460800:CANDLE",
+            "to": "SYN:H4:C:bar:460800:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:460800"
+          },
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:403200:CANDLE:hierarchy:13",
+            "to": "SYN:H4:C:bar:403200:CANDLE:hierarchy:13",
+            "target_object_id": "SYN:H4:C:UP:388800"
+          },
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:DOWN:345600:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:345600:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:345600"
+          },
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:460800:CANDLE:authority:14",
+            "to": "SYN:H4:C:bar:460800:CANDLE:authority:14",
+            "target_object_id": "SYN:H4:C:UP:388800"
+          },
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:UP:388800:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:388800:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:388800"
+          }
+        ],
+        "open": 115,
+        "close": 120,
+        "replay": "opuesta_posterior_original.json",
+        "capturas": [
+          "opuesta_posterior_original_antes.png",
+          "opuesta_posterior_original_evento.png",
+          "opuesta_posterior_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          31,
+          32,
+          33
+        ],
+        "cut_seconds": [
+          460800,
+          475200,
+          489600
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 345600,
+          "at": 475200,
+          "price": 93.25,
+          "object_id": "SYN:H4:C:UP:345600",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "DOWN",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 345600,
+          "end_time": 460800
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:460800:CANDLE",
+            "to": "SYN:H4:C:bar:460800:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:460800"
+          },
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:403200:CANDLE:hierarchy:13",
+            "to": "SYN:H4:C:bar:403200:CANDLE:hierarchy:13",
+            "target_object_id": "SYN:H4:C:DOWN:388800"
+          },
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:UP:345600:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:345600:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:345600"
+          },
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:460800:CANDLE:authority:14",
+            "to": "SYN:H4:C:bar:460800:CANDLE:authority:14",
+            "target_object_id": "SYN:H4:C:DOWN:388800"
+          },
+          {
+            "from": "SYN:H4:C:bar:460800:CANDLE:authority:15",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:DOWN:388800:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:388800:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:388800"
+          }
+        ],
+        "open": 85,
+        "close": 80,
+        "replay": "opuesta_posterior_espejo.json",
+        "capturas": [
+          "opuesta_posterior_espejo_antes.png",
+          "opuesta_posterior_espejo_evento.png",
+          "opuesta_posterior_espejo_despues.png"
+        ]
+      }
+    },
+    "persiste": {
+      "original": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          15,
+          16,
+          17
+        ],
+        "cut_seconds": [
+          230400,
+          244800,
+          259200
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 230400,
+          "price": 115.25,
+          "object_id": "SYN:H4:C:UP:144000",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "DOWN",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 216000
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:216000:CANDLE",
+            "to": "SYN:H4:C:bar:216000:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:216000"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "to": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "target_object_id": "SYN:H4:C:DOWN:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:UP:144000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:144000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:216000:CANDLE:authority:6",
+            "to": "SYN:H4:C:bar:216000:CANDLE:authority:6",
+            "target_object_id": "SYN:H4:C:DOWN:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:DOWN:158400:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:158400:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:158400"
+          }
+        ],
+        "open": 110,
+        "close": 106,
+        "replay": "persiste_original.json",
+        "capturas": [
+          "persiste_original_antes.png",
+          "persiste_original_evento.png",
+          "persiste_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "seed": 0,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          15,
+          16,
+          17
+        ],
+        "cut_seconds": [
+          230400,
+          244800,
+          259200
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 144000,
+          "at": 230400,
+          "price": 84.75,
+          "object_id": "SYN:H4:C:DOWN:144000",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "ACQUISITION_BY_CLOSED_BREAK",
+            "direction": "UP",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 144000,
+          "end_time": 216000
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:216000:CANDLE",
+            "to": "SYN:H4:C:bar:216000:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:216000"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "to": "SYN:H4:C:bar:172800:CANDLE:hierarchy:6",
+            "target_object_id": "SYN:H4:C:UP:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:DOWN:144000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:144000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:144000"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:216000:CANDLE:authority:6",
+            "to": "SYN:H4:C:bar:216000:CANDLE:authority:6",
+            "target_object_id": "SYN:H4:C:UP:158400"
+          },
+          {
+            "from": "SYN:H4:C:bar:216000:CANDLE:authority:7",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:UP:158400:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:158400:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:158400"
+          }
+        ],
+        "open": 90,
+        "close": 94,
+        "replay": "persiste_espejo.json",
+        "capturas": [
+          "persiste_espejo_antes.png",
+          "persiste_espejo_evento.png",
+          "persiste_espejo_despues.png"
+        ]
+      }
+    },
+    "competencia_sin_eleccion": {
+      "original": {
+        "seed": 0,
+        "method": "A",
+        "atomic": true,
+        "cut_indices": [
+          11,
+          12,
+          13
+        ],
+        "cut_seconds": [
+          172800,
+          187200,
+          201600
+        ],
+        "node": {
+          "id": "SYN:H4:A:bar:172800:CANDLE:hierarchy:3",
+          "kind": "HIERARCHY_LEG",
+          "lane": "data",
+          "origin": 144000,
+          "at": 187200,
+          "price": 97.75,
+          "object_id": "SYN:H4:A:DOWN:144000",
+          "payload": {
+            "classification": "UNCLASSIFIED",
+            "authority": false,
+            "entry_authorized": false,
+            "lower": 97.75,
+            "upper": 111.25,
+            "side": "DOWN",
+            "depth": 0,
+            "reason": "SIMULTANEOUS_INCOMPARABLE_PROPOSALS",
+            "eligibility": "NOT_ELIGIBLE",
+            "batch_decision": "UNRESOLVED",
+            "batch_proposed_classification": "EXTERNAL_REFERENCE",
+            "batch_proposed_reason": "INITIAL_GEOMETRIC_REFERENCE_ONLY",
+            "batch_size": 2
+          },
+          "label": "Relaci\u00f3n fractal",
+          "start_time": 144000,
+          "end_time": 172800
+        },
+        "links": [
+          {
+            "from": "SYN:H4:A:bar:172800:CANDLE:hierarchy:3",
+            "type": "candle_event",
+            "relation": "hierarchy_candle",
+            "value": "SYN:H4:A:bar:172800:CANDLE",
+            "to": "SYN:H4:A:bar:172800:CANDLE",
+            "target_object_id": "SYN:H4:A:bar:172800"
+          },
+          {
+            "from": "SYN:H4:A:bar:172800:CANDLE:hierarchy:3",
+            "type": "event",
+            "relation": "hierarchy_end",
+            "value": "SYN:H4:A:DOWN:144000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:A:DOWN:144000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:A:DOWN:144000"
+          },
+          {
+            "from": "SYN:H4:A:bar:172800:CANDLE:hierarchy:3",
+            "type": "event",
+            "relation": "hierarchy_start",
+            "value": "SYN:H4:A:UP:43200:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:A:UP:43200:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:A:UP:43200"
+          }
+        ],
+        "open": 113,
+        "close": 117,
+        "replay": "competencia_sin_eleccion_original.json",
+        "capturas": [
+          "competencia_sin_eleccion_original_antes.png",
+          "competencia_sin_eleccion_original_evento.png",
+          "competencia_sin_eleccion_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "seed": 0,
+        "method": "A",
+        "atomic": true,
+        "cut_indices": [
+          11,
+          12,
+          13
+        ],
+        "cut_seconds": [
+          172800,
+          187200,
+          201600
+        ],
+        "node": {
+          "id": "SYN:H4:A:bar:172800:CANDLE:hierarchy:3",
+          "kind": "HIERARCHY_LEG",
+          "lane": "data",
+          "origin": 144000,
+          "at": 187200,
+          "price": 72.75,
+          "object_id": "SYN:H4:A:DOWN:144000",
+          "payload": {
+            "classification": "UNCLASSIFIED",
+            "authority": false,
+            "entry_authorized": false,
+            "lower": 72.75,
+            "upper": 114.25,
+            "side": "DOWN",
+            "depth": 0,
+            "reason": "SIMULTANEOUS_INCOMPARABLE_PROPOSALS",
+            "eligibility": "NOT_ELIGIBLE",
+            "batch_decision": "UNRESOLVED",
+            "batch_proposed_classification": "EXTERNAL_REFERENCE",
+            "batch_proposed_reason": "INITIAL_GEOMETRIC_REFERENCE_ONLY",
+            "batch_size": 2
+          },
+          "label": "Relaci\u00f3n fractal",
+          "start_time": 144000,
+          "end_time": 172800
+        },
+        "links": [
+          {
+            "from": "SYN:H4:A:bar:172800:CANDLE:hierarchy:3",
+            "type": "candle_event",
+            "relation": "hierarchy_candle",
+            "value": "SYN:H4:A:bar:172800:CANDLE",
+            "to": "SYN:H4:A:bar:172800:CANDLE",
+            "target_object_id": "SYN:H4:A:bar:172800"
+          },
+          {
+            "from": "SYN:H4:A:bar:172800:CANDLE:hierarchy:3",
+            "type": "event",
+            "relation": "hierarchy_end",
+            "value": "SYN:H4:A:DOWN:144000:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:A:DOWN:144000:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:A:DOWN:144000"
+          },
+          {
+            "from": "SYN:H4:A:bar:172800:CANDLE:hierarchy:3",
+            "type": "event",
+            "relation": "hierarchy_start",
+            "value": "SYN:H4:A:UP:43200:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:A:UP:43200:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:A:UP:43200"
+          }
+        ],
+        "open": 87,
+        "close": 83,
+        "replay": "competencia_sin_eleccion_espejo.json",
+        "capturas": [
+          "competencia_sin_eleccion_espejo_antes.png",
+          "competencia_sin_eleccion_espejo_evento.png",
+          "competencia_sin_eleccion_espejo_despues.png"
+        ]
+      }
+    },
+    "reemplazo_intacto": {
+      "original": {
+        "seed": 2,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          57,
+          58,
+          59
+        ],
+        "cut_seconds": [
+          835200,
+          849600,
+          864000
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 763200,
+          "at": 849600,
+          "price": 121.75,
+          "object_id": "SYN:H4:C:DOWN:763200",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "FRESH_SAME_DIRECTION_EXTENSION",
+            "direction": "UP",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 763200,
+          "end_time": 835200
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:835200:CANDLE",
+            "to": "SYN:H4:C:bar:835200:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:835200"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:820800:CANDLE:hierarchy:25",
+            "to": "SYN:H4:C:bar:820800:CANDLE:hierarchy:25",
+            "target_object_id": "SYN:H4:C:UP:806400"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:DOWN:763200:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:763200:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:763200"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_previous_authority",
+            "value": "SYN:H4:C:bar:662400:CANDLE:authority:13",
+            "to": "SYN:H4:C:bar:662400:CANDLE:authority:13",
+            "target_object_id": "SYN:H4:C:DOWN:547200"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_previous_protection",
+            "value": "SYN:H4:C:DOWN:547200:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:547200:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:547200"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:835200:CANDLE:authority:16",
+            "to": "SYN:H4:C:bar:835200:CANDLE:authority:16",
+            "target_object_id": "SYN:H4:C:UP:806400"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:UP:806400:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:806400:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:806400"
+          }
+        ],
+        "open": 129,
+        "close": 132,
+        "replay": "reemplazo_intacto_original.json",
+        "capturas": [
+          "reemplazo_intacto_original_antes.png",
+          "reemplazo_intacto_original_evento.png",
+          "reemplazo_intacto_original_despues.png"
+        ]
+      },
+      "espejo": {
+        "seed": 2,
+        "method": "C",
+        "atomic": false,
+        "cut_indices": [
+          57,
+          58,
+          59
+        ],
+        "cut_seconds": [
+          835200,
+          849600,
+          864000
+        ],
+        "node": {
+          "id": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+          "kind": "H4_AUTHORITY",
+          "lane": "outer",
+          "origin": 763200,
+          "at": 849600,
+          "price": 78.25,
+          "object_id": "SYN:H4:C:UP:763200",
+          "payload": {
+            "classification": "ACTIVE",
+            "scope": "EXTERNAL",
+            "entry_authorized": false,
+            "validity": "ACTIVE",
+            "reason": "FRESH_SAME_DIRECTION_EXTENSION",
+            "direction": "DOWN",
+            "authority": true
+          },
+          "label": "Autoridad H4",
+          "start_time": 763200,
+          "end_time": 835200
+        },
+        "links": [
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "candle_event",
+            "relation": "h4_crossing_candle",
+            "value": "SYN:H4:C:bar:835200:CANDLE",
+            "to": "SYN:H4:C:bar:835200:CANDLE",
+            "target_object_id": "SYN:H4:C:bar:835200"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_leg",
+            "value": "SYN:H4:C:bar:820800:CANDLE:hierarchy:25",
+            "to": "SYN:H4:C:bar:820800:CANDLE:hierarchy:25",
+            "target_object_id": "SYN:H4:C:DOWN:806400"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_new_protection",
+            "value": "SYN:H4:C:UP:763200:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:763200:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:763200"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_previous_authority",
+            "value": "SYN:H4:C:bar:662400:CANDLE:authority:13",
+            "to": "SYN:H4:C:bar:662400:CANDLE:authority:13",
+            "target_object_id": "SYN:H4:C:UP:547200"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_previous_protection",
+            "value": "SYN:H4:C:UP:547200:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:UP:547200:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:UP:547200"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_structural_cause",
+            "value": "SYN:H4:C:bar:835200:CANDLE:authority:16",
+            "to": "SYN:H4:C:bar:835200:CANDLE:authority:16",
+            "target_object_id": "SYN:H4:C:DOWN:806400"
+          },
+          {
+            "from": "SYN:H4:C:bar:835200:CANDLE:authority:17",
+            "type": "event",
+            "relation": "h4_target",
+            "value": "SYN:H4:C:DOWN:806400:FRACTAL_CONFIRMED",
+            "to": "SYN:H4:C:DOWN:806400:FRACTAL_CONFIRMED",
+            "target_object_id": "SYN:H4:C:DOWN:806400"
+          }
+        ],
+        "open": 71,
+        "close": 68,
+        "replay": "reemplazo_intacto_espejo.json",
+        "capturas": [
+          "reemplazo_intacto_espejo_antes.png",
+          "reemplazo_intacto_espejo_evento.png",
+          "reemplazo_intacto_espejo_despues.png"
+        ]
+      }
+    }
+  },
+  "missing": [],
+  "sha256": {
+    "bos_interno_sin_traspaso_espejo.json": "7424e9038387f8be84d6c2946bf8706145a8a383090603ae1f217d03d19cd290",
+    "bos_interno_sin_traspaso_espejo_antes.png": "1d303e988a17e1728fc2bd3c562a7da5282879956d91b332732ee953b3a7d8c6",
+    "bos_interno_sin_traspaso_espejo_despues.png": "c27fae9e8d36038667c96d4611733350136b3d6a8a0dfb9cbca56eab1969ceb5",
+    "bos_interno_sin_traspaso_espejo_evento.png": "497eddb8bed87efa4d75fe3c4493b667d10d8a681b3a1eab4bf5996a2bbe6e1a",
+    "bos_interno_sin_traspaso_original.json": "ffb6c53973ed706d4c7e7fe472ff88b193598ce32a97cf28c76c0e08cfec7efe",
+    "bos_interno_sin_traspaso_original_antes.png": "977297294e692792428f7f2b6d3528f6f9ebf84897093ea41bdc9d50f9d26976",
+    "bos_interno_sin_traspaso_original_despues.png": "bb5d26d00c8b1273a1e49e0e0a66467a003b137606b4274f6a2978aef05202d0",
+    "bos_interno_sin_traspaso_original_evento.png": "13fbc09d61547ddfd5b0215ea63e86b43416454b9643d9ca8df596ec6dac8705",
+    "competencia_sin_eleccion_espejo.json": "73051ad17ebedb1390d855dafb392b681733cfa4a03f47816212f0457952e0c0",
+    "competencia_sin_eleccion_espejo_antes.png": "face4963cd676b4432938fe1fc0f7ba761e12bc6158ef12b2a215607f900d4f1",
+    "competencia_sin_eleccion_espejo_despues.png": "1ca54d80ee946a6ff0d38c82d352b8d7deba5350484ba1423e1842c5140fea91",
+    "competencia_sin_eleccion_espejo_evento.png": "42bf4dee5bc1611d792f0dac90dfda35f11731816a571d467338c427c3a57313",
+    "competencia_sin_eleccion_original.json": "d3a08abeab08fc1d938068f51c6a71c21c5dcba644f90d95726e8f8ffd789609",
+    "competencia_sin_eleccion_original_antes.png": "5bcfc46fbdeea7f7f2972319880931d5369cdc7e64af2d6a4bf60219bb051d93",
+    "competencia_sin_eleccion_original_despues.png": "ac9ffe954858490638afafd4396b460bffa8b88805526c84449d507af08d84a6",
+    "competencia_sin_eleccion_original_evento.png": "a8ed853a3e3019f2d9a8a04d41d619c486dc4b673e276e71a34ff800f9a883e6",
+    "invalida_sin_giro_espejo.json": "11ed02e2e91f9da811ab3c7e3b629e2467f1e9e1c9d8b18a2a470e8f2cfde347",
+    "invalida_sin_giro_espejo_antes.png": "c0ee2d64ea5bd78b81a1284ca0832fb1c9e62811d0dafef5baf949ef14d7c5d3",
+    "invalida_sin_giro_espejo_despues.png": "f50582550f7db2027f93155470502eb2576a327d89fee16f45cdd0a0e1d4338e",
+    "invalida_sin_giro_espejo_evento.png": "84fbb4821d770f9a56b26ca16242e9c22651d6d20f9cbd4cde8992acfd20d259",
+    "invalida_sin_giro_original.json": "fd660689a0f0fb59c99e2d1fa6dff31b290228411bb12aeb677621e84c4f2537",
+    "invalida_sin_giro_original_antes.png": "47d484a55dd9ac7ffa0a66ef81e5750adce6ef9be5d210c77072c3439dee52f2",
+    "invalida_sin_giro_original_despues.png": "5119c84fc4310a0f0d13b2cd1c729f96c8a66542a338e6a6996b849078e937d9",
+    "invalida_sin_giro_original_evento.png": "325766be1fdffd62467194e6c3dcd7c594c843b0f1b5f39a1c662415614eccbf",
+    "nacimiento_espejo.json": "aab417fa2cedd29ddab25fc9cab5f91ddafce31dd8d522d166ffba56fb230f36",
+    "nacimiento_espejo_antes.png": "8867fbc6947b5b30bfed50895cc319204c49fd43fb74c27f9b1d3ef2422c2d94",
+    "nacimiento_espejo_despues.png": "1b9c5b5ece60caf516e90a979584f07801903f64a3fd690e48cedfd04fc1fc88",
+    "nacimiento_espejo_evento.png": "3245c678500a3dda9505b99a2376d344d2e03c5027e5409c108fe355a2826229",
+    "nacimiento_original.json": "2d203753db9c5dd2a8e6459827c4d195157d809575aa8cd29ea1cea3dc74d159",
+    "nacimiento_original_antes.png": "0f360b4a92f1c3271682a2d8d7898a0f1dd5c4cccd77c55d48f0ed53681c9f66",
+    "nacimiento_original_despues.png": "7f3ebeb6caaf1f5b55c23781f1fee21e760caedec70d1572ccd50b6b9de6390e",
+    "nacimiento_original_evento.png": "b593a3b64885254c053677d1d7817d7bc0642d435b6ac7386cc5f6ae48645ba2",
+    "opuesta_posterior_espejo.json": "e66c45aae17ba8d066b3aefc66b9e0335a5e34d6e991474b3a4e2a134957c2b0",
+    "opuesta_posterior_espejo_antes.png": "15df5588980d413c77fd1dd96928f0cb2487c3573f2e2285f8ce9a189becbb32",
+    "opuesta_posterior_espejo_despues.png": "ab6a98579c0a6d416b2226205761e9668e13e8d08b81667a6d626fbdff7ad2f8",
+    "opuesta_posterior_espejo_evento.png": "d33c5eaec0cea2a85154860b725e2323c5f7a7c941d1c8aa9ccbe89e26f66cb1",
+    "opuesta_posterior_original.json": "8d5497f9cae29ea6b13520fc02989e45184655dfdce1828e91e5f007cf75cfda",
+    "opuesta_posterior_original_antes.png": "2c35ed000359effe7f8d010d24c87672f90c67d9a42357b0d4e6af2aa89f678f",
+    "opuesta_posterior_original_despues.png": "287b988f58342483d7bda1205ef1a78734b9a0b599ad1c42567c33ebad45e644",
+    "opuesta_posterior_original_evento.png": "74096b7507a79417a95de2d956b7a499ace8c420cb42ca680cc61206ddbe657c",
+    "persiste_espejo.json": "df592d9face540f1d5f149e027731e59e5eded7aca2694b1c1de850b7c518f3a",
+    "persiste_espejo_antes.png": "4dc2e1123b677b48915a8f96f840a3f46fe65bcc68b7beda4a25a5daa1390028",
+    "persiste_espejo_despues.png": "6bdb505dc343f6d5d42a59707e886ef230f328aba9bd121f7a96af20ef1d16e5",
+    "persiste_espejo_evento.png": "4358951bb6a9be3b4125bfe6d752a1e02056c950a7bf050a221173590f374636",
+    "persiste_original.json": "2de79cc75dadb60632b4c3286008e14e7fd645d1dcae598cf19c6048de80c2a1",
+    "persiste_original_antes.png": "7f6aeb6dedad148b4e887093d3b82752a4da18a07c455affc43c9d6c251cfbc6",
+    "persiste_original_despues.png": "4db6d8facb0da7f812aa1cfd2a30cef2d9621313f09c80546eb649f9a9e40584",
+    "persiste_original_evento.png": "c0ad1336dba0c426812e1c177463515d579dde1607608605ce576f48f2f4516b",
+    "reemplazo_intacto_espejo.json": "2cccb98f99b9982000e60bd83a47dfa43d8ae1bff83659966ce8e705194ed442",
+    "reemplazo_intacto_espejo_antes.png": "f0cd02924fe6f1bced5d855204af31577066b6596ee3f72a50c255717e624bd4",
+    "reemplazo_intacto_espejo_despues.png": "46fee927d56272866b508485ff57f8b1e8c3b73c4f83337d532b71eb319cf844",
+    "reemplazo_intacto_espejo_evento.png": "aa43462eb31437485dc7f464ef34563afce6a4dfd616a7c003875812343f3bea",
+    "reemplazo_intacto_original.json": "0a4173f0bc27653cfe0eb465f354e726dceee4a20457f7f287005cc9585b9aa2",
+    "reemplazo_intacto_original_antes.png": "550b6043586de578ab3b65c126d36618ab226d599478ae37badda5cb2973c52a",
+    "reemplazo_intacto_original_despues.png": "872d244da7f716df06ffbe550e0d1eabe5af645279d44e137ed46fe82d80c3e0",
+    "reemplazo_intacto_original_evento.png": "7ecfeedbeed0c5cd72311660afce6dddf638aa89386f09d13d89bcf74b90bbe3",
+    "visor_msg_v2.html": "95cbd7ca06c508c5073f54cbff609036310f1db43e13ac5b06faf8b170d62b8f"
+  }
+}

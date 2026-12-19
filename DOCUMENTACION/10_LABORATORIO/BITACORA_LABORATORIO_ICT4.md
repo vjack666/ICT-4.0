@@ -1206,3 +1206,7 @@ Base `965c46c`, preregistro `cd20e5f`, auditor `83601be` y guardia de hojas `353
 ## 2026-12-19 — Conciliacion privada H4: nacimiento y persistencia
 
 Base auditada: `6368e34`. 19 fichas y seis dictamenes preservados; 30 vistas, cero ciclos de parentesco/autoridad previa en los enlaces auditados y 30 nacimientos sin autoridad previa. Tres candidatos geometricos cayeron por cierres posteriores, no al nacer. El desacuerdo no demuestra defecto del motor. No se cambia H4 ni se abren reservas. [Evidencia agregada](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#nacimiento-y-persistencia-de-autoridad-h4-conciliación-de-la-ronda-ciega).
+
+### 2026-12-19 · H4: ejemplos didácticos del ciclo de autoridad
+
+Base `b777932`. Se reutilizaron detector, replay, grafo y visor MSG V2. Sólo se agregó un generador de evidencia sintética, 14 replays verificados y [galería y replay sintético](Evidencias/H4_AUTORIDAD_VISUAL/README.md). Antes de seleccionar ejemplos se dejó el criterio visual en el plan. Se documentan los cortes anterior, de confirmación y posterior. Paridad navegador: 88 visitas y 352 comprobaciones al cambiar de método. El lanzador global ejecutó 284 entradas con una omisión y tres errores de importación en este entorno (`MetaTrader5`, `httpx`, `mcp`); no se presenta como regresión global aprobada. Los experimentos visuales y su prueba de navegador pasaron. Sin cambios al motor, datos reservados, órdenes, contacto externo ni certificación.

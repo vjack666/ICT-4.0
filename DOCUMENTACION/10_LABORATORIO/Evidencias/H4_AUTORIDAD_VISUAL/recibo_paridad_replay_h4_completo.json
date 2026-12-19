@@ -1,0 +1,35 @@
+{
+  "browser": "chrome.exe",
+  "synthetic": true,
+  "seed": 3,
+  "results": {
+    "UP": {
+      "checked": 44,
+      "points": 332,
+      "parentLinks": 4,
+      "graphEdges": 20,
+      "protectionChecks": 34,
+      "segmentChecks": 52,
+      "readingChecks": 484,
+      "readingInspectorChecks": 14,
+      "zoneCuts": 40,
+      "switchCuts": 176,
+      "sqlite_cuts": 22,
+      "viewer_sha256": "95cbd7ca06c508c5073f54cbff609036310f1db43e13ac5b06faf8b170d62b8f"
+    },
+    "DOWN": {
+      "checked": 44,
+      "points": 332,
+      "parentLinks": 4,
+      "graphEdges": 20,
+      "protectionChecks": 34,
+      "segmentChecks": 52,
+      "readingChecks": 484,
+      "readingInspectorChecks": 14,
+      "zoneCuts": 40,
+      "switchCuts": 176,
+      "sqlite_cuts": 22,
+      "viewer_sha256": "95cbd7ca06c508c5073f54cbff609036310f1db43e13ac5b06faf8b170d62b8f"
+    }
+  }
+}

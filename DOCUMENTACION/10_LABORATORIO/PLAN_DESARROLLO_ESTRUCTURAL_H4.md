@@ -1572,3 +1572,24 @@ La rúbrica de la ronda aislada pide padre **o registrar su ausencia**; no exige
 - **No retroactividad:** comprobar nacimiento con el prefijo al cierre que concede autoridad y supervivencia por separado. Un cierre que invalide después no debe alterar el registro original.
 
 Reproducción en el checkout congelado con los originales custodiados: ejecutar `python -B -X utf8 <carpeta-privada>/AUDITAR_PERSISTENCIA_H4.py <carpeta-privada>` desde la raíz. El auditor abre SQLite en modo lectura inmutable y comprueba que el rango permanece en 2024–2025. Verificación local de la suite unitaria del laboratorio: 266 ejecutadas, una omisión, cero fallos. La integración general no se declara revalidada en este entorno; depende de módulos heredados no disponibles. Se conserva la referencia histórica de 290 pruebas. Sin cambios de código del motor ni apertura de reservas.
+
+### Validación visual obligatoria del ciclo de autoridad H4
+
+**Prerregistro (base `b777932`).** Antes de elegir fichas finales, separar nacimiento, persistencia, reemplazo e invalidación. No adjudicar por concordancia con el motor. Un pivote nace geométricamente y se conoce al confirmarse; un protector sólo gobierna si existe un evento de autoridad trazable. Un nivel intacto no prueba autoridad. Un cierre contra un protector puede invalidar sin confirmar un giro. Si dos cadenas rivalizan y falta el testigo que las ordena, mantener incertidumbre. Comparar estrictamente antes de la apertura con el caso de confirmación exactamente a la apertura, registrando la diferencia sin cambiar el contrato congelado.
+
+- [ ] V01. Nacimiento alcista sin autoridad anterior.
+- [ ] V02. Nacimiento bajista sin autoridad anterior.
+- [ ] V03. Persistencia de identidad y estado sin nueva concesión.
+- [ ] V04. Reemplazo alcista: nuevo BOS, protector anterior intacto.
+- [ ] V05. Reemplazo bajista: nuevo BOS, protector anterior intacto.
+- [ ] V06. BOS interno sin traspaso externo.
+- [ ] V07. CHoCH: invalidación sin reversión automática.
+- [ ] V08. Concesión opuesta posterior por evidencia nueva y fecha propia.
+- [ ] V09. Protector histórico intacto y sustituido, distinguible del vigente.
+- [ ] V10. Autoridades candidatas incompatibles y sin selección arbitraria.
+
+**Evidencia de cierre de cada casilla:** ejemplo artificial espejo, controles positivos/negativos/ambiguos, ejemplo histórico autorizado donde exista (si no, declarar ausencia), y comparación reproducible vela a vela en el visor H4 con MSG V2. Capturas antes, al cierre y después; mostrar nivel, pierna, origen, confirmación, corte de disponibilidad, evento acreditante o motivo de abstención, y enlaces tipados del grafo. Distinguir sesgo externo de momentum interno. BOS/CHoCH: segmentos horizontales; FVG: rectángulo entre precios; candidatos y confirmados: marcadores distintos; identificar protecciones vigente, sustituida, suspendida e invalidada sin borrar su historial. No exponer futuras confirmaciones en capturas de prefijos. Una captura no sustituye SQLite/replay ni el control de prefijos.
+
+La evidencia sintética puede salir a GitHub con instrucciones; la histórica y sus capturas son privadas, sólo del desarrollo 2024–2025. Ejemplos explicados y respuestas van en el material didáctico, nunca en el futuro paquete neutral del revisor. El chat de explicación de GPT debe usar los ejemplos acompañados de su alcance; no dibujar en la conversación de Dot. Certificación independiente sigue abierta.
+
+**Subhito visual de desarrollo:** [galería y replay sintético](Evidencias/H4_AUTORIDAD_VISUAL/README.md). Los diez escenarios están representados mediante siete familias espejo: 14 replays y 42 capturas del visor existente. Cada uno de esos 42 cortes coincide tanto con su prefijo rehecho desde cero como con su reconstrucción SQLite. El caso ambiguo usa A+E01: la primera búsqueda sin mechas amplias no produjo el caso espejo; una vela exterior sintética permitió reproducir dos propuestas simultáneas, sin promoverlas. No se infiere frecuencia de mercado. Paridad acumulada del visor: 88 visitas forward/back y 352 visitas con cambio de variante. Las diez casillas metodológicas no se marcan: faltan pares históricos focales, adjudicación y revisión independiente. No se reabrieron reservas.

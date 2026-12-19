@@ -1747,3 +1747,9 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [ ] Contraste metodologico independiente con prueba de primer nacimiento, reemplazo y controles espejo. H4 no certificado.
 
 [Resultados y limites](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#nacimiento-y-persistencia-de-autoridad-h4-conciliación-de-la-ronda-ciega).
+
+### H4: soporte visual del ciclo de autoridad
+
+- [x] Galería de desarrollo: 14 replays sintéticos espejo, 42 capturas y 42 comprobaciones por prefijo y reconstrucción SQLite; [galería y replay sintético](Evidencias/H4_AUTORIDAD_VISUAL/README.md).
+- [ ] Cruzar casos visuales históricos autorizados de los cinco pares y resolver las discrepancias de alcance/protección. Separar validación de mercado de ejemplos de software.
+- [ ] Aceptación metodológica independiente con rúbrica neutral de nacimiento, persistencia, reemplazo e invalidación; sin entregar al revisor la galería comentada.
