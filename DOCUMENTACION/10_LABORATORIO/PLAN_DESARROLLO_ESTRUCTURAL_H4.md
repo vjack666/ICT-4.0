@@ -2707,7 +2707,7 @@ horizonte por resultados.
 
 Prerregistro `2539415`. Los 442 registros CHoCH externos de las variantes
 A/B/C/D se redujeron a **223 episodios** por par, corte, dirección y origen
-del protector previo (114 alcistas y 109 bajistas). Se verificó la referencia
+del protector previo (111 alcistas y 112 bajistas). Se verificó la referencia
 temporal anterior a la apertura; la etiqueta del motor sólo selecciona
 candidatos, no acredita el relevo.
 
