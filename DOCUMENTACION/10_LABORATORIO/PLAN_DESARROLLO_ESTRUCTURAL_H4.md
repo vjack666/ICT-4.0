@@ -2795,3 +2795,27 @@ motor, reservas, producción ni órdenes.
 La prioridad siguiente es distinguir persistencia de un cruce seguido de
 recobro, con estos dos como contraejemplos. No extender o mover la
 confirmación de manera retrospectiva.
+## Contraste nocturno: persistencia después del cruce con apoyo
+
+### Prerregistro de la primera prueba
+
+Comparar los dos recruces con protector confirmado con las 33 primeras
+rupturas (controles sin protector) en las cohortes ya autorizadas. Mantener
+la frontera, media amplitud logarítmica y lado originales. Buscar, en seis
+velas reales después del cruce, primer recobro por cierre de la frontera,
+pérdida del protector cuando existía, extensión por media amplitud, salto
+o censura. Separar extensión que eventualmente devuelve la frontera de la
+que aún no la devolvió dentro de ventana. El indicador en prueba se evalúa
+después del segundo cierre real posterior al cruce y sólo si antes no hubo
+recobro, salto, pérdida de apoyo ni extensión terminal. Comparar dos
+cierres consecutivos del lado quebrado, contra base que conserva los casos
+todavía en seguimiento a igual corte. No utilizar como predicción una
+observación que ya incluye el desenlace, ni llamar confirmación a la
+ausencia de datos. No mezclar el denominador de los dos con el de los 33:
+comparación por tipo, par y sentido, con tamaños explícitos.
+
+Regla inclusiva de 96 horas, sin velas imputadas y saltos separados.
+Verificar prefijos y reflejo; si no hay controles comparables, declarar
+evidencia insuficiente. Después de este contraste, continuar sólo con una
+prueba falsable que surja de un resultado observado, sin reajustar este
+umbral. Motor, producción, órdenes y reservas fuera de alcance.
