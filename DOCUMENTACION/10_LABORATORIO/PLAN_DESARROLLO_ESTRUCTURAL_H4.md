@@ -2703,3 +2703,43 @@ de trading ni de autoridad externa verdadera. Probar reflejo recíproco,
 prefijos y divergencias entre variantes. No tocar motor, reservas ni
 producción; no autorizar orden ni revisión externa. No volver a elegir
 horizonte por resultados.
+### Resultado: segunda frontera y protector nuevo
+
+Prerregistro `2539415`. Los 442 registros CHoCH externos de las variantes
+A/B/C/D se redujeron a **223 episodios** por par, corte, dirección y origen
+del protector previo (114 alcistas y 109 bajistas). Se verificó la referencia
+temporal anterior a la apertura; la etiqueta del motor sólo selecciona
+candidatos, no acredita el relevo.
+
+| Estado de la prueba en doce velas reales | Alcista | Bajista | Total |
+|---|---:|---:|---:|
+| Sin segunda frontera admisible | 71 | 66 | 137 |
+| Recuperó el nivel anterior antes de la segunda ruptura | 23 | 24 | 47 |
+| Segunda frontera cruzada por cierre sin protector nuevo válido | 13 | 20 | 33 |
+| Segunda frontera cruzada por cierre con protector nuevo válido | 0 | 0 | 0 |
+| Saltos de apertura (frontera nueva o anterior) | 1 | 2 | 3 |
+| Ventana completa sin evento | 3 | 0 | 3 |
+
+En los 33 cruces sin protector utilizable, el seguimiento de seis velas
+observó 18 recobros de la segunda frontera por cierre, seis extensiones
+de media amplitud logarítmica, tres saltos de apertura y seis sin desenlace.
+Hubo recobros para ambos sentidos. No hubo ningún estrato par/dirección
+con un relevo candidato y un control de recobro; no es posible estimar
+capacidad discriminante del filtro completo. Cero cadenas completas en
+esta regla y muestra no significa que el relevo no pueda existir.
+No se observaron discrepancias de clasificación/vela decisiva entre
+variantes para los grupos compartidos en este contraste.
+
+Fueron necesarios 442 reflejos recíprocos y 442 comprobaciones de prefijo
+sobre el mismo conjunto original; seis controles sintéticos incluyen
+protector preconocido, protector ausente, empate al abrir, inversión,
+recobro y salto. Se mantiene la regla inclusiva de 96 horas sin rellenar
+huecos ni convertir saltos en rupturas. Sin cambios de motor ni reservas.
+Para reproducir en el laboratorio existente: `ENSAYAR_SEGUNDA_FRONTERA_H4.py
+RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`. Huella del recibo:
+`47fa356ae8f0c2f5fbe49c245eec063ceb39257d9be0729984f6d764290ef25d`.
+
+Siguiente diagnóstico: en los 33 cruces, medir cuándo y por qué se vuelve
+utilizable el protector, si llega a hacerlo; distinguir no nacido,
+confirmado al mismo instante, confirmado más tarde y comprometido. No
+relajar ni retrotraer la regla para fabricar un relevo.

@@ -1347,3 +1347,9 @@ Ventana recuperada en el caso NZD/JPY, sin relevo grueso acreditado.
 Quince huecos resueltos en 79 seguimientos: cuatro recruces nuevos.
 Retesteo, contactos, cadenas, deterioro, escalera y controles repetidos
 sin imputación ni cambio de producción. [Informe y recibos](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultados-de-reejecución-h4-con-la-regla-de-96-horas).
+
+## 2026-12-19: ensayo de relevo con segunda frontera H4
+
+223 episodios deduplicados, 33 segundos cruces sin protector nuevo previo,
+18 recobros posteriores y ningún relevo completo bajo la regla fijada.
+442 prefijos, 442 reflejos y seis controles. [Resultados](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-segunda-frontera-y-protector-nuevo).
