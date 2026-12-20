@@ -2819,3 +2819,18 @@ Verificar prefijos y reflejo; si no hay controles comparables, declarar
 evidencia insuficiente. Después de este contraste, continuar sólo con una
 prueba falsable que surja de un resultado observado, sin reajustar este
 umbral. Motor, producción, órdenes y reservas fuera de alcance.
+### Primer punto de control del contraste nocturno
+
+La regla de dos cierres del lado quebrado **no separó** ningún caso todavía
+abierto al corte de comparación: pasaron los dos cruces con apoyo (ambos
+recobraron) y los 15 controles elegibles (3 extensiones, 6 recobros, 6 sin
+evento). Los demás 18 controles ya habían tenido evento al segundo cierre
+y no cuentan en esa comparación. No hay base para instalar ese filtro.
+Se verificaron 35 pares de reflejo, 35 prefijos completos y 35 prefijos de
+elegibilidad. Recibo `RECIBO_PERSISTENCIA_H4_NOCTURNO.json`, SHA-256
+`e8e207a56073bc58256de6af7baf1e699b665bd32857b528c80a15a98b00ec0d`;
+reproducir en el entorno existente con `CONTRASTAR_PERSISTENCIA_H4_NOCTURNO.py
+RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`. Para continuar, no
+repetir este contraste ni extrapolar a autoridad: buscar primero evidencia
+precisamente observable de protección intacta y de no recobro posterior,
+separando oportunidad de comparación y censura. Motor y reservas intactos.
