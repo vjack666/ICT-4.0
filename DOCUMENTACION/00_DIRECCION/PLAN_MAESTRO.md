@@ -7,7 +7,7 @@
 3. Añadir auditoría, simulación de papel y panel.
 4. Probar en paralelo antes de sustituir el productor de ICT 3.0.
 
-La coincidencia entre motor, OHLC y gráfico continúa pendiente. Un esquema de carpetas no equivale a validación.
+La paridad entre motor, OHLC y gráfico se verificó en el alcance descrito por el [piloto de laboratorio](../10_LABORATORIO/ESTADO_PILOTO_INTRADIA_EURUSD.md); no equivale a validación integral ni a certificación.
 
 ## Base histórica seleccionada
 
@@ -29,7 +29,7 @@ El extremo antiguo de EURUSD H1 y la causa histórica de los huecos no
 se acreditaron. D1 ya corre aislado en los cinco pares con MSG V2;
 queda en desarrollo, sin promover calendario ni autoridad a otros marcos.
 
-El laboratorio compara continuidad hasta 96 h inclusive en D1;
+La regla transversal del laboratorio y el replay tolera hasta 96 h inclusive en D1, H4, H1 y M15;
 los huecos menores ya no se investigan exhaustivamente. Causa no
 verificada por defecto, discontinuidad mayor para reevaluar. El criterio
 conservador queda como comparador y la reserva sigue sellada.

@@ -3091,7 +3091,7 @@ y sus [controles](MINI_CHECKLIST_HSI_BOS_CHOCH.md#h4--frontera-protector-y-autor
 
 #### Resultado con ForexClub H4 2012–2018
 
-**Dictamen: el ancla común no mostró una ventaja para identificar autoridad externa.** Se superó el mínimo pactado; no se descarta la hipótesis en general ni se certifica H4.
+**Resultado parcial: pendiente de cierre.** En la muestra analizada, el ancla común no mostró una ventaja para identificar autoridad externa. Se superó el mínimo pactado; no se descarta la hipótesis en general ni se certifica H4.
 
 - ForexClub MT5 Demo, cinco pares, reloj del bróker no certificado como UTC histórico. Umbrales 1× y 4× congelados a partir de 2024; la aplicación a 2012–2018 es retrospectiva. De 54.330 aperturas, se incluyeron 54.325 velas completas; el último cierre de cada par quedó en el límite o fuera. No se incorporaron episodios de ForexClub 2025 ni NZD/JPY de Dukascopy.
 - De 742 cruces gruesos por cierre se excluyeron 363 por orden inverso, 118 por empate en la apertura y 45 por empate entre escalas. De los 216 que pasaron el orden y la geometría, se excluyeron 21 por solapamiento o ancla gruesa repetida. Se emparejaron 116 episodios de 195; quedaron 79 sin control. Se emparejó dentro de cada par y sentido por cercanía de la amplitud gruesa normalizada, congelada al abrir. Empates: cercanía temporal y luego primera apertura. No se supone independencia estadística entre instrumentos.

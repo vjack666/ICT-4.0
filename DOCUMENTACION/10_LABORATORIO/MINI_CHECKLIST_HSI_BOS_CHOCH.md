@@ -1849,7 +1849,7 @@ rige la interpretación de los controles anteriores. H4 sigue sin certificarse.
 - [x] Conservar el resultado negativo de dos cierres y la distinción entre seis velas desde R y doce desde la apertura elegible. Las 290 regresiones corresponden al ensayo anterior.
 - [x] Acordar la [comparación con y sin ancla común](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#comparación-con-y-sin-ancla-común). Usar como controles los casos con anclas distintas identificadas que cumplan el mismo criterio temporal.
 - [x] Fijar para ambos grupos el orden estricto `confirmación fina < confirmación gruesa < apertura de la vela de cruce`.
-- [x] Registrar la aprobación documental de Rubén del 20-dic-2026 para continuar desde estos criterios. El contraste y la certificación de H4 siguen pendientes.
+- [x] Registrar la aprobación documental de Rubén del 20-dic-2026 para continuar desde estos criterios. El contraste queda pendiente de cierre y H4 sigue sin certificar; el bloque siguiente registra la ejecución parcial.
 - [ ] Verificar el orden y la disponibilidad previa en cada prefijo. Contar aparte el orden inverso, los empates entre escalas o con la apertura, los datos ausentes y las referencias tardías.
 - [ ] Clasificar las anclas de los casos elegibles y comprobar la comparabilidad por geometría, fuente, par, sentido y condición de cruce.
 - [ ] Identificar un testigo de escala previo para el nacimiento y el relevo que descarte el cruce interno y la pérdida sin giro.
@@ -1860,7 +1860,7 @@ rige la interpretación de los controles anteriores. H4 sigue sin certificarse.
 
 El [plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#continuación-del-contraste-de-autoridad-h4) conserva las definiciones, las preguntas pendientes y los criterios de cierre.
 
-#### Cierre del contraste de anclas con ForexClub 2012–2018
+#### Evidencia parcial del contraste de anclas con ForexClub 2012–2018
 
 - [x] Tramo autorizado expresamente; cinco pares y umbrales sin ajuste.
 - [x] Selección sellada antes de examinar desenlaces: 27 comparaciones alcistas y 31 bajistas. Pasaron 116 prefijos y 116 espejos de desenlace.

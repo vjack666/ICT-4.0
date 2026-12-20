@@ -6,7 +6,7 @@ Empieza en [Dirección](README.md), [plan maestro](PLAN_MAESTRO.md) y [cadena de
 
 El piloto local sigue en modo observación, sin órdenes y sin llamar a modelos. Las instrucciones anteriores de arranque de MT5 y respaldo se conservan como referencia operativa, no como parte del piloto nuevo.
 
-Proyecto independiente de ICT 3.0. Esta primera versión abre ForexClub MT5 en Windows y verifica que la sesión activa esté conectada en modo demo. El analista de gráficas queda pendiente.
+Proyecto independiente de ICT 3.0. El arranque de ForexClub MT5 en demo pertenece a la instalación inicial. El laboratorio ya incluye lectura técnica y replay; la aceptación de la autoridad estructural sigue pendiente. Consulta el [estado del laboratorio](../10_LABORATORIO/README.md).
 
 ## Inicio
 
@@ -19,7 +19,7 @@ Python libera la conexión y deja MT5 abierto. Si falla la comprobación, selecc
 Instala Git, Python 3.13 de 64 bits y ForexClub MT5. Configura la demo en el terminal y crea el vínculo demo local dentro de `02_INFRAESTRUCTURA/MT5/` después de clonar y verificar la cuenta. Verifica la ruta EXE de abrir_mt5.py. Desde PowerShell ejecuta en una carpeta donde aún no exista ICT 4.0 lo siguiente.
 
 ~~~powershell
-git clone https://github.com/vjack666/ICT-4.0-Public.git "ICT 4.0"
+git clone https://github.com/vjack666/ICT-4.0.git "ICT 4.0"
 Set-Location "ICT 4.0"
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -29,7 +29,7 @@ py -3.13 -m venv .venv
 
 ## Trabajo con GitHub
 
-[El repositorio público](https://github.com/vjack666/ICT-4.0-Public) usa main como rama principal. En el PC inicial trabaja dentro de la carpeta ICT 4.0 del Escritorio. No vuelvas a clonarla encima.
+[ICT 4.0 en GitHub](https://github.com/vjack666/ICT-4.0/tree/main) es la fuente de trabajo. En el PC inicial, verifica que el remoto del checkout sea ese repositorio antes de actualizarlo; no clones encima de un checkout existente.
 
 1. Ejecuta git fetch origin y completa el acceso de Git Credential Manager si lo solicita. La conexión de ChatGPT es independiente.
 2. Con el árbol limpio, actualiza main con git pull --ff-only origin main. Si falla, revisa la divergencia sin forzar la actualización.
