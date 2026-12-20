@@ -2743,3 +2743,19 @@ Siguiente diagnóstico: en los 33 cruces, medir cuándo y por qué se vuelve
 utilizable el protector, si llega a hacerlo; distinguir no nacido,
 confirmado al mismo instante, confirmado más tarde y comprometido. No
 relajar ni retrotraer la regla para fabricar un relevo.
+### Prerregistro del diagnóstico de los 33 protectores ausentes
+
+Mantener los 33 cruces focales y el orden de selección de la prueba de
+segunda frontera. Comparar todas las variantes presentes sin sustituir la
+variante representativa. En la apertura de ruptura distinguir: protector
+estrictamente conocido pero comprometido; confirmado al mismo instante
+(orden no demostrado); candidato pendiente; candidato descartado; o
+ningún candidato previo del lado admisible. Separar confirmaciones de
+candidatos que ya se observaban antes, las de candidatos visibles durante
+la vela y las de extremos que nacieron después. Revisar hasta seis H4
+reales posteriores, con la regla de 96h, sin acreditar retrospectivamente
+el cruce ni cambiar las etiquetas del motor. No confundir un candidato
+tardío con uno realmente utilizable: evaluar disponibilidad estricta e
+integridad en cada apertura posterior. Informar si llega antes, en el
+mismo corte o después del desenlace geométrico ya congelado. Sin reservas,
+órdenes, producción o revisión externa.
