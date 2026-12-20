@@ -2572,3 +2572,36 @@ un protector externo de MSG V2.
    nunca se usa para elegir los cortes. Control recíproco al invertir precios,
    truncamiento de prefijos y causalidad estricta. No se estima rendimiento,
    no se modifica el motor y no se abren 2019–2023 ni 2026.
+### Resultado del barrido de rupturas gruesas
+
+De **14.210 cierres H4** se identificaron 855 con pareja gruesa evaluable
+según la regla fijada, 2 con pareja que ya había perdido su apoyo antes de
+ser utilizable y 13.353 sin pareja admisible en el segmento continuo.
+Se observaron **40 primeros cruces por cierre de la frontera gruesa**
+(15 ForexClub, 25 Dukascopy) y un salto de apertura de frontera separado.
+
+De 11 primeras pérdidas de apoyo por cierre, **sólo una** tenía un cruce
+previo de frontera que acreditaba al movimiento bajo esta regla. Fue un
+posible relevo bajista y quedó **censurado por hueco** antes de completar
+las seis velas. De las otras 10, 3 quedaron censuradas y 7 tuvieron ventana
+completa sin testigo con apoyo nuevo; los cruces contrarios con cualquier
+ancla no sustituyen el requisito de ancla nacida después de la pérdida.
+No hubo relevo completo acreditado por este protocolo. El denominador
+para validar la hipótesis estricta no es 14.210: es **un caso elegible,
+sin seguimiento completo**. No es evidencia de que el relevo sea imposible.
+
+Se reprodujeron 158 prefijos y 14.210 cierres bajo inversión recíproca;
+102 referencias temporales de cruces/pérdidas quedaron verificadas antes
+de abrir. Recibo SHA-256:
+`cff836a4c200577f631a41d0016e572b4b2c5364219dffc941f327a7170db31f`.
+Para reproducir desde Eva, ejecutar `BARRER_FRONTERA_GRUESA_H4.py` en el
+directorio existente de la auditoría con los mismos tres argumentos:
+`RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`. Prerregistro `08b7e57`.
+
+**Siguiente contraste, separado y sin recertificar este resultado:** aislar
+el efecto de reiniciar 4× en cada discontinuidad. Conservar sólo referencias
+anteriores que no requieran reconstruir el tramo ausente; registrar por
+separado el estado visible al reabrir y las rupturas posteriores. El control
+estricto anterior se conserva. No se ajusta el umbral para conseguir un
+relevo ni se presupone orden intrahueco. Motor, reservas y producción
+intactos. OBSERVE_ONLY_NO_ORDER; entry_authorized=false.

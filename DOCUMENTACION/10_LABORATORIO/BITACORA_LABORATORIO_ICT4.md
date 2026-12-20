@@ -1330,3 +1330,11 @@ recruces eran cruces, no evidencia independiente de autoridad. Caso visual:
 1.7.0 se instaló y probó en el entorno virtual del laboratorio pero el
 motor y el experimento no dependen de él. Sin revisión externa, sin
 reservas, sin órdenes. [Resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-la-auditoría-causal-entre-escalas).
+
+## 2026-12-19: barrido completo de frontera gruesa H4
+
+Protocolo 08b7e57: 14.210 cortes, 40 cruces gruesos, 11 pérdidas de apoyo.
+Un solo posible relevo cumplió el antecedente; censurado por hueco. Siete
+pérdidas sin antecedente tuvieron seguimiento completo sin apoyo nuevo.
+158 prefijos y 14.210 simetrías, sin reservas ni cambios de motor.
+[Resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-barrido-de-rupturas-gruesas).
