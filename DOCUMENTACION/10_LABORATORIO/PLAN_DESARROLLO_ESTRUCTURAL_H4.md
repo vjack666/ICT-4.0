@@ -2849,3 +2849,45 @@ conjunto sin inventar secuencia dentro de la vela. En los dos casos con
 recruce respaldado ya sellados, comprobar explícitamente si su devolución
 observada ocurrió antes de que se comprometiera ese mismo protector.
 Es una auditoría de estados, no una señal ni acreditación de autoridad.
+### Resultado nocturno: dos hechos que deben quedar separados
+
+En los **nueve** episodios con protector utilizable más tarde, cinco
+devolvieron por cierre la segunda frontera **con el protector aún
+intacto**; en dos se observó un cruce por cierre del protector en algún
+momento del seguimiento, en tres hubo un cruce a favor con el protector
+intacto y cuatro no mostraron ninguno de esos eventos. Las categorías
+pueden coincidir en el mismo episodio: no sumarlas como clases excluyentes.
+
+Los dos recruces con apoyo confirmado devolvieron la frontera sin
+perder ese protector en ese horizonte. En EUR/GBP no hubo otro cruce a
+favor en esa ventana de seis velas, mientras que en EUR/USD sí lo hubo.
+Por lo tanto, **devolver la frontera no invalida por sí solo el
+protector; que el protector siga intacto tampoco prueba que se sostenga
+el avance**. El estudio de dos cierres no pudo distinguir un avance
+sostenido de un recobro. Dos ejemplos y nueve episodios condicionados
+a disponibilidad tardía no justifican un nuevo clasificador ni
+permiten estimar una ventaja de la que sea sensato fiarse.
+
+Se conservaron los resultados separados del seguimiento de doce velas y
+del seguimiento de seis después del recruce. Hubo 108 verificaciones por
+prefijo y nueve reflejos; el visor privado de ambos casos reconstruyó
+72 cortes en SQLite, con ocho pasos comprobados en Chromium. Las 290
+pruebas del motor actual pasaron, con red y ejecución de operaciones MT5
+bloqueadas. Sin defecto reproducible ni mejora de clasificación validada:
+**no se modificó ni se instaló una versión de motor**. Mantener separados
+los estados de frontera, integridad de protector y autoridad acreditada.
+
+Reproducción desde Eva:
+`CONTRASTAR_PROTECTOR_FRENTE_A_FRONTERA_NOCTURNO.py RAIZ_REPLAYS
+DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`; SHA-256 del recibo agregado
+`64b5f7f03f19ce0a770607a792d289d1a0064fa8046e3bd62ac440fd0889b319`.
+El visor se construye con `MOSTRAR_PROTECTOR_FRENTE_A_FRONTERA_NOCTURNO.py`;
+se entrega sólo de forma privada, nunca en el repositorio.
+
+**Cierre del encargo nocturno: evidencia insuficiente para acreditar un
+relevo sostenido o cambiar el motor.** La inferencia técnica válida es
+mantener fronteras y protectores como hechos distintos. Para una prueba
+de discriminación posterior se requiere una cohorte fijada de cruces con
+protector y desenlaces de ambos tipos; no repetir los nueve para ajustar
+un criterio hasta obtener un positivo. Motor, producción y reservas
+intactos. OBSERVE_ONLY_NO_ORDER; entry_authorized=false.

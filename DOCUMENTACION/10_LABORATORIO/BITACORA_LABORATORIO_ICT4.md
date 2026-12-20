@@ -1359,3 +1359,11 @@ sin imputación ni cambio de producción. [Informe y recibos](PLAN_DESARROLLO_ES
 31 sin candidato previo, 1 pendiente, 1 empate. Nueve protectores empezaron
 a ser utilizables más tarde. Dos recruces ocurrieron con apoyo nuevo,
 pero ambos devolvieron la frontera. [Diagnóstico y recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-reloj-de-los-protectores).
+
+## 2026-12-19: cierre nocturno, persistencia H4
+
+Dos cierres en el lado de ruptura no separaron desenlaces. Cinco de nueve
+devolvieron la frontera con su protector intacto, incluidos ambos
+recruces respaldados. No hay evidencia para cambiar el motor. Verificados
+108 prefijos, nueve reflejos, visor privado SQLite/Chromium y 290 pruebas.
+[Resultado nocturno](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-nocturno-dos-hechos-que-deben-quedar-separados).
