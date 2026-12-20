@@ -1340,3 +1340,10 @@ Un solo posible relevo cumplió el antecedente; censurado por hueco. Siete
 pérdidas sin antecedente tuvieron seguimiento completo sin apoyo nuevo.
 158 prefijos y 14.210 simetrías, sin reservas ni cambios de motor.
 [Resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-barrido-de-rupturas-gruesas).
+
+## 2026-12-19: reejecución H4 de censuras con 96 horas
+
+Ventana recuperada en el caso NZD/JPY, sin relevo grueso acreditado.
+Quince huecos resueltos en 79 seguimientos: cuatro recruces nuevos.
+Retesteo, contactos, cadenas, deterioro, escalera y controles repetidos
+sin imputación ni cambio de producción. [Informe y recibos](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultados-de-reejecución-h4-con-la-regla-de-96-horas).

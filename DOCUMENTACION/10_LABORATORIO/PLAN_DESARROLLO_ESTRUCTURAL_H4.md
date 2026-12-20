@@ -2619,3 +2619,47 @@ Separar salto de apertura de ruptura por cuerpo dentro de la vela; no
 deducir orden durante el hueco. La confirmación registrada al reabrir no
 se retrotrae al último cierre nominal. Distinguir pruebas reejecutadas de
 diagnósticos que sólo heredan su población de una prueba anterior.
+### Resultados de reejecución H4 con la regla de 96 horas
+
+Se conservaron los recibos estrictos y el límite de las ventanas en velas
+reales. Sólo cambió el seguimiento de la discontinuidad y el tratamiento de
+la reapertura: nunca se imputaron velas, se separaron saltos de cruces por
+cierre y se respetó la hora de disponibilidad original. Los resultados no
+certifican calendario, autoridad externa ni fases.
+
+| Prueba histórica | Estricta → tolerante |
+|---|---|
+| NZD/JPY, único candidato a relevo grueso | Recupera las seis velas: el antiguo nivel se recobró por cierre antes del fin de semana; al reabrir se observó un toque, no un salto. No se confirmó un apoyo grueso bajista nuevo a tiempo. |
+| Frontera gruesa, cuatro seguimientos censurados | Los cuatro completaron su ventana; ninguno mostró testigo nuevo. Sólo uno tenía el antecedente completo de ruptura gruesa. |
+| Inventario de 79 recruces | Se resuelven 15 censuras por hueco: 4 recruces, 6 permanecen al otro lado, 4 retornan sin recruce y 1 compromete el apoyo. Total 26 recruces; el fin de serie persiste como incompleto. |
+| Genealogía de esos 15 casos recuperados | 1 ancla compartida; 0 testigos gruesos. |
+| Primer contacto A/B/C/D, cinco pares | 41 → 51 contactos únicos. En los 8 seguimientos antes cortados: 3 favorables, 2 contrarios y 3 sin cruce. |
+| Secuencia de defensa, cinco pares | Los 5 seguimientos cortados terminan en 2 pérdidas de apoyo y 3 sin cruce. |
+| Después de perder el origen | Tras reanudar los 3 observados con hueco, ninguno muestra avance con apoyo utilizable. |
+| Retesteo | 46 → 49 casos de geometría elegible; 4 → 6 avances con apoyo; ninguno hizo retesteo en la ventana. Se resuelven 2 desenlaces antes cortados. |
+| NZD/JPY, réplica A/B/C/D | 36 → 44 contactos únicos. Los 5 desenlaces cortados pasan a 4 contrarios y 1 sin cruce; la única cadena de defensa antes cortada termina sin cruce. |
+| NZD/JPY, deterioro y genealogía enmascarada | 15 recorridos de deterioro reanudados: 1 nueva asignación opuesta del grafo congelado, no testigo independiente. Los 2 controles enmascarados antes censurados terminan sin testigo. |
+| 52 episodios indeterminados de la cohorte CUSUM | 29 pasan a tener desenlace geométrico (10 positivos y 19 negativos); 23 siguen indeterminados. No valida CUSUM. Con umbral congelado: 0 alertas previas, 1 simultánea y 25 sin alerta en los 26 recruces. |
+| Tres apoyos / escalera | Se completan 107 ventanas truncadas; 18 casos suman pérdidas de niveles. No aparece otra pérdida de origen de impulso I en ese tramo recuperado. |
+| Diagnóstico de 45 protectores | Misma cohorte: 17 ventanas se amplían y en 10 cambia el motivo del diagnóstico. |
+| Vela anterior y doble toque | Reaperturas recalificadas con rangos congelados, apertura fuera separada de cierre y sin reconstruir orden intravela. |
+
+El resultado focal usa un límite necesario: con sólo cierres conocidos
+estrictamente antes de cada apertura, el mayor avance bajista desde cualquier
+nuevo extremo posterior a la pérdida fue 0,347% logarítmico frente a 1,215%
+requerido por DC 4×. No hace falta inventar lo que pasó durante 44 horas
+sin nueva H4. Se verificaron seis prefijos y seis reflejos para este caso.
+
+Recibos SHA-256 y reproducción desde la carpeta privada existente del
+laboratorio:
+- `VERIFICAR_CASO_RELEVO_H4_96H.py DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`:
+  `473194b486dd81e5ee1bfa2aa1230efcd8f2a2f3e23c6d8c1d4750b38455ef24`.
+- `REEJECUTAR_HUECOS_H4_96H.py RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`:
+  `f88bea1980974dbb644b483e1f1efc83973906a4ef675fa4587f915b93b86313`.
+- `REEJECUTAR_ESCALERA_FRONTERA_96H.py RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`:
+  `9ac24005d5cf956f2228cd6f09b9946989540d8b62eafe2277bb96a710796211`.
+
+Alcance: estudios H4 históricos de esta línea con censura, seguimiento
+recortado o exclusión previa por continuidad. Otras pruebas que conservan
+cohortes o motores distintos no se recalibraron. Los ensayos de D1/H1/M15
+y producción no se modificaron. No se publicaron velas privadas.
