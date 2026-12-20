@@ -114,7 +114,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 ## 03 DATOS MERCADO
 
-- [DATOS MERCADO](03_DATOS_MERCADO/README.md)
+- [DATOS MERCADO](03_DATOS_MERCADO/README.md) · Incluye la regla transversal de huecos de hasta 96 horas para D1/H4/H1/M15.
 
 ## 04 MOTOR TECNICO
 

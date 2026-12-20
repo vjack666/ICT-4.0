@@ -1,5 +1,7 @@
 # Bitácora de laboratorio ICT 4.0
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 ## 18 de diciembre de 2026 · Piloto EUR/USD
 
 **Propósito.** El laboratorio construye la estrategia: medir qué añade cada herramienta a la estructura y a la secuencia de un setup. Comparar una herramienta a la vez con los mismos cortes; dejar rentabilidad para cuando la receta esté definida.

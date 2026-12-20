@@ -1,5 +1,7 @@
 # Cómo explicar la autoridad H4 con el replay
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../../../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 **Guía para Rubén y GPT.** Estos ejemplos salen del motor congelado en el visor MSG V2 con velas inventadas. Son evidencia técnica del comportamiento del software, no datos ForexClub, casos ciegos ni validación metodológica. Las fechas de 1970 son un eje ficticio, no fechas de mercado.
 
 Empieza por **reemplazo**: la línea donde antes estaba el protector puede seguir intacta mientras otro nivel pasa a controlar la estructura. Luego muestra **CHoCH** y **nacimiento posterior** para explicar que perder un protector no significa girar en ese instante.

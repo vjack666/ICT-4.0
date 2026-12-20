@@ -1,5 +1,7 @@
 # Plan de ejecución: replay de la memoria del mercado ICT 4.0
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 Objetivo: reconstruir qué sabía el sistema en cada cierre, qué objetos y expectativas seguían abiertos y por qué cambió la lectura. Alcance técnico: D1/H4/H1/M15, laboratorio aislado, sin órdenes, sin credenciales ni histórico de bróker subido a Sites.
 
 Seguimiento de la fase 8: [checklist operativo](CHECKLIST_OPERATIVO_FASE8.md) y [definiciones](DEFINICIONES_FASE8.md).

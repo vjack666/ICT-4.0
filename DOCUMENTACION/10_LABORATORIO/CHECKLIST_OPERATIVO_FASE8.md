@@ -1,5 +1,7 @@
 # Fase 8 · Checklist operativo de laboratorio
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 **Responsable:** Dot. **Estado:** 100% del checklist de fase 8 verificado en laboratorio; no promovido.
 **Orden:** EUR/USD primero, después GBP/USD y USD/JPY. Solo D1/H4/H1/M15 y velas cerradas.
 **Límites:** no tocar producción ni el experimento congelado; sin órdenes, automatización diaria, OHLC pública, sizing, rentabilidad u OOS de estrategia.

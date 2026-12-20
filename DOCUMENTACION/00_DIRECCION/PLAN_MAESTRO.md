@@ -1,5 +1,7 @@
 # PLAN MAESTRO
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 1. Recepción, calidad y ficha técnica: piloto local disponible.
 2. Conectar contexto macro y vigilancia con un corte común.
 3. Añadir auditoría, simulación de papel y panel.

@@ -1,5 +1,7 @@
 # ICT 4.0 · Primer piloto intradía de EUR/USD
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 **Área** Laboratorio y Auditoría · **Actualizado** 2026-12-17 · **Estado** Borrador para revisión · **Reemplaza** Ningún contrato.
 
 **Decisión pendiente.** ¿Merece la pena repetir en otra muestra una entrada simulada tras la secuencia de fase 8? El primer paso es acreditar el reloj y los precios ejecutables. Hasta entonces solo se puede auditar la estructura.

@@ -1,5 +1,7 @@
 # Contrato para documentación nueva
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 **Vigente desde:** 17 de diciembre de 2026 · **Ámbito:** ICT 4.0
 
 1. **Ubicación única.** Los documentos oficiales viven en `DOCUMENTACION/<área>/`. Usa el área que mantiene el tema. Fuera de esa carpeta, `README.md` solo orienta y `AGENTS.md` solo contiene reglas breves que Codex necesita en la raíz.

@@ -1,5 +1,7 @@
 # Mini-checklist HSI: clasificador jerárquico BOS / CHoCH
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 **Fecha:** 18-dic-2026 · **Responsable:** Dot, laboratorio ICT 4.0
 **Plan padre:** [Plan fractal estructural](PLAN_FRACTAL_ESTRUCTURAL.md), F-02b a F-05a.
 **Objetivo:** saber qué nivel cruzó el precio, si era interno o principal y qué

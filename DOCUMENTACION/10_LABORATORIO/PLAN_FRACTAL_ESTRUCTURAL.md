@@ -1,5 +1,7 @@
 # ICT4-D1-FRACTAL-01: comparación estructural A–D
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 Responsable: Dot. Base: a0918a3 y grafo 87d2296. Alcance: laboratorio EURUSD,
 D1/H4/H1/M15. Sin órdenes, despliegue, OOS reservado ni publicación de velas.
 

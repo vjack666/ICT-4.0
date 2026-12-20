@@ -1,5 +1,7 @@
 # Backtest reproducible de ICT 4.0 · Fase 8
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 La rama de auditoría incluye motor de laboratorio, generador de datos de ejemplo, pruebas, chequeo causal y visor local. No necesita MT5, credenciales ni conectar con un bróker. Solo observación: no ejecuta órdenes, no simula beneficio y no es una prueba OOS de estrategia.
 
 ## Auditoría desde un clon limpio

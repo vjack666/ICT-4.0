@@ -1,5 +1,7 @@
 # ICT 4.0 — Desarrollo estructural H4
 
+> **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
+
 **Estado actual (19-dic-2026):** H4 listo para una sola auditoría externa. Resultado interno por fase: 4 (8/8), 5 (5/5), 6 (5/5), 7 (5/5), 8 (3/3), 9 (3/3), 10 preparación (4/4). Los listados generales describen el alcance; los controles numerados y sus recibos registran el cumplimiento verificado. La aprobación externa sigue pendiente. D1, producción y reservas no se tocaron.
 
 **Dirección técnica de la fábrica | 19 de diciembre de 2026**
@@ -2597,6 +2599,8 @@ de abrir. Recibo SHA-256:
 Para reproducir desde Eva, ejecutar `BARRER_FRONTERA_GRUESA_H4.py` en el
 directorio existente de la auditoría con los mismos tres argumentos:
 `RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`. Prerregistro `08b7e57`.
+
+**Alcance de este resultado:** la censura del caso NZD/JPY corresponde sólo al control estricto (48 h entre aperturas). Bajo la [regla transversal](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) el seguimiento se retoma al reabrir; todavía no se ha adjudicado el relevo con esa política.
 
 **Siguiente contraste, separado y sin recertificar este resultado:** aislar
 el efecto de reiniciar 4× en cada discontinuidad. Conservar sólo referencias
