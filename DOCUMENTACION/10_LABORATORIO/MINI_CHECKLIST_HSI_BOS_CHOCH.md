@@ -1868,3 +1868,13 @@ El [plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#continuación-del-contraste-de-au
 - [ ] Acreditar autoridad externa mediante un testigo independiente; H4 sin certificar.
 
 [Resultado, límites y huellas](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-con-forexclub-h4-20122018).
+
+#### Síntesis acumulativa del ciclo H4
+
+- [x] Matriz de hipótesis, recibos y resultados acumulados. Se distingue hecho observado, arquitectura, inferencia no promovida y criterio metodológico abierto.
+- [x] Trazado de identidades, cierre, procedencia y puntos de falsación de V01–V10 en las fases de nacimiento, persistencia, pérdida y relevo.
+- [x] 290 regresiones de laboratorio sin red ni acceso al bróker.
+- [ ] V01–V02 y V08: acreditar el alcance mediante testigo independiente de la propia etiqueta; sin testigo, no reabrir otro barrido de continuación.
+- [ ] Aceptación metodológica de V01–V10. No se confunde la reproducibilidad de estados con validación del alcance.
+
+[Dictamen y matriz](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-acumulativa-del-ciclo-de-autoridad-h4).

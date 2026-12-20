@@ -1371,3 +1371,13 @@ recruces respaldados. No hay evidencia para cambiar el motor. Verificados
 ### 2026-12-20 · Contraste sellado de anclas H4 con ForexClub 2012–2018
 
 Rubén autorizó el tramo sólo para esta ampliación. Sello previo a desenlaces: 58 comparaciones (27 alcistas y 31 bajistas). No hubo ventaja de extensión del ancla común: 12–12 al alza y 6–6 a la baja. Con ancla común hubo más devoluciones de frontera, sin demostrar relevo de autoridad. No se recalibró, modificó el motor ni abrió reservas. [Protocolo, huellas y resultado](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-con-forexclub-h4-20122018).
+
+### 2026-12-20 · Auditoría acumulativa del ciclo de autoridad H4
+
+Se distinguieron hechos reconstruibles, salvaguardas técnicas y supuestos
+del clasificador. El primer alcance geométrico no es una prueba
+independiente; se pueden seguir el protector, el recobro y la pérdida, pero
+el relevo no se valida por persistencia o por un nuevo BOS que se justifique
+a sí mismo. 290 regresiones offline aprobadas. Sin ajustes, apertura de
+reservas, cambios de motor, D1, H1, producción ni revisión externa.
+[Dictamen y controles V01–V10](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-acumulativa-del-ciclo-de-autoridad-h4).

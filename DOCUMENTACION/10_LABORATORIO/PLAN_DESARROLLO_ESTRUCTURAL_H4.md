@@ -2,7 +2,7 @@
 
 > **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
 
-**20-dic-2026 · H4 sin certificar.** La [ampliación retrospectiva del contraste](#resultado-con-forexclub-h4-20122018) no mostró ventaja del ancla común para la extensión. Los dos casos devolvieron la frontera con el protector intacto. Consulta el [resultado nocturno](#resultado-nocturno-dos-hechos-que-deben-quedar-separados), los [dos recorridos](#dos-recorridos-de-forexclub-en-2025) y la [criterios aprobados para la comparación pendiente](#continuación-del-contraste-de-autoridad-h4).
+**20-dic-2026 · H4 sin certificar.** Consulta el [dictamen de síntesis del ciclo](#auditoría-acumulativa-del-ciclo-de-autoridad-h4). La [ampliación retrospectiva del contraste](#resultado-con-forexclub-h4-20122018) no mostró ventaja del ancla común para la extensión. Los dos casos devolvieron la frontera con el protector intacto. Consulta el [resultado nocturno](#resultado-nocturno-dos-hechos-que-deben-quedar-separados), los [dos recorridos](#dos-recorridos-de-forexclub-en-2025) y la [criterios aprobados para la comparación pendiente](#continuación-del-contraste-de-autoridad-h4).
 
 **Antecedente técnico (19-dic-2026).** H4 listo para una sola auditoría externa. Resultado interno por fase: 4 (8/8), 5 (5/5), 6 (5/5), 7 (5/5), 8 (3/3), 9 (3/3), 10 preparación (4/4). Los listados generales describen el alcance; los controles numerados y sus recibos registran el cumplimiento verificado. La aprobación externa sigue pendiente. D1, producción y reservas no se tocaron.
 
@@ -3105,3 +3105,61 @@ y sus [controles](MINI_CHECKLIST_HSI_BOS_CHOCH.md#h4--frontera-protector-y-autor
 Sin seguimientos censurados. Ocho saltos de frontera y ninguno del protector. Entre comparaciones discordantes, la extensión favoreció al común y al distinto por igual: 7–7 al alza y 4–4 a la baja. El ancla común devolvió más veces la frontera, pero eso no demuestra pérdida de mando: sólo hubo tres pérdidas del protector. Conservar como vínculo genealógico, no promover como criterio de autoridad.
 
 **Evidencia reproducible:** script privado CONTRASTAR_ANCLAS_FXCLUB_2012_2018_H4_EXACTO.py, fase seal antes de score. SHA-256 del sello: b32acde412e3bb0499ef7186f18753cac1bdaf9e83c7a2062c26378817c8cf61. SHA-256 del recibo: f2e5260cd5d32c1c96742bb5fedde9163d640b772d800497ac1d7634dbeb3b73. Pasaron 116 prefijos, el espejo de selección de los cinco pares y 116 espejos de desenlace. Es un contraste de referencias de precio independientes de etiquetas, no una reconstrucción MSG V2 de autoridad para todo 2012–2018. Motor, D1, H1, producción y reservas intactos.
+
+## Auditoría acumulativa del ciclo de autoridad H4
+
+**Dictamen: evidencia metodológica insuficiente para nacimiento y relevo externos.** Sí se reproducen geometría, interacciones, estado y genealogía; eso no valida la interpretación del alcance. Investigar continuación del precio es una pregunta distinta. Esta meta-auditoría no ajusta umbrales, no cambia el motor y no abre una nueva prueba de mercado.
+
+### Matriz acumulativa de evidencia
+
+La muestra, regla causal, recibo y reproducción completos se mantienen en el apartado de origen indicado. Los denominadores pertenecen a cada contraste y no se suman como observaciones independientes. Cierre y referencias previas no eliminan por sí solos la circularidad.
+
+| Familia e hipótesis original | Muestra y puerta causal | Resultado, uso válido y límite |
+|---|---|---|
+| Fractales dinámicos, J6 y jerarquía provisional: separar candidato de nivel conocido | Casos sintéticos, variantes y replays truncados; confirmar antes de usar | **Representación:** origen/confirmación y jerarquía provisional reproducibles. El nivel visible no obtiene mando automáticamente. [Plan y verificación](#ict-40--desarrollo-estructural-h4). |
+| BOS/CHoCH, sesgo/momentum, FVG, contexto D1, entrega H1 y replay | Regresiones y caso sintético consolidado con 12 fichas; grafo reconstruible | **Representación y arquitectura:** interacciones, estados y zonas se pueden reproducir. Las variantes discrepan en alcance y ciclo; ni pasar regresión ni recibir contexto externo certifica la etiqueta. [Conciliación y alcance](#dictamen-ciego-de-espía-gpt-y-conciliación-sintética). |
+| A/B/C/D, simultáneos y ablación E07/E08: escoger qué lectura gobierna | Cinco pares 2025, prefijos causales y espejos; precedencia conocida | **Arquitectura:** procesamiento conjunto de propuestas; **inconcluso:** no hay desempate acreditado por escala, orden o tamaño. [Ablación](#resultado-de-e07e08). |
+| Genealogía y blind review: persistencia de referencias anteriores | 19 fichas, 61 cruces causales, siete lecturas superaron el filtro adicional; referencias anteriores conservadas | **Representación:** la genealogía permite reconstruir niveles; **no sustentado como autoridad:** ni compartir extremo ni que quede intacto un extremo más antiguo acredita jerarquía. [Auditoría](#resultado-de-la-auditoría-genealógica-h4). |
+| Bootstrap y orden de pivotes, con o sin padre previo | Cinco pares/con variantes; reloj, ablaciones, continuidad y salto separados | **Metodológicamente abierto:** quitar el alcance asignado deja cruces observables, pero no demuestra el nacimiento de un testigo externo. Tampoco exigir un padre resuelve cómo nacería el primero. [Nacimiento](#dictamen-de-cierre-autoridad-inicial-h4) y [orden/salto](#resultado-del-contraste-de-orden-y-salto). |
+| CUSUM, permanencia, distancia, 45 omisiones y protector previo | 218 episodios; umbrales en contexto y protección conocida antes del corte | **No promovidos:** distancia mejora falsas propuestas de 12 a 3 manteniendo tres aciertos, cubre sólo 3/48; CUSUM pierde los tres. Recuperar niveles previos aumenta falsos positivos; el problema precede al filtro. [Contraste](#resultado-del-lote-h4), [omisiones](#auditoría-paralela-de-los-45-positivos-no-anticipados) y [protectores](#resultado-ningún-filtro-de-protector-previo-pasó-el-umbral). |
+| Tramo grande, vela anterior, memoria, escalera, ticks | Cinco pares y controles causales; no sustituir niveles retrospectivamente | **Representación:** memoria recuperó 771 cierres con rupturas y preserva qué apoyo se pierde. **No promovidos:** mismo quiebre grande, dos desenlaces; rechazo de vela y ticks quitan aciertos; pérdida por escalones describe deterioro, no giro. [Tramo](#resultado-un-mismo-quiebre-del-tramo-principal-dos-desenlaces), [memoria](#resultado-del-híbrido-más-memoria-y-trazabilidad-no-autoridad-acreditada), [escalera](#resultado-tres-referencias-distintas-y-pérdida-por-escalones) y [ticks](#resultado-más-actividad-no-un-filtro-de-autoridad). |
+| Retesteo, primer contacto, cuatro variantes y cadena tras defensa | Antes de la ruptura siguiente, guardia y objetivo ya conocidos; deduplicación y censura | **Representación:** toque/defensa/pérdida son hechos distintos. **No promovidas:** defensa o retesteo obligatorio no separan continuación; de 26 defensas sólo una completó la secuencia y no se sostuvo. [Retesteo](#resultado-no-hubo-retesteo-en-los-cuatro-avances-con-apoyo), [variantes](#resultado-la-ampliación-no-confirma-un-sesgo-después-del-toque) y [cadena](#cierre-de-la-cadena-una-sola-ruptura-adicional-y-no-se-sostuvo). |
+| Réplica y caso opuesto de NZD/JPY | Dukascopy 2015–2018, contexto 2014, sin mezclar proveedores; auditoría sin etiquetas | 16/17 resueltos siguieron deterioro contrario, pero el supuesto relevo en +6 no conservó alcance independiente con el reloj estricto. **Inconcluso para transferencia.** [Réplica](#resultado-réplica-de-cuatro-años-en-nzdjpy) y [máscara](#dictamen-el-cruce-existe-el-alcance-externo-no-queda-acreditado). |
+| Reloj, recruces y huecos | 1.084 asignaciones; 143 empates, 79 casos únicos; tope de 96 h sin imputar | **Arquitectura:** igualdad al abrir no prueba orden causal. Llegaron 26 recruces tras reabrir seguimientos; cada uno pertenece a su vela. No acredita el evento original. [Reloj](#resultado-el-empate-de-apertura-es-recurrente) y [reejecución](#resultados-de-reejecución-h4-con-la-regla-de-96-horas). |
+| Seis metodologías: CUSUM acumulativo, DC e Intrinsic Time, multiescala, Harel, atomicidad, OHLC | Mismo replay, niveles congelados, réplicas y controles espejo | **Representación:** escalas pueden divergir y el desplazamiento no es tiempo cronológico. **Arquitectura:** conservar estados simultáneos y orden intravela no demostrado. CUSUM contextual, no autoridad. [Seis resultados](#resultados-de-los-seis-contrastes). |
+| Genealogía entre escalas, frontera gruesa y segunda frontera | 63 casos resueltos, 11 anclas compartidas sin testigo grueso independiente; 14.210 cierres/40 cruces gruesos estrictos; 223 episodios deduplicados de segunda frontera | **Representación de cruces**, no relevo: cuatro seguimientos gruesos completos sin acreditar. En segunda frontera hubo 33 cruces y cero protectores válidos antes de abrir; dos recruces posteriores apoyados devolvieron frontera. [Genealogía](#resultado-de-la-auditoría-causal-entre-escalas), [barrido](#resultado-del-barrido-de-rupturas-gruesas), [segunda frontera](#resultado-segunda-frontera-y-protector-nuevo) y [disponibilidad](#resultado-del-reloj-de-los-protectores). |
+| Dos cierres, recobro y anclas comunes | Dos recruces con protector y controles; nueve con apoyo posterior; 58 comparaciones ForexClub 2012–2018 con selección sellada y umbrales 2024 | **Representación:** cinco de nueve devolvieron frontera con protector intacto. **No promovidos:** dos cierres no distinguen, extensión 18–18 para anclas. **Inconcluso para autoridad:** contraste retrospectivo; no sustituye evidencia independiente. [Persistencia](#primer-punto-de-control-del-contraste-nocturno), [recobro](#resultado-nocturno-dos-hechos-que-deben-quedar-separados), [anclas](#resultado-con-forexclub-h4-20122018). |
+
+### Ciclo y puntos de falsación
+
+| Etapa y puerta existente | Hecho que ya se reproduce | Supuesto o límite; control que lo refutaría |
+|---|---|---|
+| **Nacimiento, V01–V02** | Identidades de objetivo, tramo, regreso y protector; cruce de un objetivo confirmado y asignación registrada por la variante | En el código, el primer tramo puede recibir EXTERNAL_REFERENCE por INITIAL_GEOMETRIC_REFERENCE_ONLY. Que el BOS use ese alcance y produzca ACTIVE no es una corroboración independiente. Si con idéntico prefijo y sin esa etiqueta todo se reduce a cruce local, no se acredita nacimiento. Se necesita un testigo de escala externa con origen, reloj y justificación independientes del tramo candidato. |
+| **Persistencia y sustitución, V03–V06/V09** | Mantener identidad y trazabilidad; BOS interno con protector externo intacto; protector retirado del rol aunque siga sin tocarse | La persistencia es condicional a una concesión anterior válida. El recobro de frontera no equivale a pérdida del protector ni el reemplazo en la misma dirección a giro. Se refuta una conservación si se observa pérdida causal de su protector exacto; una sustitución sin testigo independiente debe seguir como candidata y no anular retroactivamente al anterior. |
+| **Invalidación, V07** | Cruce al cierre de un protector conocido, retiro del estado y transición sin asignación opuesta automática. El salto, la suspensión y la doble mecha se registran por separado. | La ruptura se comprueba sin usar una etiqueta externa; su carácter **externo** depende de que el protector hubiera gobernado. Un salto de apertura, un solo toque o el orden intravela no observado refuta una lectura de ruptura continua; no demuestra por sí solo qué hacer metodológicamente con la autoridad al reabrir. |
+| **Transferencia y competencia, V08/V10** | Decisiones con fecha propia, alternativas simultáneas y abstención; nueva asignación observada no modifica el pasado. | Ni el resultado de seis velas ni el nuevo BOS pueden ser su propia prueba. Refutación: al retirar la etiqueta o las aristas derivadas, falta la referencia externa distinta, se rompe la precedencia estricta o un control de mera recuperación produce la misma supuesta evidencia. Se requiere protector viejo identificado y perdido, nuevo protector previo, vínculo con una frontera externa independiente y cruce confirmado en su propia vela. |
+
+**Coincidencia de tiempos:** un replay puede ordenar registros con el mismo
+timestamp para ejecutarse de forma determinista; eso no demuestra cuál se
+conoció primero en el mercado. **No certificar V01–V10:** hay soporte
+técnico de representación más fuerte para V03, V06, V07, V09 y V10; para
+V04–V05 y V08 hay candidatos, no promoción metodológica. V01–V02 carecen
+de un testigo independiente confirmado.
+
+**Decisión de investigación.** No repetir los filtros de continuación ni
+abrir otro barrido. El bloqueo es una referencia de escala externa que no
+nazca de la propia clasificación y que también falle en un control de
+recuperación local. La única reanudación justificada sería, si aparece un
+testigo nuevo con esa procedencia, registrarlo antes de abrir resultados y
+hacer un contraste puntual contra un control homologado en espejo. Hasta
+entonces dejar nacimiento y relevo sin acreditar. La reversión, reservas,
+D1, H1, motor, órdenes y producción quedan fuera.
+
+**Evidencia visual privada.** Atlas histórico de ocho recorridos y 24
+capturas de MSG V2 (15 archivadas y nueve nuevas); seis reconstrucciones
+SQLite y prefijos exactos de las dos anclas. Distingue la asignación del
+motor de la prueba independiente, que falta. SHA-256 del atlas:
+ee4cf4e757e39d9e77571a2dd4bfcb42aa751fdee636836ac8fb077d58e64518.
+No se publican las capturas. 290 regresiones offline y tres pruebas
+documentales aprobadas. Graphify conservó el mismo grafo de código:
+3.213 nodos, 8.663 aristas y coincidencia de los tres módulos auditados.
