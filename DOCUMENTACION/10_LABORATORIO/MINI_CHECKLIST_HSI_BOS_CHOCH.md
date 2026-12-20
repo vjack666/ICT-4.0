@@ -1874,7 +1874,7 @@ El [plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#continuación-del-contraste-de-au
 - [x] Matriz de hipótesis, recibos y resultados acumulados. Se distingue hecho observado, arquitectura, inferencia no promovida y criterio metodológico abierto.
 - [x] Trazado de identidades, cierre, procedencia y puntos de falsación de V01–V10 en las fases de nacimiento, persistencia, pérdida y relevo.
 - [x] 290 regresiones de laboratorio sin red ni acceso al bróker.
-- [ ] V01–V02 y V08: acreditar el alcance mediante testigo independiente de la propia etiqueta; sin testigo, no reabrir otro barrido de continuación.
+- [ ] V01–V02 y V08: acreditar el alcance mediante testigo independiente de la propia etiqueta. El [contraste focal de dependencia](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-acumulativa-del-ciclo-de-autoridad-h4) dio 0 testigos admisibles en 3 cortes ya conocidos, con 3 prefijos y 3 reflejos verificados; sin testigo nuevo, no reabrir otro barrido.
 - [ ] Aceptación metodológica de V01–V10. No se confunde la reproducibilidad de estados con validación del alcance.
 
 [Dictamen y matriz](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-acumulativa-del-ciclo-de-autoridad-h4).

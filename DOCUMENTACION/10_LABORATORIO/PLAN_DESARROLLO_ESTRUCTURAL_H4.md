@@ -3155,6 +3155,8 @@ hacer un contraste puntual contra un control homologado en espejo. Hasta
 entonces dejar nacimiento y relevo sin acreditar. La reversión, reservas,
 D1, H1, motor, órdenes y producción quedan fuera.
 
+**20-dic-2026 · Dependencia del protector, prueba focal.** Se fijaron antes de la relectura tres cortes ya existentes: EUR/GBP alcista y EUR/USD bajista (recruces con apoyo) y NZD/JPY +6 (control negativo). Se usaron sólo los replays ForexClub de desarrollo 2024–2025 y el histórico autorizado de Dukascopy, con procedencias separadas. Se fijaron P (protector candidato), Q (ancla gruesa anterior de comparación, no origen acreditado) y F (frontera previa), y se reconstruyó el prefijo OHLC con escalas congeladas 1×/4× sin leer etiquetas ni aristas de autoridad. Los tres P estaban disponibles antes de abrir (20, 16 y 8 horas, respectivamente), intactos, y hubo cruce verificable de F por cierre. En ningún caso se reconstruyó a tiempo una pierna gruesa que uniera P con F. EUR/GBP y EUR/USD devolvieron F en +6 y +5 sin perder P; en los tres cortes no se observó pérdida de P por cierre en la ventana de seis velas. Eso no convierte los P en internos por descarte ni prueba qué se invalidaría si cayeran. Tres prefijos y tres reflejos coincidentes. **Cero testigos admisibles: no procede aceptar ni emparejar un caso positivo.** Mantener transición y V01/V02/V08 abiertos; no abrir otro barrido. Recibo agregado privado SHA-256: `ef7d6c074cfc15c262455c6360bd1da74ff99748e0d278e76635838630ecc409`. Las tres gráficas son privadas; no se publican OHLC.
+
 **Evidencia visual privada.** Atlas histórico de ocho recorridos y 24
 capturas de MSG V2 (15 archivadas y nueve nuevas); seis reconstrucciones
 SQLite y prefijos exactos de las dos anclas. Distingue la asignación del

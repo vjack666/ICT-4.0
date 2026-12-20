@@ -1381,3 +1381,5 @@ el relevo no se valida por persistencia o por un nuevo BOS que se justifique
 a sí mismo. 290 regresiones offline aprobadas. Sin ajustes, apertura de
 reservas, cambios de motor, D1, H1, producción ni revisión externa.
 [Dictamen y controles V01–V10](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-acumulativa-del-ciclo-de-autoridad-h4).
+
+**Contraste focal posterior del protector H4.** En tres cortes de desarrollo ya conocidos sobrevivieron cruce y apoyo previo, pero ninguno acreditó el vínculo con la frontera gruesa. Dos recobraron la frontera sin perder el apoyo. Tres prefijos y tres reflejos verificados; sin testigo nuevo ni comparación positiva admisible. Se conserva transición, resultados anteriores y visor privado. Sin cambios de motor, umbrales, reservas, D1/H1 ni producción. Recibo `ef7d6c074cfc15c262455c6360bd1da74ff99748e0d278e76635838630ecc409`.
