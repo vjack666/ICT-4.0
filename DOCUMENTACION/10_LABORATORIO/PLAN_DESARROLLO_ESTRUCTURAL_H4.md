@@ -2,7 +2,9 @@
 
 > **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
 
-**Estado actual (19-dic-2026):** H4 listo para una sola auditoría externa. Resultado interno por fase: 4 (8/8), 5 (5/5), 6 (5/5), 7 (5/5), 8 (3/3), 9 (3/3), 10 preparación (4/4). Los listados generales describen el alcance; los controles numerados y sus recibos registran el cumplimiento verificado. La aprobación externa sigue pendiente. D1, producción y reservas no se tocaron.
+**20-dic-2026 · H4 sin certificar.** Los dos casos devolvieron la frontera con el protector intacto. Consulta el [resultado nocturno](#resultado-nocturno-dos-hechos-que-deben-quedar-separados), los [dos recorridos](#dos-recorridos-de-forexclub-en-2025) y la [criterios aprobados para la comparación pendiente](#continuación-del-contraste-de-autoridad-h4).
+
+**Antecedente técnico (19-dic-2026).** H4 listo para una sola auditoría externa. Resultado interno por fase: 4 (8/8), 5 (5/5), 6 (5/5), 7 (5/5), 8 (3/3), 9 (3/3), 10 preparación (4/4). Los listados generales describen el alcance; los controles numerados y sus recibos registran el cumplimiento verificado. La aprobación externa sigue pendiente. D1, producción y reservas no se tocaron.
 
 **Dirección técnica de la fábrica | 19 de diciembre de 2026**
 
@@ -2891,3 +2893,188 @@ de discriminación posterior se requiere una cohorte fijada de cruces con
 protector y desenlaces de ambos tipos; no repetir los nueve para ajustar
 un criterio hasta obtener un positivo. Motor, producción y reservas
 intactos. OBSERVE_ONLY_NO_ORDER; entry_authorized=false.
+
+### Qué se sabía al abrir cada vela
+
+**Revisión documental del 20-dic-2026 sobre `2f1a5a1`. H4 sigue sin certificarse.**
+En EUR/USD, mirar solo el último cierre habría ocultado la devolución
+de la frontera en la vela anterior. Para describir el recorrido hacen
+falta el primer cruce de vuelta y el estado al final de la ventana.
+Ninguno resuelve por sí mismo qué estructura mandaba.
+
+La **frontera** marca el extremo que se cruzó. En este ensayo se fijó
+con las 30 H4 reales anteriores a la pérdida del apoyo previo. El
+**protector nuevo** es el fractal identificado que sostiene el avance
+candidato. En un avance alcista, el precio puede cerrar de vuelta por
+debajo de la frontera y seguir por encima del protector. En uno bajista
+puede cerrar por encima de la frontera y seguir por debajo del protector.
+La **autoridad principal** exige además demostrar qué tramo protege ese
+fractal y desde cuándo.
+
+#### Dos recorridos de ForexClub en 2025
+
+**C** es el primer cruce por cierre de la segunda frontera. **R** es el
+recruce posterior a favor con protector ya conocido. Los desplazamientos
+cuentan velas H4 reales. La frontera ya estaba fijada en ambos casos
+al cierre de C−9. Hasta C+6 se usa el reloj del primer cruce. Las últimas filas se
+alinean por R para comparar las seis velas posteriores en ambos pares.
+
+| Momento | EUR/GBP al alza | EUR/USD a la baja |
+|---|---|---|
+| Al abrir C | El fractal se originó en C−3. Su confirmación coincide con la apertura de C. Hay empate. | El fractal se originó en C−1. Aún no había candidato utilizable. |
+| C+1 | Primera apertura con protector previo. Cierra por encima de la frontera. | Cierra por debajo de la frontera. El protector se confirma al cierre. |
+| C+2 | Sigue por encima. | Primera devolución por cierre. La apertura empata con la confirmación del protector. |
+| C+3 | Sigue por encima. | Primera apertura con protector previo. Cierra por encima de la frontera. |
+| C+4 | Primera devolución por cierre con el apoyo ya conocido. | Sigue por encima. |
+| C+5 | Recruce R al alza con protector previo. | Sigue por encima. |
+| C+6 | Primer cierre posterior a R, por encima. | Recruce R a la baja con protector previo. |
+| R+1 a R+4 | Los cuatro cierres siguen por encima de la frontera. | Los cuatro cierres siguen por debajo de la frontera. |
+| R+5 | Sigue por encima. | Devuelve la frontera por cierre. |
+| R+6 | Devuelve la frontera por cierre. | Cruza otra vez a favor. |
+| Protector de R | Ninguna apertura ni cierre lo comprometió hasta R+6. | Ninguna apertura ni cierre lo comprometió hasta R+6. |
+
+**El momento de confirmación cambia la lectura.** Cuando EUR/USD devolvió
+por primera vez la frontera, aún no se podía usar ese protector al abrir.
+En EUR/GBP ya se podía. En ambos casos R es un hecho nuevo. Atribuir a C
+el apoyo observado en R cambiaría lo que se sabía en C.
+
+Se recorrieron los 23 y 49 cortes del paquete privado MSG V2, respectivamente,
+comprobando las referencias, los lados de apertura y cierre y las marcas
+de disponibilidad contra el [diagnóstico del reloj](#resultado-del-reloj-de-los-protectores).
+La huella del recibo agregado coincide con el [resultado nocturno](#resultado-nocturno-dos-hechos-que-deben-quedar-separados).
+El visor presenta interacciones anotadas y deja la autoridad sin determinar.
+Esta revisión leyó esos cortes existentes. No regeneró los replays ni repitió
+las 290 regresiones. Los precios, horas e identificadores quedan en privado.
+
+Para explicar la diferencia, la [guía sintética de MSG V2](Evidencias/H4_AUTORIDAD_VISUAL/README.md)
+muestra una invalidación en el cierre 21 y otra autoridad recién en el 33.
+En el ejemplo de reemplazo, el cierre 59 cambia el protector activo aunque
+el anterior siga intacto. Esos ejemplos y sus espejos ilustran el programa.
+Los dos recorridos reales solo acreditan la secuencia de cruces.
+
+### Continuación del contraste de autoridad H4
+
+**Rubén aprobó esta actualización documental el 20-dic-2026.** El próximo
+investigador aplicará los [criterios acordados para ambos grupos](#comparación-con-y-sin-ancla-común).
+Antes de consultar desenlaces, deberá [comprobar si quedan episodios independientes](#antes-de-consultar-nuevos-desenlaces)
+y fijar el mínimo de casos comparables por sentido. El contraste sigue
+pendiente y H4 continúa sin certificarse.
+
+**Continúa** el [ensayo de segunda frontera](#ensayo-de-relevo-pérdida-protector-nuevo-y-segunda-frontera).
+Se conserva el [resultado negativo de dos cierres](#primer-punto-de-control-del-contraste-nocturno).
+**Se reemplaza solo para la comparación futura** la selección por protector
+obtenido más tarde por una selección definida antes de abrir la vela de cruce.
+De los 33 cruces originales, ninguno tenía protector válido al abrir. De
+los nueve con apoyo posterior, solo uno lo tuvo antes del desenlace, seis
+después y dos quedaron sin desenlace observado. La serie de nueve conserva
+su valor descriptivo. No puede medir cuánto anticipaba el protector en C.
+
+#### Qué falta para acreditar la escala principal
+
+- **Nacimiento.** Sin autoridad anterior, conservar el [dictamen de autoridad inicial](#dictamen-de-cierre-autoridad-inicial-h4).
+  Hace falta una referencia de escala mayor conocida antes del cruce que
+  distinga también un BOS interno y una pérdida sin giro. Sin ella, registrar
+  el cruce y dejar la autoridad indeterminada.
+- **Relevo.** Tras la pérdida demostrada del protector anterior, identificar
+  la pierna que une al protector nuevo con la frontera exacta. Debe constar
+  antes del cruce qué anclas la forman y cuándo se confirmaron. Si falta el
+  vínculo o compiten dos lecturas sin desempate causal, mantener la transición.
+  Un recobro del antiguo nivel tampoco restaura su autoridad automáticamente.
+
+#### Comparación con y sin ancla común
+
+**Decisión de Rubén del 20-dic-2026.** Comparar los cruces que comparten
+ancla entre la escala fina y la gruesa con cruces de anclas distintas.
+Ambos grupos entran en el estudio. La pregunta es si compartir el ancla
+aporta información sobre la extensión, la devolución de la frontera y la
+pérdida del protector cuando la geometría y la dirección son comparables.
+
+Identificar las dos anclas con el prefijo disponible antes de abrir la
+vela de cruce. Mantener el mismo criterio de protector previo y de
+[frontera independiente de escala mayor](#protocolo-para-todos-los-cierres-autorizados)
+en los dos grupos. La frontera de 30 velas de los ejemplos, por sí sola,
+no acredita esa escala.
+
+**Orden acordado para ambos grupos.** Primero se confirma la escala fina
+y después la gruesa. Ambas confirmaciones y sus registros deben estar
+disponibles antes de abrir la vela de cruce. Mantener el mismo orden
+permite comparar las anclas sin confundir su efecto con el del reloj.
+
+`confirmación fina < confirmación gruesa < apertura de la vela de cruce`
+
+Aplicar el criterio temporal antes de formar los grupos. Comparar las
+horas de confirmación, sin sustituirlas por el origen de los extremos
+ni por el orden en que aparecen los registros en MSG V2.
+
+| Evidencia disponible al abrir | Tratamiento |
+|---|---|
+| Se cumple el orden y ambas escalas identifican la misma vela y el mismo lado. | Grupo con ancla común. |
+| Se cumple el orden y las anclas identificadas corresponden a extremos distintos. | Grupo de control con ancla distinta. |
+| La escala gruesa se confirma primero. | Excluir de ambos grupos y registrar orden inverso. |
+| Las dos confirmaciones coinciden o una referencia queda disponible justo al abrir. | Excluir y distinguir empate entre escalas de empate con la apertura. |
+| Falta una identidad o una hora, o la referencia solo se conoce después de abrir. | Separar los casos sin evidencia suficiente de los casos con disponibilidad tardía. |
+
+Comparar dentro de la misma fuente, par, dirección y condición de cruce.
+Conservar la selección original de las anclas al avanzar el replay.
+Informar cuántos casos se excluyeron por cada motivo. Si faltan controles,
+mantener el orden acordado y declarar la insuficiencia de la muestra.
+
+La [auditoría anterior](#resultado-de-la-auditoría-causal-entre-escalas)
+solo permitió dos pares de control y ningún testigo grueso. La decisión
+fija cómo comparar los grupos. Sigue pendiente demostrar si quedan casos
+independientes y si el vínculo distingue la autoridad principal.
+
+#### Antes de consultar nuevos desenlaces
+
+1. **Comprobar si queda muestra.** Mantener por separado ForexClub MT5 Demo
+   (EUR/USD, GBP/USD, USD/JPY, AUD/USD y EUR/GBP, contexto 2024 y evaluación
+   2025) y [Dukascopy NZD/JPY](#resultado-réplica-de-cuatro-años-en-nzdjpy)
+   (selección y contexto 2014, evaluación 2015–2018). El barrido ya examinó
+   14.210 cierres. Cambiar el nombre de un episodio no lo vuelve inédito.
+   Excluir los episodios explorados, incluidos los 223 del ensayo y sus
+   recruces, y las ventanas solapadas del mismo par y fuente. Contar A/B/C/D
+   como lecturas del mismo episodio y conservar sus desacuerdos.
+2. **Fijar la comparación.** Antes de ver resultados, dejar constancia de las
+   exclusiones, el criterio de solapamiento, el mínimo de comparables por
+   sentido y los controles del mismo proveedor, par y dirección. Conservar
+   ambos sentidos por separado. Si no se puede demostrar independencia o
+   faltan controles, informar cuántos quedan y por qué. No abrir 2019–2023
+   ni 2026 para completar grupos.
+3. **Verificar el reloj en MSG V2.** Para cada referencia registrar origen,
+   confirmación, disponibilidad y apertura evaluada. Exigir confirmación y
+   disponibilidad estrictamente anteriores a la apertura. El [proyector](../../10_LABORATORIO/Experimentos/proyectar_msg_v2.py)
+   admite igualdad en las referencias `H4_AT_OPEN`. El [control temporal](../../10_LABORATORIO/Experimentos/MSG_V2/autoprueba_tiempo_h4.py)
+   distingue ese empate. Un prefijo válido con empate no prueba prioridad.
+   Congelar identidades y niveles al abrir. Comprobar al cierre el cruce de
+   cuerpo y cualquier compromiso del protector sin sustituirlo por otro.
+4. **Separar los hechos.** Conservar el seguimiento de seis H4 reales tras
+   el cruce, separado del diagnóstico de doce desde la primera apertura
+   elegible. En el ensayo de 30 velas se mide la extensión desde la frontera
+   por media amplitud logarítmica del rango congelado. Si se usa DC 4×,
+   definir antes su propio rango de referencia y separar los resultados.
+   Registrar primera extensión, primera devolución por cierre, primera pérdida del protector
+   por cierre y lado final. Otro cruce a favor no equivale a alcanzar la
+   extensión. Conservar coincidencias sin deducir orden intravela. Separar
+   salto de apertura, mecha y compromiso previo. Si la vela ya abre más allá
+   del protector en contra del avance, marcarlo comprometido en la apertura.
+   No atribuir una nueva ruptura al cierre ni restaurarlo al volver el precio.
+5. **Declarar la cobertura.** Aplicar la [regla inclusiva de 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas)
+   y guardar la comparación estricta. Reanudar en la vela real siguiente,
+   sin rellenar. Si el hueco supera el límite, investigar y dejar incompleto
+   el tramo no verificable. Conservar los hechos previos al corte. Distinguir
+   ventana completa sin evento de seguimiento truncado. En la [reejecución](#resultados-de-reejecución-h4-con-la-regla-de-96-horas)
+   se completaron los cuatro seguimientos de frontera gruesa y ninguno aportó
+   el testigo nuevo.
+
+**Criterio de cierre.** Si faltan casos comparables, desenlaces distintos o
+una referencia independiente, el resultado es evidencia insuficiente. El
+recuento de elegibles sigue pendiente. No se ha seleccionado una variante,
+certificado H4 ni autorizado cambios en D1, el motor o producción.
+
+**Base metodológica.** [Giobbie-Hurder y colaboradores](https://pmc.ncbi.nlm.nih.gov/articles/PMC3732313/)
+explican el sesgo de agrupar desde el inicio por información que aparece
+después. [Van den Akker y colaboradores](https://open.lnu.se/index.php/metapsychology/article/view/2625)
+proponen declarar el conocimiento previo al analizar datos existentes.
+Estas referencias orientan el diseño de la comparación. La evidencia de H4
+procede del [laboratorio](BITACORA_LABORATORIO_ICT4.md#2026-12-19-cierre-nocturno-persistencia-h4)
+y sus [controles](MINI_CHECKLIST_HSI_BOS_CHOCH.md#h4--frontera-protector-y-autoridad).

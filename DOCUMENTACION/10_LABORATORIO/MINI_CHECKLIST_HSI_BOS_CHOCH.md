@@ -2,6 +2,8 @@
 
 > **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
 
+**H4 al 20-dic-2026.** [Frontera, protector y autoridad](#h4--frontera-protector-y-autoridad). El relevo sigue sin acreditarse.
+
 **Fecha:** 18-dic-2026 · **Responsable:** Dot, laboratorio ICT 4.0
 **Plan padre:** [Plan fractal estructural](PLAN_FRACTAL_ESTRUCTURAL.md), F-02b a F-05a.
 **Objetivo:** saber qué nivel cruzó el precio, si era interno o principal y qué
@@ -1836,3 +1838,24 @@ Ver [resultado, reproductor y límites en el plan H4](PLAN_DESARROLLO_ESTRUCTURA
 - [ ] Demostrar evidencia estructural incremental: 2 pares de control comparables, 0 testigos gruesos históricos. Evidencia insuficiente; no se acredita autoridad externa ni se certifica H4.
 
 Resultados y reproducción: [plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-de-la-auditoría-causal-entre-escalas).
+
+## H4 — Frontera, protector y autoridad
+
+**20-dic-2026 · Revisión documental.** El [resultado nocturno](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-nocturno-dos-hechos-que-deben-quedar-separados)
+rige la interpretación de los controles anteriores. H4 sigue sin certificarse.
+
+- [x] Cotejar la huella del recibo y recorrer los [72 cortes guardados de EUR/GBP y EUR/USD](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#dos-recorridos-de-forexclub-en-2025). En el primer cruce hubo un empate y un caso sin candidato previo, respectivamente.
+- [x] Separar el primer regreso del cierre final. En EUR/USD hubo devolución en R+5 y otro cruce a favor en R+6. En EUR/GBP hubo devolución en R+6. Ambos conservaron el protector del recruce R.
+- [x] Conservar el resultado negativo de dos cierres y la distinción entre seis velas desde R y doce desde la apertura elegible. Las 290 regresiones corresponden al ensayo anterior.
+- [x] Acordar la [comparación con y sin ancla común](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#comparación-con-y-sin-ancla-común). Usar como controles los casos con anclas distintas identificadas que cumplan el mismo criterio temporal.
+- [x] Fijar para ambos grupos el orden estricto `confirmación fina < confirmación gruesa < apertura de la vela de cruce`.
+- [x] Registrar la aprobación documental de Rubén del 20-dic-2026 para continuar desde estos criterios. El contraste y la certificación de H4 siguen pendientes.
+- [ ] Verificar el orden y la disponibilidad previa en cada prefijo. Contar aparte el orden inverso, los empates entre escalas o con la apertura, los datos ausentes y las referencias tardías.
+- [ ] Clasificar las anclas de los casos elegibles y comprobar la comparabilidad por geometría, fuente, par, sentido y condición de cruce.
+- [ ] Identificar un testigo de escala previo para el nacimiento y el relevo que descarte el cruce interno y la pérdida sin giro.
+- [ ] Verificar que quedan episodios independientes. Fijar exclusiones, solapamientos, mínimo y controles por fuente, par y sentido antes de ver desenlaces. Evitar duplicados de variantes y recruces.
+- [ ] Comprobar en cada prefijo que frontera, pierna y protector eran conocidos estrictamente antes de abrir. Separar empates, saltos y compromisos previos. Verificar también el reflejo.
+- [ ] Registrar extensión, devolución, pérdida del protector y cierre final por separado. Aplicar 96 horas inclusive sin imputación, comparar con el control estricto y distinguir censura de ventana completa sin evento.
+- [ ] Informar los denominadores y las causas de exclusión. Si falta comparación, conservar el dictamen de evidencia insuficiente y las reservas cerradas.
+
+El [plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#continuación-del-contraste-de-autoridad-h4) conserva las definiciones, las preguntas pendientes y los criterios de cierre.
