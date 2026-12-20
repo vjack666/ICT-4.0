@@ -2759,3 +2759,39 @@ tardío con uno realmente utilizable: evaluar disponibilidad estricta e
 integridad en cada apertura posterior. Informar si llega antes, en el
 mismo corte o después del desenlace geométrico ya congelado. Sin reservas,
 órdenes, producción o revisión externa.
+### Resultado del reloj de los protectores
+
+Prerregistro `588d23f`; misma cohorte de 33 segundos cruces y 67 lecturas
+A/B/C/D. **31** no tenían candidato admisible previamente visible, **uno**
+tenía un candidato pendiente y **uno** confirmó al mismo instante que la
+apertura. No hubo casos con un protector ya conocido pero comprometido,
+ni candidatos descartados como categoría principal. La conclusión no
+cambió por variante del mismo caso.
+
+- En las seis velas reales posteriores **9/33** obtuvieron un protector
+  utilizable: cinco de origen a más tardar en el cruce, cuatro nacidos
+  después. En los otros 24 no hubo protector utilizable. Una disponibilidad
+  tardía fue anterior al desenlace geométrico; seis posteriores, y dos no
+  tienen desenlace geométrico observado.
+- **Dos** episodios dieron un nuevo cruce por cierre de la misma frontera
+  con protector ya utilizable, sin haber recobrado antes el nivel inicial:
+  EUR/GBP alcista en la quinta vela posterior al cruce original y EUR/USD
+  bajista en la sexta. Con el mismo criterio de seguimiento, ambos
+  recobraron la frontera luego (seis y cinco velas, respectivamente).
+  Son cruces nuevos observados, no validación retrospectiva ni prueba de
+  transferencia externa duradera.
+
+Se hicieron 67 comparaciones con el ensayo congelado, 67 prefijos y 67
+reflejos recíprocos. Cero censuras en la ventana posterior de esta cohorte.
+Reproducir con `AUDITAR_RELOJ_PROTECTOR_SEGUNDA_FRONTERA_H4.py
+RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`; SHA-256 del recibo:
+`7e88d0c81be7bd0d52f5db37177c7b8af09639ac89015cd852e7b4b2dfab270e`.
+Para el seguimiento de ambos recruces, usar el marcador
+`first_body` del recibo privado y la función `post` del ensayo original
+con la misma frontera y media amplitud logarítmica congeladas. No se
+publican precios de las velas ni registros privados. Sin cambios del
+motor, reservas, producción ni órdenes.
+
+La prioridad siguiente es distinguir persistencia de un cruce seguido de
+recobro, con estos dos como contraejemplos. No extender o mover la
+confirmación de manera retrospectiva.

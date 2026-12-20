@@ -1353,3 +1353,9 @@ sin imputación ni cambio de producción. [Informe y recibos](PLAN_DESARROLLO_ES
 223 episodios deduplicados, 33 segundos cruces sin protector nuevo previo,
 18 recobros posteriores y ningún relevo completo bajo la regla fijada.
 442 prefijos, 442 reflejos y seis controles. [Resultados](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-segunda-frontera-y-protector-nuevo).
+
+## 2026-12-19: reloj del protector en 33 segundas fronteras
+
+31 sin candidato previo, 1 pendiente, 1 empate. Nueve protectores empezaron
+a ser utilizables más tarde. Dos recruces ocurrieron con apoyo nuevo,
+pero ambos devolvieron la frontera. [Diagnóstico y recibo](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-del-reloj-de-los-protectores).
