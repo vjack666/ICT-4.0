@@ -1859,3 +1859,12 @@ rige la interpretación de los controles anteriores. H4 sigue sin certificarse.
 - [ ] Informar los denominadores y las causas de exclusión. Si falta comparación, conservar el dictamen de evidencia insuficiente y las reservas cerradas.
 
 El [plan H4](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#continuación-del-contraste-de-autoridad-h4) conserva las definiciones, las preguntas pendientes y los criterios de cierre.
+
+#### Cierre del contraste de anclas con ForexClub 2012–2018
+
+- [x] Tramo autorizado expresamente; cinco pares y umbrales sin ajuste.
+- [x] Selección sellada antes de examinar desenlaces: 27 comparaciones alcistas y 31 bajistas. Pasaron 116 prefijos y 116 espejos de desenlace.
+- [x] Igual recuento de extensiones en ambos grupos; más devoluciones con ancla común. No promovida como criterio.
+- [ ] Acreditar autoridad externa mediante un testigo independiente; H4 sin certificar.
+
+[Resultado, límites y huellas](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#resultado-con-forexclub-h4-20122018).

@@ -2,7 +2,7 @@
 
 > **Continuidad histórica (D1/H4/H1/M15):** aplica la [regla transversal de huecos de hasta 96 horas](../03_DATOS_MERCADO/README.md#continuidad-histórica-de-hasta-96-horas) en laboratorio y replay; la prueba estricta queda como control y no se cambia producción.
 
-**20-dic-2026 · H4 sin certificar.** Los dos casos devolvieron la frontera con el protector intacto. Consulta el [resultado nocturno](#resultado-nocturno-dos-hechos-que-deben-quedar-separados), los [dos recorridos](#dos-recorridos-de-forexclub-en-2025) y la [criterios aprobados para la comparación pendiente](#continuación-del-contraste-de-autoridad-h4).
+**20-dic-2026 · H4 sin certificar.** La [ampliación retrospectiva del contraste](#resultado-con-forexclub-h4-20122018) no mostró ventaja del ancla común para la extensión. Los dos casos devolvieron la frontera con el protector intacto. Consulta el [resultado nocturno](#resultado-nocturno-dos-hechos-que-deben-quedar-separados), los [dos recorridos](#dos-recorridos-de-forexclub-en-2025) y la [criterios aprobados para la comparación pendiente](#continuación-del-contraste-de-autoridad-h4).
 
 **Antecedente técnico (19-dic-2026).** H4 listo para una sola auditoría externa. Resultado interno por fase: 4 (8/8), 5 (5/5), 6 (5/5), 7 (5/5), 8 (3/3), 9 (3/3), 10 preparación (4/4). Los listados generales describen el alcance; los controles numerados y sus recibos registran el cumplimiento verificado. La aprobación externa sigue pendiente. D1, producción y reservas no se tocaron.
 
@@ -811,6 +811,7 @@ Mantendremos la metodología acumulada de D1.
 | Periodo | Utilización |
 |---|---|
 | 2019–2023 | 🔒 Reserva cerrada |
+| 2012–2018 | ForexClub H4 de cinco pares, sólo ampliación del contraste de anclas; autorizado por Rubén el 20-dic-2026, 08:51 Ecuador |
 | 2024 | Contexto inicial y calibración autorizada |
 | 2025 | Desarrollo y replay causal |
 | 2026 | 🔒 Reserva cerrada |
@@ -3019,6 +3020,15 @@ Conservar la selección original de las anclas al avanzar el replay.
 Informar cuántos casos se excluyeron por cada motivo. Si faltan controles,
 mantener el orden acordado y declarar la insuficiencia de la muestra.
 
+**Ampliación autorizada (20-dic-2026, 08:51 Ecuador).** Usar sólo
+ForexClub H4 de 2012–2018 para aumentar la muestra de este contraste;
+2019–2023 y 2026 permanecen cerrados. Se congelan los umbrales numéricos
+de ForexClub que salieron de 2024, sin ajustarlos al lote antiguo.
+Es una aplicación retrospectiva de una regla ya fijada, no una validación
+cronológica hacia adelante. El replay no debe usar velas posteriores a
+cada corte para decidir su elegibilidad. Mantener el mínimo de cinco
+comparaciones independientes por sentido; no tocar D1, H1, motor ni producción.
+
 La [auditoría anterior](#resultado-de-la-auditoría-causal-entre-escalas)
 solo permitió dos pares de control y ningún testigo grueso. La decisión
 fija cómo comparar los grupos. Sigue pendiente demostrar si quedan casos
@@ -3078,3 +3088,20 @@ proponen declarar el conocimiento previo al analizar datos existentes.
 Estas referencias orientan el diseño de la comparación. La evidencia de H4
 procede del [laboratorio](BITACORA_LABORATORIO_ICT4.md#2026-12-19-cierre-nocturno-persistencia-h4)
 y sus [controles](MINI_CHECKLIST_HSI_BOS_CHOCH.md#h4--frontera-protector-y-autoridad).
+
+#### Resultado con ForexClub H4 2012–2018
+
+**Dictamen: el ancla común no mostró una ventaja para identificar autoridad externa.** Se superó el mínimo pactado; no se descarta la hipótesis en general ni se certifica H4.
+
+- ForexClub MT5 Demo, cinco pares, reloj del bróker no certificado como UTC histórico. Umbrales 1× y 4× congelados a partir de 2024; la aplicación a 2012–2018 es retrospectiva. De 54.330 aperturas, se incluyeron 54.325 velas completas; el último cierre de cada par quedó en el límite o fuera. No se incorporaron episodios de ForexClub 2025 ni NZD/JPY de Dukascopy.
+- De 742 cruces gruesos por cierre se excluyeron 363 por orden inverso, 118 por empate en la apertura y 45 por empate entre escalas. De los 216 que pasaron el orden y la geometría, se excluyeron 21 por solapamiento o ancla gruesa repetida. Se emparejaron 116 episodios de 195; quedaron 79 sin control. Se emparejó dentro de cada par y sentido por cercanía de la amplitud gruesa normalizada, congelada al abrir. Empates: cercanía temporal y luego primera apertura. No se supone independencia estadística entre instrumentos.
+- Seguimiento de seis velas H4 reales, continuidad de 96 h, sin imputación. La extensión exige cierre a media amplitud logarítmica desde la frontera, según el rango grueso congelado. Devolución y pérdida se registran por separado al cierre; saltos aparte. Los acontecimientos pueden coexistir en una ventana.
+
+| Sentido | Comparaciones | Extensión: común / distinta | Devolución: común / distinta | Pérdida del protector: común / distinta |
+|---|---:|---:|---:|---:|
+| Alcista | 27 | 12 / 12 | 12 / 9 | 1 / 1 |
+| Bajista | 31 | 6 / 6 | 21 / 16 | 1 / 0 |
+
+Sin seguimientos censurados. Ocho saltos de frontera y ninguno del protector. Entre comparaciones discordantes, la extensión favoreció al común y al distinto por igual: 7–7 al alza y 4–4 a la baja. El ancla común devolvió más veces la frontera, pero eso no demuestra pérdida de mando: sólo hubo tres pérdidas del protector. Conservar como vínculo genealógico, no promover como criterio de autoridad.
+
+**Evidencia reproducible:** script privado CONTRASTAR_ANCLAS_FXCLUB_2012_2018_H4_EXACTO.py, fase seal antes de score. SHA-256 del sello: b32acde412e3bb0499ef7186f18753cac1bdaf9e83c7a2062c26378817c8cf61. SHA-256 del recibo: f2e5260cd5d32c1c96742bb5fedde9163d640b772d800497ac1d7634dbeb3b73. Pasaron 116 prefijos, el espejo de selección de los cinco pares y 116 espejos de desenlace. Es un contraste de referencias de precio independientes de etiquetas, no una reconstrucción MSG V2 de autoridad para todo 2012–2018. Motor, D1, H1, producción y reservas intactos.
