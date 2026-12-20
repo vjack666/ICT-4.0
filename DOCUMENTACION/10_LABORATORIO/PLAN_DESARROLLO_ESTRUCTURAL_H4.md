@@ -2609,3 +2609,13 @@ separado el estado visible al reabrir y las rupturas posteriores. El control
 estricto anterior se conserva. No se ajusta el umbral para conseguir un
 relevo ni se presupone orden intrahueco. Motor, reservas y producción
 intactos. OBSERVE_ONLY_NO_ORDER; entry_authorized=false.
+### Reejecución de seguimientos censurados con la regla de 96 horas
+
+Comparar sin sobreescribir recibos: misma cohorte sellada, referencias,
+relojes y ventanas medidas en velas reales; conservar fin de serie y
+discontinuidades graves como censura. Usar tolerancia en el seguimiento,
+no para cambiar el nacimiento de episodios sellados ni reajustar alarmas.
+Separar salto de apertura de ruptura por cuerpo dentro de la vela; no
+deducir orden durante el hueco. La confirmación registrada al reabrir no
+se retrotrae al último cierre nominal. Distinguir pruebas reejecutadas de
+diagnósticos que sólo heredan su población de una prueba anterior.
