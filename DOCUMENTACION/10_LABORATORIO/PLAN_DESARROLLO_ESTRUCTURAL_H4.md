@@ -2834,3 +2834,18 @@ RAIZ_REPLAYS DIRECTORIO_RECIBOS MUESTRA_DUKASCOPY`. Para continuar, no
 repetir este contraste ni extrapolar a autoridad: buscar primero evidencia
 precisamente observable de protección intacta y de no recobro posterior,
 separando oportunidad de comparación y censura. Motor y reservas intactos.
+### Contraste nocturno 2: recobro de frontera frente a pérdida de protector
+
+Para los nueve casos que obtuvieron protector utilizable en seis velas,
+congelar la identidad a la primera apertura elegible del diagnóstico
+anterior y mantener la frontera predefinida. Seguir doce velas reales
+desde esa apertura, con todos los cortes observables; no backfill.
+Registrar por separado el primer recobro de frontera, el primer compromiso
+por apertura, el primer cierre que cruza el protector y el primer cruce
+a favor con el protector aún intacto. Si una apertura ya está al otro lado
+del protector, no contar su cierre como cruce nuevo por cuerpo. Una vez
+comprometido no se restaura retrospectivamente. Informar orden al cierre
+conjunto sin inventar secuencia dentro de la vela. En los dos casos con
+recruce respaldado ya sellados, comprobar explícitamente si su devolución
+observada ocurrió antes de que se comprometiera ese mismo protector.
+Es una auditoría de estados, no una señal ni acreditación de autoridad.
