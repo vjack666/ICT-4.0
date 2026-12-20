@@ -2663,3 +2663,43 @@ Alcance: estudios H4 históricos de esta línea con censura, seguimiento
 recortado o exclusión previa por continuidad. Otras pruebas que conservan
 cohortes o motores distintos no se recalibraron. Los ensayos de D1/H1/M15
 y producción no se modificaron. No se publicaron velas privadas.
+## Ensayo de relevo: pérdida, protector nuevo y segunda frontera
+
+### Prerregistro
+
+Usar el inventario congelado de CHoCH externos de los seis replays
+autorizados sólo como fuente de candidatos iniciales; no usar su etiqueta
+como respuesta. Exigir identidad del protector previo, disponibilidad
+estrictamente anterior a la apertura y pérdida por cruce de cuerpo
+confirmado al cierre. Auditar deduplicación por par, corte, dirección y
+origen del protector, conservando la discrepancia entre A/B/C/D.
+
+Antes de la vela de pérdida congelar el extremo contrario de las treinta
+H4 reales anteriores como **segunda frontera geométrica independiente**;
+si el cierre de pérdida ya la superó o coincide con el nivel perdido,
+no hay segunda frontera utilizable. No mover la frontera ni bajar el
+umbral en función del resultado. En las doce velas reales siguientes
+(regla transversal 96h) clasificar: recuperación por cierre del nivel
+anterior antes de la segunda ruptura, salto de apertura por frontera,
+ruptura de frontera sin protector, ruptura de frontera con protector
+nuevo, sin evento y censura. No imputar velas; no deducir orden si se
+tocaron ambos extremos.
+
+El protector candidato es el último fractal confirmado de lado opuesto
+al avance en cada variante, nacido después de la vela de pérdida,
+conocido estrictamente antes de la apertura de la segunda ruptura, del
+lado correcto de la frontera, e intacto desde que se originó hasta el
+cierre que evalúa la ruptura. Un recobro previo impide acreditar ese
+relevo en el episodio, no reactiva por sí mismo la autoridad previa.
+Una primera ruptura sin protector no se valida retroactivamente.
+
+Comparar contra cruce de frontera sin filtro de protector, y contra
+casos de recobro que conservan par/dirección cuando exista comparación.
+Medir durante seis velas reales después de las primeras rupturas de
+frontera, no antes: extensión por la mitad del rango congelado o recobro
+por cierre de la frontera (primer desenlace observable); salto separado
+y censura explícita. Es una comprobación geométrica, no una evaluación
+de trading ni de autoridad externa verdadera. Probar reflejo recíproco,
+prefijos y divergencias entre variantes. No tocar motor, reservas ni
+producción; no autorizar orden ni revisión externa. No volver a elegir
+horizonte por resultados.
