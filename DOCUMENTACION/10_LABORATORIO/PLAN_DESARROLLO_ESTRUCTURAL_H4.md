@@ -3141,7 +3141,23 @@ La muestra, regla causal, recibo y reproducción completos se mantienen en el ap
 
 **Coincidencia de tiempos:** un replay puede ordenar registros con el mismo
 timestamp para ejecutarse de forma determinista; eso no demuestra cuál se
-conoció primero en el mercado. **No certificar V01–V10:** hay soporte
+conoció primero en el mercado. Para admitir un testigo histórico, la frontera,
+el protector y su vínculo deben constar en un registro original fechado
+estrictamente antes de abrir la vela del cruce. Un empate a la apertura no
+acredita orden, y una reconstrucción posterior no reemplaza al registro original.
+
+**ICT 2.0 y 3.0: auditoría focal de procedencia.** Los contratos e informes
+fechados de ICT 2.0 revisados aportan contexto, pero no registran el vínculo
+explícito entre protector y frontera H4 antes del cruce. El [inventario de
+ICT 3.0](https://github.com/vjack666/SMC3.0/blob/main/reports/ict3_recovery_20261210/INVENTARIO_HISTORICO.md)
+documenta que sus capturas usaron el motor ICT 2.0 fijado en `f453bf2`; una
+coincidencia producida por ese mismo cálculo no ofrece una segunda confirmación.
+No se encontró un registro independiente admisible en el material revisado.
+Estos archivos pueden orientar la búsqueda, pero no acreditan V01 ni V02.
+V08 requiere además documentar qué protector previo se perdió antes del relevo.
+Las tres puertas siguen abiertas; el hallazgo no excluye otras fuentes.
+
+**No certificar V01–V10:** hay soporte
 técnico de representación más fuerte para V03, V06, V07, V09 y V10; para
 V04–V05 y V08 hay candidatos, no promoción metodológica. V01–V02 carecen
 de un testigo independiente confirmado.
