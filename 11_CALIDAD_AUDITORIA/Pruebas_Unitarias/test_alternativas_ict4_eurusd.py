@@ -5,13 +5,23 @@ import unittest
 from datetime import datetime
 from fractions import Fraction
 from hashlib import sha256
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"10_LABORATORIO/Experimentos/Intradia"))
+from sesiones_civiles import TZDATA_VERSION
 from clasificar_bordes_desarrollo import shape
 from protocolo_prospectivo import Identity, intake, SCOPES
 from ejecucion_sintetica import _solve_quote_path, Quote, Signal, simulate
 from auditar_comision_demo import summarize
+
+
+def _tzdata_disponible():
+    """True only when the pinned lab timezone data is installed."""
+    try:
+        return version("tzdata") == TZDATA_VERSION
+    except PackageNotFoundError:
+        return False
 
 
 class FactoryAlternatives(unittest.TestCase):
@@ -22,6 +32,7 @@ class FactoryAlternatives(unittest.TestCase):
         self.assertEqual(shape(raw("2026-11-06T23:45"),raw("2026-11-08T23:00")),"INCLUYE_SABADO_EN_RELOJ_ORIGINAL")
         self.assertEqual(shape(raw("2026-11-04T23:45"),raw("2026-11-05T00:15")),"CRUZA_DIA_SIN_SABADO")
 
+    @unittest.skipUnless(_tzdata_disponible(), "Use isolated requirements-lab.txt (tzdata==2026.6).")
     def test_spread_remains_in_both_prices_and_stress_cannot_change_the_baseline(self):
         # March 10 2026, 09:15 New York; use a synthetic UTC time.
         from datetime import timezone
