@@ -153,6 +153,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 - [Catálogo de fuentes migradas](10_LABORATORIO/Migracion_ICT3/CATALOGO_FUENTES_MIGRADAS.md)
 
 - [Migración ICT 3.0](10_LABORATORIO/Migracion_ICT3/README.md)
+- [Anexo HSI 2026-12-19 del stash](10_LABORATORIO/MINI_CHECKLIST_HSI_BOS_CHOCH_ANEXO_20261219.md)
 - [LABORATORIO](10_LABORATORIO/README.md)
 
 ## 11 CALIDAD AUDITORIA
@@ -162,6 +163,7 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 ## 12 MEMORIA
 
 - [MEMORIA](12_MEMORIA/README.md)
+- [Bitácora JARVIS ICT 4.0 — 2026-12-21](12_MEMORIA/Bitacora/ICT4-HERMES-20261221.md)
 
 ## 13 REPORTES
 
