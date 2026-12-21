@@ -47,4 +47,4 @@ Al revisar la misma idea, conserva su ID y el historial de cambios. Una idea con
 
 La versión 1.0 define una ficha común para que el CEO pueda verificar el análisis. Reproduce los casos de la [ficha](FICHA_EJEMPLO.md) por separado. Comprueba que se distingan los tres estados, que un dato ausente bloquee la tarea y que ninguna salida autorice una operación.
 
-Referencias del proyecto · [Contratos del CEO](../CEO/CONTRATOS.md) · [Protocolo](../PROTOCOLO.md)
+Referencias del proyecto · [Contratos del CEO](../CEO/CONTRATOS_LEGADOS.md) · [Protocolo](../PROTOCOLO_LEGADO.md)

@@ -19,6 +19,8 @@ Fuente oficial de documentos. No todos los módulos están implementados.
 
 ## 01 AGENTES
 
+- [01_AGENTES/Analista/CONTRATO](01_AGENTES/Analista/CONTRATO.md)
+- [01_AGENTES/Analista/FICHA_EJEMPLO](01_AGENTES/Analista/FICHA_EJEMPLO.md)
 - [01_AGENTES/Analista_Macro/CONTRATO](01_AGENTES/Analista_Macro/CONTRATO.md)
 - [01_AGENTES/Analista_Macro/CRITERIOS_ACEPTACION](01_AGENTES/Analista_Macro/CRITERIOS_ACEPTACION.md)
 - [01_AGENTES/Analista_Macro/HERRAMIENTAS](01_AGENTES/Analista_Macro/HERRAMIENTAS.md)
