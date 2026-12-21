@@ -1387,3 +1387,8 @@ reservas, cambios de motor, D1, H1, producción ni revisión externa.
 ### 2026-12-20 · Jerarquía reconstruida desde velas, seis hipótesis
 
 36 casos sintéticos OHLC y 36 espejos; 17/18 pares preservaron una historia fina distinta con el mismo camino grueso. En seis episodios históricos, uno admitió cuatro caminos alternativos; no se acreditó ningún apoyo interior indispensable ni autoridad H4. El control GBP/USD de recuperación también dio un camino único. 290 regresiones offline y 68 cortes SQLite con verificación en visor MSG V2. [Resultados y límites](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-acumulativa-del-ciclo-de-autoridad-h4). Recibo `ca7cb1569fa0631a4dd9db80dea6a95bb7ad3ad86c56502709455b0820fa14bb`. Motor y reservas intactos.
+
+
+### 2026-12-21 - Lectura intradia de D1 a M15
+
+Replay EUR/USD ForexClub 2024-2025: 202 episodios de frontera sin solapamiento (28 perdidas solo H1, 11 en H1 y H4, 163 sin perdida nativa). Aviso M15: 469/2.844 ventanas, 282 tempranos y 99 sin confirmacion H1. La pausa se sostuvo hasta confirmar en 252 ventanas. Con cuatro contextos congelados D1/H4/H1: 3.860 ventanas y 318 pausas sostenidas de 600 avisos; mediana de 30 min. El reloj civil se uso con hipotesis UTC+2/UTC+3; el desfase historico sigue sin acreditar. [Metodo, cuatro escenarios y limites](ESTADO_PILOTO_INTRADIA_EURUSD.md#2026-12-21-lectura-d1-h4-h1-m15-y-pausa-intradia). Scripts y siete recibos en Eva, fuera de Git. Sin cambio de motor, produccion, reservas ni certificacion.
