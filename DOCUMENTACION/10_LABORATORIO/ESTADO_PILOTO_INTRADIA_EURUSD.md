@@ -40,3 +40,21 @@ Ventanas no solapadas de tres horas en el reloj original del broker, con grillas
 Mediana de 30 min en las pausas sostenidas de los cuatro grupos. No trasladar estos resultados a entradas, salidas, ganancias ni autoridad H4. D1/H4 describen contexto, H1 confirma su propio apoyo y M15 puede pausar una idea nueva en laboratorio. Continuacion rindio mejor segun esta metrica descriptiva; no se descartan otros contextos ni se activan alertas.
 
 **Trazabilidad.** Recibos y scripts privados en el laboratorio local de Eva, carpeta `Recibos_20261221`, con manifiesto SHA-256. Se reprodujeron y guardaron los siete ensayos de frontera, aviso, reloj, pausa, escenarios y controles sinteticos; el transporte H4 -> H1 y el contraste anterior H1 -> H4 se registran aqui como antecedentes, no como nuevas ejecuciones del paquete. No hay OHLC, bases ni recibos privados en este cambio documental.
+
+
+## 2026-12-21: reloj UTC independiente y dos ventas del piloto
+
+**Dictamen de desarrollo.** Se verificó el reloj de las dos fechas estudiadas; no se certifica toda la serie, el calendario del servidor ni la rentabilidad del setup. No se cambió la receta ni se enviaron órdenes.
+
+**Reloj.** Se compararon los cambios del bid al cierre M15 de ForexClub con [datos históricos de Dukascopy en UTC](https://wiki.dukascopy.com/en/development/data-export/), probando desfases de 15 minutos entre −60 y +240 minutos, sin usar desenlaces para elegir el ajuste. Nueve de 13 fechas dieron una correspondencia inequívoca con los criterios fijados; cuatro no tuvieron cobertura completa. El 16 de julio de 2025 ganó **UTC+3** (correlación de cambios 0,99919); el 5 de noviembre de 2025 ganó **UTC+2** (0,99804). El 27 de octubre aún era UTC+3: no se asigna el calendario europeo por defecto. Los datos externos se usaron sólo para ajustar el reloj; las entradas y salidas se reprodujeron con bid/ask de la demo de ForexClub.
+
+| Venta en EUR/USD | Señal en Nueva York | Reconstrucción base | Resultado bruto antes de comisión |
+| --- | --- | --- | ---: |
+| 16 de julio de 2025 | 08:00 | Stop primero; 33 velas M15 conciliadas y cotizaciones repetibles | −1,02 R |
+| 5 de noviembre de 2025 | 08:30 | Cierre a las 16:00; 31 velas M15 conciliadas y cotizaciones repetibles | −0,15 R |
+
+**Contraste fuera de la receta base.** Conservar entrada, stop y objetivo y quitar sólo el cierre horario en la segunda venta llevó al stop 3 h 29 min después (−1,01 R bruto antes de comisión). Antes del cierre horario la posición había llegado a +1,63 R a favor sin alcanzar el objetivo. Se conciliaron 14 M15 en la extensión. Un caso no valida el cierre por hora ni una salida alternativa.
+
+**Selección y límites.** De las 14 confirmaciones observadas en desarrollo 2024–2025, estas dos entran en la ventana original con sus desfases comprobados; no se forzó una compra. En el A/B de esas 14 señales, los mismos 12 candidatos pasaron en ambas variantes y H1 bloqueó los mismos dos. M15 queda como aviso de laboratorio, no filtro. La regla transversal de hasta 96 horas permite continuar el replay sin inventar velas; si un hueco impide conocer la secuencia ejecutable del stop y el objetivo, la salida queda indeterminada. Este resultado no cierra F1.01 para todo el histórico ni F1.03. No hay resultado neto acreditado: falta acreditar la comisión histórica y un bloque inédito elegible de 12 meses con el mínimo de 30 operaciones resueltas en seis meses distintos, según el plan vigente. No se abrieron reservas.
+
+**Evidencia privada.** Scripts, recibos y cotizaciones de estos ensayos permanecen en Eva, en `Recibos_20261221`. No se incorporan precios brutos ni archivos de mercado a Git.

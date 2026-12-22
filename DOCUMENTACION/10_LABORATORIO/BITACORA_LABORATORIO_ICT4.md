@@ -1392,3 +1392,8 @@ reservas, cambios de motor, D1, H1, producción ni revisión externa.
 ### 2026-12-21 - Lectura intradia de D1 a M15
 
 Replay EUR/USD ForexClub 2024-2025: 202 episodios de frontera sin solapamiento (28 perdidas solo H1, 11 en H1 y H4, 163 sin perdida nativa). Aviso M15: 469/2.844 ventanas, 282 tempranos y 99 sin confirmacion H1. La pausa se sostuvo hasta confirmar en 252 ventanas. Con cuatro contextos congelados D1/H4/H1: 3.860 ventanas y 318 pausas sostenidas de 600 avisos; mediana de 30 min. El reloj civil se uso con hipotesis UTC+2/UTC+3; el desfase historico sigue sin acreditar. [Metodo, cuatro escenarios y limites](ESTADO_PILOTO_INTRADIA_EURUSD.md#2026-12-21-lectura-d1-h4-h1-m15-y-pausa-intradia). Scripts y siete recibos en Eva, fuera de Git. Sin cambio de motor, produccion, reservas ni certificacion.
+
+
+### 2026-12-21 - Hora UTC verificada para dos ventas del piloto
+
+El contraste independiente con Dukascopy identificó UTC+3 el 16 de julio y UTC+2 el 5 de noviembre de 2025. Las dos ventas quedaron en ventana (08:00 y 08:30 de Nueva York). Reproducción con cotizaciones ForexClub: stop en julio (−1,02 R bruto), cierre horario en noviembre (−0,15 R bruto); extender esta última terminó en stop (−1,01 R bruto). A/B de pausa M15: cero cambios en 14 señales. [Método, controles y límites](ESTADO_PILOTO_INTRADIA_EURUSD.md#2026-12-21-reloj-utc-independiente-y-dos-ventas-del-piloto). Sin certificación de toda la serie, muestra inédita, comisión neta acreditada ni cambios al motor o las reservas. Recibos privados en Eva.
