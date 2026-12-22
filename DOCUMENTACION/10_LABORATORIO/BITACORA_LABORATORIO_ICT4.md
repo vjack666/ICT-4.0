@@ -1387,3 +1387,11 @@ reservas, cambios de motor, D1, H1, producción ni revisión externa.
 ### 2026-12-20 · Jerarquía reconstruida desde velas, seis hipótesis
 
 36 casos sintéticos OHLC y 36 espejos; 17/18 pares preservaron una historia fina distinta con el mismo camino grueso. En seis episodios históricos, uno admitió cuatro caminos alternativos; no se acreditó ningún apoyo interior indispensable ni autoridad H4. El control GBP/USD de recuperación también dio un camino único. 290 regresiones offline y 68 cortes SQLite con verificación en visor MSG V2. [Resultados y límites](PLAN_DESARROLLO_ESTRUCTURAL_H4.md#auditoría-acumulativa-del-ciclo-de-autoridad-h4). Recibo `ca7cb1569fa0631a4dd9db80dea6a95bb7ad3ad86c56502709455b0820fa14bb`. Motor y reservas intactos.
+
+
+## 2026-12-22 · Auditoría A del crudo: evidencia parcial
+
+- Informe: [Auditoría A de memoria y continuidad](ICT4_H4_Auditoria_A.md). Resultado reportado por el laboratorio en la nube sobre la revisión \`855263f\`; el responsable de esta incorporación documental no repitió la auditoría contra los SQLite privados de Eva.
+- Se reconstruyó la composición desde velas D1/H4/H1/M15 dentro de la cobertura, pero no se verificó la persistencia completa de sus enlaces en MSG V2. En GBP/USD, la memoria general V1 conservó alta y sustitución del nivel H1 testigo, sin vincularle el barrido posterior. Las 5.383 sustituciones no equivalen a barridos omitidos.
+- Casillas 1 y 19: evidencia parcial. V01/V02/V08 siguen abiertas. Sin cambio de motor, producción ni reservas.
+- Continuidad: [plan del crudo](ICT4_H4_Plan_del_crudo.md) y [contrato del mismo orquestador Dot](ICT4_H4_Orquestador_Dot.md), definido sin activación. Contrastar el testigo con los almacenamientos existentes antes de proponer cambios. El ZIP y los originales se conservan en privado.
