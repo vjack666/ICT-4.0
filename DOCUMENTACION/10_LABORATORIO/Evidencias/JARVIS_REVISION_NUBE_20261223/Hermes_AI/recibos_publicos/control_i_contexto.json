@@ -1,0 +1,46 @@
+{
+  "result": {
+    "historical": "no ejecutado: sin OHLC M15 ni pares congelados; recorrido histórico no disponible",
+    "methodological": "parcial: procedimiento probado en sintético; utilidad contextual histórica no medida",
+    "technical": "control ejecutado: algoritmo y orden fijados, baterías de emparejamiento y desenlace en sintético"
+  },
+  "summary": "5/5 verificaciones PASS",
+  "algoritmo": {
+    "claves_exactas": [
+      "proveedor",
+      "par",
+      "lado",
+      "clase_contacto",
+      "bloque_60min"
+    ],
+    "criterio": "menor diferencia absoluta de distancia; desempate por contact_time e id",
+    "orden": "crónicamente por attribute, luego libre en el grupo sin atributo",
+    "reutilizacion": "prohibida",
+    "tolerancia_distancia_pips": 1.0,
+    "unidad": "pareja de episodios independientes, sin reemplazo"
+  },
+  "desenlace": {
+    "categorias": [
+      "mas_alla",
+      "vuelta",
+      "exacto",
+      "dentro_sin_salida",
+      "igualdad (separada)",
+      "recobro_intermedio (variable distinta)",
+      "censurado_hueco",
+      "censurado_fin"
+    ]
+  },
+  "emparejamiento": {
+    "nota": "el orden y el criterio se fijaron antes del recuento; no se reajustan tras ver resultados"
+  },
+  "limitaciones": {
+    "ohlc_m15": "no presente en el paquete 234 ni en los almacenes ledos",
+    "pares_congelados": "no existen en la entidad local",
+    "replica_periodo": "no fijado; no se abren reservas"
+  },
+  "tamaño": {
+    "nota": "no se forma cohorte ni se reajustan criterios",
+    "referencia": "control_e_fvg_v1.py — máximo 385 pares por sentido y período (q=1, d=20 pp, 80 % potencia, 5 % bilateral, semiamplitud 10 pp)"
+  }
+}

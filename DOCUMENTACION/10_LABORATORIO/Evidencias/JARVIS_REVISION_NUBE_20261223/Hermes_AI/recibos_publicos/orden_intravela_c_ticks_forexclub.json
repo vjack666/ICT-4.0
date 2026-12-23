@@ -1,0 +1,14 @@
+{
+  "scope": "C eligible tied windows; offset must uniquely match original OHLC; no ordering inside a single observed update; do not read reserves",
+  "population_ties": 486,
+  "same_price_only": 0,
+  "aggregate": {
+    "strict_order": 120,
+    "partial_tie": 366
+  },
+  "first_level_result": {
+    "unique": 426,
+    "tie": 60
+  },
+  "verification": "unique windows; all price levels captured; timestamps ordered and inside interval; classifications independently recomputed"
+}

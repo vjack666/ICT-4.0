@@ -1,0 +1,57 @@
+{
+  "experimento": "I — utilidad del contexto sobre V1 GBPUSD (control de datos)",
+  "resultado_tecnico": "PASS",
+  "conclusion_historica": "INCONCLUSO (diferencia <20 pp)",
+  "decision": "INCONCLUSO (diferencia <20 pp)",
+  "desenlaces": {
+    "censurado_hueco": 203,
+    "dentro_sin_salida": 4492,
+    "exacto": 387,
+    "mas_alla": 34367,
+    "vuelta": 20263
+  },
+  "pares": {
+    "diseno_2024": {
+      "atributo_mas_alla": 780,
+      "censurados": 2,
+      "diferencia_proporciones": 0.040964,
+      "discordantes": 157,
+      "discordantes_a_no_b": 104,
+      "discordantes_b_no_a": 53,
+      "distintos": 183,
+      "ic95": [
+        0.021238,
+        0.06069
+      ],
+      "mcnemar_exacto_p": 5.7e-05,
+      "mismos_desenlaces": 1060,
+      "pares": 1245,
+      "sin_atributo_mas_alla": 729
+    },
+    "replica_2025": {
+      "atributo_mas_alla": 1104,
+      "censurados": 13,
+      "diferencia_proporciones": 0.028307,
+      "discordantes": 204,
+      "discordantes_a_no_b": 128,
+      "discordantes_b_no_a": 76,
+      "distintos": 254,
+      "ic95": [
+        0.013068,
+        0.043546
+      ],
+      "mcnemar_exacto_p": 0.000333,
+      "mismos_desenlaces": 1570,
+      "pares": 1837,
+      "sin_atributo_mas_alla": 1052
+    },
+    "sin_pareja": 52497,
+    "total": 3082
+  },
+  "limites": [
+    "Control de datos sobre V1; no certifica H4 ni un efecto histórico.",
+    "El cuarto cierre queda censurado por hueco o fin cuando faltan velas contiguas.",
+    "El atributo único es la antigüedad del nivel (>30 días); no se afirma que explique el desenlace.",
+    "2024 diseño / 2025 réplica sin reajuste; si no alcanza 385 pares por sentido/período, inconcluso."
+  ]
+}

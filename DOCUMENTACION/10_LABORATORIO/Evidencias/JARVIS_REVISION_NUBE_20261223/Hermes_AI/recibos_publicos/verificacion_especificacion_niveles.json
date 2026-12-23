@@ -1,0 +1,10 @@
+{
+  "all_pass": true,
+  "contact_v1": "NO_VERIFICABLE",
+  "notes": [
+    "V1 no guarda OHLC intradía: el contacto físico es NO_VERIFICABLE, no ejecutado ni negativo.",
+    "Los fixtures son sintéticos y no representan un instrumento ni un mercado.",
+    "La especificación no modifica el motor ni los almacenes; solo valida contrato e implementación de referencia."
+  ],
+  "spec_version": "1.1"
+}

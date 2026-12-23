@@ -1,0 +1,54 @@
+{
+  "schema": "jarvis.intradia.one_position_one_attempt/1",
+  "created_utc": "2026-12-22T01:05:24.921591+00:00",
+  "mode": "RESEARCH_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "by_variant": [
+    {
+      "variant": "ict4_reference_window_2_fvg",
+      "trades": 351,
+      "overlaps": 0,
+      "max_trades_per_day": 5,
+      "days_with_more_than_one": 109,
+      "trades_outside_0800_1100_ny": 296,
+      "share_outside_0800_1100_ny": 0.843305,
+      "weekend_trades": 4,
+      "one_position_ok": true,
+      "one_attempt_per_day_ok": false,
+      "session_window_ok": false
+    },
+    {
+      "variant": "skill_default_swing_10",
+      "trades": 283,
+      "overlaps": 0,
+      "max_trades_per_day": 5,
+      "days_with_more_than_one": 85,
+      "trades_outside_0800_1100_ny": 246,
+      "share_outside_0800_1100_ny": 0.869258,
+      "weekend_trades": 14,
+      "one_position_ok": true,
+      "one_attempt_per_day_ok": false,
+      "session_window_ok": false
+    },
+    {
+      "variant": "skill_tuned_swing_2",
+      "trades": 547,
+      "overlaps": 0,
+      "max_trades_per_day": 6,
+      "days_with_more_than_one": 152,
+      "trades_outside_0800_1100_ny": 454,
+      "share_outside_0800_1100_ny": 0.829982,
+      "weekend_trades": 15,
+      "one_position_ok": true,
+      "one_attempt_per_day_ok": false,
+      "session_window_ok": false
+    }
+  ],
+  "protocol_rules": {
+    "one_position": "one position at a time; no overlapping trades",
+    "one_attempt_per_day": "maximum one daily attempt; first valid confirmation; no substitution",
+    "selection_window": "08:00-11:00 America/New_York, Monday-Friday"
+  },
+  "verdict": "FAIL_PROTOCOL_DEVIATION",
+  "note": "The 15k development harness does not implement the frozen one-attempt/session rules. This is a protocol deviation/blocker for F5, not a profitability result."
+}

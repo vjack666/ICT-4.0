@@ -1,0 +1,45 @@
+{
+  "comprobacion": "D/E — persistencia antes del cruce en la proyección V2 GBPUSD H4 (método A)",
+  "comprobaciones": [
+    {
+      "comprobacion": "ningún nodo con at > cut",
+      "con": 0,
+      "pass": true,
+      "total": 0
+    },
+    {
+      "comprobacion": "zonas H4_FVG únicas con tramos first+middle",
+      "con": 594,
+      "pass": true,
+      "total": 594
+    },
+    {
+      "comprobacion": "BOS con referencia/escala/cruce",
+      "con": 88,
+      "pass": true,
+      "total": 88
+    },
+    {
+      "comprobacion": "BOS con precedencia de autoridad/protección",
+      "con": 88,
+      "pass": true,
+      "total": 88
+    },
+    {
+      "comprobacion": "CHoCH con referencia/escala/cruce",
+      "con": 35,
+      "pass": true,
+      "total": 35
+    },
+    {
+      "comprobacion": "CHoCH con precedencia de autoridad/protección",
+      "con": 35,
+      "pass": true,
+      "total": 35
+    }
+  ],
+  "enlaces_filas": 25222,
+  "nodos_únicos": 12247,
+  "resultado": "PASS",
+  "zonas_fvg_únicas": 594
+}

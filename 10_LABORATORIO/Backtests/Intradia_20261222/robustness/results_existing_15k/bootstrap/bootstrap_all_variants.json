@@ -1,0 +1,59 @@
+{
+  "schema": "jarvis.intradia.bootstrap_weekly/1",
+  "created_utc": "2026-12-22T00:54:02.968380+00:00",
+  "mode": "RESEARCH_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "variant": "all_variants",
+  "protocol": {
+    "unit": "complete New York weeks (Mon-Sun), including empty weeks",
+    "replicas": 10000,
+    "seed": 4001,
+    "alpha": 0.05,
+    "percentile": [
+      2.5,
+      97.5
+    ],
+    "statistic": "sum(net R)/operations in replica",
+    "week_policy": "complete"
+  },
+  "observed": {
+    "trades": 1181,
+    "trades_covered": 1134,
+    "weeks_with_trades": 32,
+    "coverage_weeks": 30,
+    "empty_coverage_weeks": 0,
+    "observed_avg_R_all": -0.170333,
+    "observed_total_R_all": -201.162753,
+    "observed_avg_R_covered": -0.184622,
+    "observed_total_R_covered": -209.361481,
+    "trades_in_excluded_partial_weeks": 47,
+    "excluded_week_examples": [
+      "2026-05-11/2026-05-17",
+      "2026-12-14/2026-12-20"
+    ],
+    "distinct_months_ny": 8,
+    "f5_minimums": {
+      "min_trades": 30,
+      "min_months": 6,
+      "trades_ok": true,
+      "months_ok": true,
+      "all_met": true
+    }
+  },
+  "bootstrap": {
+    "replicas": 10000,
+    "valid_replicas": 10000,
+    "zero_trade_replicas": 0,
+    "precision_insufficient": false,
+    "mean_R_valid": -0.184708,
+    "ci95_low": -0.258219,
+    "ci95_high": -0.106759,
+    "null_sd": 0.038879
+  },
+  "f5_decision_inputs": {
+    "ci_includes_zero": false,
+    "precision_insufficient": false,
+    "minimums_met": true,
+    "note": "F5 also requires zero uncertainties and a complete preregistered block; this harness only checks the bootstrap/mechanics."
+  }
+}

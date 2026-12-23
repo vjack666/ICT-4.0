@@ -1,0 +1,17 @@
+{
+  "experimento": "H — nacimiento/relevo de autoridad H4 de GBPUSD y revisión focal V01/V02/V08",
+  "resultado": "PASS",
+  "nodos_autoridad": 501,
+  "objetos_unicos": 340,
+  "grupos": {
+    "birth": 69,
+    "extension": 114,
+    "v08": 157
+  },
+  "limitaciones": [
+    "No certifica H4; es una revisión focal puntual de la proyección V2.",
+    "Los métodos A/B/C/D son variantes de la misma proyección, no observaciones independientes.",
+    "No se usan velas sintéticas ni se sustituyen eventos por otros posteriores.",
+    "V08 se entiende como pérdida de autoridad con nuevo vínculo opuesto target/leg; no abre un nuevo barrido."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "jarvis.intradia.leakage/1",
+  "status": "OK",
+  "mode": "RESEARCH_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "verdict": "FAIL_WITH_GAPS",
+  "f5_ready": false,
+  "notes": [
+    "Signal prefix checks compare truncated regenerations with the full run; any difference is a leakage/lookahead signal.",
+    "Trade reconstruction verifies next-bar entry, stop/target geometry, exit prices by reason and PnL/R against the OHLC bars.",
+    "ATR is recomputed on each entry-bar prefix and compared with the full-series ATR; ewm is causal but this checks the actual artifact.",
+    "Gaps are reported and any trade spanning a gap is flagged for SIN_EVIDENCE review under the protocol.",
+    "UTC labels are broker epochs; historical_utc_conversion is NOT_CERTIFIED. These checks do not certify UTC."
+  ]
+}

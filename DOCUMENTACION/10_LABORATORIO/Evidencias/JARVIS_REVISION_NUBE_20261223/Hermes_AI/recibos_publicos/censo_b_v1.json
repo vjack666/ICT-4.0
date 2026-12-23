@@ -1,0 +1,363 @@
+{
+  "all_pass": true,
+  "both": 47675,
+  "candles_with_high_low": 0,
+  "contact_classification": "NO_VERIFICABLE",
+  "contact_limitation": "V1 CANDLE guarda close/momentum, sin high/low; los high/low aparecen en 23049 eventos de SWING/STRUCTURE/GAP, no en velas. El contacto físico (toque, salto, barrido, ruptura, igualdad, recobro) no se puede reconstruir sin OHLC intradía.",
+  "created_by_frame_type_side": [
+    {
+      "count": 100,
+      "frame": "D1",
+      "side": null,
+      "type": "FVG"
+    },
+    {
+      "count": 27,
+      "frame": "D1",
+      "side": "BSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "count": 20,
+      "frame": "D1",
+      "side": "SSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "count": 13,
+      "frame": "D1",
+      "side": null,
+      "type": "OB"
+    },
+    {
+      "count": 3673,
+      "frame": "H1",
+      "side": null,
+      "type": "FVG"
+    },
+    {
+      "count": 2378,
+      "frame": "H1",
+      "side": "BSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "count": 2474,
+      "frame": "H1",
+      "side": "SSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "count": 480,
+      "frame": "H1",
+      "side": null,
+      "type": "OB"
+    },
+    {
+      "count": 905,
+      "frame": "H4",
+      "side": null,
+      "type": "FVG"
+    },
+    {
+      "count": 563,
+      "frame": "H4",
+      "side": "BSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "count": 549,
+      "frame": "H4",
+      "side": "SSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "count": 124,
+      "frame": "H4",
+      "side": null,
+      "type": "OB"
+    },
+    {
+      "count": 15696,
+      "frame": "M15",
+      "side": null,
+      "type": "FVG"
+    },
+    {
+      "count": 9365,
+      "frame": "M15",
+      "side": "BSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "count": 9394,
+      "frame": "M15",
+      "side": "SSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "count": 2058,
+      "frame": "M15",
+      "side": null,
+      "type": "OB"
+    }
+  ],
+  "created_only": 144,
+  "creations_without_delay": 0,
+  "distinct_levels": 9605,
+  "events_with_high_low_anywhere": 23049,
+  "levels_by_frame_type_side": [
+    {
+      "frame": "D1",
+      "levels": 27,
+      "multi_level_entries": 27,
+      "objects": 27,
+      "side": "BSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "frame": "D1",
+      "levels": 20,
+      "multi_level_entries": 20,
+      "objects": 20,
+      "side": "SSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "frame": "H1",
+      "levels": 2152,
+      "multi_level_entries": 2366,
+      "objects": 2378,
+      "side": "BSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "frame": "H1",
+      "levels": 2229,
+      "multi_level_entries": 2464,
+      "objects": 2474,
+      "side": "SSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "frame": "H4",
+      "levels": 549,
+      "multi_level_entries": 563,
+      "objects": 563,
+      "side": "BSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "frame": "H4",
+      "levels": 531,
+      "multi_level_entries": 549,
+      "objects": 549,
+      "side": "SSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "frame": "M15",
+      "levels": 6381,
+      "multi_level_entries": 7675,
+      "objects": 9365,
+      "side": "BSL",
+      "type": "LIQUIDEZ"
+    },
+    {
+      "frame": "M15",
+      "levels": 6407,
+      "multi_level_entries": 7700,
+      "objects": 9394,
+      "side": "SSL",
+      "type": "LIQUIDEZ"
+    }
+  ],
+  "max_objects_per_level": 15,
+  "multi_creation": 0,
+  "multi_object_levels": 6199,
+  "multi_state": 20172,
+  "non_increasing_rows": 37499,
+  "objects_with_events": 81193,
+  "objects_with_level": 24770,
+  "scope": "Censo de datos B sobre V1; no ejecuta el motor ni reconstruye contactos físicos.",
+  "states_by_frame_state": [
+    {
+      "count": 106,
+      "frame": "D1",
+      "state": "INVALIDADO"
+    },
+    {
+      "count": 96,
+      "frame": "D1",
+      "state": "MITAD"
+    },
+    {
+      "count": 96,
+      "frame": "D1",
+      "state": "MITIGADO"
+    },
+    {
+      "count": 47,
+      "frame": "D1",
+      "state": "SIN_EVIDENCIA"
+    },
+    {
+      "count": 96,
+      "frame": "D1",
+      "state": "TOCADO"
+    },
+    {
+      "count": 1190,
+      "frame": "H1",
+      "state": "BARRIDA"
+    },
+    {
+      "count": 4074,
+      "frame": "H1",
+      "state": "INVALIDADO"
+    },
+    {
+      "count": 3624,
+      "frame": "H1",
+      "state": "MITAD"
+    },
+    {
+      "count": 3609,
+      "frame": "H1",
+      "state": "MITIGADO"
+    },
+    {
+      "count": 284,
+      "frame": "H1",
+      "state": "SIN_EVIDENCIA"
+    },
+    {
+      "count": 2254,
+      "frame": "H1",
+      "state": "SUSTITUIDA"
+    },
+    {
+      "count": 3635,
+      "frame": "H1",
+      "state": "TOCADO"
+    },
+    {
+      "count": 1122,
+      "frame": "H1",
+      "state": "TOMADA"
+    },
+    {
+      "count": 240,
+      "frame": "H4",
+      "state": "BARRIDA"
+    },
+    {
+      "count": 985,
+      "frame": "H4",
+      "state": "INVALIDADO"
+    },
+    {
+      "count": 879,
+      "frame": "H4",
+      "state": "MITAD"
+    },
+    {
+      "count": 870,
+      "frame": "H4",
+      "state": "MITIGADO"
+    },
+    {
+      "count": 230,
+      "frame": "H4",
+      "state": "SIN_EVIDENCIA"
+    },
+    {
+      "count": 394,
+      "frame": "H4",
+      "state": "SUSTITUIDA"
+    },
+    {
+      "count": 885,
+      "frame": "H4",
+      "state": "TOCADO"
+    },
+    {
+      "count": 247,
+      "frame": "H4",
+      "state": "TOMADA"
+    },
+    {
+      "count": 4546,
+      "frame": "M15",
+      "state": "BARRIDA"
+    },
+    {
+      "count": 17593,
+      "frame": "M15",
+      "state": "INVALIDADO"
+    },
+    {
+      "count": 15556,
+      "frame": "M15",
+      "state": "MITAD"
+    },
+    {
+      "count": 15522,
+      "frame": "M15",
+      "state": "MITIGADO"
+    },
+    {
+      "count": 220,
+      "frame": "M15",
+      "state": "SIN_EVIDENCIA"
+    },
+    {
+      "count": 9297,
+      "frame": "M15",
+      "state": "SUSTITUIDA"
+    },
+    {
+      "count": 15593,
+      "frame": "M15",
+      "state": "TOCADO"
+    },
+    {
+      "count": 4695,
+      "frame": "M15",
+      "state": "TOMADA"
+    }
+  ],
+  "states_only": 0,
+  "tie_groups": 20179,
+  "tie_objects": 18619,
+  "total_creations": 47819,
+  "total_states": 107985,
+  "transitions": [
+    {
+      "count": 19,
+      "from": "MITAD",
+      "to": "INVALIDADO"
+    },
+    {
+      "count": 20097,
+      "from": "MITAD",
+      "to": "MITIGADO"
+    },
+    {
+      "count": 20022,
+      "from": "MITIGADO",
+      "to": "INVALIDADO"
+    },
+    {
+      "count": 17,
+      "from": "TOCADO",
+      "to": "INVALIDADO"
+    },
+    {
+      "count": 20155,
+      "from": "TOCADO",
+      "to": "MITAD"
+    }
+  ],
+  "transitions_total": 60310
+}

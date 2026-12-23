@@ -1,0 +1,132 @@
+{
+  "result": {
+    "historical": "no ejecutado (dependencia: proyección con enlaces y casos H4 con referencia sobre GBP/USD)",
+    "methodological": "parcial: representación de la proyección; no es el experimento histórico ni una ablación del motor",
+    "technical": "control ejecutado sobre la proyección congelada; cobertura y ablación medidas"
+  },
+  "summary": "30/30 verificaciones PASS",
+  "coverage": {
+    "BOS": 7,
+    "BOS_CHOCH_con_estado_previo": 0,
+    "BOS_CHOCH_con_referencia": 11,
+    "BOS_CHOCH_sin_estado_previo": 11,
+    "BOS_CHOCH_sin_referencia": 0,
+    "CHOCH": 4,
+    "FVG_enlaces": 0,
+    "FVG_nodos": 0,
+    "H4_AUTHORITY": 11,
+    "H4_INTERACTION": 92,
+    "instancias_ablacion": 107,
+    "protecciones": 96
+  },
+  "inventory": {
+    "edges_total": 1630,
+    "frames": 234,
+    "nodes_by_kind": {
+      "BOS": 7,
+      "CANDLE": 234,
+      "CHOCH": 4,
+      "FRACTAL_CANDIDATE": 173,
+      "FRACTAL_CONFIRMED": 61,
+      "FRACTAL_DISCARDED": 111,
+      "H4_AUTHORITY": 11,
+      "H4_INTERACTION": 92,
+      "H4_READING": 32,
+      "HIERARCHY_LEG": 61,
+      "HIERARCHY_PHASE": 21
+    },
+    "nodes_total": 807,
+    "relations_top": [
+      [
+        "candidate_evidence",
+        345
+      ],
+      [
+        "candidate_origin",
+        173
+      ],
+      [
+        "candidate_prior",
+        172
+      ],
+      [
+        "h4_crossing_candle",
+        114
+      ],
+      [
+        "h4_target",
+        114
+      ],
+      [
+        "candidate_replaces",
+        105
+      ],
+      [
+        "hierarchy_candle",
+        82
+      ],
+      [
+        "h4_leg",
+        62
+      ],
+      [
+        "hierarchy_end",
+        61
+      ],
+      [
+        "h4_reference_protection",
+        44
+      ],
+      [
+        "hierarchy_start",
+        40
+      ],
+      [
+        "h4_previous_authority",
+        38
+      ],
+      [
+        "h4_previous_protection",
+        38
+      ],
+      [
+        "h4_state_candle",
+        32
+      ],
+      [
+        "h4_state_previous",
+        31
+      ],
+      [
+        "h4_state_motion",
+        30
+      ],
+      [
+        "hierarchy_parent",
+        30
+      ],
+      [
+        "h4_state_inner",
+        30
+      ],
+      [
+        "h4_state_outer",
+        26
+      ],
+      [
+        "h4_state_cause.0",
+        22
+      ]
+    ]
+  },
+  "ablation": {
+    "BOS/CHoCH": {
+      "resto_del_grafo": 11
+    },
+    "FVG": {},
+    "proteccion": {
+      "lectura": 21,
+      "resto_del_grafo": 75
+    }
+  }
+}

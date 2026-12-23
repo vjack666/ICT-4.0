@@ -1,0 +1,273 @@
+{
+  "schema": "jarvis.intradia.audit_existing/1",
+  "mode": "RESEARCH_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "checks": [
+    {
+      "check": "csv_rows_vs_report_counts",
+      "status": "PASS",
+      "detail": {
+        "csv": {
+          "ict4_reference_window_2_fvg": 351,
+          "skill_default_swing_10": 283,
+          "skill_tuned_swing_2": 547
+        },
+        "report": {
+          "skill_default_swing_10": 283,
+          "skill_tuned_swing_2": 547,
+          "ict4_reference_window_2_fvg": 351
+        },
+        "sum_csv": 1181,
+        "sum_report": 1181
+      }
+    },
+    {
+      "check": "recompute_metrics_vs_report",
+      "status": "PASS",
+      "detail": {
+        "mismatches": [],
+        "variants": [
+          {
+            "variant": "ict4_reference_window_2_fvg",
+            "recomputed": {
+              "trades": 351,
+              "win_rate": 0.324786,
+              "avg_R": -0.135126,
+              "total_R": -47.429191,
+              "profit_factor": 0.821751,
+              "max_drawdown_R": 67.38028,
+              "exposure": 13.470085,
+              "by_reason": {
+                "STOP": 237,
+                "TARGET": 114
+              }
+            },
+            "report": {
+              "trades": 351,
+              "win_rate": 0.324786,
+              "avg_R": -0.135126,
+              "total_R": -47.429191,
+              "profit_factor": 0.821751,
+              "max_drawdown_R": 67.38028,
+              "exposure": 0.315221,
+              "by_reason": {
+                "STOP": 237,
+                "TARGET": 114
+              }
+            }
+          },
+          {
+            "variant": "skill_default_swing_10",
+            "recomputed": {
+              "trades": 283,
+              "win_rate": 0.063604,
+              "avg_R": -0.918902,
+              "total_R": -260.049213,
+              "profit_factor": 0.117387,
+              "max_drawdown_R": 258.957083,
+              "exposure": 10.431095,
+              "by_reason": {
+                "STOP": 264,
+                "TARGET": 18,
+                "TIME": 1
+              }
+            },
+            "report": {
+              "trades": 283,
+              "win_rate": 0.063604,
+              "avg_R": -0.918902,
+              "total_R": -260.049213,
+              "profit_factor": 0.117387,
+              "max_drawdown_R": 258.957083,
+              "exposure": 0.196813,
+              "by_reason": {
+                "STOP": 264,
+                "TARGET": 18,
+                "TIME": 1
+              }
+            }
+          },
+          {
+            "variant": "skill_tuned_swing_2",
+            "recomputed": {
+              "trades": 547,
+              "win_rate": 0.431444,
+              "avg_R": 0.194361,
+              "total_R": 106.315651,
+              "profit_factor": 1.305649,
+              "max_drawdown_R": 20.789701,
+              "exposure": 18.031079,
+              "by_reason": {
+                "STOP": 310,
+                "TARGET": 233,
+                "TIME": 3,
+                "EOD": 1
+              }
+            },
+            "report": {
+              "trades": 547,
+              "win_rate": 0.431444,
+              "avg_R": 0.194361,
+              "total_R": 106.315651,
+              "profit_factor": 1.305649,
+              "max_drawdown_R": 20.789701,
+              "exposure": 0.657577,
+              "by_reason": {
+                "STOP": 310,
+                "TARGET": 233,
+                "TIME": 3,
+                "EOD": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "check": "reason_counts_reconcile",
+      "status": "PASS",
+      "detail": {
+        "mismatches": []
+      }
+    },
+    {
+      "check": "no_duplicate_variant_signal_entry",
+      "status": "PASS",
+      "detail": {
+        "duplicates": 0
+      }
+    },
+    {
+      "check": "no_nulls_required_columns",
+      "status": "PASS",
+      "detail": {
+        "nulls": {}
+      }
+    },
+    {
+      "check": "pnl_internal_consistency",
+      "status": "PASS",
+      "detail": {
+        "bad": 0
+      }
+    },
+    {
+      "check": "report_data_metadata_vs_snapshot",
+      "status": "PASS",
+      "detail": {
+        "diffs": {}
+      }
+    },
+    {
+      "check": "execution_assumptions_match_documented_harness",
+      "status": "PASS",
+      "detail": {
+        "diffs": {},
+        "report": {
+          "entry": "next bar open after signal bar",
+          "position": "one at a time; new signals ignored while in a position",
+          "stop": "1.5 x ATR(14)",
+          "target": "2R",
+          "time_exit": "100 bars",
+          "cost": "0.7 pip round trip + 0.1 pip slippage per side",
+          "limits": "development snapshot, not OOS; broker labels not certified UTC; no session/calendar; illustrative only"
+        }
+      }
+    },
+    {
+      "check": "protocol_compliance",
+      "status": "FAIL",
+      "detail": {
+        "deviations": [
+          {
+            "item": "development_not_OOS",
+            "status": "DEVIATION",
+            "detail": "The 15k test uses the last 15,000 bars of a development snapshot; the protocol forbids using it as future/OOS evidence."
+          },
+          {
+            "item": "no_session_filter",
+            "status": "DEVIATION",
+            "detail": "Signals/trades are generated across all hours; the protocol restricts selection to 08:00-11:00 New York, Monday-Friday."
+          },
+          {
+            "item": "no_one_attempt_per_day",
+            "status": "DEVIATION",
+            "detail": "The harness takes every signal while flat; the protocol allows at most one attempt per day, first confirmation, no substitution."
+          },
+          {
+            "item": "reduced_reference_not_fase8",
+            "status": "DEVIATION",
+            "detail": "ict4_reference_window_2_fvg is a reduced M15 pivot/FVG read, not the full D1/H4/H1/M15 Fase 8 recipe."
+          },
+          {
+            "item": "skill_engine_not_strategy",
+            "status": "DEVIATION",
+            "detail": "The copied smc engine emits signals only; its weak FVG filter and swing parameter are not the frozen recipe."
+          },
+          {
+            "item": "no_bid_ask_calendar_commission_certification",
+            "status": "BLOCKER",
+            "detail": "The snapshot has OHLC only, no sequenced bid/ask, no historical calendar and no certified commission; execution is a laboratory model."
+          },
+          {
+            "item": "historical_utc_not_certified",
+            "status": "BLOCKER",
+            "detail": "historical_utc_conversion=NOT_CERTIFIED; broker timestamps and the observed +7200 offset cannot be certified as UTC."
+          }
+        ]
+      }
+    },
+    {
+      "check": "m15_continuity",
+      "status": "WARN",
+      "detail": {
+        "gaps_gt_15min": 34,
+        "note": "Gaps do not by invalidate a development trade, but they block F5 certainty for any case whose life overlaps them."
+      }
+    }
+  ],
+  "protocol_deviations": [
+    {
+      "item": "development_not_OOS",
+      "status": "DEVIATION",
+      "detail": "The 15k test uses the last 15,000 bars of a development snapshot; the protocol forbids using it as future/OOS evidence."
+    },
+    {
+      "item": "no_session_filter",
+      "status": "DEVIATION",
+      "detail": "Signals/trades are generated across all hours; the protocol restricts selection to 08:00-11:00 New York, Monday-Friday."
+    },
+    {
+      "item": "no_one_attempt_per_day",
+      "status": "DEVIATION",
+      "detail": "The harness takes every signal while flat; the protocol allows at most one attempt per day, first confirmation, no substitution."
+    },
+    {
+      "item": "reduced_reference_not_fase8",
+      "status": "DEVIATION",
+      "detail": "ict4_reference_window_2_fvg is a reduced M15 pivot/FVG read, not the full D1/H4/H1/M15 Fase 8 recipe."
+    },
+    {
+      "item": "skill_engine_not_strategy",
+      "status": "DEVIATION",
+      "detail": "The copied smc engine emits signals only; its weak FVG filter and swing parameter are not the frozen recipe."
+    },
+    {
+      "item": "no_bid_ask_calendar_commission_certification",
+      "status": "BLOCKER",
+      "detail": "The snapshot has OHLC only, no sequenced bid/ask, no historical calendar and no certified commission; execution is a laboratory model."
+    },
+    {
+      "item": "historical_utc_not_certified",
+      "status": "BLOCKER",
+      "detail": "historical_utc_conversion=NOT_CERTIFIED; broker timestamps and the observed +7200 offset cannot be certified as UTC."
+    }
+  ],
+  "verdict": "BLOCKED_FOR_F5",
+  "f5_ready": false,
+  "notes": [
+    "The 15k test is a development smoke test of the harness/variants, not OOS and not the frozen Fase 8 recipe.",
+    "Internal CSV/JSON reconciliation can pass while the protocol is blocked by data/execution limitations.",
+    "The new study must be rerun with its own preregistered artifacts; this audit does not validate it."
+  ]
+}

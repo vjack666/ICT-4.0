@@ -1,0 +1,28 @@
+{
+  "schema": "ict4.backtest.intradia/1",
+  "mode": "OBSERVE_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "certification": "NOT_CERTIFIED",
+  "reason_not_certified": [
+    "Sin bid/ask secuenciado (A2: bid=OHLC, ask=bid+0.5 pip).",
+    "Sin conversión UTC histórica certificada (A1: UTC+2 fijo, offset observado 7200 s).",
+    "Sin calendario del servidor certificado.",
+    "Sin tarifa de comisión acreditada (7 USD/lot es supuesto de laboratorio).",
+    "Sin ticks: la ventana de entrada de 60 s no es verificable (modo estricto = 0 entradas)."
+  ],
+  "f5_protocol": {
+    "min_resolved_trades": 30,
+    "min_distinct_months": 6,
+    "bootstrap_reps": 10000,
+    "bootstrap_seed": 4001,
+    "bootstrap_unit": "semanas completas NY incluidas vacías",
+    "confidence": 0.95
+  },
+  "blockers": [
+    "BID_ASK_SECUENCIADO_AUSENTE",
+    "UTC_HISTORICO_NO_CERTIFICADO",
+    "CALENDARIO_SERVIDOR_NO_CERTIFICADO",
+    "COMISION_TARIFA_NO_ACCREDIDA",
+    "COTIZACION_A_60S_NO_DISPONIBLE_EN_DATOS_M15"
+  ]
+}

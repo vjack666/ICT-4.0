@@ -1,0 +1,97 @@
+{
+  "experimento": "E2 — primera visita de zonas FVG H4 de GBPUSD con OHLC M15",
+  "estado": "EJECUTADO_CON_PRE_REGISTRO",
+  "decision": "INCONCLUSA_POR_TAMANO_PILOTO",
+  "episodios": {
+    "evaluables": 547,
+    "excluidos": 47,
+    "por_estado": {
+      "CENSURADO_HUECO": 1,
+      "IGUALDAD_BORDE": 8,
+      "LADO_INCIERTO": 27,
+      "PERMANENCIA": 40,
+      "REACCION": 408,
+      "SIN_VISITA_BLOQUE": 11,
+      "TRAVESIA": 42,
+      "TRAVESIA_INMEDIATA": 57
+    },
+    "por_estado_y_periodo": {
+      "CENSURADO_HUECO|replica": 1,
+      "IGUALDAD_BORDE|contexto_2024": 7,
+      "IGUALDAD_BORDE|replica": 1,
+      "LADO_INCIERTO|contexto_2024": 13,
+      "LADO_INCIERTO|desarrollo": 3,
+      "LADO_INCIERTO|replica": 11,
+      "PERMANENCIA|contexto_2024": 24,
+      "PERMANENCIA|desarrollo": 4,
+      "PERMANENCIA|replica": 12,
+      "REACCION|contexto_2024": 204,
+      "REACCION|desarrollo": 76,
+      "REACCION|replica": 128,
+      "SIN_VISITA_BLOQUE|desarrollo": 6,
+      "SIN_VISITA_BLOQUE|replica": 5,
+      "TRAVESIA_INMEDIATA|contexto_2024": 29,
+      "TRAVESIA_INMEDIATA|desarrollo": 9,
+      "TRAVESIA_INMEDIATA|replica": 19,
+      "TRAVESIA|contexto_2024": 21,
+      "TRAVESIA|desarrollo": 8,
+      "TRAVESIA|replica": 13
+    },
+    "total": 594
+  },
+  "inventario": {
+    "clase_por_direccion": {
+      "BEARISH|DENTRO": 46,
+      "BEARISH|FUERA": 131,
+      "BEARISH|SOLAPADA": 101,
+      "BULLISH|DENTRO": 49,
+      "BULLISH|FUERA": 147,
+      "BULLISH|SOLAPADA": 120
+    },
+    "clases": {
+      "DENTRO": 95,
+      "FUERA": 278,
+      "SOLAPADA": 221
+    },
+    "inconsistencias_metodos": 0,
+    "metodos": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "nodos_fvg": 2376,
+    "por_periodo_formacion": {
+      "contexto_2024": 298,
+      "desarrollo": 106,
+      "replica": 190
+    },
+    "zonas_metodo": 2376,
+    "zonas_unicas": 594
+  },
+  "m15": {
+    "filas_universo": 49766,
+    "huecos_gt_20min": 109,
+    "ohl_c_errores": 0,
+    "primera": "2024-01-02T01:00:00Z",
+    "ultima": "2025-12-31T23:45:00Z"
+  },
+  "parejas": {
+    "por_periodo_lado": {
+      "contexto_2024|above": 4,
+      "contexto_2024|below": 2,
+      "desarrollo|above": 1,
+      "desarrollo|below": 1,
+      "replica|above": 1
+    },
+    "sin_atributo": 77,
+    "sin_base": 242,
+    "total": 9
+  },
+  "limitaciones": [
+    "Piloto por tamano: el inventario tiene 95 zonas DENTRO y 278 FUERA; las parejas no alcanzan 193 por sentido y periodo.",
+    "Los metodos A/B/C/D son variantes de la misma proyeccion; no son observaciones independientes.",
+    "No se certifica H4 ni se aceptan V01/V02/V08; la utilidad de contexto no implica autoridad.",
+    "El reloj del broker no esta verificado como UTC historico; no se nombran sesiones."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "all_pass": true,
+  "counts": {
+    "directions": {
+      "DOWN": 11880,
+      "UP": 12015
+    },
+    "episodes": 14641,
+    "first_visit_ties": 0,
+    "first_visits": 23895,
+    "m15_closes_with_crossings": 23895,
+    "outcomes": {
+      "CONFIRMACION": 15077,
+      "IGUALDAD": 157,
+      "REGRESO": 8661
+    },
+    "source_events": 59712
+  },
+  "scope": {
+    "boundary_seal": "C:\\Users\\USUARIO\\Desktop\\ICT 4.0\\10_LABORATORIO\\Backtesting\\Local\\Auditoria_A_20261222\\Hermes_AI\\recibos\\fronteras_h4_f_v1.json",
+    "boundary_seal_sha256": "acfee051024bd96dad934e0c1cf5e9c2ace2bdce8bebd6af635918daf40e0516",
+    "limitations": [
+      "sin OHLC intradía: no hay toque, salto, barrido ni ruptura físicos",
+      "primera visita por cercanía al cierre anterior, no por orden intradía",
+      "no excluye fronteras ya consumidas",
+      "censo, no experimento histórico ni certificación H4"
+    ],
+    "method": "por cada vela M15 con cruces, la frontera más cercana al cierre anterior; empates de distancia contados",
+    "period": [
+      "2024-01-01",
+      "2026-01-01"
+    ],
+    "reserves_closed": [
+      "2019-2023",
+      "2026"
+    ],
+    "source": "C:\\Users\\USUARIO\\Desktop\\ICT 4.0\\10_LABORATORIO\\Backtesting\\Local\\Auditoria_A_20261222\\Hermes_AI\\recibos\\cruces_f_v1.jsonl"
+  }
+}

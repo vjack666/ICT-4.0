@@ -1,0 +1,1045 @@
+{
+  "base_github": "855263f",
+  "alcance": "Extracto público, no réplica histórica; material original queda en Eva",
+  "archivos": [
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/ae_manifiesto_corrigido.py",
+      "sha256_original": "25bf3be06d09170be0e4581043b7973e30bdfd64bc668d8399bba42fde1de89e",
+      "sha256_publicado": "5b7d18eebd3a90ed08fa47ac2bc0350a68bf7f691088ef396bb3e11ccd1fdb3e",
+      "modo": "sanitized_text",
+      "bytes": 22863
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/auditor_censo_b_caso_20261223.py",
+      "sha256_original": "49f788002572824d625a0b9e96a29b26e983889822900e38b7ad329d4cc7ca5c",
+      "sha256_publicado": "49f788002572824d625a0b9e96a29b26e983889822900e38b7ad329d4cc7ca5c",
+      "modo": "original_text",
+      "bytes": 57018
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/censo_b_v1.py",
+      "sha256_original": "7501b5fdf6d6cf1754f701fa6d693806cd7c265801a074f4927492eaa97dcfb7",
+      "sha256_publicado": "7501b5fdf6d6cf1754f701fa6d693806cd7c265801a074f4927492eaa97dcfb7",
+      "modo": "original_text",
+      "bytes": 11471
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/censo_c_ohlc_v1.py",
+      "sha256_original": "87c54cce0e21343b678c2216494cbe5453ef3f9aad83a794c384fbae0da6ceae",
+      "sha256_publicado": "87c54cce0e21343b678c2216494cbe5453ef3f9aad83a794c384fbae0da6ceae",
+      "modo": "original_text",
+      "bytes": 12800
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/censo_c_v1.py",
+      "sha256_original": "dce6aca2dd06d1db1580bfeeffd8a7bcdf064d2c3298acf768fcd269e26c76ce",
+      "sha256_publicado": "dce6aca2dd06d1db1580bfeeffd8a7bcdf064d2c3298acf768fcd269e26c76ce",
+      "modo": "original_text",
+      "bytes": 5186
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/censo_f_v1.py",
+      "sha256_original": "c0261db45af8d5b2d1ce80d33bfb7d11ae20b3cbb9bdcbdc2cf2021b78745e58",
+      "sha256_publicado": "c0261db45af8d5b2d1ce80d33bfb7d11ae20b3cbb9bdcbdc2cf2021b78745e58",
+      "modo": "original_text",
+      "bytes": 12457
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/censo_f_v2_ohlc.py",
+      "sha256_original": "c173b62f648c600994fafe3df3bed1f80ba140831d353c9726967adc70ac9ae5",
+      "sha256_publicado": "c173b62f648c600994fafe3df3bed1f80ba140831d353c9726967adc70ac9ae5",
+      "modo": "original_text",
+      "bytes": 17912
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_d_gbp_v2.py",
+      "sha256_original": "81bfeae3509c35f8196fd1bd17301596f5c901853bfbab7f16c4053cf0158981",
+      "sha256_publicado": "81bfeae3509c35f8196fd1bd17301596f5c901853bfbab7f16c4053cf0158981",
+      "modo": "original_text",
+      "bytes": 16914
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_d_vinculos.py",
+      "sha256_original": "17591efeb7048e38038ac5b2af875c659d6ed94b54061b53f824646f48df9e77",
+      "sha256_publicado": "17591efeb7048e38038ac5b2af875c659d6ed94b54061b53f824646f48df9e77",
+      "modo": "original_text",
+      "bytes": 15382
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_e2_fvg_v2.py",
+      "sha256_original": "3708da58442a5bccc33c9688deb1e707008407dfa9b3f401a40c1ffdb39bceb9",
+      "sha256_publicado": "4f94a6c31d7d836e46d8ffb834c11dd38ef82660272a008eef9250600b47b084",
+      "modo": "normalized_text",
+      "bytes": 26126
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_e_fvg_gbp_v2.py",
+      "sha256_original": "9d36455f7036e2888c183e7f5a067bcf769f8bdb92188da7f73531a8d535df91",
+      "sha256_publicado": "9d36455f7036e2888c183e7f5a067bcf769f8bdb92188da7f73531a8d535df91",
+      "modo": "original_text",
+      "bytes": 12501
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_e_fvg_v1.py",
+      "sha256_original": "79c075d1c1e3e0f1084bd24f0606f633ca991f1193edf0d620c918fc9064c94e",
+      "sha256_publicado": "b1b844ff161b899fd29e52dd3e3b1e11fbadd56f66ff83d28d0c3d1e225eb0b9",
+      "modo": "normalized_text",
+      "bytes": 20687
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_h_autoridad.py",
+      "sha256_original": "bc6b220dded00e092df8c9f293962b7599dde008805674ed1bb4e51f4040ef26",
+      "sha256_publicado": "84f4a346863ff6692a3cc1e32803c141ead8eb8d40080438c433cc7a10fed929",
+      "modo": "normalized_text",
+      "bytes": 11342
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_h_gbp_v2.py",
+      "sha256_original": "53fb2f47a6a0145c7900f454d806d88c4223b92ff570a542f995efb898447613",
+      "sha256_publicado": "53fb2f47a6a0145c7900f454d806d88c4223b92ff570a542f995efb898447613",
+      "modo": "original_text",
+      "bytes": 14682
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_i_contexto.py",
+      "sha256_original": "a395bd1ad2f2c851bf7cf66621fc73172c90ed2782fca1c2f048c2c2f23813b3",
+      "sha256_publicado": "426509a1cdda4199ac91f2b1203ae4cd18de7cf16c2e3afa2833384847257a5a",
+      "modo": "normalized_text",
+      "bytes": 13219
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_i_gbp_i2_ohlc.py",
+      "sha256_original": "a283b03604fc0cc2840420fedba9163d61c4719b4c6a6ba2c6b33d82a6a10995",
+      "sha256_publicado": "a283b03604fc0cc2840420fedba9163d61c4719b4c6a6ba2c6b33d82a6a10995",
+      "modo": "original_text",
+      "bytes": 12628
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/control_i_gbp_v1.py",
+      "sha256_original": "6c13c3ef32c58a031031baa5219395411c2c97a21a2e3b5aad3fb506c1672fff",
+      "sha256_publicado": "6c13c3ef32c58a031031baa5219395411c2c97a21a2e3b5aad3fb506c1672fff",
+      "modo": "original_text",
+      "bytes": 13682
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/controles_b_datos.py",
+      "sha256_original": "704b236d8c4ba007023b240e824c4915a799b435a28132c38d31a9f9fd214204",
+      "sha256_publicado": "704b236d8c4ba007023b240e824c4915a799b435a28132c38d31a9f9fd214204",
+      "modo": "original_text",
+      "bytes": 5486
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/f_piloto_congelar_20261222.py",
+      "sha256_original": "dcfe838416dfb8007b14ab08525f87842b77df7bdcce736a53e26da3d125c54d",
+      "sha256_publicado": "dcfe838416dfb8007b14ab08525f87842b77df7bdcce736a53e26da3d125c54d",
+      "modo": "original_text",
+      "bytes": 12004
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/generar_hashes_cierre.py",
+      "sha256_original": "61674e8a92a1ddd2da6f0c478732abc165e664a14f4495e0d86e747a7154d9c6",
+      "sha256_publicado": "61674e8a92a1ddd2da6f0c478732abc165e664a14f4495e0d86e747a7154d9c6",
+      "modo": "original_text",
+      "bytes": 2675
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/replay_c_486_20261222.py",
+      "sha256_original": "0d4fbfec4f3a9ada9e72f3808cf20b609e685dde71c8598d22ed2fac9c368588",
+      "sha256_publicado": "0d4fbfec4f3a9ada9e72f3808cf20b609e685dde71c8598d22ed2fac9c368588",
+      "modo": "original_text",
+      "bytes": 3514
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_almacen_234.py",
+      "sha256_original": "7effcec3bb1756fab5afa565f478b719cfd9c7abf7cd5c65a88f3d0eff03ba1c",
+      "sha256_publicado": "7effcec3bb1756fab5afa565f478b719cfd9c7abf7cd5c65a88f3d0eff03ba1c",
+      "modo": "original_text",
+      "bytes": 4844
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_c_ohlc_v1.py",
+      "sha256_original": "f1ee38772d81bbf1ba82d9290975094768f5a3a91843afb3ef44c00e8e7271e3",
+      "sha256_publicado": "f1ee38772d81bbf1ba82d9290975094768f5a3a91843afb3ef44c00e8e7271e3",
+      "modo": "original_text",
+      "bytes": 8677
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_cierre.py",
+      "sha256_original": "df97e6cb016f3f0aa8cc3394ee33b22b9c762789a1119508d9cb036f5c88e56a",
+      "sha256_publicado": "77e66be6ad129fae8cfbb8be1d653678f5b23b16d4aad588423e9c6044c3a650",
+      "modo": "sanitized_text",
+      "bytes": 8870
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_copia_aislada.py",
+      "sha256_original": "c1f7ca41b918143d5474fe07daaa16cc5f767f1b1a08cb603865122fd5038702",
+      "sha256_publicado": "c1f7ca41b918143d5474fe07daaa16cc5f767f1b1a08cb603865122fd5038702",
+      "modo": "original_text",
+      "bytes": 10363
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_d_e_regla_corregida_20261222.py",
+      "sha256_original": "9e7624544a59c769ce610ee90b3d58b0dbe96bfa66a742729cce91569d54c740",
+      "sha256_publicado": "9e7624544a59c769ce610ee90b3d58b0dbe96bfa66a742729cce91569d54c740",
+      "modo": "original_text",
+      "bytes": 41998
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_e2_v2.py",
+      "sha256_original": "90cdcdfe883fca1383611ce3a79a0a55bf27bb191d8bca0b66990cbaf46f5bb2",
+      "sha256_publicado": "90cdcdfe883fca1383611ce3a79a0a55bf27bb191d8bca0b66990cbaf46f5bb2",
+      "modo": "original_text",
+      "bytes": 11606
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_especificacion_niveles.py",
+      "sha256_original": "6ecfbdb737b48b038b2f48ff9b4969d1ee196fd9caee832c4cf0476cb647dc60",
+      "sha256_publicado": "499e479d7a26ff57e4dec5967146216567c10d5bf283b7fc02486a402391d120",
+      "modo": "normalized_text",
+      "bytes": 63682
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_orden_intravela_ticks_c.py",
+      "sha256_original": "01572c085bb98bc8062b265a7efb7726bd9f81a7d70b12e20ea6fa3692323be5",
+      "sha256_publicado": "01572c085bb98bc8062b265a7efb7726bd9f81a7d70b12e20ea6fa3692323be5",
+      "modo": "original_text",
+      "bytes": 5180
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_preapertura_d_v2.py",
+      "sha256_original": "f47520cfaba9291380ddf9b226448e977ae10734fd157ae06c9b41dd74aa910d",
+      "sha256_publicado": "f47520cfaba9291380ddf9b226448e977ae10734fd157ae06c9b41dd74aa910d",
+      "modo": "original_text",
+      "bytes": 4887
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_replay_234.py",
+      "sha256_original": "7a3976563477657ae7c9cb634a8130f11203f13899b64e577f528702b1a47760",
+      "sha256_publicado": "7a3976563477657ae7c9cb634a8130f11203f13899b64e577f528702b1a47760",
+      "modo": "original_text",
+      "bytes": 5753
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/scripts/verificar_v2_persistencia_20261222.py",
+      "sha256_original": "0dbdf1a80769b8f2f355aa03b036f80e1dd05b5c61784040a3a9da1c3d5c7356",
+      "sha256_publicado": "0dbdf1a80769b8f2f355aa03b036f80e1dd05b5c61784040a3a9da1c3d5c7356",
+      "modo": "original_text",
+      "bytes": 6017
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/d_e_prueba_jarvis_20261222/scripts/verificar_d_e_prueba_jarvis_20261222.py",
+      "sha256_original": "5794db520d6665150662f4cfae02eb827d2dc2d43d53dcaca6a107309bc8188d",
+      "sha256_publicado": "5794db520d6665150662f4cfae02eb827d2dc2d43d53dcaca6a107309bc8188d",
+      "modo": "original_text",
+      "bytes": 61128
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/d_vista_20261222/scripts/export_replay_d.py",
+      "sha256_original": "9dcb8733a35e7dbdc3cb639175fa7416ed030a69d67744b8872d9526ad1cff5e",
+      "sha256_publicado": "9dcb8733a35e7dbdc3cb639175fa7416ed030a69d67744b8872d9526ad1cff5e",
+      "modo": "original_text",
+      "bytes": 3257
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/d_vista_20261222/scripts/verificar_d_vista_20261222.py",
+      "sha256_original": "ecc1446f8c7e72ca5accf14a6e69d616fb506b5b0c985d049dceec409d782c98",
+      "sha256_publicado": "36c9b0bfccaae5eb80b2683eb9e901fc53c3c8bd96cffcdf7262e35a5a0d5069",
+      "modo": "normalized_text",
+      "bytes": 24596
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/manifiesto_extremos_D_E_20261222/scripts/construir_manifiesto_extremos_20261222.py",
+      "sha256_original": "520d0151e9c91a5a29c765a4ad9fddc09e591ec220c6b21104958db935a224bc",
+      "sha256_publicado": "2930119a7ae22608d33ecade4a36e9e9f36b0b26aada16feb47f59dc5636df2b",
+      "modo": "normalized_text",
+      "bytes": 40721
+    },
+    {
+      "grupo": "A-I scripts",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/manifiesto_extremos_D_E_20261222/scripts/verificar_manifiesto_extremos_20261222.py",
+      "sha256_original": "47c1f9a74a22fda1747c2745d211f6e254ffe834cfae41e37afe693930ba6990",
+      "sha256_publicado": "47c1f9a74a22fda1747c2745d211f6e254ffe834cfae41e37afe693930ba6990",
+      "modo": "original_text",
+      "bytes": 7770
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/00_registro_arranque.md",
+      "sha256_original": "9587054e0578efd1b4350dd493b8bf7355c8746922082a048fed63415bb6a995",
+      "sha256_publicado": "9587054e0578efd1b4350dd493b8bf7355c8746922082a048fed63415bb6a995",
+      "modo": "original_text",
+      "bytes": 13975
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/01_inventario_msg_v1_v2.md",
+      "sha256_original": "8ab143dfeeb6a32a2f5d241b80983623373a53505ecb833947fd697f24ecbe6f",
+      "sha256_publicado": "8ab143dfeeb6a32a2f5d241b80983623373a53505ecb833947fd697f24ecbe6f",
+      "modo": "original_text",
+      "bytes": 8288
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/02_matriz_26_casillas.md",
+      "sha256_original": "c0e6a934408d59d93a8bcb0fc5bdd9b89141fa71f50c661fb7970b226604ddb5",
+      "sha256_publicado": "c0e6a934408d59d93a8bcb0fc5bdd9b89141fa71f50c661fb7970b226604ddb5",
+      "modo": "original_text",
+      "bytes": 54888
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/03_comandos_y_recibos.md",
+      "sha256_original": "d247365af141ab50893f8ca2c67f076a83b937d4629bb8e96a658b02a7139697",
+      "sha256_publicado": "1217a41fbc60a09fe8e42b014aa0e7392b0f11e98dc9cc8bcb38d0ce98778ceb",
+      "modo": "sanitized_text",
+      "bytes": 19423
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/04_verificacion_independiente.md",
+      "sha256_original": "65809cacf973b968b76cc01f1923757e6816b04f65821a6c9673ded2b52f2a2b",
+      "sha256_publicado": "65809cacf973b968b76cc01f1923757e6816b04f65821a6c9673ded2b52f2a2b",
+      "modo": "original_text",
+      "bytes": 11891
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/06_especificacion_identidad_vida_niveles.md",
+      "sha256_original": "76ca2f90cc7159e19840b912a338aaa8c3e634799592e24518bde0408d1671fa",
+      "sha256_publicado": "76ca2f90cc7159e19840b912a338aaa8c3e634799592e24518bde0408d1671fa",
+      "modo": "original_text",
+      "bytes": 853
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/07_cierre_26_casillas.md",
+      "sha256_original": "21e654d7b009b2b76bdeedf98a5364d5db9941c729665fd6ba75b84d61ea8d33",
+      "sha256_publicado": "21e654d7b009b2b76bdeedf98a5364d5db9941c729665fd6ba75b84d61ea8d33",
+      "modo": "original_text",
+      "bytes": 19240
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/07_copia_aislada.md",
+      "sha256_original": "cf9bdf8ecd9897fd953600f8438a4d13ce3cb917ef7d69b64760f24cb3398dc2",
+      "sha256_publicado": "7b4af93a89e0bd69550f9615299ea13bec0b095f4579086b7569bed949397518",
+      "modo": "sanitized_text",
+      "bytes": 13717
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/09_matricial_faltantes_par_periodo.md",
+      "sha256_original": "6bc8eed2a73b440b799ccdf85dab850c57012aa5bf9b7f442b031f73a1f88ec2",
+      "sha256_publicado": "6bc8eed2a73b440b799ccdf85dab850c57012aa5bf9b7f442b031f73a1f88ec2",
+      "modo": "original_text",
+      "bytes": 7341
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/10_triage_hermes_20261222.md",
+      "sha256_original": "7f449c09555aad382dde6dae29bb9fd08377a80477c235baa717649670965cf4",
+      "sha256_publicado": "4a6db9c10be203fcd19091d6abb1c69f1e59ca75b09fa293cc5fe02e4f6d92fa",
+      "modo": "sanitized_text",
+      "bytes": 24183
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/11_d_vista_20261222.md",
+      "sha256_original": "249aa8b58930f909f40ba4b8ef37dffc0511404cc2a339a3d54980b4baae1a3e",
+      "sha256_publicado": "e8cfd57b49e1ca8fe27beb63b5c60fdd34cbd86d92871c1977d6cbc65b7408a2",
+      "modo": "sanitized_text",
+      "bytes": 6198
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/12_matriz_b_c_f_20261222.md",
+      "sha256_original": "a8d8a09b85e86d9ec542efb005b2e5bc7569bf19f287b4df453fbcd1cf92a707",
+      "sha256_publicado": "4b0d1fd53b162fce1d99218195874b3f8829f25621ed3226194777cd39a39be9",
+      "modo": "sanitized_text",
+      "bytes": 10391
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/ae_d_e_20261222/RECIBO_A_D_E_CORREGIDO_20261222.md",
+      "sha256_original": "b94ed73b6b1f76710a74d1f68890d9bb6384105e9e20a891bdb498faeea287ca",
+      "sha256_publicado": "3887b8ab7cc803afe49e6f4f6923b9f0e72decbef552cddbd45a69c54579c64a",
+      "modo": "sanitized_text",
+      "bytes": 6147
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/d_e_prueba_jarvis_20261222/RECIBO_D_E_PRUEBA_JARVIS_20261222.md",
+      "sha256_original": "fbafcb794b85ded949e7257f01f4f65fc61dfb78106eeaab232a74f665d76b48",
+      "sha256_publicado": "fbafcb794b85ded949e7257f01f4f65fc61dfb78106eeaab232a74f665d76b48",
+      "modo": "original_text",
+      "bytes": 7363
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/d_e_regla_corregida_20261222/RECIBO_D_E_REGLA_CORREGIDA_20261222.md",
+      "sha256_original": "4592e7a24b4bc69e636a87cf85df2d90401b61d2c5a875c4d3e71bc571e11e1d",
+      "sha256_publicado": "6454b59961a981804adbae197648ef3369df5a633692d978e9642996e9a1bf42",
+      "modo": "normalized_text",
+      "bytes": 7778
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/manifiesto_extremos_D_E_20261222/RECIBO_MANIFIESTO_EXTREMOS_D_E_20261222.md",
+      "sha256_original": "719afff6aff4a6859e0cd5ba0c407eef65dfbceecaccbe82d9dc75baa50cc3a9",
+      "sha256_publicado": "c595bd465b71e705ed5c715e0a30284b6b01ab56be048ccd22d13d4fdd71726c",
+      "modo": "normalized_text",
+      "bytes": 5392
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos/c_v1_resultados.md",
+      "sha256_original": "ff394b3514f4c2cd0fadb03b94d72a5896a65af622b0f91ef96f75c89f24cafb",
+      "sha256_publicado": "ff394b3514f4c2cd0fadb03b94d72a5896a65af622b0f91ef96f75c89f24cafb",
+      "modo": "original_text",
+      "bytes": 3252
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos/e2_diseno_preregistrado.md",
+      "sha256_original": "cec8559a0ff7af5f7da76999111291f37c79c33ff40fac771e466201c4fd8064",
+      "sha256_publicado": "cec8559a0ff7af5f7da76999111291f37c79c33ff40fac771e466201c4fd8064",
+      "modo": "original_text",
+      "bytes": 13668
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos/e2_diseno_preregistrado_v2.md",
+      "sha256_original": "2395f580269829eef4a590c69adef3657ce34c304fdbf91115e815695bbc030c",
+      "sha256_publicado": "6d7d1e6b23f8d015c008485f6f810d845d5bb70673d339b4f3e373e00884c5ed",
+      "modo": "normalized_text",
+      "bytes": 15694
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos/e2_diseno_preregistrado_v3.md",
+      "sha256_original": "f543dd0afc8ce6c0af3d8359a01bbf3a4fed10f70c98956672a7d9a67e9a1fb9",
+      "sha256_publicado": "756c97468ec88deb8b55bf7ce004fb7cc958c555186a869dc9a84bbc60b96b8f",
+      "modo": "normalized_text",
+      "bytes": 16942
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/inventario_ai_20261223/recibo.md",
+      "sha256_original": "e2537edd2885091870a9bb68f6d74302edf534f7edc664a05352e14ac58f8ec3",
+      "sha256_publicado": "8d7c013083a46ce9be07dad18d93a365913f30c6e423128481c78445bd8b0977",
+      "modo": "sanitized_text",
+      "bytes": 18184
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/relevo_evidencia_20261223/relevo_idempotencia.md",
+      "sha256_original": "f761411663dd41276019ce52d5a2fa1c80bde0c1dfd7e8f1a017b04654316238",
+      "sha256_publicado": "4a571482ee94659d72040e10debd3945c5e2bee1814f7f45dcff554a01bab42e",
+      "modo": "sanitized_text",
+      "bytes": 5288
+    },
+    {
+      "grupo": "A-I documentos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/relevo_evidencia_20261223/RESUMEN_RELEVO.md",
+      "sha256_original": "277855be078fbc7df945cfdce3380f6dbf02990a32d8c532185ec38e28abcacb",
+      "sha256_publicado": "38cc218061f2dafafd420eed5dd81521b0ee629d76e8e4d45a3c0a4813c79f5b",
+      "modo": "sanitized_text",
+      "bytes": 5715
+    },
+    {
+      "grupo": "Contratos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/contratos/ESPECIFICACION_IDENTIDAD_VIDA_NIVELS.md",
+      "sha256_original": "81765eb067068a334d54bc338f559bbf86df22526da38060dd958a42c8aa45ab",
+      "sha256_publicado": "62b83fc3456fc220bc96710ac3e0e2b2a739ab699ab79874ac64fa0c5bea74cb",
+      "modo": "sanitized_text",
+      "bytes": 46046
+    },
+    {
+      "grupo": "Contratos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/contratos/ICT4_Checklist_medicion_crudo.md",
+      "sha256_original": "33fe5c8339519d6b217a4c279bc2e7e1cfa77183f9967d7ff4cae0c7ae981803",
+      "sha256_publicado": "9e479ec16259b73f524f1917dcda7b60c17446979d1ba8fb1863f563bde4b01c",
+      "modo": "sanitized_text",
+      "bytes": 16778
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/censo_b_v1.json",
+      "sha256_original": "1d43bdab60b1993d3c1a4948936b8ef9a6b1779778db7d7e08c2384d26228c3c",
+      "sha256_publicado": "3ab6155e65cf51b8802b3cdd5f23cb170df331996700e48da9821edf2492bdc7",
+      "modo": "aggregate_extract",
+      "bytes": 6663
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/controles_b_datos.json",
+      "sha256_original": "9ecc57de5589376f3ade3b66e28ec7ae8eff27eab979c1c0bb25a1f5ea4ebb5c",
+      "sha256_publicado": "bc4be4ea9d733accb308c587a664cf57f2a41b9b443f9997d9464634314b68a7",
+      "modo": "aggregate_extract",
+      "bytes": 3423
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/censo_c_v1.json",
+      "sha256_original": "ba3238ccebd427564a2a55ca9c4e5fbdbf12c934a42f693e720285d269325b2d",
+      "sha256_publicado": "9e463639c02a769c1af483e07d3f629c02ebc1e3f6b47eef595bdc131f4a3592",
+      "modo": "aggregate_extract",
+      "bytes": 1319
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/censo_f_v1.json",
+      "sha256_original": "104af2b2059ab70bd415ad77504585d69a7d56f69b9bfbe448a1a85dcc36c743",
+      "sha256_publicado": "a17c41e0e0c85cabb24623f30da72ee4d6f165c33778e559392b42d09014c3ea",
+      "modo": "aggregate_extract",
+      "bytes": 1320
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/censo_f_v2_ohlc.json",
+      "sha256_original": "2189fcbac1545af41293045344f49b3304d6849a92903e62d0043e8269fda66e",
+      "sha256_publicado": "19adbf88dbed424bfa766ead0edb58e8c8c703905fb2078bd6cf697831ca49bd",
+      "modo": "aggregate_extract",
+      "bytes": 2263
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/c_v1_resultados.json",
+      "sha256_original": "e9bd531e79f3e1fe2f29fb6bc587b0830e407df4f29c81930496d93d53e2a1ed",
+      "sha256_publicado": "e8dc53f9d9da9e0d52ee610d3e885142a02474d28cbe7ea2280d505f5f6c9e07",
+      "modo": "aggregate_extract",
+      "bytes": 654
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_d_gbp_v2.json",
+      "sha256_original": "e87d36426b5d98e7610a0c7e948c4714f31bd3be1bdc7032edbd8786d1570721",
+      "sha256_publicado": "04f2b026019b02b60189640ca32c7042441b957c419ce66765456c74d86cad3e",
+      "modo": "aggregate_extract",
+      "bytes": 37922
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_d_vinculos.json",
+      "sha256_original": "c7bcbd8b199c76ef1f6a4c1103ec219e70a7d7a655a2eb1eb750f76f92c0486a",
+      "sha256_publicado": "7b0d26da340466d0603a4831ab35e89bc82e72f29b39174273d3b5532e99e25d",
+      "modo": "aggregate_extract",
+      "bytes": 2469
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_e_fvg_gbp_v2.json",
+      "sha256_original": "bbac4305530ee72b1fc26905c617bb10d5c491a9075d55365252651e45f17ce9",
+      "sha256_publicado": "21369c00214e40cb5139c318047968e6853e487bf54551da99adf0a601ea53db",
+      "modo": "aggregate_extract",
+      "bytes": 1447
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_e_fvg_v1.json",
+      "sha256_original": "4b93b5e0626f1e398ab9277b486c0776c52f21dc59c632189d2fd6388d9c221c",
+      "sha256_publicado": "833c8b62f7e9f153cccdf813767a74005d17eaf15cd143f32d42e04e4625e04f",
+      "modo": "aggregate_extract",
+      "bytes": 2986
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_h_autoridad.json",
+      "sha256_original": "978337a4b2a59dce9b39c8ce77fdc4bd4b141a2f771796ccfd37dd7de875f81a",
+      "sha256_publicado": "3cdd49ad1575a3e54ceb05584b539b2c3a760ea39b479157b61aea59be1332ee",
+      "modo": "aggregate_extract",
+      "bytes": 2488
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_h_gbp_v2.json",
+      "sha256_original": "ea689226038ced0a83f3042df5c3d8580e7e336bb92aedd4810178d9b02247a4",
+      "sha256_publicado": "731285ef726362b058d6a602f0883a11400b5e6c341f15773fbfeaad64fbdaeb",
+      "modo": "aggregate_extract",
+      "bytes": 650
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_i_contexto.json",
+      "sha256_original": "202db8671f407d2af257665eabaa221b6b2d93c4782ec444517916c24f4454c9",
+      "sha256_publicado": "7bb485ffde11de2841c88337a9f719c92795ff36ff72fde78d97f166e1e5ebca",
+      "modo": "aggregate_extract",
+      "bytes": 1678
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_i_gbp_v1.json",
+      "sha256_original": "0ecf9c8873f172bc5c7f6bc61f92e430c9253ffc7a2796661e96e98483a2e0ed",
+      "sha256_publicado": "1d1e3da4ae0ca3c6d094e7bde9a8f1c0f0faf1de3558f5d98cc616f265ad057d",
+      "modo": "aggregate_extract",
+      "bytes": 1686
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/control_i_gbp_i2_ohlc.json",
+      "sha256_original": "197e3ed34db3aae3921100649b1edb8c85daafe92cdea4e47908d9aef1bfe415",
+      "sha256_publicado": "9b279df3d4e792807b35f0888df8b41b254fd297943a1ee03ff58b8cb57eddcf",
+      "modo": "aggregate_extract",
+      "bytes": 2451
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/e2_resultados.json",
+      "sha256_original": "dba8685c2ffa4379622a8521f33417a055c56f5056a09e73c27aa8bb8b001061",
+      "sha256_publicado": "daba790fc19c5e93b1d8b883cc777162b73a0d73543f229221fbba8397db029f",
+      "modo": "aggregate_extract",
+      "bytes": 2747
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/orden_intravela_c_ticks_forexclub.json",
+      "sha256_original": "3f5c20e00f341b0f7c64addf73d300440834d2e86800c1d000c8e606dbc5dda7",
+      "sha256_publicado": "e6682682980a32787821e18ffe0b47441dbf19a411a845273c9baeeb19d32d4d",
+      "modo": "aggregate_extract",
+      "bytes": 479
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/verificacion_e2_v2.json",
+      "sha256_original": "e2336c65ac18a23ab10cf0cf05bb080f00c5ed59a20c04d0f0e07f85afcc4fb3",
+      "sha256_publicado": "38115dbe7b6bb9f056e534cfcc197b7861dfe62e9388864ae5c5103a718c0ab0",
+      "modo": "aggregate_extract",
+      "bytes": 244
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/verificar_preapertura_d_v2.json",
+      "sha256_original": "56f18377724859881f72a300fd3734e55a24d82aecb594ed20a4e68e2f8a9c44",
+      "sha256_publicado": "251b8a355664775d049974897992145cf76cabcf9130f532a8603f4dd81365b1",
+      "modo": "aggregate_extract",
+      "bytes": 4753
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/verificar_v2_persistencia_20261222.json",
+      "sha256_original": "3f11f8fb161c254b479f08abe29bd40b53a935cc373aadfc7cb4f5814f264362",
+      "sha256_publicado": "4b8020ce884d01fadc5afb30ae6b858eab2c015be03c5baf993c1383e66e01bd",
+      "modo": "aggregate_extract",
+      "bytes": 1020
+    },
+    {
+      "grupo": "A-I agregados",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/recibos_publicos/verificacion_especificacion_niveles.json",
+      "sha256_original": "4f6344d5677017db9823770167e0df94adf2a5828dedb4f2c9f93c9625a003ca",
+      "sha256_publicado": "4e0e61a73eeffa80ff517a74c387cbd719cb2118613004ceb8a72ee391b4e1af",
+      "modo": "aggregate_extract",
+      "bytes": 402
+    },
+    {
+      "grupo": "Controles sintéticos",
+      "archivo": "DOCUMENTACION/10_LABORATORIO/Evidencias/JARVIS_REVISION_NUBE_20261223/Hermes_AI/inventario_ai_20261223/controles_sinteticos.json",
+      "sha256_original": "406c580eecd332bb4c55945358a4fc841b44e6526a41060698d345d6c5e0c446",
+      "sha256_publicado": "406c580eecd332bb4c55945358a4fc841b44e6526a41060698d345d6c5e0c446",
+      "modo": "original_text",
+      "bytes": 6441
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/data_audit/tooling/audit_lib.py",
+      "sha256_original": "2c31d7afbb685193a2cb52d8a50073cfb1bcf30302830c5aac1e7c436d351f4a",
+      "sha256_publicado": "2c31d7afbb685193a2cb52d8a50073cfb1bcf30302830c5aac1e7c436d351f4a",
+      "modo": "original_text",
+      "bytes": 16641
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/data_audit/tooling/run_audit.py",
+      "sha256_original": "f54c2112e4547ea40bb3861210f6d3c29523b66b288d7bd44bb86981ca6dda1b",
+      "sha256_publicado": "fd0893b299162ab4a70c8d3b261914bdf995385d670578c796256692c68f7f39",
+      "modo": "sanitized_text",
+      "bytes": 43953
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/data_audit/tooling/test_audit_lib.py",
+      "sha256_original": "f6ffe48e6740af0519fb9fbb0ba5cbb85473a73f794ed325ee4468912d1fb3f4",
+      "sha256_publicado": "f6ffe48e6740af0519fb9fbb0ba5cbb85473a73f794ed325ee4468912d1fb3f4",
+      "modo": "original_text",
+      "bytes": 7792
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/bos.py",
+      "sha256_original": "e2d3d68fa66befbe8b3af53b41797d431566645d7ae9e3e645a6a453487f2ee0",
+      "sha256_publicado": "e2d3d68fa66befbe8b3af53b41797d431566645d7ae9e3e645a6a453487f2ee0",
+      "modo": "original_text",
+      "bytes": 6070
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/choch.py",
+      "sha256_original": "54b97e15d583312063e4ffadee24f9982a7b79685475d36d248da31d414451ad",
+      "sha256_publicado": "54b97e15d583312063e4ffadee24f9982a7b79685475d36d248da31d414451ad",
+      "modo": "original_text",
+      "bytes": 1933
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/engine/__init__.py",
+      "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_publicado": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modo": "original_text",
+      "bytes": 0
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/engine/detectors/__init__.py",
+      "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_publicado": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modo": "original_text",
+      "bytes": 0
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/engine/detectors/fvg.py",
+      "sha256_original": "68698603752118aa15567f6696ed16779024623da3df33cb308abf6f9b1c6b5e",
+      "sha256_publicado": "68698603752118aa15567f6696ed16779024623da3df33cb308abf6f9b1c6b5e",
+      "modo": "original_text",
+      "bytes": 3406
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/engine/detectors/ob.py",
+      "sha256_original": "e63e98a530bf0839d3c34af180b95ab5f31bc6d189c5af476f76211afb96715d",
+      "sha256_publicado": "e63e98a530bf0839d3c34af180b95ab5f31bc6d189c5af476f76211afb96715d",
+      "modo": "original_text",
+      "bytes": 3132
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/engine/detectors/relations.py",
+      "sha256_original": "ff623e5d961727d6742fdad214154f22beaf91dd70970ec87ef0d9b62b6428bb",
+      "sha256_publicado": "ff623e5d961727d6742fdad214154f22beaf91dd70970ec87ef0d9b62b6428bb",
+      "modo": "original_text",
+      "bytes": 6165
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/engine/lineage.py",
+      "sha256_original": "6aa1f84188561f653b86c9351ea66f9e58831888ea209a9de51525020997ec5e",
+      "sha256_publicado": "6aa1f84188561f653b86c9351ea66f9e58831888ea209a9de51525020997ec5e",
+      "modo": "original_text",
+      "bytes": 512
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/engine/market_object.py",
+      "sha256_original": "1da619a518b055aa7a48f2de5d6d0867fa20bf9c8693a3910c7bf1a06f8eef2d",
+      "sha256_publicado": "1da619a518b055aa7a48f2de5d6d0867fa20bf9c8693a3910c7bf1a06f8eef2d",
+      "modo": "original_text",
+      "bytes": 4717
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/adapted/engine/relations.py",
+      "sha256_original": "aa7ab30c3222ab16dc16dcd597e30fef51579006bd72af38f83cab3f0861511f",
+      "sha256_publicado": "aa7ab30c3222ab16dc16dcd597e30fef51579006bd72af38f83cab3f0861511f",
+      "modo": "original_text",
+      "bytes": 261
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/tests/test_adapted_refs.py",
+      "sha256_original": "17171ff0b3939a7761be7e07d574cc457a9c0f284d902d11e0065ef6eaa457f9",
+      "sha256_publicado": "17171ff0b3939a7761be7e07d574cc457a9c0f284d902d11e0065ef6eaa457f9",
+      "modo": "original_text",
+      "bytes": 17879
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/tests/test_cost_sensitivity.py",
+      "sha256_original": "d983d654031dc93df7b37e4647a3682232e98abbc9493261142b6851a374f714",
+      "sha256_publicado": "d983d654031dc93df7b37e4647a3682232e98abbc9493261142b6851a374f714",
+      "modo": "original_text",
+      "bytes": 1712
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/runs/refs_adapted/fase8_refs_adapted.py",
+      "sha256_original": "dac4e4ad7281753943313a2c4676b89e494f5d3e4d3b11a13d9aba7fadaf7e99",
+      "sha256_publicado": "dac4e4ad7281753943313a2c4676b89e494f5d3e4d3b11a13d9aba7fadaf7e99",
+      "modo": "original_text",
+      "bytes": 12526
+    },
+    {
+      "grupo": "Intradía código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/runs/tests/test_refs_adapted.py",
+      "sha256_original": "659b185a710dfde1c2555e9e862e43a7f7f7962427144083bb144e1bbd434830",
+      "sha256_publicado": "a88b1adf419535901cefbcafe9bc183a4f74e0ddc3e1f11f4d0996a1c4784b30",
+      "modo": "normalized_text",
+      "bytes": 8953
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/robustness.py",
+      "sha256_original": "ddff3b5ecc9d449cdb5c49ad02997b9de87d5872ed44e9f075138f57b7cd6158",
+      "sha256_publicado": "ed4d0d459d247158f11c13a65fb07195db98067e0ce3bf878c56c736fd0fdbab",
+      "modo": "sanitized_text",
+      "bytes": 79246
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/runs/fase8_recipe.py",
+      "sha256_original": "bb8bd338ae0446303c3cffe5258f2d3be9a7fc48f6725ccdb1e8d69f3982b9c7",
+      "sha256_publicado": "bb8bd338ae0446303c3cffe5258f2d3be9a7fc48f6725ccdb1e8d69f3982b9c7",
+      "modo": "original_text",
+      "bytes": 26913
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/runs/run_backtest.py",
+      "sha256_original": "6937444783775a3216340ddf6baab2887cd050b9b5e793115dee32741885e3d2",
+      "sha256_publicado": "38dcb2b5786e0c9c5a8b4af68ac7f116334207729dfabef851ff2d55d7bb8fa2",
+      "modo": "sanitized_text",
+      "bytes": 27893
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/runs/strategies.py",
+      "sha256_original": "702d1c8c7b74c5d4b1396a4b6b96f340a93ba83fdb5a9b4202fc2cb75c9697d7",
+      "sha256_publicado": "702d1c8c7b74c5d4b1396a4b6b96f340a93ba83fdb5a9b4202fc2cb75c9697d7",
+      "modo": "original_text",
+      "bytes": 4949
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/data_audit/README.md",
+      "sha256_original": "e48e70a612fb79fde26130d76678ffb0fa4fdb3181d16cb64b44126ac4ab8e2b",
+      "sha256_publicado": "51dc676f4d49b9fbdd00ba2b74081bbd4c5091636c115b371fefb40500a94a02",
+      "modo": "sanitized_text",
+      "bytes": 6179
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/README.md",
+      "sha256_original": "b5256c464ebb608f611787ac1939c54d73f93fcc5b02b576f75ec54a4c307111",
+      "sha256_publicado": "d1cb5c3ccf777f5bf11558cbbf425bccf8bc5638cf0535e0917f725f909839ce",
+      "modo": "sanitized_text",
+      "bytes": 10796
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/runs/README.md",
+      "sha256_original": "c42970e37ef1679ab4bc5944cfc057703e885cb568d6086566505bb8f7341edf",
+      "sha256_publicado": "f1b106445e234eef907bf97ccb46146119f5b3243f4c9a409d355beb4af28d0e",
+      "modo": "sanitized_text",
+      "bytes": 4504
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/PROTOCOLO.md",
+      "sha256_original": "371aa170d60f381bbbc7636944c6e8ef4d684fb46cdbea59d6d0e53d11aa731a",
+      "sha256_publicado": "371aa170d60f381bbbc7636944c6e8ef4d684fb46cdbea59d6d0e53d11aa731a",
+      "modo": "original_text",
+      "bytes": 3221
+    },
+    {
+      "grupo": "Intradía documentos/código",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/tools_ref/README.md",
+      "sha256_original": "c49e7dbcfa55c6af863fe67e0fd6b7436600b90c72aa600b340fd65d91d02b0a",
+      "sha256_publicado": "1eada76bad00cd6244b947eac2acad2d1d7e373220bc4e526b286490be32612c",
+      "modo": "sanitized_text",
+      "bytes": 1843
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/audit_existing.json",
+      "sha256_original": "82081851fd9b1ab9e2204cc6c1bcb8f11eb410241df3deb878a6610d9e09fd2e",
+      "sha256_publicado": "4f3b535145819d98e711e9ee7c04e317d1a3724655033b30b4e0e8e7d2433418",
+      "modo": "aggregate_extract",
+      "bytes": 8952
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/bootstrap/bootstrap.json",
+      "sha256_original": "a02609959a494d3c12e6d4fa3f4a888ad281e7f029fd52357f394e7da9f1b755",
+      "sha256_publicado": "0455f8487000a6e1dc55fe7b2fa099d0c79549cdd0bfb6fb41348a1b49108de3",
+      "modo": "aggregate_extract",
+      "bytes": 7800
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/bootstrap/bootstrap_all_variants.json",
+      "sha256_original": "04450aeac01e5858d1f8c6017aa8b16f5d562ad9673b9754d44e85ec82dfbbaa",
+      "sha256_publicado": "fc9b04ad9894bc4edbb687708d94bb0872bcc71875168d9653660471a7aac5d5",
+      "modo": "aggregate_extract",
+      "bytes": 1635
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/bootstrap/bootstrap_ict4_reference_window_2_fvg.json",
+      "sha256_original": "a34f0e7a55b15d47d5d3f15436325305005dbdff7165d712d1e77cd5041e47e8",
+      "sha256_publicado": "0355e10ad7460a724853e74505d0f576ebe44fc1da0ba17cff9fc55d66139c25",
+      "modo": "aggregate_extract",
+      "bytes": 1644
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/bootstrap/bootstrap_skill_default_swing_10.json",
+      "sha256_original": "9f291b2a10e99313a11f22e7046dfc8bb0293c36a2182a0d2a374316cb5d7c48",
+      "sha256_publicado": "90a173aa70f8cef19c00cf25efcc080d52e778ee32f338c0c15794289ef663b3",
+      "modo": "aggregate_extract",
+      "bytes": 1641
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/bootstrap/bootstrap_skill_tuned_swing_2.json",
+      "sha256_original": "d9d21b0dae1b4162e5b33883a601f29fdde839d35b69dcaec1b40fcb925bf771",
+      "sha256_publicado": "cebd4e9275f82fad21602bda678ec49d9b1367b127316d0a4b58461dd0691633",
+      "modo": "aggregate_extract",
+      "bytes": 1631
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/cost/cost_sensitivity.json",
+      "sha256_original": "97caf26b41c2351e2315a4abd1065816246b600ccd1f304641e03e69bfd354d1",
+      "sha256_publicado": "b68ca7b3a8ff36ae835ba643efb5be10813f04c19d6abba4e711820ef2521e33",
+      "modo": "aggregate_extract",
+      "bytes": 14576
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/folds/folds.json",
+      "sha256_original": "298fbcfe18168fea166f21fafbd6793ada46e70bf780d3f729b7789d9f5cca0f",
+      "sha256_publicado": "a28853c8390862c2575529fd5c478f78465779c012e78a42f253086657c34bb9",
+      "modo": "aggregate_extract",
+      "bytes": 2646
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/leakage/leakage.json",
+      "sha256_original": "8b60f86ddf47d780d7a61341822e83da01c30ae3c68d640649b389ea6eb9c35b",
+      "sha256_publicado": "c7fb46adef8927e0d740b6187a78020f6d0ee5cfc7239a4751ce38100775f423",
+      "modo": "aggregate_extract",
+      "bytes": 814
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/multiple_testing/multiple_testing.json",
+      "sha256_original": "13c459951b83aaf6d14a4e07d1e1d916abda057a17b0ce63df841e30a15ddba9",
+      "sha256_publicado": "57f8ee3daf7b1f847428f3f6828c0403e869ede7289cda3a1b283ffab1a5a0e9",
+      "modo": "aggregate_extract",
+      "bytes": 1350
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/one_position_one_attempt/one_position_one_attempt.json",
+      "sha256_original": "caf313ee096e9bb13aee91e46d50a09c28ce61fea97e0ce3e603aa5790cc1988",
+      "sha256_publicado": "93b1d74e3b3838cfc2150538a0c415e0b247363f400edd0bc253c78550678da3",
+      "modo": "aggregate_extract",
+      "bytes": 1835
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/placebo/placebo.json",
+      "sha256_original": "da1e2387ea1786cc09429a1b4f4a0c7f0b0127fc9389904b8c19cd31c57497d4",
+      "sha256_publicado": "c6b2d07fa3fedbd9d9b706f5351ac65cada41c7d18fa4f1b17800bd2622d0a79",
+      "modo": "aggregate_extract",
+      "bytes": 3181
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/data_audit/audit.json",
+      "sha256_original": "4481c4cdd2e6c08b2593597497ddd3aef0a5d86340025f079b2ca79dc59a77ba",
+      "sha256_publicado": "bdb70214026047d0338b1188fa588a5b6852aad9dd035c01c50b329a3cfe45cd",
+      "modo": "aggregate_extract",
+      "bytes": 9850
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/runs/manifest.json",
+      "sha256_original": "b35a70a14d766079621713e3eeefaba55d6bf8d5f2a4cf3c18b164199e53a991",
+      "sha256_publicado": "d3a30b24411e9430f3c52ef8f066b13f2ee55a72e5fbcaeb0f5e5b28dd7a3e01",
+      "modo": "aggregate_extract",
+      "bytes": 770
+    },
+    {
+      "grupo": "Intradía agregados",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/runs/metrics.json",
+      "sha256_original": "5bccc8a3ddd918a1ec5566c19386b38e9b74de43ac9781696fc70ff2ab2a1e6f",
+      "sha256_publicado": "dc1fe1e614bc61462f36e28a9ac6b222cdd25f06c10764bf11973ce6bbdc5883",
+      "modo": "aggregate_extract",
+      "bytes": 1007
+    },
+    {
+      "grupo": "Intradía tablas agregadas",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/cost/cost_sensitivity.csv",
+      "sha256_original": "90da00f66c7a188922f63acb27725b310cd5738b258864b0b554c94516617ed1",
+      "sha256_publicado": "cfc87a1f31ee4bc908adb9748ed0c24d4eb723053e2e5ef6cf2e4b60f2454deb",
+      "modo": "normalized_text",
+      "bytes": 3466
+    },
+    {
+      "grupo": "Intradía tablas agregadas",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/folds/folds.csv",
+      "sha256_original": "38ff27b1e5a78780c4d2774ad27ecbe8b57f437f508c8c420713acd833b2355e",
+      "sha256_publicado": "bc7d19eb5920dd09d17d9d81cbc0270e63009e1e35873590f283711aca2335b1",
+      "modo": "normalized_text",
+      "bytes": 6317
+    },
+    {
+      "grupo": "Intradía tablas agregadas",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/robustness/results_existing_15k/one_position_one_attempt/daily_counts.csv",
+      "sha256_original": "3b81b6e51704539e6a9f226a988edb77b8956f563269b732b91fcb5afb5d5573",
+      "sha256_publicado": "379d2ea71119e817720312252d6fd01512b212895bca34e9cc303f9c6ede36e2",
+      "modo": "aggregate_extract",
+      "bytes": 22558
+    },
+    {
+      "grupo": "Intradía tablas agregadas",
+      "archivo": "10_LABORATORIO/Backtests/Intradia_20261222/data_audit/coverage.csv",
+      "sha256_original": "1b5f00a7020ed1612782e8a03e28ea6072a19170dd46910b2bfd9c052a709370",
+      "sha256_publicado": "1b5f00a7020ed1612782e8a03e28ea6072a19170dd46910b2bfd9c052a709370",
+      "modo": "original_text",
+      "bytes": 11342
+    }
+  ],
+  "omitidos": [],
+  "exclusiones": [
+    "velas OHLCV, ticks, SQLite, ZIP, JSONL por caso y registros de operaciones individuales",
+    "reservas 2019-23 y 2026, paquete G, claves ciegas, respuestas y manifiestos de cohortes selladas",
+    "credenciales, perfiles y sesiones de Hermes, rutas privadas, links privados",
+    "bundles de skills de terceros; algunos scripts no son reproducibles históricamente en nube sin fuentes autorizadas"
+  ]
+}

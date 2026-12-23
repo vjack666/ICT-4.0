@@ -1,0 +1,46 @@
+{
+  "all_pass": true,
+  "counts": {
+    "closes_with_crossings": 23895,
+    "crossings": 59712,
+    "distinct_levels": 727,
+    "episodes": 29223,
+    "events_per_episode_sum": 59712,
+    "extra_simultaneous_events": 35817,
+    "gaps_gt_20m": 109,
+    "h4_candles": 3113,
+    "h4_swing_events": 750,
+    "m15_candles": 49766,
+    "m15_no_crossing": 25870,
+    "m15_no_eligible_level": 74,
+    "max_levels_per_close": 75,
+    "outcomes": {
+      "CONFIRMACION": 37236,
+      "IGUALDAD": 365,
+      "REGRESO": 22111
+    },
+    "simultaneous_closes": 12785
+  },
+  "scope": {
+    "db": "C:\\Users\\USUARIO\\Desktop\\ICT 4.0\\10_LABORATORIO\\Backtesting\\Local\\Memoria\\GBPUSD-a201dd998537.sqlite3",
+    "frames": {
+      "H4": "CANDLE/close + SWING/level",
+      "M15": "CANDLE/close"
+    },
+    "limitations": [
+      "sin OHLC intradía: no hay toque, salto, barrido ni ruptura físicos",
+      "SWING H4 no es la terna H4 del plan; no se excluyen fronteras ya consumidas",
+      "cruces por cierre, no por recorrido intradía",
+      "episodios definidos por mismo nivel/sentido y hueco >4h"
+    ],
+    "method": "cierre M15; fronteras H4 SWING point-in-time; cierre H4 de la misma vela",
+    "period": [
+      "2024-01-01",
+      "2026-01-01"
+    ],
+    "reserves_closed": [
+      "2019-2023",
+      "2026"
+    ]
+  }
+}

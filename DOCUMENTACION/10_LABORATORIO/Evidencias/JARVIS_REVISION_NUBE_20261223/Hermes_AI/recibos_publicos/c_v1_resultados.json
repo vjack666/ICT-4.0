@@ -1,0 +1,22 @@
+{
+  "experimento": "C — primeras visitas con OHLC de vela M15",
+  "diseno": "C-OHLC-20261222-v1",
+  "agregados": {
+    "ventanas_previstas": 512,
+    "válidas": 508,
+    "con_primera_visita": 507,
+    "con_empate": 486,
+    "sin_contacto": 1,
+    "sin_niveles_elegibles": 0,
+    "cobertura_insuficiente": 4,
+    "con_salto_en_apertura": 386,
+    "con_visita_previa": 505,
+    "con_zona_fvg": 508,
+    "niveles_frozen_total": 77784,
+    "niveles_dinamicos_total": 2163,
+    "zonas_fvg_vistas": 21016
+  },
+  "filas": 512,
+  "algoritmo": "swing+liquidez congelado por ventana; OHLC_VELA; primera vela con contacto; empate por vela",
+  "segundos": 7.89
+}

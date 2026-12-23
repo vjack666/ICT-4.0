@@ -1,0 +1,67 @@
+{
+  "all_pass": true,
+  "counts": {
+    "closes_with_crossings": 23895,
+    "crossings": 59712,
+    "distinct_levels": 727,
+    "episodes": 29223,
+    "events_per_episode_sum": 59712,
+    "extra_simultaneous_events": 35817,
+    "gaps_gt_20m": 109,
+    "h4_candles": 3113,
+    "h4_swing_events": 750,
+    "m15_candles": 49766,
+    "m15_no_crossing": 25870,
+    "m15_no_eligible_level": 74,
+    "max_levels_per_close": 75,
+    "ohlc_errors": 0,
+    "outcomes": {
+      "CONFIRMACION": 37236,
+      "IGUALDAD": 365,
+      "REGRESO": 22111
+    },
+    "path_x_outcome": {
+      "CONFIRMACION|BARRIDO_INTERMEDIO": 35787,
+      "CONFIRMACION|CRUCE_CON_TOCADO": 928,
+      "CONFIRMACION|SALTOS_POSIBLE": 521,
+      "IGUALDAD|BARRIDO_INTERMEDIO": 243,
+      "IGUALDAD|CRUCE_CON_TOCADO": 118,
+      "IGUALDAD|SALTOS_POSIBLE": 4,
+      "REGRESO|BARRIDO_INTERMEDIO": 20954,
+      "REGRESO|CRUCE_CON_TOCADO": 852,
+      "REGRESO|SALTOS_POSIBLE": 305
+    },
+    "paths": {
+      "BARRIDO_INTERMEDIO": 56984,
+      "CRUCE_CON_TOCADO": 1898,
+      "SALTOS_POSIBLE": 830
+    },
+    "simultaneous_closes": 12785,
+    "v1_zip_alignment_errors": 0,
+    "zip_h4_rows": 3113,
+    "zip_m15_rows": 49766
+  },
+  "scope": {
+    "db": "C:\\Users\\USUARIO\\Desktop\\ICT 4.0\\10_LABORATORIO\\Backtesting\\Local\\Memoria\\GBPUSD-a201dd998537.sqlite3",
+    "frames": {
+      "H4": "CANDLE/close + SWING/level + OHLCV zip",
+      "M15": "CANDLE/close + OHLCV zip"
+    },
+    "limitations": [
+      "OHLC intradía del zip, no tick: SALTOS_POSIBLE y BARRIDO_INTERMEDIO son hipótesis de recorrido, no prueba de tick",
+      "SWING H4 no es la terna H4 del plan; no se excluyen fronteras ya consumidas",
+      "cruces por cierre M15, no por recorrido intradía de todos los niveles",
+      "episodios definidos por mismo nivel/sentido y hueco >4h"
+    ],
+    "method": "cruce M15 close-to-close; fronteras H4 SWING point-in-time por available_at; desenlace en el cierre H4 de la misma vela; recorrido con OHLC M15",
+    "period": [
+      "2024-01-01",
+      "2026-01-01"
+    ],
+    "reserves_closed": [
+      "2019-2023",
+      "2026"
+    ],
+    "zip": "C:\\Users\\USUARIO\\Desktop\\ICT 4.0\\10_LABORATORIO\\Backtesting\\Local\\Auditoria_OHLCV\\ICT4_ForexClub_3pares_OHLCV_c6d92cdaf1a0.zip"
+  }
+}

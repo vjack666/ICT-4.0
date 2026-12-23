@@ -1,0 +1,84 @@
+{
+  "captura_utc": "2026-12-23T20:40:47.196023+00:00",
+  "modo": "solo lectura; estado de tarjeta no equivale a certificacion",
+  "tarjetas": [
+    {
+      "id": "t_0e92d0d7",
+      "titulo": "Prover evidencia de idempotencia (run_1/run_2) y registro de escrituras para t_ce5a3940",
+      "estado": "done",
+      "agente": "jarvis"
+    },
+    {
+      "id": "t_17aaad9d",
+      "titulo": "H: contrastes focales V01/V02/V08 con candidato nuevo",
+      "estado": "todo",
+      "agente": "default"
+    },
+    {
+      "id": "t_2005b2c9",
+      "titulo": "ICT4 Triage | B: materializar censo por caso (no repetir C)",
+      "estado": "running",
+      "agente": "jarvis"
+    },
+    {
+      "id": "t_4e981897",
+      "titulo": "G: brazo ciego con custodio independiente y 18 base",
+      "estado": "todo",
+      "agente": "default"
+    },
+    {
+      "id": "t_5be32004",
+      "titulo": "B–C: censo de niveles y replay con niveles congelados",
+      "estado": "todo",
+      "agente": "default"
+    },
+    {
+      "id": "t_5e8c0ea4",
+      "titulo": "Argos — revisión independiente del inventario A–I (depende del resultado de Jarvis)",
+      "estado": "done",
+      "agente": "argos"
+    },
+    {
+      "id": "t_653e398d",
+      "titulo": "ICT4 - Objetivo integral del crudo A-I",
+      "estado": "triage",
+      "agente": "jarvis"
+    },
+    {
+      "id": "t_9225aaea",
+      "titulo": "A–I restante: ejecución histórica B–C/D–E/F y pendientes G/H",
+      "estado": "todo",
+      "agente": "default"
+    },
+    {
+      "id": "t_b73a35b7",
+      "titulo": "D–E: ablaciones y FVG/Fibonacci sobre las mismas velas",
+      "estado": "todo",
+      "agente": "default"
+    },
+    {
+      "id": "t_ce5a3940",
+      "titulo": "Jarvis — A–I restante: inventario y controles sobre manifiestos congelados (primer tramo implementable)",
+      "estado": "done",
+      "agente": "jarvis"
+    },
+    {
+      "id": "t_d32861c8",
+      "titulo": "ICT4 Triage | Turing coordina diseño de desbloqueos A-I",
+      "estado": "done",
+      "agente": "turing"
+    },
+    {
+      "id": "t_e5af467e",
+      "titulo": "F: censo M15→H4 con fronteras H4 congeladas",
+      "estado": "todo",
+      "agente": "default"
+    },
+    {
+      "id": "t_edef2cb4",
+      "titulo": "ICT4 | Relevo operativo Turing a Jarvis y Argos",
+      "estado": "done",
+      "agente": "default"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "b3_creaciones": [
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 100,
+      "avail_lt_origin": 0,
+      "creados": 100,
+      "frame": "D1",
+      "lag_max_s": 432000,
+      "lag_min_s": 259200,
+      "rol": "FVG"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 47,
+      "avail_lt_origin": 0,
+      "creados": 47,
+      "frame": "D1",
+      "lag_max_s": 432000,
+      "lag_min_s": 432000,
+      "rol": "LIQUIDEZ"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 13,
+      "avail_lt_origin": 0,
+      "creados": 13,
+      "frame": "D1",
+      "lag_max_s": 345600,
+      "lag_min_s": 172800,
+      "rol": "OB"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 3673,
+      "avail_lt_origin": 0,
+      "creados": 3673,
+      "frame": "H1",
+      "lag_max_s": 187200,
+      "lag_min_s": 10800,
+      "rol": "FVG"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 4852,
+      "avail_lt_origin": 0,
+      "creados": 4852,
+      "frame": "H1",
+      "lag_max_s": 273600,
+      "lag_min_s": 10800,
+      "rol": "LIQUIDEZ"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 480,
+      "avail_lt_origin": 0,
+      "creados": 480,
+      "frame": "H1",
+      "lag_max_s": 180000,
+      "lag_min_s": 7200,
+      "rol": "OB"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 905,
+      "avail_lt_origin": 0,
+      "creados": 905,
+      "frame": "H4",
+      "lag_max_s": 216000,
+      "lag_min_s": 43200,
+      "rol": "FVG"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 1112,
+      "avail_lt_origin": 0,
+      "creados": 1112,
+      "frame": "H4",
+      "lag_max_s": 216000,
+      "lag_min_s": 43200,
+      "rol": "LIQUIDEZ"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 124,
+      "avail_lt_origin": 0,
+      "creados": 124,
+      "frame": "H4",
+      "lag_max_s": 28800,
+      "lag_min_s": 28800,
+      "rol": "OB"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 15696,
+      "avail_lt_origin": 0,
+      "creados": 15696,
+      "frame": "M15",
+      "lag_max_s": 179100,
+      "lag_min_s": 2700,
+      "rol": "FVG"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 18759,
+      "avail_lt_origin": 0,
+      "creados": 18759,
+      "frame": "M15",
+      "lag_max_s": 175500,
+      "lag_min_s": 2700,
+      "rol": "LIQUIDEZ"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 2058,
+      "avail_lt_origin": 0,
+      "creados": 2058,
+      "frame": "M15",
+      "lag_max_s": 174600,
+      "lag_min_s": 1800,
+      "rol": "OB"
+    }
+  ],
+  "b3_creaciones_sin_retraso": 0,
+  "b3_lag_mediano_s": {
+    "D1": 432000,
+    "H1": 10800,
+    "H4": 43200,
+    "M15": 2700
+  },
+  "b3_total_creados": 47819,
+  "b4_estados_por_valor": {
+    "BARRIDA": 5976,
+    "INVALIDADO": 22758,
+    "MITAD": 20155,
+    "MITIGADO": 20097,
+    "SIN_EVIDENCIA": 781,
+    "SUSTITUIDA": 11945,
+    "TOCADO": 20209,
+    "TOMADA": 6064
+  },
+  "b4_estados_sin_creacion": 0,
+  "b4_estados_totales": 107985,
+  "b4_objetos_con_estado": 47675,
+  "b4_objetos_multi_estado": 20172,
+  "b4_ultimos_estados": {
+    "BARRIDA": 5976,
+    "INVALIDADO": 22758,
+    "MITAD": 39,
+    "MITIGADO": 75,
+    "SIN_EVIDENCIA": 781,
+    "SUSTITUIDA": 11945,
+    "TOCADO": 37,
+    "TOMADA": 6064
+  },
+  "b5_filas_no_estrictas": 37499,
+  "b5_ties_grupos": 20179,
+  "b5_ties_objetos": 18619
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "jarvis.intradia.placebo/1",
+  "created_utc": "2026-12-22T01:14:16.365248+00:00",
+  "status": "OK",
+  "mode": "RESEARCH_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "replicas_per_variant": 100,
+  "seed": 4001,
+  "frozen_execution": {
+    "stop_atr": 1.5,
+    "rr": 2.0,
+    "max_bars": 100,
+    "cost_pips": 0.7,
+    "slippage_pips_per_side": 0.1
+  },
+  "random_signal_baselines": [
+    {
+      "variant": "skill_tuned_swing_2",
+      "observed_avg_R": 0.194361,
+      "null_replicas": 100,
+      "null_mean": -0.120739,
+      "null_sd": 0.058401,
+      "null_ci95_low": -0.243907,
+      "null_ci95_high": -0.028197,
+      "p_one_sided_positive": 0.009901,
+      "p_two_sided": 0.118812,
+      "observed_beyond_null_95": true,
+      "note": "Random signals preserve the number of long/short signals but break the price-structure relationship. This is a placebo, not a proof of no edge."
+    },
+    {
+      "variant": "skill_default_swing_10",
+      "observed_avg_R": -0.918902,
+      "null_replicas": 100,
+      "null_mean": -0.113208,
+      "null_sd": 0.081805,
+      "null_ci95_low": -0.261854,
+      "null_ci95_high": 0.072808,
+      "p_one_sided_positive": 1.0,
+      "p_two_sided": 0.009901,
+      "observed_beyond_null_95": false,
+      "note": "Random signals preserve the number of long/short signals but break the price-structure relationship. This is a placebo, not a proof of no edge."
+    },
+    {
+      "variant": "ict4_reference_window_2_fvg",
+      "observed_avg_R": -0.135126,
+      "null_replicas": 100,
+      "null_mean": -0.126018,
+      "null_sd": 0.083023,
+      "null_ci95_low": -0.297387,
+      "null_ci95_high": 0.008039,
+      "p_one_sided_positive": 0.534653,
+      "p_two_sided": 0.475248,
+      "observed_beyond_null_95": false,
+      "note": "Random signals preserve the number of long/short signals but break the price-structure relationship. This is a placebo, not a proof of no edge."
+    }
+  ],
+  "trade_order_shuffle": [
+    {
+      "variant": "ict4_reference_window_2_fvg",
+      "observed_max_drawdown_R": 67.38028,
+      "shuffle_max_drawdown_p95": 71.991588,
+      "observed_profit_factor": 0.821751,
+      "shuffle_profit_factor_p95": 0.821751,
+      "note": "Shuffling trade order breaks temporal clustering while preserving the marginal R distribution."
+    },
+    {
+      "variant": "skill_default_swing_10",
+      "observed_max_drawdown_R": 258.957083,
+      "shuffle_max_drawdown_p95": 261.967779,
+      "observed_profit_factor": 0.117387,
+      "shuffle_profit_factor_p95": 0.117387,
+      "note": "Shuffling trade order breaks temporal clustering while preserving the marginal R distribution."
+    },
+    {
+      "variant": "skill_tuned_swing_2",
+      "observed_max_drawdown_R": 20.789701,
+      "shuffle_max_drawdown_p95": 27.419351,
+      "observed_profit_factor": 1.305649,
+      "shuffle_profit_factor_p95": 1.305649,
+      "note": "Shuffling trade order breaks temporal clustering while preserving the marginal R distribution."
+    }
+  ],
+  "warning": "Placebos test whether the observed mean is unusual relative to random signal timing/order. They do not cure data limitations, selection or multiple testing."
+}

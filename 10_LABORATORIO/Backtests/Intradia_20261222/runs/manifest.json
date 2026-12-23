@@ -1,0 +1,14 @@
+{
+  "schema": "ict4.backtest.manifest/1",
+  "mode": "OBSERVE_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "certification": "NOT_CERTIFIED",
+  "capture_sha256": "04144f36e13faa362563dcdb49a0ec1277307047149d6f63cad0eb1c30a7f552",
+  "code_files_sha256": {
+    "fase8_recipe.py": "bb8bd338ae0446303c3cffe5258f2d3be9a7fc48f6725ccdb1e8d69f3982b9c7",
+    "strategies.py": "702d1c8c7b74c5d4b1396a4b6b96f340a93ba83fdb5a9b4202fc2cb75c9697d7",
+    "refs_adapted\\fase8_refs_adapted.py": "dac4e4ad7281753943313a2c4676b89e494f5d3e4d3b11a13d9aba7fadaf7e99",
+    "tests\\test_refs_adapted.py": "659b185a710dfde1c2555e9e862e43a7f7f7962427144083bb144e1bbd434830"
+  },
+  "note": "Los CSV de trades contienen precios y quedan fuera de Git; el manifest los lista como salidas locales."
+}

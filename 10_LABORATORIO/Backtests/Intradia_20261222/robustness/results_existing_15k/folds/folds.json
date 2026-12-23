@@ -1,0 +1,108 @@
+{
+  "schema": "jarvis.intradia.folds/1",
+  "created_utc": "2026-12-22T00:54:34.526222+00:00",
+  "status": "OK",
+  "mode": "RESEARCH_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "data": {
+    "snapshot": "C:\\Users\\USUARIO\\Desktop\\ICT 4.0\\03_DATOS_MERCADO\\Snapshots\\Local\\fxc-f0a0b17bae5f687f8f54db235663715c666945e4978c6c571a6c74cc7cdd456e\\velas.json",
+    "sha256": "04144f36e13faa362563dcdb49a0ec1277307047149d6f63cad0eb1c30a7f552",
+    "bars": 15000,
+    "first_utc": "2026-05-13 10:00:00+00:00",
+    "last_utc": "2026-12-17 18:30:00+00:00"
+  },
+  "grid": {
+    "variants": [
+      "ict4_reference_window_2_fvg",
+      "skill_default_swing_10",
+      "skill_swing_5",
+      "skill_tuned_swing_2"
+    ],
+    "swing": [
+      2,
+      5,
+      10
+    ],
+    "atr_multiplier": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "rr": [
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "max_bars": 100,
+    "cost_pips": 0.7,
+    "slippage_pips_per_side": 0.1
+  },
+  "n_configs": 48,
+  "n_positive_avg_R": 11,
+  "best_avg_R": {
+    "variant": "skill_tuned_swing_2",
+    "swing": 2,
+    "atr_multiplier": 2.0,
+    "rr": 1.5,
+    "avg_R": 0.303014,
+    "total_R": 138.477354
+  },
+  "frozen_configs": [
+    {
+      "variant": "skill_tuned_swing_2",
+      "swing": 2.0,
+      "atr_multiplier": 1.5,
+      "rr": 2.0,
+      "frozen_config": true,
+      "trades": 547,
+      "win_rate": 0.431444,
+      "avg_R": 0.194361,
+      "total_R": 106.315651,
+      "profit_factor": 1.305649,
+      "max_drawdown_R": 20.789701,
+      "by_reason": {
+        "STOP": 310,
+        "TARGET": 233,
+        "TIME": 3,
+        "EOD": 1
+      }
+    },
+    {
+      "variant": "skill_default_swing_10",
+      "swing": 10.0,
+      "atr_multiplier": 1.5,
+      "rr": 2.0,
+      "frozen_config": true,
+      "trades": 283,
+      "win_rate": 0.063604,
+      "avg_R": -0.918902,
+      "total_R": -260.049213,
+      "profit_factor": 0.117387,
+      "max_drawdown_R": 258.957083,
+      "by_reason": {
+        "STOP": 264,
+        "TARGET": 18,
+        "TIME": 1
+      }
+    },
+    {
+      "variant": "ict4_reference_window_2_fvg",
+      "swing": NaN,
+      "atr_multiplier": 1.5,
+      "rr": 2.0,
+      "frozen_config": true,
+      "trades": 351,
+      "win_rate": 0.324786,
+      "avg_R": -0.135126,
+      "total_R": -47.429191,
+      "profit_factor": 0.821751,
+      "max_drawdown_R": 67.38028,
+      "by_reason": {
+        "STOP": 237,
+        "TARGET": 114
+      }
+    }
+  ],
+  "warning": "Exploratory fold grid, not parameter tuning or selection. The best fold is not evidence of robustness; the frozen config is the only decision input. Multiple testing applies."
+}

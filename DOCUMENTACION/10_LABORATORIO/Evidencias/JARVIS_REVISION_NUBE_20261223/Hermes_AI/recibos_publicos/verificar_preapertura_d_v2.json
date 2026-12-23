@@ -1,0 +1,204 @@
+{
+  "scope": "D H4-to-H4 preflight only",
+  "clock": "broker epoch, not certified UTC",
+  "source_sha256": "12ba49b16bb34a812b31b70cd2387e0b2114b798e171847b7b0b1e8f08d3ea1f",
+  "controls": "chronology boundaries, per-relation denominators, relation masking, input hash preserved",
+  "variants_are_not_independent": true,
+  "authority_certified": false,
+  "results": {
+    "A": {
+      "frames": 3112,
+      "events": {
+        "BOS": 88,
+        "CHOCH": 35
+      },
+      "coverage": {
+        "h4_target": {
+          "tie": 16,
+          "before": 107
+        },
+        "h4_leg": {
+          "tie": 16,
+          "before": 107
+        },
+        "h4_crossing_candle": {
+          "event_candle": 123
+        },
+        "h4_previous_authority": {
+          "not_stored": 45,
+          "before": 73,
+          "tie": 5
+        },
+        "h4_previous_protection": {
+          "not_stored": 45,
+          "before": 78
+        },
+        "h4_reference_protection": {
+          "not_stored": 88,
+          "before": 35
+        },
+        "h4_new_protection": {
+          "before": 88,
+          "not_stored": 35
+        },
+        "packet": {
+          "BOS_strict": 72,
+          "CHOCH_strict": 35,
+          "CHOCH_with_prior_protection": 35,
+          "BOS_with_prior_protection": 40
+        }
+      },
+      "risks": {},
+      "strict_packet_after_masking_any_required_edge": {
+        "h4_crossing_candle": 0,
+        "h4_leg": 0,
+        "h4_target": 0
+      }
+    },
+    "B": {
+      "frames": 3112,
+      "events": {
+        "BOS": 88,
+        "CHOCH": 35
+      },
+      "coverage": {
+        "h4_target": {
+          "tie": 16,
+          "before": 107
+        },
+        "h4_leg": {
+          "tie": 16,
+          "before": 107
+        },
+        "h4_crossing_candle": {
+          "event_candle": 123
+        },
+        "h4_previous_authority": {
+          "not_stored": 45,
+          "before": 73,
+          "tie": 5
+        },
+        "h4_previous_protection": {
+          "not_stored": 45,
+          "before": 78
+        },
+        "h4_reference_protection": {
+          "not_stored": 88,
+          "before": 35
+        },
+        "h4_new_protection": {
+          "before": 88,
+          "not_stored": 35
+        },
+        "packet": {
+          "BOS_strict": 72,
+          "CHOCH_strict": 35,
+          "CHOCH_with_prior_protection": 35,
+          "BOS_with_prior_protection": 40
+        }
+      },
+      "risks": {},
+      "strict_packet_after_masking_any_required_edge": {
+        "h4_crossing_candle": 0,
+        "h4_leg": 0,
+        "h4_target": 0
+      }
+    },
+    "C": {
+      "frames": 3112,
+      "events": {
+        "BOS": 84,
+        "CHOCH": 29
+      },
+      "coverage": {
+        "h4_target": {
+          "before": 104,
+          "tie": 9
+        },
+        "h4_leg": {
+          "before": 104,
+          "tie": 9
+        },
+        "h4_crossing_candle": {
+          "event_candle": 113
+        },
+        "h4_previous_authority": {
+          "not_stored": 38,
+          "before": 75
+        },
+        "h4_previous_protection": {
+          "not_stored": 38,
+          "before": 75
+        },
+        "h4_reference_protection": {
+          "not_stored": 84,
+          "before": 29
+        },
+        "h4_new_protection": {
+          "before": 84,
+          "not_stored": 29
+        },
+        "packet": {
+          "BOS_strict": 75,
+          "CHOCH_strict": 29,
+          "CHOCH_with_prior_protection": 29,
+          "BOS_with_prior_protection": 45
+        }
+      },
+      "risks": {},
+      "strict_packet_after_masking_any_required_edge": {
+        "h4_crossing_candle": 0,
+        "h4_leg": 0,
+        "h4_target": 0
+      }
+    },
+    "D": {
+      "frames": 3112,
+      "events": {
+        "BOS": 82,
+        "CHOCH": 28
+      },
+      "coverage": {
+        "h4_target": {
+          "before": 101,
+          "tie": 9
+        },
+        "h4_leg": {
+          "before": 101,
+          "tie": 9
+        },
+        "h4_crossing_candle": {
+          "event_candle": 110
+        },
+        "h4_previous_authority": {
+          "not_stored": 35,
+          "before": 75
+        },
+        "h4_previous_protection": {
+          "not_stored": 35,
+          "before": 75
+        },
+        "h4_reference_protection": {
+          "not_stored": 82,
+          "before": 28
+        },
+        "h4_new_protection": {
+          "before": 82,
+          "not_stored": 28
+        },
+        "packet": {
+          "BOS_strict": 73,
+          "CHOCH_strict": 28,
+          "CHOCH_with_prior_protection": 28,
+          "BOS_with_prior_protection": 45
+        }
+      },
+      "risks": {},
+      "strict_packet_after_masking_any_required_edge": {
+        "h4_crossing_candle": 0,
+        "h4_leg": 0,
+        "h4_target": 0
+      }
+    }
+  }
+}

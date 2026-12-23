@@ -1,0 +1,151 @@
+{
+  "schema": "ict4.intradia.data_audit/1",
+  "protocol": {
+    "path": "10_LABORATORIO/Backtests/Intradia_20261222/PROTOCOLO.md",
+    "branch": "jarvis/intradia-rentabilidad-20261222",
+    "base_commit": "f769b0c",
+    "mode": "OBSERVE_ONLY_NO_ORDER",
+    "entry_authorized": false,
+    "pnl_computed": false,
+    "gaps_filled": false
+  },
+  "scope": {
+    "main_capture": "fxc-f0a0b17bae5f687f8f54db235663715c666945e4978c6c571a6c74cc7cdd456e",
+    "symbol": "EURUSD",
+    "frames": [
+      "D1",
+      "H1",
+      "H4",
+      "M15"
+    ],
+    "data_root": "03_DATOS_MERCADO/Snapshots/Local",
+    "snapshot_count": 9,
+    "note": "All snapshots are ForexClub-MT5 Demo, OBSERVE_ONLY_NO_ORDER, entry_authorized=false."
+  },
+  "findings": [
+    "The main EURUSD M15 capture is structurally coherent: 74,593 rows, 0 duplicate open epochs, strictly increasing, 0 OHLC failures, and exact H1/H4/D1 resamples (18,650/18,650; 4,665/4,665; 777/777) with 0 mismatches.",
+    "All 36 snapshot/frame row_sha256 metadata values match SHA-256 of compact JSON rows; the file SHA-256 is recorded. capture_id is a separate identity, not the file hash.",
+    "The 166 M15 gap groups reproduce the documented inventory: 156 with Saturday, 9 intraday (including 3 single-day 24h holiday closures), 1 cross-day without Saturday. 148 are 48h weekends, 6 are 49h DST weekends, 2 are 73h extended holiday closures, 3 are 24h single-day holidays, 1 is 26h cross-year, and 6 are short intraday holes (7h, 30min, four 15min).",
+    "The 160 gap boundaries shared by all three full-history pairs are reproduced exactly; 3 EURUSD-only 15-min holes and 1 2025-04-18 hole shared only with USDJPY account for the non-triple boundaries. The private tick diagnostics' 4 no-ticks + 2 unavailable cannot be re-derived from public data.",
+    "166/74,593 M15 rows have an extended close label equal to the next bar's open across a closure. This is a label-semantics caveat, not a missing bar; filling or silently dropping them is not permitted.",
+    "M15 prices are economically 5-decimal: 13,389 values carry 16-digit float repr artifacts, but 0 differ from round(x,5) by more than 1e-12. Three valid zero-range bars are present.",
+    "No snapshot contains bid/ask, spread, volume, tick direction or commission. The 7 USD/lot round-trip figure is a laboratory assumption; 4 USD/lot was observed for other round trips in 2025-2026, not for the 9 Oct 2026 tramo.",
+    "The clock shows +7200s at the 2026-12-17 capture, consistent with the tick epoch and cutoff, but historical_utc_conversion=NOT_CERTIFIED. The historical UTC mapping and server calendar remain blockers.",
+    "F5 is not feasible as specified: 30 resolved trades in 6+ months is far beyond the observed ~10 confirmed technical cases per 12 months (about 5 in six months), and zero decision-changing uncertainty is impossible without UTC/calendar/bid/ask/commission. The full file is inspected development; the lower-bound file is capped, overlapping and not a blind block."
+  ],
+  "feasibility": {
+    "f5": {
+      "minimum": {
+        "resolved_trades": 30,
+        "distinct_months": 6,
+        "zero_decision_changing_uncertainty": true
+      },
+      "documented_reference_counts": {
+        "three_year_technical_cases": {
+          "confirmed": 26,
+          "invalidated": 40,
+          "no_evidence": 33,
+          "total": 99
+        },
+        "twelve_month_audit": {
+          "window": "2025-12-01T00:00:00Z inclusive to 2026-12-01T00:00:00Z exclusive",
+          "births": 29,
+          "confirmed": 10,
+          "invalidated": 7,
+          "no_evidence": 12,
+          "pending": 0,
+          "m15_bars": 24853,
+          "h1_bars": 6214,
+          "h4_bars": 1554,
+          "d1_bars": 259
+        },
+        "note": "Technical cases/births, not resolved trades and not P&L."
+      },
+      "observed_rate": {
+        "confirmed_per_year_twelve_month": 10,
+        "implied_six_months_confirmed": 5,
+        "three_year_confirmed_per_year": 8.666666666666666,
+        "implied_six_months_confirmed_three_year_rate": 4.33
+      },
+      "assessment": {
+        "six_distinct_months_calendar_feasible": true,
+        "thirty_resolved_trades_in_six_months_feasible_at_observed_rate": false,
+        "reason": "At 10 confirmed cases per 12 months, six months imply about 5, far below 30; at 26 confirmed per three years, about 4.3. The 08:00-11:00 New York filter can only reduce the count. Thirty resolved trades would require roughly three years at the twelve-month rate.",
+        "zero_decision_changing_uncertainty": false,
+        "zero_uncertainty_reason": "Historical UTC, server calendar, sequential bid/ask and applicable commission are all uncertified; 166 gap closures and 166 extended close labels, plus 6 intraday holes, can change selection or outcome.",
+        "f5_verdict": "NOT_FEASIBLE_BLOCKED"
+      }
+    },
+    "chronological_holdout_or_walk_forward": {
+      "eligible_blind_block_available": false,
+      "main_file": "inspected development; every date is in the 26/40/33 or 12-month reference, so a chronological split is in-sample/leaky",
+      "lower_bound_snapshot": {
+        "capture_id": "fxc-203fafa9fc2c097ab1810899938b099bd7e3c34f4e36c9a182243604314aa725",
+        "m15_rows": 9999,
+        "m15_first_open_utc_provisional_plus2h": "2026-12-17T08:15:00Z",
+        "m15_last_open_utc_provisional_plus2h": "2026-12-17T16:30:00Z",
+        "state": "LOWER_BOUND_ONLY",
+        "overlap_with_main": true,
+        "note": "Capped at 9,999 M15 bars; ~4.8 calendar months and 6 distinct calendar months; not independent and not certified."
+      },
+      "small_snapshots": "12/32/100-row development slices; not eligible blocks.",
+      "prospective_block": "None exists; no future data was collected.",
+      "verdict": "BLOCKED"
+    }
+  },
+  "blockers": [
+    {
+      "id": "UTC_HISTORICO",
+      "severity": "BLOCKER",
+      "what_missing": "historical_utc_conversion=NOT_CERTIFIED; only +7200s observed at the 2026-12-17 capture; no contemporaneous server receipt on both sides of the Oct/Nov changes; the 6 Nov close does not match the general notice.",
+      "needed": "Dated receipt from the same demo server/symbol with an independent UTC reference before and after each relevant transition, or a prospective capture with a clock log; fixed tzdata version; no extrapolation of the current +2h."
+    },
+    {
+      "id": "CALENDAR_HISTORICO",
+      "severity": "BLOCKER",
+      "what_missing": "No historical server calendar; 166 M15 closures are geometrically classified (156 with Saturday, 9 intraday, 1 cross-day) but not certified; private diagnostics report 4 no-ticks and 2 unavailable among the non-shared boundaries.",
+      "needed": "Dated session/holiday/exception calendar for the same server/symbol/period, or tick evidence per closure; do not fill or infer closes."
+    },
+    {
+      "id": "BID_ASK",
+      "severity": "BLOCKER",
+      "what_missing": "No sequential bid/ask in any snapshot; all frames carry only open/high/low/close and two broker epochs.",
+      "needed": "Ordered bid/ask ticks with timestamps and coverage for the same server/symbol/capture, including through stops/targets/time exits; or an authorized feed. No synthetic quotes and no OHLC-derived execution prices."
+    },
+    {
+      "id": "COMISION",
+      "severity": "BLOCKER",
+      "what_missing": "No commission/fee fields; 7 USD/lot is a laboratory assumption; 4 USD/lot was observed for 96 round trips between 2025-01-10 and 2026-07-03, but there was no EURUSD operation in the 9 Oct 2026 tramo.",
+      "needed": "Dated fee schedule/account history for the same demo account/symbol/period, including any swap/financing; or a prospective commission receipt. Zero requires a justified receipt."
+    },
+    {
+      "id": "MUESTRA_CEGA",
+      "severity": "BLOCKER",
+      "what_missing": "The full 3-year EURUSD file is inspected development (26/40/33 technical cases; 12-month 29 births/10 confirmed/7 invalid/12 no evidence). The lower-bound file is capped at 9,999 M15 (2026-07-24 to 2026-12-17, ~4.8 months, 6 distinct calendar months) and overlaps the main file. Small snapshots are 12/32/100-row development slices. No prospective block exists.",
+      "needed": "A pre-registered blind 12-month historical block from the same server/symbol with zero overlap, or a prospective block starting after signing; sealed hashes, no peeking, fixed recipe, separate context/boundaries."
+    },
+    {
+      "id": "ETIQUETA_CIERRE",
+      "severity": "CAVEAT",
+      "what_missing": "166/74,593 M15 rows have closed_by_broker_epoch equal to the next bar's open across a closure, not open+900. If used as the bar close, they would be mislabeled.",
+      "needed": "Documented close semantics or a canonicalization that uses open epochs + closed_frame(); keep the raw labels unchanged."
+    },
+    {
+      "id": "PROVENANCE_CAPTURE_ID",
+      "severity": "CAVEAT",
+      "what_missing": "capture_id is not the file SHA-256 and not the compact-document hash; all row_sha256 frame hashes do match compact JSON.",
+      "needed": "Signed capture manifest linking capture_id/source_revision to the file SHA-256 and provider revision."
+    }
+  ],
+  "verdict": "blocked",
+  "data_integrity_verdict": "coherent_with_documented_limitations",
+  "f5_feasibility": "not_feasible_blocked",
+  "holdout_walk_forward_feasibility": "blocked",
+  "limitations": [
+    "No P&L, no fills, no orders, no demo, no production, no credentials.",
+    "No gap filling, no reindexing, no synthetic quotes, no OHLC-derived execution prices.",
+    "Private receipts and tick diagnostics were not read; the audit uses only the public snapshots and documented counts.",
+    "The provisional +2h display is not a UTC certificate.",
+    "The capture_id/file-hash and signed-manifest chain remains a caveat."
+  ]
+}

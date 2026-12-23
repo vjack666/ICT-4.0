@@ -1,0 +1,46 @@
+{
+  "experimento": "E1 — ubicación de zonas FVG H4 de GBPUSD respecto de 0,61–1",
+  "resultado": "PASS",
+  "nodos_fvg": 7536,
+  "zonas_unicas": 2376,
+  "clasificaciones": {
+    "DENTRO": 380,
+    "FUERA": 1112,
+    "SOLAPADA": 884
+  },
+  "resumen": {
+    "amplitud_cero": 0,
+    "borde_cero": 0,
+    "clase": {
+      "DENTRO": 380,
+      "FUERA": 1112,
+      "SOLAPADA": 884
+    },
+    "direccion": {
+      "BEARISH": 1112,
+      "BULLISH": 1264
+    },
+    "indefinido": 0,
+    "por_metodo": {
+      "A": 594,
+      "B": 594,
+      "C": 594,
+      "D": 594
+    },
+    "sin_first_middle": 0,
+    "zonas": 2376
+  },
+  "solapes_temporales": {
+    "anclas_competidoras": 0,
+    "nota": "El solape temporal no invalida la clasificación por zona; la ambigüedad de ancla se mide por múltiples velas por rol.",
+    "pares_en_solape": 7612,
+    "zonas_en_solape": 2376
+  },
+  "limitaciones": [
+    "Solo H4→H4; no hay OHLC M15 ni H1 en este almacén.",
+    "Los métodos A/B/C/D son variantes de la misma proyección, no observaciones independientes.",
+    "La clasificación usa los extremos first/zone de la propia proyección; no mide calidad, origen ni autoridad.",
+    "Los solapes temporales se reportan aparte; no se eliminan ni invalidan la clasificación por zona."
+  ],
+  "nota_e2": "E2 (primera visita con M15) NO ejecutado: esta proyección es H4 y no contiene OHLC M15. No se sustituye por una visita H4 ni por velas sintéticas."
+}

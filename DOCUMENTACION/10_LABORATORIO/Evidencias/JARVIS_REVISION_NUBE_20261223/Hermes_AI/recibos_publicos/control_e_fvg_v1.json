@@ -1,0 +1,103 @@
+{
+  "result": {
+    "historical": "no ejecutado como evidencia GBP/USD (instrumento/reloj/fuente/cobertura no coinciden); recorrido indeterminado",
+    "methodological": "parcial: control técnico del clasificador y de la regla de desenlace en sintético; E2 histórico con M15 real no ejecutado",
+    "technical": "control ejecutado: serie validada, 47 FVG detectados sin Fibonacci, clasificación E1 y baterías sintéticas E1/E2, tamaño E13 calculado"
+  },
+  "summary": "16/16 verificaciones PASS",
+  "potencia_mcnemar": {
+    "filas": [
+      {
+        "n_final": 77,
+        "n_potencia_80": 39,
+        "n_semiamplitude_10pp": 77,
+        "potencia_en_n_final": 0.9991,
+        "q": 0.2,
+        "semiamplitude_95_en_n_final": 0.0999
+      },
+      {
+        "n_final": 116,
+        "n_potencia_80": 61,
+        "n_semiamplitude_10pp": 116,
+        "potencia_en_n_final": 0.9819,
+        "q": 0.3,
+        "semiamplitude_95_en_n_final": 0.0997
+      },
+      {
+        "n_final": 154,
+        "n_potencia_80": 84,
+        "n_semiamplitude_10pp": 154,
+        "potencia_en_n_final": 0.9777,
+        "q": 0.4,
+        "semiamplitude_95_en_n_final": 0.0999
+      },
+      {
+        "n_final": 193,
+        "n_potencia_80": 103,
+        "n_semiamplitude_10pp": 193,
+        "potencia_en_n_final": 0.9759,
+        "q": 0.5,
+        "semiamplitude_95_en_n_final": 0.0998
+      },
+      {
+        "n_final": 231,
+        "n_potencia_80": 124,
+        "n_semiamplitude_10pp": 231,
+        "potencia_en_n_final": 0.9749,
+        "q": 0.6,
+        "semiamplitude_95_en_n_final": 0.0999
+      },
+      {
+        "n_final": 269,
+        "n_potencia_80": 144,
+        "n_semiamplitude_10pp": 269,
+        "potencia_en_n_final": 0.9743,
+        "q": 0.7,
+        "semiamplitude_95_en_n_final": 0.1
+      },
+      {
+        "n_final": 308,
+        "n_potencia_80": 164,
+        "n_semiamplitude_10pp": 308,
+        "potencia_en_n_final": 0.9742,
+        "q": 0.8,
+        "semiamplitude_95_en_n_final": 0.0999
+      },
+      {
+        "n_final": 346,
+        "n_potencia_80": 185,
+        "n_semiamplitude_10pp": 346,
+        "potencia_en_n_final": 0.974,
+        "q": 0.9,
+        "semiamplitude_95_en_n_final": 0.1
+      },
+      {
+        "n_final": 385,
+        "n_potencia_80": 199,
+        "n_semiamplitude_10pp": 385,
+        "potencia_en_n_final": 0.9723,
+        "q": 1.0,
+        "semiamplitude_95_en_n_final": 0.0999
+      }
+    ],
+    "max_n_final": 385,
+    "nota": "cinco parejas por sentido son solo piloto; el tamaño requerido se fija antes de la cohorte y no se reajusta tras ver desenlaces",
+    "parametros": {
+      "alpha_bilateral": 0.05,
+      "diferencia_relevante": 0.2,
+      "potencia": 0.8,
+      "semiamplitude_objetivo": 0.1,
+      "unidad": "pares por sentido y período"
+    }
+  },
+  "series": {
+    "huecos_h": {
+      "4.0": 225,
+      "52.0": 8
+    },
+    "ohlc_inconsistentes": 0,
+    "primera": 1706889600,
+    "ultima": 1711627200,
+    "velas": 234
+  }
+}

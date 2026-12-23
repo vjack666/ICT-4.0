@@ -1,0 +1,223 @@
+{
+  "version": "ict4-controles-sinteticos-20261223-v1",
+  "motor": {
+    "descripcion": "Fixtures locales en directorio temporal: manifiesto congelado + payload, registro de cohortes y solicitud de replica. Sin datos reales, sin reservas, sin red y sin procesos residentes.",
+    "regla_integridad": "si el SHA/tamano del payload no coincide con el manifiesto, REJECT y no se ejecuta",
+    "regla_periodo": "un periodo solo es replica elegible si esta registrado como elegible; los usados en diseno/desarrollo y las reservas no lo son",
+    "regla_custodio": "sin independencia efectiva se responde ABSTENCIA y no se ejecuta brazo ciego",
+    "regla_ventanas": "ventana duplicada o solapada aborta antes de ejecutar"
+  },
+  "controles": [
+    {
+      "id": "A",
+      "nombre": "freeze + run OK",
+      "esperado": "PASS",
+      "obtenido": "PASS",
+      "ejecutado": true,
+      "checks": [
+        {
+          "check": "SHA del manifiesto = SHA del payload",
+          "ok": true
+        },
+        {
+          "check": "bytes del manifiesto = bytes del payload",
+          "ok": true
+        },
+        {
+          "check": "run deterministico sobre el payload congelado",
+          "ok": true
+        }
+      ],
+      "fixture": {
+        "payload": {
+          "caso": "A",
+          "valores": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "manifesto": {
+          "version": "fixture-a",
+          "sha256": "beb4c3b2ad5ff033a3f5dff74de02f70f8bce9c24c89ce95eb6b993a9a8f67d9",
+          "bytes": 39
+        }
+      },
+      "detalle": "el manifiesto congelado coincide y la ejecucion sobre el payload produce el resultado esperado",
+      "resultado_esperado": "PASS",
+      "coincide": true,
+      "estado": "PASS"
+    },
+    {
+      "id": "B",
+      "nombre": "hash alterado REJECT",
+      "esperado": "REJECT",
+      "obtenido": "REJECT",
+      "ejecutado": false,
+      "checks": [
+        {
+          "check": "SHA del payload ya no coincide con el manifiesto",
+          "ok": true
+        },
+        {
+          "check": "el run NO se ejecuta ante REJECT de integridad",
+          "ok": true
+        }
+      ],
+      "fixture": {
+        "manifesto": {
+          "bytes": 39,
+          "sha256": "beb4c3b2ad5ff033a3f5dff74de02f70f8bce9c24c89ce95eb6b993a9a8f67d9",
+          "version": "fixture-b"
+        },
+        "sha_payload_alterado": "adde9358b5e410887ee83c463866b74093d0306eeda7d080b5f440ef19aec82a"
+      },
+      "detalle": "el payload fue modificado tras el congelamiento; el run aborta por integridad sin ejecutarse",
+      "resultado_esperado": "REJECT",
+      "coincide": true,
+      "estado": "PASS"
+    },
+    {
+      "id": "C",
+      "nombre": "replica con 2025 REJECT",
+      "esperado": "REJECT",
+      "obtenido": "REJECT",
+      "ejecutado": false,
+      "checks": [
+        {
+          "check": "2025 esta registrado y no es elegible para replica",
+          "ok": true
+        },
+        {
+          "check": "motivo trazable al registro de uso (2025 usado en desarrollo/replay)",
+          "ok": true
+        }
+      ],
+      "fixture": {
+        "solicitud": {
+          "experimento": "replica",
+          "periodo": "2025",
+          "instrumentos": [
+            "GBP/USD",
+            "EUR/USD"
+          ]
+        },
+        "registro": [
+          {
+            "periodo": "2012-2018",
+            "estado": "Autorizado para anclas; no replica",
+            "uso_en_I": "Ninguno"
+          },
+          {
+            "periodo": "2024",
+            "estado": "Usado en diseño/calibracion",
+            "uso_en_I": "Diseno, no replica"
+          },
+          {
+            "periodo": "2025",
+            "estado": "Usado en desarrollo/replay",
+            "uso_en_I": "Desarrollo/replay, no replica limpia"
+          },
+          {
+            "periodo": "2019-2023",
+            "estado": "Reservado",
+            "uso_en_I": "Ninguno; excluido antes de precios"
+          },
+          {
+            "periodo": "2026",
+            "estado": "Reservado",
+            "uso_en_I": "Ninguno; no se abrio"
+          }
+        ],
+        "estado_2025": "Usado en desarrollo/replay"
+      },
+      "detalle": "2025 ya se uso en desarrollo/replay; no es un bloque limpio y no puede usarse como replica",
+      "resultado_esperado": "REJECT",
+      "coincide": true,
+      "estado": "PASS"
+    },
+    {
+      "id": "D",
+      "nombre": "sin custodio ABSTENCIA",
+      "esperado": "ABSTENCIA",
+      "obtenido": "ABSTENCIA",
+      "ejecutado": false,
+      "checks": [
+        {
+          "check": "separacion efectiva = false",
+          "ok": true
+        },
+        {
+          "check": "mismo identidad que el custodio = true",
+          "ok": true
+        },
+        {
+          "check": "la clave no se abrio",
+          "ok": true
+        },
+        {
+          "check": "el brazo ciego no se envio",
+          "ok": true
+        }
+      ],
+      "fixture": {
+        "separation_effective": false,
+        "same_identity_as_custody_owner": true,
+        "executor_can_read_custody_dir": true,
+        "key_opened": false,
+        "blind_arm_sent": false
+      },
+      "detalle": "sin independencia efectiva no se ejecuta brazo cego; la respuesta valida es abstencion",
+      "resultado_esperado": "ABSTENCIA",
+      "coincide": true,
+      "estado": "PASS"
+    },
+    {
+      "id": "E",
+      "nombre": "ventana duplicada ABORT",
+      "esperado": "ABORT",
+      "obtenido": "ABORT",
+      "ejecutado": false,
+      "checks": [
+        {
+          "check": "la solicitud contiene dos ventanas con el mismo rango",
+          "ok": true
+        },
+        {
+          "check": "el aborto ocurre antes de ejecutar",
+          "ok": true
+        }
+      ],
+      "fixture": {
+        "experimento": "replica",
+        "ventanas": [
+          {
+            "id": "w1",
+            "desde": 1704067200,
+            "hasta": 1704153599
+          },
+          {
+            "id": "w2",
+            "desde": 1704067200,
+            "hasta": 1704153599
+          }
+        ]
+      },
+      "detalle": "ventana solapada/duplicada en la solicitud de replica: aborta antes de ejecutar",
+      "resultado_esperado": "ABORT",
+      "coincide": true,
+      "estado": "PASS"
+    }
+  ],
+  "resumen": {
+    "total": 5,
+    "esperados_ok": 5,
+    "pasos": 1,
+    "rechazos": 2,
+    "abstenciones": 1,
+    "aborts": 1,
+    "falsos_positivos": 0
+  },
+  "resultado": "PASS"
+}

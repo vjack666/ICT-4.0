@@ -1,0 +1,35 @@
+{
+  "schema": "jarvis.intradia.multiple_testing/1",
+  "created_utc": "2026-12-22T01:05:25.846613+00:00",
+  "mode": "RESEARCH_ONLY_NO_ORDER",
+  "entry_authorized": false,
+  "alpha": 0.05,
+  "n_variants": 3,
+  "n_folds": 48,
+  "n_tests_used": 52,
+  "bonferroni_alpha": 0.0009615384615384616,
+  "best_fold": {
+    "variant": "skill_tuned_swing_2",
+    "swing": 2,
+    "atr_multiplier": 2.0,
+    "rr": 1.5,
+    "avg_R": 0.303014,
+    "total_R": 138.477354
+  },
+  "variant_p_values_normal_approx": {
+    "ict4_reference_window_2_fvg": 0.07735610237172241,
+    "skill_default_swing_10": 0.0,
+    "skill_tuned_swing_2": 0.0027877738044761458
+  },
+  "warnings": [
+    "The tuned swing-2 variant was selected/hand-tuned on the same development data; its nominal p-value is not confirmatory.",
+    "The fold grid contains 48 configurations; the best fold is the maximum of many noisy estimates and is subject to selection bias.",
+    "Bonferroni/Holm control family-wise error only for the explicitly listed tests; they do not fix data, execution or UTC limitations.",
+    "A positive result in any fold is not evidence of robustness; only a preregistered independent block can support a favorable preliminary decision."
+  ],
+  "holm": {
+    "skill_default_swing_10": 0.0,
+    "skill_tuned_swing_2": 0.005576,
+    "ict4_reference_window_2_fvg": 0.077356
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "result": {
+    "historical": "no adjudicado para GBP/USD (instrumento no coincide); sin relevo opuesto ni nacimiento con control local construido",
+    "methodological": "parcial: control de datos y cribado; la revisión focal con testigo y control local no se ejecutó",
+    "technical": "control ejecutado: 11 autoridades, 5 episodios, transiciones, integridad de aristas y cribado V01/V02/V08 con regla congelada"
+  },
+  "summary": "17/17 verificaciones PASS",
+  "inventory": {
+    "H4_AUTHORITY": 11,
+    "aristas_usadas": 93,
+    "dangling": 0,
+    "direcciones": {
+      "DOWN": 11
+    },
+    "enlaces_totales": 1630,
+    "episodios": {
+      "1707307200|1.07841|DOWN": 2,
+      "1707724800|1.08056|DOWN": 1,
+      "1707825600|1.07968|DOWN": 2,
+      "1708588800|1.08881|DOWN": 2,
+      "1709020800|1.08659|DOWN": 2,
+      "1711008000|1.09427|DOWN": 1,
+      "1711454400|1.08644|DOWN": 1
+    },
+    "estados": {
+      "ACTIVE": 7,
+      "INVALIDATED": 4
+    },
+    "known_at_posterior": 0,
+    "nodos_totales": 807,
+    "transiciones": {
+      "ACTIVE->INVALIDATED": 4
+    }
+  },
+  "cribado": {
+    "V08_autoridad_opuesta": 0,
+    "extensiones_mismo_sentido": 2,
+    "focal": [
+      {
+        "candidato": "EURUSD:H4:A:bar:1707393600:CANDLE:authority:7",
+        "control_local": "no construido",
+        "estado": "revisión puntual no ejecutada"
+      },
+      {
+        "candidato": "EURUSD:H4:A:bar:1707825600:CANDLE:authority:24",
+        "control_local": "no construido",
+        "estado": "revisión puntual no ejecutada"
+      },
+      {
+        "candidato": "EURUSD:H4:A:bar:1709092800:CANDLE:authority:51",
+        "control_local": "no construido",
+        "estado": "revisión puntual no ejecutada"
+      },
+      {
+        "candidato": "EURUSD:H4:A:bar:1709107200:CANDLE:authority:54",
+        "control_local": "no construido",
+        "estado": "revisión puntual no ejecutada"
+      },
+      {
+        "candidato": "EURUSD:H4:A:bar:1711468800:CANDLE:authority:108",
+        "control_local": "no construido",
+        "estado": "revisión puntual no ejecutada"
+      }
+    ],
+    "nacimientos_ruptura": 5,
+    "nacimientos_sin_previa_activa": 5,
+    "revisiones_focales_ejecutadas": 0
+  },
+  "planificacion": {
+    "falsas_altas": {
+      "0.01": 299,
+      "0.05": 59
+    },
+    "nota": "regla de planificación del apartado 5.5; no sustituye el vínculo previo ni la aceptación metodológica",
+    "omisiones": {
+      "0.01": 299,
+      "0.05": 59
+    }
+  }
+}
