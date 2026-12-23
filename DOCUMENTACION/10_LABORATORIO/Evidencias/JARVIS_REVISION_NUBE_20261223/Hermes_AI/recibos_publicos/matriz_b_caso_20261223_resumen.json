@@ -1,0 +1,696 @@
+{
+  "alcance": "Matriz descritiva y reconciliada de B2-B5 sobre V1 GBPUSD; no ejecuta el motor, no re-ejecuta 27/27, 39/39 ni C 486, no reconstruye contactos fisicos y no certifica H4.",
+  "casos": {
+    "B2": {
+      "clasificacion": "IDENTIDAD_SIN_FUSION_POR_PRECIO",
+      "nombre": "Nivel, rol y evento",
+      "por_escala": {
+        "D1": {
+          "creaciones": 160,
+          "creaciones_liq": 47,
+          "estados": 441,
+          "eventos": 1593,
+          "eventos_high_low": 113,
+          "max_objetos_nivel_frame": 1,
+          "niveles_distintos_frame": 47,
+          "niveles_multi_origen_frame": 0,
+          "objetos_con_eventos": 211,
+          "objetos_creacion_estado": 154,
+          "objetos_multi_evento": 156,
+          "otros_solo": 51,
+          "solo_creacion": 6,
+          "velas_candle_high_low": 0
+        },
+        "H1": {
+          "creaciones": 9005,
+          "creaciones_liq": 4852,
+          "estados": 19792,
+          "eventos": 55272,
+          "eventos_high_low": 4153,
+          "max_objetos_nivel_frame": 4,
+          "niveles_distintos_frame": 3971,
+          "niveles_multi_origen_frame": 754,
+          "objetos_con_eventos": 15329,
+          "objetos_creacion_estado": 8964,
+          "objetos_multi_evento": 9597,
+          "otros_solo": 6324,
+          "solo_creacion": 41,
+          "velas_candle_high_low": 0
+        },
+        "H4": {
+          "creaciones": 2141,
+          "creaciones_liq": 1112,
+          "estados": 4730,
+          "eventos": 13439,
+          "eventos_high_low": 1029,
+          "max_objetos_nivel_frame": 3,
+          "niveles_distintos_frame": 1064,
+          "niveles_multi_origen_frame": 45,
+          "objetos_con_eventos": 3574,
+          "objetos_creacion_estado": 2119,
+          "objetos_multi_evento": 2268,
+          "otros_solo": 1433,
+          "solo_creacion": 22,
+          "velas_candle_high_low": 0
+        },
+        "M15": {
+          "creaciones": 36513,
+          "creaciones_liq": 18759,
+          "estados": 83022,
+          "eventos": 226011,
+          "eventos_high_low": 17754,
+          "max_objetos_nivel_frame": 9,
+          "niveles_distintos_frame": 9578,
+          "niveles_multi_origen_frame": 4964,
+          "objetos_con_eventos": 62079,
+          "objetos_creacion_estado": 36438,
+          "objetos_multi_evento": 39364,
+          "otros_solo": 25566,
+          "solo_creacion": 75,
+          "velas_candle_high_low": 0
+        }
+      },
+      "totales": {
+        "creaciones": 47819,
+        "creaciones_liq": 24770,
+        "estados": 107985,
+        "eventos": 296315,
+        "max_objetos_nivel_global": 15,
+        "niveles_distintos_frame_suma": 14660,
+        "niveles_globales": 9605,
+        "niveles_multi_origen_global": 6199,
+        "objetos_con_eventos": 81193,
+        "objetos_creacion_estado": 47675,
+        "objetos_multi_evento": 51385,
+        "otros_solo": 33374,
+        "solo_creacion": 144
+      }
+    },
+    "B3": {
+      "celdas_12_verificadas": [
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 100,
+          "avail_lt_origin": 0,
+          "creados": 100,
+          "esperado_recibos": 100,
+          "frame": "D1",
+          "lag_max_s": 432000,
+          "lag_min_s": 259200,
+          "ok_celda": true,
+          "rol": "FVG"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 47,
+          "avail_lt_origin": 0,
+          "creados": 47,
+          "esperado_recibos": 47,
+          "frame": "D1",
+          "lag_max_s": 432000,
+          "lag_min_s": 432000,
+          "ok_celda": true,
+          "rol": "LIQUIDEZ"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 13,
+          "avail_lt_origin": 0,
+          "creados": 13,
+          "esperado_recibos": 13,
+          "frame": "D1",
+          "lag_max_s": 345600,
+          "lag_min_s": 172800,
+          "ok_celda": true,
+          "rol": "OB"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 3673,
+          "avail_lt_origin": 0,
+          "creados": 3673,
+          "esperado_recibos": 3673,
+          "frame": "H1",
+          "lag_max_s": 187200,
+          "lag_min_s": 10800,
+          "ok_celda": true,
+          "rol": "FVG"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 4852,
+          "avail_lt_origin": 0,
+          "creados": 4852,
+          "esperado_recibos": 4852,
+          "frame": "H1",
+          "lag_max_s": 273600,
+          "lag_min_s": 10800,
+          "ok_celda": true,
+          "rol": "LIQUIDEZ"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 480,
+          "avail_lt_origin": 0,
+          "creados": 480,
+          "esperado_recibos": 480,
+          "frame": "H1",
+          "lag_max_s": 180000,
+          "lag_min_s": 7200,
+          "ok_celda": true,
+          "rol": "OB"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 905,
+          "avail_lt_origin": 0,
+          "creados": 905,
+          "esperado_recibos": 905,
+          "frame": "H4",
+          "lag_max_s": 216000,
+          "lag_min_s": 43200,
+          "ok_celda": true,
+          "rol": "FVG"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 1112,
+          "avail_lt_origin": 0,
+          "creados": 1112,
+          "esperado_recibos": 1112,
+          "frame": "H4",
+          "lag_max_s": 216000,
+          "lag_min_s": 43200,
+          "ok_celda": true,
+          "rol": "LIQUIDEZ"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 124,
+          "avail_lt_origin": 0,
+          "creados": 124,
+          "esperado_recibos": 124,
+          "frame": "H4",
+          "lag_max_s": 28800,
+          "lag_min_s": 28800,
+          "ok_celda": true,
+          "rol": "OB"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 15696,
+          "avail_lt_origin": 0,
+          "creados": 15696,
+          "esperado_recibos": 15696,
+          "frame": "M15",
+          "lag_max_s": 179100,
+          "lag_min_s": 2700,
+          "ok_celda": true,
+          "rol": "FVG"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 18759,
+          "avail_lt_origin": 0,
+          "creados": 18759,
+          "esperado_recibos": 18759,
+          "frame": "M15",
+          "lag_max_s": 175500,
+          "lag_min_s": 2700,
+          "ok_celda": true,
+          "rol": "LIQUIDEZ"
+        },
+        {
+          "avail_eq_origin": 0,
+          "avail_gt_origin": 2058,
+          "avail_lt_origin": 0,
+          "creados": 2058,
+          "esperado_recibos": 2058,
+          "frame": "M15",
+          "lag_max_s": 174600,
+          "lag_min_s": 1800,
+          "ok_celda": true,
+          "rol": "OB"
+        }
+      ],
+      "clasificacion": "DISPONIBILIDAD_POSTERIOR_AL_ORIGEN_CON_EMPATES",
+      "nombre": "Disponibilidad de cada rol",
+      "por_escala": {
+        "D1": {
+          "creaciones": 160,
+          "creaciones_sin_retraso": 0,
+          "filas_no_estrictas": 181,
+          "grupos_empate": 103,
+          "inversiones_estrictas": 0,
+          "mediana_retraso_s": 432000.0,
+          "objetos_con_empates": 92
+        },
+        "H1": {
+          "creaciones": 9005,
+          "creaciones_sin_retraso": 0,
+          "filas_no_estrictas": 6677,
+          "grupos_empate": 3567,
+          "inversiones_estrictas": 0,
+          "mediana_retraso_s": 10800,
+          "objetos_con_empates": 3312
+        },
+        "H4": {
+          "creaciones": 2141,
+          "creaciones_sin_retraso": 0,
+          "filas_no_estrictas": 1579,
+          "grupos_empate": 871,
+          "inversiones_estrictas": 0,
+          "mediana_retraso_s": 43200,
+          "objetos_con_empates": 803
+        },
+        "M15": {
+          "creaciones": 36513,
+          "creaciones_sin_retraso": 0,
+          "filas_no_estrictas": 29062,
+          "grupos_empate": 15638,
+          "inversiones_estrictas": 0,
+          "mediana_retraso_s": 2700,
+          "objetos_con_empates": 14412
+        }
+      },
+      "totales": {
+        "creaciones": 47819,
+        "creaciones_sin_retraso": 0,
+        "filas_no_estrictas": 37499,
+        "grupos_empate": 20179,
+        "inversiones_estrictas": 0,
+        "objetos_con_empates": 18619
+      }
+    },
+    "B4": {
+      "clasificacion": "MAQUINA_DE_ESTADOS_CANONICA_SIN_HUERFANOS",
+      "nombre": "Secuencia de contactos",
+      "por_escala": {
+        "D1": {
+          "estados": 441,
+          "huerfans": 0,
+          "objetos_con_estado": 154,
+          "objetos_creacion_estado": 154,
+          "objetos_multi_estado": 96,
+          "sustituidas": 0,
+          "transiciones": 287,
+          "transiciones_por_par": {
+            "MITAD->MITIGADO": 96,
+            "MITIGADO->INVALIDADO": 95,
+            "TOCADO->MITAD": 96
+          },
+          "ultimos_estados": {
+            "INVALIDADO": 106,
+            "MITIGADO": 1,
+            "SIN_EVIDENCIA": 47
+          }
+        },
+        "H1": {
+          "estados": 19792,
+          "huerfans": 0,
+          "objetos_con_estado": 8964,
+          "objetos_creacion_estado": 8964,
+          "objetos_multi_estado": 3627,
+          "sustituidas": 2254,
+          "transiciones": 10828,
+          "transiciones_por_par": {
+            "MITAD->INVALIDADO": 4,
+            "MITAD->MITIGADO": 3609,
+            "MITIGADO->INVALIDADO": 3588,
+            "TOCADO->INVALIDADO": 3,
+            "TOCADO->MITAD": 3624
+          },
+          "ultimos_estados": {
+            "BARRIDA": 1190,
+            "INVALIDADO": 4074,
+            "MITAD": 11,
+            "MITIGADO": 21,
+            "SIN_EVIDENCIA": 284,
+            "SUSTITUIDA": 2254,
+            "TOCADO": 8,
+            "TOMADA": 1122
+          }
+        },
+        "H4": {
+          "estados": 4730,
+          "huerfans": 0,
+          "objetos_con_estado": 2119,
+          "objetos_creacion_estado": 2119,
+          "objetos_multi_estado": 879,
+          "sustituidas": 394,
+          "transiciones": 2611,
+          "transiciones_por_par": {
+            "MITAD->MITIGADO": 870,
+            "MITIGADO->INVALIDADO": 862,
+            "TOCADO->MITAD": 879
+          },
+          "ultimos_estados": {
+            "BARRIDA": 240,
+            "INVALIDADO": 985,
+            "MITAD": 9,
+            "MITIGADO": 8,
+            "SIN_EVIDENCIA": 230,
+            "SUSTITUIDA": 394,
+            "TOCADO": 6,
+            "TOMADA": 247
+          }
+        },
+        "M15": {
+          "estados": 83022,
+          "huerfans": 0,
+          "objetos_con_estado": 36438,
+          "objetos_creacion_estado": 36438,
+          "objetos_multi_estado": 15570,
+          "sustituidas": 9297,
+          "transiciones": 46584,
+          "transiciones_por_par": {
+            "MITAD->INVALIDADO": 15,
+            "MITAD->MITIGADO": 15522,
+            "MITIGADO->INVALIDADO": 15477,
+            "TOCADO->INVALIDADO": 14,
+            "TOCADO->MITAD": 15556
+          },
+          "ultimos_estados": {
+            "BARRIDA": 4546,
+            "INVALIDADO": 17593,
+            "MITAD": 19,
+            "MITIGADO": 45,
+            "SIN_EVIDENCIA": 220,
+            "SUSTITUIDA": 9297,
+            "TOCADO": 23,
+            "TOMADA": 4695
+          }
+        }
+      },
+      "sustitucion": {
+        "campo_faltante": "parent_id de la nueva referencia tras SUSTITUIDA",
+        "efecto": "Se cuentan los estados SUSTITUIDA y se declara 0 reemplazos emparejados; no se infiere pareja porque V1 no enlaza el nuevo objeto por parent_id.",
+        "objetos_sustituidos": 11945,
+        "reemplazos_con_parent_id": 0
+      },
+      "totales": {
+        "estados": 107985,
+        "huerfans": 0,
+        "objetos_con_estado": 47675,
+        "objetos_creacion_estado": 47675,
+        "objetos_multi_estado": 20172,
+        "sustituidas": 11945,
+        "transiciones": 60310
+      }
+    },
+    "B5": {
+      "clasificacion": "ORDEN_SEQ_CON_EMPATES_INVERSION_NO_EJECUTADA",
+      "nombre": "Inversion del orden de procesamiento",
+      "nota": "La inversion del motor no se ejecuto (prohibido modificar/replicar). Los datos muestran 0 inversiones estrictas y 37.499 filas no estrictas todas como empates (available == maximo anterior); el orden observable es seq y available no decrece.",
+      "por_escala": {
+        "D1": {
+          "clasificacion_orden": "SEQ_CON_EMPATES_AVAILABLE_NO_DECRESE",
+          "estado_inversion": "NO_EJECUTADO_PROHIBIDO",
+          "filas_no_estrictas": 181,
+          "grupos_empate": 103,
+          "inversiones_estrictas": 0,
+          "objetos_con_empate_sin_inversion": 92,
+          "objetos_con_empates": 92,
+          "objetos_con_inversion": 0,
+          "objetos_orden_estricto": 62
+        },
+        "H1": {
+          "clasificacion_orden": "SEQ_CON_EMPATES_AVAILABLE_NO_DECRESE",
+          "estado_inversion": "NO_EJECUTADO_PROHIBIDO",
+          "filas_no_estrictas": 6677,
+          "grupos_empate": 3567,
+          "inversiones_estrictas": 0,
+          "objetos_con_empate_sin_inversion": 3312,
+          "objetos_con_empates": 3312,
+          "objetos_con_inversion": 0,
+          "objetos_orden_estricto": 5652
+        },
+        "H4": {
+          "clasificacion_orden": "SEQ_CON_EMPATES_AVAILABLE_NO_DECRESE",
+          "estado_inversion": "NO_EJECUTADO_PROHIBIDO",
+          "filas_no_estrictas": 1579,
+          "grupos_empate": 871,
+          "inversiones_estrictas": 0,
+          "objetos_con_empate_sin_inversion": 803,
+          "objetos_con_empates": 803,
+          "objetos_con_inversion": 0,
+          "objetos_orden_estricto": 1316
+        },
+        "M15": {
+          "clasificacion_orden": "SEQ_CON_EMPATES_AVAILABLE_NO_DECRESE",
+          "estado_inversion": "NO_EJECUTADO_PROHIBIDO",
+          "filas_no_estrictas": 29062,
+          "grupos_empate": 15638,
+          "inversiones_estrictas": 0,
+          "objetos_con_empate_sin_inversion": 14412,
+          "objetos_con_empates": 14412,
+          "objetos_con_inversion": 0,
+          "objetos_orden_estricto": 22026
+        }
+      },
+      "totales": {
+        "filas_no_estrictas": 37499,
+        "grupos_empate": 20179,
+        "inversiones_estrictas": 0,
+        "objetos_con_empate_sin_inversion": 18619,
+        "objetos_con_empates": 18619,
+        "objetos_con_inversion": 0,
+        "objetos_orden_estricto": 29056
+      }
+    }
+  },
+  "celdas_12_verificadas": [
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 100,
+      "avail_lt_origin": 0,
+      "creados": 100,
+      "esperado_recibos": 100,
+      "frame": "D1",
+      "lag_max_s": 432000,
+      "lag_min_s": 259200,
+      "ok_celda": true,
+      "rol": "FVG"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 47,
+      "avail_lt_origin": 0,
+      "creados": 47,
+      "esperado_recibos": 47,
+      "frame": "D1",
+      "lag_max_s": 432000,
+      "lag_min_s": 432000,
+      "ok_celda": true,
+      "rol": "LIQUIDEZ"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 13,
+      "avail_lt_origin": 0,
+      "creados": 13,
+      "esperado_recibos": 13,
+      "frame": "D1",
+      "lag_max_s": 345600,
+      "lag_min_s": 172800,
+      "ok_celda": true,
+      "rol": "OB"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 3673,
+      "avail_lt_origin": 0,
+      "creados": 3673,
+      "esperado_recibos": 3673,
+      "frame": "H1",
+      "lag_max_s": 187200,
+      "lag_min_s": 10800,
+      "ok_celda": true,
+      "rol": "FVG"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 4852,
+      "avail_lt_origin": 0,
+      "creados": 4852,
+      "esperado_recibos": 4852,
+      "frame": "H1",
+      "lag_max_s": 273600,
+      "lag_min_s": 10800,
+      "ok_celda": true,
+      "rol": "LIQUIDEZ"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 480,
+      "avail_lt_origin": 0,
+      "creados": 480,
+      "esperado_recibos": 480,
+      "frame": "H1",
+      "lag_max_s": 180000,
+      "lag_min_s": 7200,
+      "ok_celda": true,
+      "rol": "OB"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 905,
+      "avail_lt_origin": 0,
+      "creados": 905,
+      "esperado_recibos": 905,
+      "frame": "H4",
+      "lag_max_s": 216000,
+      "lag_min_s": 43200,
+      "ok_celda": true,
+      "rol": "FVG"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 1112,
+      "avail_lt_origin": 0,
+      "creados": 1112,
+      "esperado_recibos": 1112,
+      "frame": "H4",
+      "lag_max_s": 216000,
+      "lag_min_s": 43200,
+      "ok_celda": true,
+      "rol": "LIQUIDEZ"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 124,
+      "avail_lt_origin": 0,
+      "creados": 124,
+      "esperado_recibos": 124,
+      "frame": "H4",
+      "lag_max_s": 28800,
+      "lag_min_s": 28800,
+      "ok_celda": true,
+      "rol": "OB"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 15696,
+      "avail_lt_origin": 0,
+      "creados": 15696,
+      "esperado_recibos": 15696,
+      "frame": "M15",
+      "lag_max_s": 179100,
+      "lag_min_s": 2700,
+      "ok_celda": true,
+      "rol": "FVG"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 18759,
+      "avail_lt_origin": 0,
+      "creados": 18759,
+      "esperado_recibos": 18759,
+      "frame": "M15",
+      "lag_max_s": 175500,
+      "lag_min_s": 2700,
+      "ok_celda": true,
+      "rol": "LIQUIDEZ"
+    },
+    {
+      "avail_eq_origin": 0,
+      "avail_gt_origin": 2058,
+      "avail_lt_origin": 0,
+      "creados": 2058,
+      "esperado_recibos": 2058,
+      "frame": "M15",
+      "lag_max_s": 174600,
+      "lag_min_s": 1800,
+      "ok_celda": true,
+      "rol": "OB"
+    }
+  ],
+  "contacto": {
+    "clasificacion": "NO_VERIFICABLE",
+    "eventos_con_high_low": 23049,
+    "motivo": "V1 CANDLE guarda close/momentum sin high/low; los high/low aparecen en SWING/STRUCTURE/GAP, no en velas. El contacto fisico no se reconstruye sin OHLC intraday.",
+    "por_marco": {
+      "D1": 113,
+      "H1": 4153,
+      "H4": 1029,
+      "M15": 17754
+    },
+    "velas_candle_con_high_low": 0
+  },
+  "identificabilidad": {
+    "campos_faltantes": [
+      {
+        "campo": "parent_id de la nueva referencia tras SUSTITUIDA",
+        "efecto": "11.945 SUSTITUIDA contadas; 0 reemplazos emparejados; no se infiere pareja",
+        "estado": "0 hijos con parent_id == objeto SUSTITUIDA"
+      },
+      {
+        "campo": "orden intravela / ticks",
+        "efecto": "B no exige orden intravela C; no se usa para B",
+        "estado": "no persistido en V1"
+      },
+      {
+        "campo": "OHLC intradia en CANDLE",
+        "efecto": "contacto NO_VERIFICABLE",
+        "estado": "0 velas con high/low"
+      },
+      {
+        "campo": "manifiesto de inicio o ticks para 'primero real'",
+        "efecto": "se declara 'observado', no 'real'; fuera de alcance B",
+        "estado": "no persistido"
+      }
+    ],
+    "matriz_b2_b5_por_escala": "IDENTIFICABLE con las claves persistidas",
+    "matriz_por_escenario_historico": "NO IDENTIFICABLE: no hay escenarios/motor autorizados; no se inventan casos",
+    "separacion": {
+      "no_identificable": [
+        "primer real",
+        "orden intravela",
+        "contacto fisico",
+        "matriz por escenario historico",
+        "parejas de sustitucion"
+      ],
+      "recuperable": [
+        "todos los recuentos de la matriz",
+        "12 celdas B3",
+        "reconciliacion con 27/27 y 39/39 sin re-ejecutar"
+      ]
+    }
+  },
+  "resultado": "MATRIZ_B_CASO_OK",
+  "shas": {
+    "almacen_antes": "00493f40973c53150139cb877eac6d0574fec45e223eff324ff0536aa3684681",
+    "almacen_despues": "00493f40973c53150139cb877eac6d0574fec45e223eff324ff0536aa3684681",
+    "recibos_iguales": true
+  },
+  "checks_resumen": {
+    "total": 77,
+    "pass": 77
+  },
+  "estado_revision": "EJECUTADO POR JARVIS; REVISION INDEPENDIENTE ARGOS EN CURSO",
+  "sha256_original": "98752e69f2d4f91b1da8bf9e491757aada4bb403a7586d01a7a0928905de1f5c",
+  "universo": {
+    "eventos_totales": 296315,
+    "eventos_por_marco": {
+      "D1": 1593,
+      "H1": 55272,
+      "H4": 13439,
+      "M15": 226011
+    },
+    "eventos_por_tipo": {
+      "CANDLE": 98685,
+      "GAP": 647,
+      "OBJECT_CREATED": 47819,
+      "OBJECT_STATE": 107985,
+      "SCENARIO": 11515,
+      "STRUCTURE": 4894,
+      "SWING": 24770
+    },
+    "objetos_por_marco": {
+      "D1": 211,
+      "H1": 15329,
+      "H4": 3574,
+      "M15": 62079
+    }
+  }
+}

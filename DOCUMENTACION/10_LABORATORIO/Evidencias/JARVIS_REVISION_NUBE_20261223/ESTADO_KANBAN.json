@@ -1,5 +1,5 @@
 {
-  "captura_utc": "2026-12-23T20:40:47.196023+00:00",
+  "captura_utc": "2026-12-23T20:47:42.467390+00:00",
   "modo": "solo lectura; estado de tarjeta no equivale a certificacion",
   "tarjetas": [
     {
@@ -17,7 +17,7 @@
     {
       "id": "t_2005b2c9",
       "titulo": "ICT4 Triage | B: materializar censo por caso (no repetir C)",
-      "estado": "running",
+      "estado": "done",
       "agente": "jarvis"
     },
     {
@@ -49,6 +49,12 @@
       "titulo": "A–I restante: ejecución histórica B–C/D–E/F y pendientes G/H",
       "estado": "todo",
       "agente": "default"
+    },
+    {
+      "id": "t_9aa6dfa1",
+      "titulo": "ICT4 Triage | Verificación acotada de la matriz por caso B (run_2)",
+      "estado": "running",
+      "agente": "argos"
     },
     {
       "id": "t_b73a35b7",

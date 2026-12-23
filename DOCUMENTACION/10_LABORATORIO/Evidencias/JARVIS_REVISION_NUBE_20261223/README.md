@@ -2,6 +2,10 @@
 
 **Punto de entrada para Claude / revisión en nube.** Esta es una copia pública de trabajo, separada de main, sin datos crudos del proveedor y sin producción. No es una certificación de H4, una señal ni una autorización de operar. No constituye otro laboratorio. Conserva las referencias al laboratorio existente y los resultados negativos, que no se deben borrar ni convertir en PASS.
 
+## Actualización posterior a la publicación inicial
+
+[Jarvis terminó el censo B, 77/77; revisión independiente en curso](ACTUALIZACION_B_20261223.md). Leer esta actualización antes de interpretar el estado anterior de la tarjeta B.
+
 ## Qué leer primero
 
 1. [Estado de Kanban en el momento de la captura](ESTADO_KANBAN.json): las tarjetas terminadas son entregas individuales, no cierre A–I.
