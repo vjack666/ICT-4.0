@@ -1,0 +1,8 @@
+{
+  "commit_base": "ddcde58ba5039dd3f84e6f1142e39ad25a62e085",
+  "fecha_utc": "2026-12-24T15:05:29Z",
+  "intento": "1",
+  "manifest_sha256": "1833042996510d320abb2887e1a6945d927520c685beb0c775d85517fec7c011",
+  "schema": "ict4/publicacion-estado/v1",
+  "tarjeta": "t_87f68a72"
+}
