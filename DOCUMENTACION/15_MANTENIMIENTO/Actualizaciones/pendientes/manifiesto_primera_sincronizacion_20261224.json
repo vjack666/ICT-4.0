@@ -1,0 +1,27 @@
+{
+  "archivos": [
+    {
+      "bytes": 3223,
+      "descripcion": "Documento sanitizado para la primera sincronizacion.",
+      "intento": "111",
+      "ruta": "DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/publicados/RESUMEN_OPERATIVO_20261224.md",
+      "sha256": "b55a766437cef4979df7b8b871e0a546824e36d0d8fad9c7904d7dbd6eb024d2",
+      "tarjeta": "t_35ca9362"
+    },
+    {
+      "bytes": 3837,
+      "descripcion": "Documento sanitizado para la primera sincronizacion.",
+      "intento": "111",
+      "ruta": "DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/publicados/INDICE_OPERATIVO_AGENTES_20261224.md",
+      "sha256": "ea3642c28c5da7d9307b4647c9fe9b86471ecfa021bbfc31407ef98e5e2a474e",
+      "tarjeta": "t_35ca9362"
+    }
+  ],
+  "commit_base": "8316990237a94f9855330e3c8d5c33e9cf1b3d66",
+  "descripcion": "Primera sincronizacion documental sanitizada: resumen operativo e indice por agente.",
+  "fecha_utc": "2026-12-24T14:35:02Z",
+  "intento": "111",
+  "rama_destino": "docs/plan-y-traspaso-ia",
+  "schema": "ict4/publicacion-manifiesto/v1",
+  "tarjeta": "t_35ca9362"
+}
