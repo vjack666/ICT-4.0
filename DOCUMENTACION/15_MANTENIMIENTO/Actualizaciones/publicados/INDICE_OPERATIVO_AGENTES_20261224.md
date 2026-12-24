@@ -30,5 +30,5 @@ La orden menciona 90 marcas y 6 subcontroles. En el material disponible no se en
 
 - Rama documental de referencia: `docs/plan-y-traspaso-ia`.
 - Base de contraste: `8316990237a94f9855330e3c8d5c33e9cf1b3d66`.
-- Estado de la primera sincronización: documentos preparados y manifiesto generado; publicación y verificación remota se registran en el recibo posterior.
+- Estado de la primera sincronización: publicado y verificado en la rama documental; el commit final y el libro de publicación se registran en la tarjeta y en el ledger.
 - No se modifican `main`, producción, motor, reservas, órdenes ni credenciales.

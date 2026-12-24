@@ -1,26 +1,26 @@
 {
   "archivos": [
     {
-      "bytes": 3223,
+      "bytes": 3253,
       "descripcion": "Documento sanitizado para la primera sincronizacion.",
-      "intento": "112",
+      "intento": "113",
       "ruta": "DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/publicados/RESUMEN_OPERATIVO_20261224.md",
-      "sha256": "b55a766437cef4979df7b8b871e0a546824e36d0d8fad9c7904d7dbd6eb024d2",
+      "sha256": "2a549af10e78a2b541d430234058c33fea00c3e7f05ae437f3c9b83330bd9718",
       "tarjeta": "t_35ca9362"
     },
     {
-      "bytes": 3837,
+      "bytes": 3851,
       "descripcion": "Documento sanitizado para la primera sincronizacion.",
-      "intento": "112",
+      "intento": "113",
       "ruta": "DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/publicados/INDICE_OPERATIVO_AGENTES_20261224.md",
-      "sha256": "ea3642c28c5da7d9307b4647c9fe9b86471ecfa021bbfc31407ef98e5e2a474e",
+      "sha256": "ea25c3df1e19e07ab5bf16f414f1c4c284cb0991cc0d99161e4d4d767392f220",
       "tarjeta": "t_35ca9362"
     }
   ],
-  "commit_base": "17a19f6b4a40a4761aa7f07d940e03ceda166ca8",
-  "descripcion": "Correccion de fin de linea del manifiesto de la primera sincronizacion; contenido de documentos sin cambios.",
-  "fecha_utc": "2026-12-24T14:36:33Z",
-  "intento": "112",
+  "commit_base": "07319cb04ed09a19a9e0e2dadf80bcc0d287f34b",
+  "descripcion": "Actualizacion de estado de publicacion de la primera sincronizacion documental.",
+  "fecha_utc": "2026-12-24T14:37:27Z",
+  "intento": "113",
   "rama_destino": "docs/plan-y-traspaso-ia",
   "schema": "ict4/publicacion-manifiesto/v1",
   "tarjeta": "t_35ca9362"

@@ -25,7 +25,7 @@
 - Rama: `docs/plan-y-traspaso-ia`.
 - Base: `8316990237a94f9855330e3c8d5c33e9cf1b3d66`.
 - Documentos del lote: este resumen y el índice operativo de agentes.
-- Commit de publicación y verificación remota: se registran en el recibo posterior; no se declara sincronizado sin commit y ruta comprobables en GitHub.
+- Verificación remota: completada; commit final y libro de publicación se registran en la tarjeta y en el ledger. No se declara sincronizado sin commit y ruta comprobables en GitHub.
 
 ## Reversión
 
