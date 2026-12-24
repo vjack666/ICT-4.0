@@ -1,0 +1,52 @@
+{
+  "schema": "ict4/publicacion-manifiesto/v1",
+  "tarjeta": "t_87f68a72",
+  "intento": "2",
+  "fecha_utc": "2026-12-24T15:25:00Z",
+  "rama_destino": "docs/plan-y-traspaso-ia",
+  "commit_base": "671efbd58d81ea4e7ecc833fab3ed9d7951a0652",
+  "descripcion": "Intento 2 de cierre de Arquímedes C (t_c618e550/run108): mismo contenido documental que el intento 1, con SHA256SUMS corregido para el marcador generado (fin de línea LF) y sin cambios en los tres documentos publicados.",
+  "agente": "Hermes Default (default)",
+  "objetivo": "Publicar en la rama documental existente el cierre Arquímedes C y completar el espejo documental verificable, sin datos crudos ni recálculo científico.",
+  "evidencia": [
+    "Recibo de Arquímedes C en MD y JSON verificados contra las huellas locales indicadas en la orden (EF523C27B84FFF90EB1F77108F4C3AA3AB6DC0B384AB3FED1D6D4F4BC0F51397 y EDF0FF855DE3707FADE64CAA12966D71A7F8E4438803CA5888F086264483C07C); verificación de sólo lectura y sin escrituras en originales.",
+    "Conteos del lote: 24/24 archivos con huella correcta, 31/31 huellas registradas, 922 ticks y cinco precios solo como conteo, 16/16 velas declaradas, 486 ventanas sin reejecución.",
+    "Cierre de Argos 56/56 PASS_DOCUMENTAL (t_a3e659e2/run112) ya publicado; recálculo documental completado y recálculo científico pendiente.",
+    "Búsqueda de los 90 marcas H4 y seis subcontroles en todos los árboles existentes y recibos previos, sin reserva: sin documentación activa verificada; estado PENDIENTE con motivo exacto.",
+    "Corrección del intento 1: el marcador generado se escribía con CRLF y el SHA256SUMS se calculaba sobre esos bytes; el commit storeaba LF. Se fija newline=\\n en el publicador y se republica con el mismo contenido documental."
+  ],
+  "pendientes": [
+    "Recálculo científico del replay C 486 y aceptación B: pendientes por falta de secuencia nativa/manifiesto de inicio-continuidad y autorización documental de la fuente.",
+    "90 marcas H4 y seis subcontroles: PENDIENTE por falta de documentación activa verificada que acredite el conteo y sus criterios; no se inventa ni se repite revisión.",
+    "Certificación de C, B y H4: no emitida y no declarada."
+  ],
+  "casillas_verificadas": [
+    "Rama documental existente docs/plan-y-traspaso-ia y base remota 671efbd58d81ea4e7ecc833fab3ed9d7951a0652 (sucesor verificado de ddcde58)",
+    "Un único escritor y commits aditivos sobre la base declarada",
+    "Contenido y SHA-256 de los tres documentos publicados",
+    "SHA256SUMS.txt coherente con todos los blobs del commit, incluido el marcador",
+    "Lectura remota del commit y de cada archivo después del push",
+    "Ausencia de datos crudos, reconstructibles, material ciego, rutas personales, credenciales y catálogos privados en lo publicado",
+    "Sin main, sin force, sin merge y sin producción"
+  ],
+  "archivos": [
+    {
+      "ruta": "DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/publicados/RESUMEN_ARQUIMEDES_C_VENTANA_20261224.md",
+      "sha256": "fad4090462b84cbde52b07161e51e026df5071caf345e9c3a877ebf5356f81b1",
+      "tarjeta": "t_87f68a72",
+      "intento": "2"
+    },
+    {
+      "ruta": "DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/publicados/RESUMEN_OPERATIVO_20261224.md",
+      "sha256": "1ede3cb94eb87771e7900609e323b1c85f03ccd41089faa2dcaf79551b72f733",
+      "tarjeta": "t_87f68a72",
+      "intento": "2"
+    },
+    {
+      "ruta": "DOCUMENTACION/15_MANTENIMIENTO/Actualizaciones/publicados/INDICE_OPERATIVO_AGENTES_20261224.md",
+      "sha256": "60742547643ac96c5813003045d868bea627f0ff1a6d0e5690bf90fd82b322ed",
+      "tarjeta": "t_87f68a72",
+      "intento": "2"
+    }
+  ]
+}
