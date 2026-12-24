@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-24",
+  "rama": "auditor-externo",
+  "archivos": {
+    "00_dictamen_auditor_externo_Orion_20261224.md": "42be27b985b9e926f018483d0de2f208c2dfca3bf2e57c1131007b7905d7e10f",
+    "01_matriz_bloqueos_resolubles_vs_externos.md": "76f4f1e214cfba7133e778bf78cc4a9fc3da67937de3bca651ac910d6a8b12db",
+    "02_plan_desbloqueo_G_primero.md": "f3c63b6876c6b28eccd86d75bf59a5631c7076e5da9c3860abc8d22a2a7bc9b1",
+    "03_checklist_edicion_motor_autorizada.md": "0db774a3d3d2da2695499ba17236c278e5bf5ffc97cd1abb5acc99b4444b6bba",
+    "04_solicitud_insumos_minimos_a_Dot_Ruben.md": "3de99bc4d86ea323959eb01a13de7e056d62136056bbd40fc73105810b1f26f2",
+    "README_AGENTE_ORION.md": "437fedeb02f92a5c618dafce0110b99caff1f1ca2bd63a6b376e81069be2b83c"
+  }
+}
